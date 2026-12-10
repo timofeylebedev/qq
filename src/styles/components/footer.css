@@ -13,16 +13,16 @@
 .footer__mark img { width: 100%; height: auto; }
 /* QQ's social pages (marketing's row 6), in their own cell beside the newsletter under «Мы в соцсетях» (Tim, 10 Dec):
    one row of equal cells across the cell's width (its padding aside), as tall as the e-mail field and drawn like it —
-   paper cells in a hairline frame, a hairline between them (the grid's own lines, as the quiz's options) — the marks
-   in ink-60, 32px, in their middle. From M the row stands on the field's line (both cells put their last row at the
+   cells on the footer's own cloud in a hairline frame, a hairline between them (the grid's own lines, as the quiz's
+   options) — the marks in ink-60, 24px, in their middle (Tim, 10 Dec). From M the row stands on the field's line (both cells put their last row at the
    foot: align-content space-between). */
 .footer__social { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--hair); background: var(--line) padding-box; border: var(--hair) solid var(--line); }
 .footer__social > li { display: grid; }
-.footer__soc { position: relative; isolation: isolate; display: grid; place-items: center; min-height: calc(var(--control-h) - 2 * var(--hair)); background: var(--c-paper); color: var(--c-ink-60); }   /* the frame's hairlines make the row as tall as the field (control-h with its border) */
-.footer__soc svg { width: 32px; height: 32px; }
+.footer__soc { position: relative; isolation: isolate; display: grid; place-items: center; min-height: calc(var(--control-h) - 2 * var(--hair)); background: var(--g-bg); color: var(--c-ink-60); }   /* the footer's own cloud, not white (Tim, 10 Dec); the frame's hairlines make the row as tall as the field (control-h with its border) */
+.footer__soc svg { width: 24px; height: 24px; }
 /* YouTube's mark is a wide, low rectangle (24 × 17 in its 24 box) beside a full circle and a full square: drawn 28px
-   wide (36 × 26 beside 32) it reads as large as they do */
-.footer__soc[data-net="youtube"] svg { width: 36px; height: 36px; }
+   wide (28 × 20 beside 24) it reads as large as they do */
+.footer__soc[data-net="youtube"] svg { width: 28px; height: 28px; }
 .footer__soc:focus-visible { outline: 2px solid var(--c-ink); outline-offset: -4px; }
 /* a link is the whole cell: the pointer, and the tint laid over its own paper when hovered or pressed (a layer under
    the mark, so the grid's line colour never shows through) */
