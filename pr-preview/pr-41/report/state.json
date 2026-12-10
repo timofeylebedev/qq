@@ -1,30 +1,30 @@
 {
  "schema": 1,
  "site": "QQ Coffee",
- "generated": "2026-11-26T13:15:47.533Z",
- "commit": "bbafe7d7d969cbcbe3d3e36c9f42b81fa5668d95",
- "ref": "main",
- "pr": null,
+ "generated": "2026-12-10T13:15:11.901Z",
+ "commit": "74f80027096c0460ce4adbba22b7cc30b766da79",
+ "ref": "home-comments-dec10",
+ "pr": "41",
  "errors": [],
  "engines": {
   "chromium": {
    "version": "141.0.7390.37",
-   "when": "2026-11-26T13:02:25.592Z",
+   "when": "2026-12-10T13:00:36.582Z",
    "quick": false,
-   "seconds": 453,
+   "seconds": 489,
    "errors": []
   },
   "webkit": {
    "version": "26.0",
-   "when": "2026-11-26T13:09:57.125Z",
+   "when": "2026-12-10T13:08:46.219Z",
    "quick": true,
-   "seconds": 350,
+   "seconds": 385,
    "errors": []
   }
  },
  "base": {
-  "commit": "50fdb94f6b16f890587f1d4224da6ac96612e449",
-  "generated": "2026-11-26T12:20:56.020Z"
+  "commit": "bbafe7d7d969cbcbe3d3e36c9f42b81fa5668d95",
+  "generated": "2026-11-26T13:15:47.533Z"
  },
  "kinds": {
   "hard": "any item is a failure",
@@ -38,17 +38,33 @@
  "summary": {
   "rules": 75,
   "errors": 0,
-  "pass": 54,
-  "warn": 9,
+  "pass": 55,
+  "warn": 8,
   "fail": 6,
   "info": 6,
-  "findings": 134,
-  "new": 0,
-  "fixed": 0,
+  "findings": 198,
+  "new": 69,
+  "fixed": 5,
   "accepted": 91,
-  "questions": 17
+  "questions": 19
  },
  "needs": [
+  {
+   "type": "rule",
+   "id": "images.first",
+   "severity": "fail",
+   "area": "Images",
+   "title": "The first screen does not wait",
+   "kind": "hard",
+   "why": "3 places",
+   "fresh": 1,
+   "sample": [
+    "catalog/ picture.card__photo img: life-box-800-DpMwwL7W.avif is on the first screen but waits (loading=lazy) (768x1024 1366x650)",
+    "picture.promo__image img: promo-packs-1280-B07NtzbU.avif is on the first screen but waits (loading=lazy) (1024x768 2560x1440)",
+    "catalog/ picture.card__photo img: life-box-1200-CMKT4Nbr.avif is on the first screen but waits (loading=lazy) (1024x768 1440x900 1920x1080 2560x1440)"
+   ],
+   "rank": 353
+  },
   {
    "type": "rule",
    "id": "code.tokens-wired",
@@ -67,22 +83,6 @@
   },
   {
    "type": "rule",
-   "id": "images.first",
-   "severity": "fail",
-   "area": "Images",
-   "title": "The first screen does not wait",
-   "kind": "hard",
-   "why": "3 places",
-   "fresh": 0,
-   "sample": [
-    "catalog/ picture.card__photo img: life-box-800-DpMwwL7W.avif is on the first screen but waits (loading=lazy) (768x1024 1366x650)",
-    "catalog/ picture.card__photo img: life-box-1200-CMKT4Nbr.avif is on the first screen but waits (loading=lazy) (1024x768 1440x900 1920x1080 2560x1440)",
-    "div.featured__media img: life-jacket-1200-DS7mzr4o.avif is on the first screen but waits (loading=lazy) (2560x1440)"
-   ],
-   "rank": 303
-  },
-  {
-   "type": "rule",
    "id": "fallback.nojs",
    "severity": "fail",
    "area": "Fallbacks",
@@ -91,8 +91,8 @@
    "why": "2 places",
    "fresh": 0,
    "sample": [
-    "390x844: 46.3% of the text shown, 6 of 9 headings, h1 shown (390x844)",
-    "1440x900: 35% of the text shown, 6 of 9 headings, h1 shown (1440x900)"
+    "390x844: 46.3% of the text shown, 8 of 11 headings, h1 shown (390x844)",
+    "1440x900: 46.3% of the text shown, 8 of 11 headings, h1 shown (1440x900)"
    ],
    "rank": 302
   },
@@ -144,6 +144,24 @@
   },
   {
    "type": "question",
+   "id": "card-props-and-scale",
+   "severity": "ask",
+   "area": "Questions",
+   "title": "Cards now show плотность, кислотность, сладость and фермент in dots under the picture, and still have the taste scale (мягкий · яркий…) in the picture on hover / the «i». Two pictures of the same taste: keep both, or drop the scale in the picture?",
+   "needs": [
+    "choice"
+   ],
+   "options": [
+    "Keep both",
+    "Drop the scale in the picture"
+   ],
+   "since": "2026-12-10",
+   "from": "Tim's comments on the home page, 10 Dec",
+   "why": "changed since your answer (src/templates/components.mjs, src/styles/components/card.css)",
+   "rank": 231
+  },
+  {
+   "type": "question",
    "id": "hero-footer-links",
    "severity": "ask",
    "area": "Questions",
@@ -178,7 +196,7 @@
    "since": "2026-11-23",
    "from": "PR #17 (site-kit), PR #18 (the guard)",
    "why": "open since 2026-11-23 (PR #17 (site-kit), PR #18 (the guard))",
-   "rank": 204
+   "rank": 218
   },
   {
    "type": "question",
@@ -197,7 +215,7 @@
    "since": "2026-11-23",
    "from": "PR #17 (site-kit: the checks found no 404.html)",
    "why": "open since 2026-11-23 (PR #17 (site-kit: the checks found no 404.html))",
-   "rank": 204
+   "rank": 218
   },
   {
    "type": "question",
@@ -216,7 +234,7 @@
    "since": "2026-11-23",
    "from": "PR #18",
    "why": "open since 2026-11-23 (PR #18)",
-   "rank": 204
+   "rank": 218
   },
   {
    "type": "question",
@@ -235,7 +253,7 @@
    "since": "2026-11-23",
    "from": "PR #17 (the kit's audit in Firefox and WebKit at 280 × 653)",
    "why": "open since 2026-11-23 (PR #17 (the kit's audit in Firefox and WebKit at 280 × 653))",
-   "rank": 204
+   "rank": 218
   },
   {
    "type": "question",
@@ -255,7 +273,7 @@
    "since": "2026-11-24",
    "from": "session 3 of choosing coffee (data/choose.json asks; docs/choose-check/survey.md)",
    "why": "open since 2026-11-24 (session 3 of choosing coffee (data/choose.json asks; docs/choose-check/survey.md))",
-   "rank": 203
+   "rank": 217
   },
   {
    "type": "question",
@@ -274,7 +292,7 @@
    "since": "2026-11-24",
    "from": "session 5 of choosing coffee (PR #23)",
    "why": "open since 2026-11-24 (session 5 of choosing coffee (PR #23))",
-   "rank": 203
+   "rank": 217
   },
   {
    "type": "question",
@@ -293,7 +311,7 @@
    "since": "2026-11-24",
    "from": "session 5 of choosing coffee (docs/people-backend.md, decision 10)",
    "why": "open since 2026-11-24 (session 5 of choosing coffee (docs/people-backend.md, decision 10))",
-   "rank": 203
+   "rank": 217
   },
   {
    "type": "question",
@@ -312,7 +330,7 @@
    "since": "2026-11-26",
    "from": "session 4 of choosing coffee (docs/quiz.md; bench design/quiz-bench/)",
    "why": "open since 2026-11-26 (session 4 of choosing coffee (docs/quiz.md; bench design/quiz-bench/))",
-   "rank": 201
+   "rank": 215
   },
   {
    "type": "question",
@@ -333,7 +351,7 @@
    "since": "2026-11-26",
    "from": "session 4 of choosing coffee (docs/quiz-research.md)",
    "why": "open since 2026-11-26 (session 4 of choosing coffee (docs/quiz-research.md))",
-   "rank": 201
+   "rank": 215
   },
   {
    "type": "question",
@@ -353,7 +371,7 @@
    "since": "2026-11-26",
    "from": "session 4 of choosing coffee (marketing row 4)",
    "why": "open since 2026-11-26 (session 4 of choosing coffee (marketing row 4))",
-   "rank": 201
+   "rank": 215
   },
   {
    "type": "question",
@@ -372,7 +390,7 @@
    "since": "2026-11-26",
    "from": "session 4 of choosing coffee (session 0: «не знаю» → a tasting set)",
    "why": "open since 2026-11-26 (session 4 of choosing coffee (session 0: «не знаю» → a tasting set))",
-   "rank": 201
+   "rank": 215
   },
   {
    "type": "question",
@@ -390,7 +408,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 201
+   "rank": 215
   },
   {
    "type": "question",
@@ -409,7 +427,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 201
+   "rank": 215
   },
   {
    "type": "question",
@@ -427,7 +445,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 201
+   "rank": 215
   },
   {
    "type": "question",
@@ -445,7 +463,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 201
+   "rank": 215
   },
   {
    "type": "question",
@@ -463,6 +481,24 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
+   "rank": 215
+  },
+  {
+   "type": "question",
+   "id": "promo-terms",
+   "severity": "ask",
+   "area": "Questions",
+   "title": "The Black Friday block carries stand-ins: −10% on all coffee (Tim, 10 Dec; was −20%), code BLACKQQ, until 30 November. Black Friday 2026 was 27 November, so the date has passed. What are the real offer, code and last day — or is this for next year (then promo.show stays false until then)?",
+   "needs": [
+    "choice"
+   ],
+   "options": [
+    "I'll send the terms",
+    "Hide it until next year"
+   ],
+   "since": "2026-12-10",
+   "from": "Tim's comments on the home page, 10 Dec",
+   "why": "open since 2026-12-10 (Tim's comments on the home page, 10 Dec)",
    "rank": 201
   },
   {
@@ -472,14 +508,46 @@
    "area": "Alignment",
    "title": "Edges line up",
    "kind": "tolerance",
-   "why": "20 places",
-   "fresh": 0,
+   "why": "85 places",
+   "fresh": 65,
    "sample": [
-    "div.footer__group a: right edge -3px off the line at 144 (4 blocks on it) (320x568)",
-    "catalog/ div.footer__legal p: right edge -3px off the line at 256 (25 blocks on it) (320x568)",
-    "coffee/keniya-kisii/ div.footer__legal p: right edge -3px off the line at 256 (6 blocks on it) (320x568)"
+    "a.footer__soc: left edge +1px off the line at 16 (43 blocks on it) (320x568)",
+    "a.footer__soc: right edge -1px off the line at 304 (18 blocks on it) (320x568)",
+    "div.footer__group a: right edge -3px off the line at 144 (4 blocks on it) (320x568)"
    ],
-   "rank": 120
+   "rank": 190
+  },
+  {
+   "type": "rule",
+   "id": "images.sharp",
+   "severity": "warn",
+   "area": "Images",
+   "title": "Pictures are sharp",
+   "kind": "tolerance",
+   "why": "17 places",
+   "fresh": 1,
+   "sample": [
+    "catalog/ picture.card__photo img: life-box-1200-CMKT4Nbr.avif: 1200px wide for 1062 device px (×3) (390x844 844x390 1440x900)",
+    "catalog/ picture.card__photo img: life-jacket-1200-DS7mzr4o.avif: 1200px wide for 1062 device px (×3) (390x844 844x390 768x1024 1440x900)",
+    "catalog/ picture.card__photo img: life-sweater-1200-C0cEvpL4.avif: 1200px wide for 1062 device px (×3) (390x844 844x390)"
+   ],
+   "rank": 167
+  },
+  {
+   "type": "rule",
+   "id": "fallback.fonts",
+   "severity": "warn",
+   "area": "Fallbacks",
+   "title": "The fallback font keeps the layout",
+   "kind": "tolerance",
+   "why": "16 places",
+   "fresh": 2,
+   "sample": [
+    "a.btn: «В каталог» 1 → 1 lines, 132 → 146px wide with the fallback font (390x844 1440x900)",
+    "p.featured__about: «Кения Найваша PB — регио» 16 → 17 lines, 303 → 303px wide with the fallback font (390x844 1440x900)",
+    "p.featured__about: «Куа Мон в переводе с вье» 14 → 16 lines, 303 → 303px wide with the fallback font (390x844)"
+   ],
+   "rank": 166
   },
   {
    "type": "rule",
@@ -492,7 +560,7 @@
    "fresh": 0,
    "sample": [
     "a.nav__tool, button.nav__tool, a.tabbar__item, a.hero__link, button.arrows__btn: 24×24",
-    "button.hero__info-btn, svg.buy__chevron, catalog/ svg.buy__chevron, coffee/keniya-kisii/ svg.buy__chevron, coffee/q-optimistic/ svg.buy__chevron: 20×20",
+    "button.hero__info-btn, button.promo__code, svg.buy__chevron, catalog/ svg.buy__chevron, coffee/keniya-kisii/ svg.buy__chevron: 20×20",
     "svg.taste__plot: 72×98"
    ],
    "rank": 117
@@ -504,46 +572,14 @@
    "area": "Icons",
    "title": "Icons sit on their text's line",
    "kind": "tolerance",
-   "why": "16 places",
+   "why": "12 places",
    "fresh": 0,
    "sample": [
     "a.nav__tool: higher than its text's line by 8.5px (320x568 390x844 844x390 768x1024 1024x768 1366x650 1440x900 1920x1080 2560x1440)",
-    "button.about__info: higher than its text's line by 8.5px (320x568 390x844 844x390 768x1024 1024x768)",
-    "svg.buy__chevron: lower than its text's line by 10.8px (320x568)"
+    "svg.buy__chevron: lower than its text's line by 10.8px (320x568)",
+    "button.buy__add: higher than its text's line by 2.59px (320x568 390x844 844x390 768x1024 1024x768 1366x650 1440x900 1920x1080 2560x1440)"
    ],
-   "rank": 116
-  },
-  {
-   "type": "rule",
-   "id": "images.sharp",
-   "severity": "warn",
-   "area": "Images",
-   "title": "Pictures are sharp",
-   "kind": "tolerance",
-   "why": "16 places",
-   "fresh": 0,
-   "sample": [
-    "catalog/ picture.card__photo img: life-box-1200-CMKT4Nbr.avif: 1200px wide for 1062 device px (×3) (390x844 844x390 1440x900)",
-    "catalog/ picture.card__photo img: life-jacket-1200-DS7mzr4o.avif: 1200px wide for 1062 device px (×3) (390x844 844x390 768x1024 1440x900)",
-    "catalog/ picture.card__photo img: life-sweater-1200-C0cEvpL4.avif: 1200px wide for 1062 device px (×3) (390x844 844x390)"
-   ],
-   "rank": 116
-  },
-  {
-   "type": "rule",
-   "id": "fallback.fonts",
-   "severity": "warn",
-   "area": "Fallbacks",
-   "title": "The fallback font keeps the layout",
-   "kind": "tolerance",
-   "why": "14 places",
-   "fresh": 0,
-   "sample": [
-    "p.featured__about: «Кения Найваша PB — регио» 16 → 17 lines, 303 → 303px wide with the fallback font (390x844 1440x900)",
-    "p.featured__about: «Куа Мон в переводе с вье» 14 → 16 lines, 303 → 303px wide with the fallback font (390x844)",
-    "p.featured__about: «Алехандра Муньос пришла » 18 → 20 lines, 303 → 303px wide with the fallback font (390x844 1440x900)"
-   ],
-   "rank": 114
+   "rank": 112
   },
   {
    "type": "rule",
@@ -556,26 +592,10 @@
    "fresh": 0,
    "sample": [
     "picture.bcard__image: z-index -1",
-    "div.story__text, ul.footer__social, catalog/ ul.footer__social, coffee/keniya-kisii/ ul.footer__social, coffee/q-optimistic/ ul.footer__social: z-index 1",
+    "picture.promo__image, div.story__text: z-index 1",
     "button.hero__info-btn: z-index 2"
    ],
    "rank": 108
-  },
-  {
-   "type": "rule",
-   "id": "weight.total",
-   "severity": "warn",
-   "area": "Weight",
-   "title": "A first visit does not get heavier",
-   "kind": "trend",
-   "why": "5 places · 749 KB",
-   "fresh": 0,
-   "sample": [
-    "html: 1 files, 18 KB sent (was 18 KB)",
-    "js: 8 files, 52 KB sent (was 62 KB)",
-    "css: 1 files, 19 KB sent (was 19 KB)"
-   ],
-   "rank": 105
   },
   {
    "type": "rule",
@@ -587,7 +607,7 @@
    "why": "3 places · 1 widths",
    "fresh": 0,
    "sample": [
-    "nav.tabbar, ul.hero__links, button.pager__dot, div.arrows, button.arrows__btn, div.featured__facts: 1px",
+    "nav.tabbar, ul.hero__links, button.promo__code, button.pager__dot, div.arrows, button.arrows__btn: 1px",
     "catalog/ input.box: 1.5px",
     "catalog/ input.box: 1.33px"
    ],
@@ -617,8 +637,8 @@
    "how": "Every text holder at every measured size: its size against each role of the scale at that screen (±0.6px). Objects sized as a whole or fitted to their box (checks.typeObjects) are left out.",
    "value": 99.9,
    "unit": "% of text holders",
-   "on": 2201,
-   "total": 2204,
+   "on": 3936,
+   "total": 3939,
    "pass": 97,
    "warn": 90,
    "status": "pass",
@@ -654,8 +674,8 @@
    "webkit": {
     "status": "pass",
     "value": 99.9,
-    "on": 2201,
-    "total": 2204
+    "on": 3936,
+    "total": 3939
    },
    "accepted": 0,
    "was": {
@@ -711,8 +731,8 @@
    "how": "Every text, background, border and icon colour the browser drew (drawings and canvases left out) against the colours of the palette (±1.5 a channel, ±1.5% alpha).",
    "value": 100,
    "unit": "% of colour uses",
-   "on": 3734,
-   "total": 3734,
+   "on": 9951,
+   "total": 9951,
    "pass": 99,
    "warn": 95,
    "status": "pass",
@@ -720,8 +740,8 @@
    "webkit": {
     "status": "pass",
     "value": 100,
-    "on": 3735,
-    "total": 3735
+    "on": 9949,
+    "total": 9949
    },
    "accepted": 0,
    "was": {
@@ -738,9 +758,9 @@
    "items": [
     {
      "key": "solid",
-     "where": "a.skip, header.nav, div.nav__bar, nav.tabbar, section.hero, div.featured__text",
+     "where": "a.skip, header.nav, div.nav__bar, nav.tabbar, section.hero, div.promo__box",
      "what": "solid",
-     "value": 39
+     "value": 310
     },
     {
      "key": "gradient",
@@ -750,9 +770,9 @@
     },
     {
      "key": "alpha",
-     "where": "coffee/q-optimistic/ span.buyer__meter, coffee/keniya-kisii/ div.pstage__facts, coffee/q-optimistic/ div.pstage__facts",
+     "where": "span.props__dots i, ul.footer__social, catalog/ span.props__dots i, catalog/ ul.footer__social, coffee/keniya-kisii/ span.props__dots i, coffee/keniya-kisii/ ul.footer__social",
      "what": "alpha",
-     "value": 7
+     "value": 234
     }
    ],
    "status": "info",
@@ -772,8 +792,8 @@
    "how": "Every rounded box: its corner against radius/s, m, l at that screen (±0.6px), a pill (half its height), or a listed object. Inner corners (outer − inset) show up here as their own values.",
    "value": 100,
    "unit": "% of rounded boxes",
-   "on": 219,
-   "total": 219,
+   "on": 1767,
+   "total": 1767,
    "pass": 90,
    "warn": 75,
    "status": "pass",
@@ -781,8 +801,8 @@
    "webkit": {
     "status": "pass",
     "value": 100,
-    "on": 219,
-    "total": 219
+    "on": 1767,
+    "total": 1767
    },
    "accepted": 0,
    "was": {
@@ -803,9 +823,9 @@
    "items": [
     {
      "key": "1",
-     "where": "nav.tabbar, ul.hero__links, button.pager__dot, div.arrows, button.arrows__btn, div.featured__facts",
+     "where": "nav.tabbar, ul.hero__links, button.promo__code, button.pager__dot, div.arrows, button.arrows__btn",
      "what": "1px",
-     "value": 64
+     "value": 65
     },
     {
      "key": "1.5",
@@ -895,7 +915,7 @@
     },
     {
      "key": "1",
-     "where": "div.story__text, ul.footer__social, catalog/ ul.footer__social, coffee/keniya-kisii/ ul.footer__social, coffee/q-optimistic/ ul.footer__social",
+     "where": "picture.promo__image, div.story__text",
      "what": "z-index 1",
      "value": 1
     },
@@ -913,7 +933,7 @@
     },
     {
      "key": "7",
-     "where": "button.fav, div.about, form.buy, catalog/ button.fav, catalog/ div.about, catalog/ form.buy",
+     "where": "button.fav, form.buy, catalog/ button.fav, catalog/ form.buy, coffee/keniya-kisii/ button.fav, coffee/keniya-kisii/ form.buy",
      "what": "z-index 7",
      "value": 7
     },
@@ -1065,15 +1085,36 @@
    "kind": "tolerance",
    "title": "Edges line up",
    "how": "The left and right edges of headings, texts, buttons and cards at every measured size, grouped into lines (3+ edges within 0.5px). An edge 0.5–3px from a line is a near miss: it looks aligned and is not.",
-   "value": 20,
+   "value": 85,
    "unit": "near misses",
    "status": "warn",
    "items": [
+    {
+     "key": "a.footer__soc|left|16",
+     "where": "a.footer__soc",
+     "what": "left edge +1px off the line at 16 (43 blocks on it)",
+     "value": 1,
+     "at": "320x568"
+    },
+    {
+     "key": "a.footer__soc|right|304",
+     "where": "a.footer__soc",
+     "what": "right edge -1px off the line at 304 (18 blocks on it)",
+     "value": 1,
+     "at": "320x568"
+    },
     {
      "key": "div.footer__group a|right|144",
      "where": "div.footer__group a",
      "what": "right edge -3px off the line at 144 (4 blocks on it)",
      "value": 3,
+     "at": "320x568"
+    },
+    {
+     "key": "catalog/ a.footer__soc|left|16",
+     "where": "catalog/ a.footer__soc",
+     "what": "left edge +1px off the line at 16 (72 blocks on it)",
+     "value": 1,
      "at": "320x568"
     },
     {
@@ -1084,10 +1125,45 @@
      "at": "320x568"
     },
     {
+     "key": "catalog/ a.footer__soc|right|304",
+     "where": "catalog/ a.footer__soc",
+     "what": "right edge -1px off the line at 304 (50 blocks on it)",
+     "value": 1,
+     "at": "320x568"
+    },
+    {
+     "key": "coffee/keniya-kisii/ a.footer__soc|left|16",
+     "where": "coffee/keniya-kisii/ a.footer__soc",
+     "what": "left edge +1px off the line at 16 (47 blocks on it)",
+     "value": 1,
+     "at": "320x568"
+    },
+    {
      "key": "coffee/keniya-kisii/ div.footer__legal p|right|256",
      "where": "coffee/keniya-kisii/ div.footer__legal p",
      "what": "right edge -3px off the line at 256 (6 blocks on it)",
      "value": 3,
+     "at": "320x568"
+    },
+    {
+     "key": "coffee/keniya-kisii/ a.footer__soc|right|304",
+     "where": "coffee/keniya-kisii/ a.footer__soc",
+     "what": "right edge -1px off the line at 304 (24 blocks on it)",
+     "value": 1,
+     "at": "320x568"
+    },
+    {
+     "key": "coffee/q-optimistic/ a.footer__soc|left|16",
+     "where": "coffee/q-optimistic/ a.footer__soc",
+     "what": "left edge +1px off the line at 16 (44 blocks on it)",
+     "value": 1,
+     "at": "320x568"
+    },
+    {
+     "key": "coffee/q-optimistic/ a.footer__soc|left|88",
+     "where": "coffee/q-optimistic/ a.footer__soc",
+     "what": "left edge +0.75px off the line at 88 (24 blocks on it)",
+     "value": 0.75,
      "at": "320x568"
     },
     {
@@ -1098,6 +1174,48 @@
      "at": "320x568"
     },
     {
+     "key": "coffee/q-optimistic/ a.footer__soc|right|304",
+     "where": "coffee/q-optimistic/ a.footer__soc",
+     "what": "right edge -1px off the line at 304 (45 blocks on it)",
+     "value": 1,
+     "at": "320x568"
+    },
+    {
+     "key": "a.footer__soc|left|18",
+     "where": "a.footer__soc",
+     "what": "left edge +1px off the line at 18 (33 blocks on it)",
+     "value": 1,
+     "at": "390x844"
+    },
+    {
+     "key": "a.btn|right|177",
+     "where": "a.btn",
+     "what": "right edge -1.61px off the line at 177 (4 blocks on it)",
+     "value": 1.61,
+     "at": "390x844"
+    },
+    {
+     "key": "a.footer__soc|right|372",
+     "where": "a.footer__soc",
+     "what": "right edge -1px off the line at 372 (18 blocks on it)",
+     "value": 1,
+     "at": "390x844"
+    },
+    {
+     "key": "catalog/ a.footer__soc|left|18",
+     "where": "catalog/ a.footer__soc",
+     "what": "left edge +1px off the line at 18 (62 blocks on it)",
+     "value": 1,
+     "at": "390x844"
+    },
+    {
+     "key": "catalog/ a.footer__soc|right|372",
+     "where": "catalog/ a.footer__soc",
+     "what": "right edge -1px off the line at 372 (50 blocks on it)",
+     "value": 1,
+     "at": "390x844"
+    },
+    {
      "key": "catalog/ div.footer__group a|right|323",
      "where": "catalog/ div.footer__group a",
      "what": "right edge +1.52px off the line at 323.48 (26 blocks on it)",
@@ -1105,10 +1223,38 @@
      "at": "390x844"
     },
     {
+     "key": "coffee/keniya-kisii/ a.footer__soc|left|18",
+     "where": "coffee/keniya-kisii/ a.footer__soc",
+     "what": "left edge +1px off the line at 18 (37 blocks on it)",
+     "value": 1,
+     "at": "390x844"
+    },
+    {
+     "key": "coffee/keniya-kisii/ a.footer__soc|right|372",
+     "where": "coffee/keniya-kisii/ a.footer__soc",
+     "what": "right edge -1px off the line at 372 (24 blocks on it)",
+     "value": 1,
+     "at": "390x844"
+    },
+    {
      "key": "coffee/keniya-kisii/ div.footer__group a|right|323",
      "where": "coffee/keniya-kisii/ div.footer__group a",
      "what": "right edge +1.57px off the line at 323.43 (7 blocks on it)",
      "value": 1.57,
+     "at": "390x844"
+    },
+    {
+     "key": "coffee/q-optimistic/ a.footer__soc|left|18",
+     "where": "coffee/q-optimistic/ a.footer__soc",
+     "what": "left edge +1px off the line at 18 (34 blocks on it)",
+     "value": 1,
+     "at": "390x844"
+    },
+    {
+     "key": "coffee/q-optimistic/ a.footer__soc|right|372",
+     "where": "coffee/q-optimistic/ a.footer__soc",
+     "what": "right edge -1px off the line at 372 (45 blocks on it)",
+     "value": 1,
      "at": "390x844"
     },
     {
@@ -1126,6 +1272,69 @@
      "at": "844x390"
     },
     {
+     "key": "a.footer__soc|left|439",
+     "where": "a.footer__soc",
+     "what": "left edge +1px off the line at 438.84 (10 blocks on it)",
+     "value": 1,
+     "at": "844x390"
+    },
+    {
+     "key": "a.btn|right|416",
+     "where": "a.btn",
+     "what": "right edge +1.91px off the line at 415.67 (4 blocks on it)",
+     "value": 1.91,
+     "at": "844x390"
+    },
+    {
+     "key": "a.footer__soc|right|826",
+     "where": "a.footer__soc",
+     "what": "right edge -1px off the line at 826.28 (9 blocks on it)",
+     "value": 1,
+     "at": "844x390"
+    },
+    {
+     "key": "catalog/ a.footer__soc|left|441",
+     "where": "catalog/ a.footer__soc",
+     "what": "left edge -0.89px off the line at 440.73 (12 blocks on it)",
+     "value": 0.89,
+     "at": "844x390"
+    },
+    {
+     "key": "catalog/ a.footer__soc|right|826",
+     "where": "catalog/ a.footer__soc",
+     "what": "right edge -1px off the line at 826.28 (24 blocks on it)",
+     "value": 1,
+     "at": "844x390"
+    },
+    {
+     "key": "coffee/keniya-kisii/ a.footer__soc|left|439",
+     "where": "coffee/keniya-kisii/ a.footer__soc",
+     "what": "left edge +1px off the line at 438.84 (10 blocks on it)",
+     "value": 1,
+     "at": "844x390"
+    },
+    {
+     "key": "coffee/keniya-kisii/ a.footer__soc|right|826",
+     "where": "coffee/keniya-kisii/ a.footer__soc",
+     "what": "right edge -1px off the line at 826.28 (17 blocks on it)",
+     "value": 1,
+     "at": "844x390"
+    },
+    {
+     "key": "coffee/q-optimistic/ a.footer__soc|left|439",
+     "where": "coffee/q-optimistic/ a.footer__soc",
+     "what": "left edge +1px off the line at 438.84 (10 blocks on it)",
+     "value": 1,
+     "at": "844x390"
+    },
+    {
+     "key": "coffee/q-optimistic/ a.footer__soc|right|826",
+     "where": "coffee/q-optimistic/ a.footer__soc",
+     "what": "right edge -1px off the line at 826.28 (28 blocks on it)",
+     "value": 1,
+     "at": "844x390"
+    },
+    {
      "key": "h3.card__title|left|406",
      "where": "h3.card__title",
      "what": "left edge +1.18px off the line at 406.38 (10 blocks on it)",
@@ -1133,10 +1342,80 @@
      "at": "768x1024"
     },
     {
+     "key": "a.footer__soc|left|406",
+     "where": "a.footer__soc",
+     "what": "left edge +1px off the line at 406.38 (10 blocks on it)",
+     "value": 1,
+     "at": "768x1024"
+    },
+    {
+     "key": "a.footer__soc|right|739",
+     "where": "a.footer__soc",
+     "what": "right edge -0.99px off the line at 739.18 (9 blocks on it)",
+     "value": 0.99,
+     "at": "768x1024"
+    },
+    {
+     "key": "catalog/ a.footer__soc|right|739",
+     "where": "catalog/ a.footer__soc",
+     "what": "right edge -1px off the line at 739.19 (24 blocks on it)",
+     "value": 1,
+     "at": "768x1024"
+    },
+    {
+     "key": "coffee/keniya-kisii/ a.footer__soc|right|739",
+     "where": "coffee/keniya-kisii/ a.footer__soc",
+     "what": "right edge -1px off the line at 739.19 (18 blocks on it)",
+     "value": 1,
+     "at": "768x1024"
+    },
+    {
+     "key": "coffee/q-optimistic/ a.footer__soc|right|739",
+     "where": "coffee/q-optimistic/ a.footer__soc",
+     "what": "right edge -1px off the line at 739.19 (29 blocks on it)",
+     "value": 1,
+     "at": "768x1024"
+    },
+    {
+     "key": "a.footer__soc|left|776",
+     "where": "a.footer__soc",
+     "what": "left edge +1px off the line at 775.97 (10 blocks on it)",
+     "value": 1,
+     "at": "1024x768"
+    },
+    {
+     "key": "a.footer__soc|right|988",
+     "where": "a.footer__soc",
+     "what": "right edge -0.99px off the line at 987.87 (9 blocks on it)",
+     "value": 0.99,
+     "at": "1024x768"
+    },
+    {
      "key": "catalog/ h2.card__title|left|538",
      "where": "catalog/ h2.card__title",
      "what": "left edge +0.74px off the line at 538.03 (9 blocks on it)",
      "value": 0.74,
+     "at": "1024x768"
+    },
+    {
+     "key": "catalog/ a.footer__soc|left|776",
+     "where": "catalog/ a.footer__soc",
+     "what": "left edge +1px off the line at 775.97 (10 blocks on it)",
+     "value": 1,
+     "at": "1024x768"
+    },
+    {
+     "key": "catalog/ a.footer__soc|right|935",
+     "where": "catalog/ a.footer__soc",
+     "what": "right edge -0.72px off the line at 934.86 (9 blocks on it)",
+     "value": 0.72,
+     "at": "1024x768"
+    },
+    {
+     "key": "catalog/ a.footer__soc|right|988",
+     "where": "catalog/ a.footer__soc",
+     "what": "right edge -1px off the line at 987.88 (18 blocks on it)",
+     "value": 1,
      "at": "1024x768"
     },
     {
@@ -1147,10 +1426,38 @@
      "at": "1024x768"
     },
     {
+     "key": "coffee/keniya-kisii/ a.footer__soc|left|776",
+     "where": "coffee/keniya-kisii/ a.footer__soc",
+     "what": "left edge +1px off the line at 775.97 (10 blocks on it)",
+     "value": 1,
+     "at": "1024x768"
+    },
+    {
+     "key": "coffee/keniya-kisii/ a.footer__soc|right|988",
+     "where": "coffee/keniya-kisii/ a.footer__soc",
+     "what": "right edge -1px off the line at 987.88 (14 blocks on it)",
+     "value": 1,
+     "at": "1024x768"
+    },
+    {
      "key": "coffee/keniya-kisii/ div.footer__group a|right|611",
      "where": "coffee/keniya-kisii/ div.footer__group a",
      "what": "right edge +2.96px off the line at 611.07 (3 blocks on it)",
      "value": 2.96,
+     "at": "1024x768"
+    },
+    {
+     "key": "coffee/q-optimistic/ a.footer__soc|left|776",
+     "where": "coffee/q-optimistic/ a.footer__soc",
+     "what": "left edge +1px off the line at 775.97 (10 blocks on it)",
+     "value": 1,
+     "at": "1024x768"
+    },
+    {
+     "key": "coffee/q-optimistic/ a.footer__soc|right|988",
+     "where": "coffee/q-optimistic/ a.footer__soc",
+     "what": "right edge -1px off the line at 987.88 (25 blocks on it)",
+     "value": 1,
      "at": "1024x768"
     },
     {
@@ -1161,6 +1468,20 @@
      "at": "1024x768"
     },
     {
+     "key": "a.footer__soc|left|1032",
+     "where": "a.footer__soc",
+     "what": "left edge +1px off the line at 1032.48 (10 blocks on it)",
+     "value": 1,
+     "at": "1366x650"
+    },
+    {
+     "key": "a.footer__soc|right|1333",
+     "where": "a.footer__soc",
+     "what": "right edge -0.99px off the line at 1333.41 (9 blocks on it)",
+     "value": 0.99,
+     "at": "1366x650"
+    },
+    {
      "key": "catalog/ h2.card__title|left|707",
      "where": "catalog/ h2.card__title",
      "what": "left edge +0.95px off the line at 707.28 (9 blocks on it)",
@@ -1168,9 +1489,114 @@
      "at": "1366x650"
     },
     {
+     "key": "catalog/ a.footer__soc|left|1032",
+     "where": "catalog/ a.footer__soc",
+     "what": "left edge +1px off the line at 1032.48 (10 blocks on it)",
+     "value": 1,
+     "at": "1366x650"
+    },
+    {
+     "key": "catalog/ a.footer__soc|right|1333",
+     "where": "catalog/ a.footer__soc",
+     "what": "right edge -0.99px off the line at 1333.41 (18 blocks on it)",
+     "value": 0.99,
+     "at": "1366x650"
+    },
+    {
+     "key": "coffee/keniya-kisii/ a.footer__soc|left|1032",
+     "where": "coffee/keniya-kisii/ a.footer__soc",
+     "what": "left edge +1px off the line at 1032.48 (10 blocks on it)",
+     "value": 1,
+     "at": "1366x650"
+    },
+    {
+     "key": "coffee/keniya-kisii/ a.footer__soc|right|1333",
+     "where": "coffee/keniya-kisii/ a.footer__soc",
+     "what": "right edge -1px off the line at 1333.42 (12 blocks on it)",
+     "value": 1,
+     "at": "1366x650"
+    },
+    {
+     "key": "coffee/q-optimistic/ a.footer__soc|left|1032",
+     "where": "coffee/q-optimistic/ a.footer__soc",
+     "what": "left edge +1px off the line at 1032.48 (10 blocks on it)",
+     "value": 1,
+     "at": "1366x650"
+    },
+    {
+     "key": "coffee/q-optimistic/ a.footer__soc|right|1333",
+     "where": "coffee/q-optimistic/ a.footer__soc",
+     "what": "right edge -1px off the line at 1333.42 (23 blocks on it)",
+     "value": 1,
+     "at": "1366x650"
+    },
+    {
+     "key": "a.footer__soc|left|1088",
+     "where": "a.footer__soc",
+     "what": "left edge +1px off the line at 1087.98 (10 blocks on it)",
+     "value": 1,
+     "at": "1440x900"
+    },
+    {
+     "key": "a.footer__soc|right|1393",
+     "where": "a.footer__soc",
+     "what": "right edge -0.99px off the line at 1393.13 (9 blocks on it)",
+     "value": 0.99,
+     "at": "1440x900"
+    },
+    {
+     "key": "catalog/ a.footer__soc|left|1088",
+     "where": "catalog/ a.footer__soc",
+     "what": "left edge +1px off the line at 1087.98 (10 blocks on it)",
+     "value": 1,
+     "at": "1440x900"
+    },
+    {
+     "key": "catalog/ a.footer__soc|right|1393",
+     "where": "catalog/ a.footer__soc",
+     "what": "right edge -1px off the line at 1393.14 (18 blocks on it)",
+     "value": 1,
+     "at": "1440x900"
+    },
+    {
+     "key": "coffee/keniya-kisii/ a.footer__soc|left|1088",
+     "where": "coffee/keniya-kisii/ a.footer__soc",
+     "what": "left edge +1px off the line at 1087.98 (10 blocks on it)",
+     "value": 1,
+     "at": "1440x900"
+    },
+    {
+     "key": "coffee/keniya-kisii/ a.footer__soc|right|1393",
+     "where": "coffee/keniya-kisii/ a.footer__soc",
+     "what": "right edge -1px off the line at 1393.14 (12 blocks on it)",
+     "value": 1,
+     "at": "1440x900"
+    },
+    {
+     "key": "coffee/q-optimistic/ a.footer__soc|left|1088",
+     "where": "coffee/q-optimistic/ a.footer__soc",
+     "what": "left edge +1px off the line at 1087.98 (10 blocks on it)",
+     "value": 1,
+     "at": "1440x900"
+    },
+    {
+     "key": "coffee/q-optimistic/ a.footer__soc|right|1393",
+     "where": "coffee/q-optimistic/ a.footer__soc",
+     "what": "right edge -1px off the line at 1393.14 (23 blocks on it)",
+     "value": 1,
+     "at": "1440x900"
+    },
+    {
      "key": "li.fact|left|200",
      "where": "li.fact",
      "what": "left edge +1px off the line at 200 (11 blocks on it)",
+     "value": 1,
+     "at": "1920x1080"
+    },
+    {
+     "key": "a.footer__soc|left|1372",
+     "where": "a.footer__soc",
+     "what": "left edge +1px off the line at 1371.5 (10 blocks on it)",
      "value": 1,
      "at": "1920x1080"
     },
@@ -1182,6 +1608,20 @@
      "at": "1920x1080"
     },
     {
+     "key": "catalog/ a.footer__soc|left|1372",
+     "where": "catalog/ a.footer__soc",
+     "what": "left edge +1px off the line at 1371.5 (10 blocks on it)",
+     "value": 1,
+     "at": "1920x1080"
+    },
+    {
+     "key": "coffee/keniya-kisii/ a.footer__soc|left|1372",
+     "where": "coffee/keniya-kisii/ a.footer__soc",
+     "what": "left edge +1px off the line at 1371.5 (10 blocks on it)",
+     "value": 1,
+     "at": "1920x1080"
+    },
+    {
      "key": "coffee/keniya-kisii/ p.pstage__people|right|1314",
      "where": "coffee/keniya-kisii/ p.pstage__people",
      "what": "right edge +2.5px off the line at 1313.5 (3 blocks on it)",
@@ -1189,9 +1629,23 @@
      "at": "1920x1080"
     },
     {
+     "key": "coffee/q-optimistic/ a.footer__soc|left|1372",
+     "where": "coffee/q-optimistic/ a.footer__soc",
+     "what": "left edge +1px off the line at 1371.5 (10 blocks on it)",
+     "value": 1,
+     "at": "1920x1080"
+    },
+    {
      "key": "li.fact|left|520",
      "where": "li.fact",
      "what": "left edge +1px off the line at 520 (11 blocks on it)",
+     "value": 1,
+     "at": "2560x1440"
+    },
+    {
+     "key": "a.footer__soc|left|1692",
+     "where": "a.footer__soc",
+     "what": "left edge +1px off the line at 1691.5 (10 blocks on it)",
      "value": 1,
      "at": "2560x1440"
     },
@@ -1203,10 +1657,31 @@
      "at": "2560x1440"
     },
     {
+     "key": "catalog/ a.footer__soc|left|1692",
+     "where": "catalog/ a.footer__soc",
+     "what": "left edge +1px off the line at 1691.5 (10 blocks on it)",
+     "value": 1,
+     "at": "2560x1440"
+    },
+    {
+     "key": "coffee/keniya-kisii/ a.footer__soc|left|1692",
+     "where": "coffee/keniya-kisii/ a.footer__soc",
+     "what": "left edge +1px off the line at 1691.5 (10 blocks on it)",
+     "value": 1,
+     "at": "2560x1440"
+    },
+    {
      "key": "coffee/keniya-kisii/ p.pstage__people|right|1634",
      "where": "coffee/keniya-kisii/ p.pstage__people",
      "what": "right edge +2.5px off the line at 1633.5 (3 blocks on it)",
      "value": 2.5,
+     "at": "2560x1440"
+    },
+    {
+     "key": "coffee/q-optimistic/ a.footer__soc|left|1692",
+     "where": "coffee/q-optimistic/ a.footer__soc",
+     "what": "left edge +1px off the line at 1691.5 (10 blocks on it)",
+     "value": 1,
      "at": "2560x1440"
     }
    ],
@@ -1226,7 +1701,7 @@
    "kind": "tolerance",
    "title": "Icons sit on their text's line",
    "how": "An icon next to a label (a button, a link): the centre of the icon against the centre of the label's first line, at most 1px apart.",
-   "value": 16,
+   "value": 12,
    "unit": "off",
    "status": "warn",
    "items": [
@@ -1236,13 +1711,6 @@
      "what": "higher than its text's line by 8.5px",
      "value": 8.5,
      "at": "320x568 390x844 844x390 768x1024 1024x768 1366x650 1440x900 1920x1080 2560x1440"
-    },
-    {
-     "key": "button.about__info",
-     "where": "button.about__info",
-     "what": "higher than its text's line by 8.5px",
-     "value": 8.5,
-     "at": "320x568 390x844 844x390 768x1024 1024x768"
     },
     {
      "key": "svg.buy__chevron",
@@ -1266,13 +1734,6 @@
      "at": "320x568 390x844 844x390 768x1024 1024x768 1366x650 1440x900 1920x1080 2560x1440"
     },
     {
-     "key": "catalog/ button.about__info",
-     "where": "catalog/ button.about__info",
-     "what": "higher than its text's line by 8.5px",
-     "value": 8.5,
-     "at": "320x568 390x844 844x390 768x1024 1024x768"
-    },
-    {
      "key": "catalog/ svg.buy__chevron",
      "where": "catalog/ svg.buy__chevron",
      "what": "lower than its text's line by 10.8px",
@@ -1292,13 +1753,6 @@
      "what": "higher than its text's line by 8.5px",
      "value": 8.5,
      "at": "320x568 390x844 844x390 768x1024 1024x768 1366x650 1440x900 1920x1080 2560x1440"
-    },
-    {
-     "key": "coffee/keniya-kisii/ button.about__info",
-     "where": "coffee/keniya-kisii/ button.about__info",
-     "what": "higher than its text's line by 8.5px",
-     "value": 8.5,
-     "at": "320x568 390x844 844x390 768x1024 1024x768"
     },
     {
      "key": "coffee/keniya-kisii/ svg.buy__chevron",
@@ -1322,13 +1776,6 @@
      "at": "320x568 390x844 844x390 768x1024 1024x768 1366x650 1440x900 1920x1080 2560x1440"
     },
     {
-     "key": "coffee/q-optimistic/ button.about__info",
-     "where": "coffee/q-optimistic/ button.about__info",
-     "what": "higher than its text's line by 8.5px",
-     "value": 8.5,
-     "at": "320x568 390x844 844x390 768x1024 1024x768"
-    },
-    {
      "key": "coffee/q-optimistic/ svg.buy__chevron",
      "where": "coffee/q-optimistic/ svg.buy__chevron",
      "what": "lower than its text's line by 10.8px",
@@ -1345,7 +1792,7 @@
    ],
    "webkit": {
     "status": "warn",
-    "value": 16
+    "value": 12
    },
    "accepted": 0,
    "was": {
@@ -1361,6 +1808,18 @@
    "how": "Width ÷ height of every picture, canvas and card at each size, matched to a family (1:1, 4:3, 3:2, 16:9, 4:5…) within 1.5%; a CSS aspect-ratio is shown when one is set.",
    "items": [
     {
+     "key": "picture.promo__image",
+     "where": "picture.promo__image",
+     "what": "0.75 – 1.73 · css 8 / 7 · changes with the screen",
+     "value": 5
+    },
+    {
+     "key": "picture.promo__image img",
+     "where": "picture.promo__image img",
+     "what": "0.75 – 1.73 · css auto 1600 / 1401 · changes with the screen",
+     "value": 5
+    },
+    {
      "key": "div.featured__media picture",
      "where": "div.featured__media picture",
      "what": "1 · 1:1",
@@ -1375,8 +1834,8 @@
     {
      "key": "article.card",
      "where": "article.card",
-     "what": "0.66 – 0.73 · changes with the screen",
-     "value": 6
+     "what": "0.53 – 0.67 · changes with the screen",
+     "value": 7
     },
     {
      "key": "picture.story__image",
@@ -1429,8 +1888,8 @@
     {
      "key": "catalog/ article.card",
      "where": "catalog/ article.card",
-     "what": "0.66 – 0.95 · changes with the screen",
-     "value": 13
+     "what": "0.53 – 0.88 · changes with the screen",
+     "value": 18
     },
     {
      "key": "catalog/ picture.card__photo",
@@ -1471,8 +1930,8 @@
     {
      "key": "coffee/keniya-kisii/ article.card",
      "where": "coffee/keniya-kisii/ article.card",
-     "what": "0.64 – 0.73 · changes with the screen",
-     "value": 9
+     "what": "0.51 – 0.67 · changes with the screen",
+     "value": 13
     },
     {
      "key": "coffee/keniya-kisii/ picture.footer__mark",
@@ -1501,8 +1960,8 @@
     {
      "key": "coffee/q-optimistic/ article.card",
      "where": "coffee/q-optimistic/ article.card",
-     "what": "0.61 – 0.72 · changes with the screen",
-     "value": 9
+     "what": "0.5 – 0.65 · changes with the screen",
+     "value": 14
     },
     {
      "key": "coffee/q-optimistic/ picture.card__photo",
@@ -1619,7 +2078,7 @@
     },
     {
      "key": "20×20",
-     "where": "button.hero__info-btn, svg.buy__chevron, catalog/ svg.buy__chevron, coffee/keniya-kisii/ svg.buy__chevron, coffee/q-optimistic/ svg.buy__chevron",
+     "where": "button.hero__info-btn, button.promo__code, svg.buy__chevron, catalog/ svg.buy__chevron, coffee/keniya-kisii/ svg.buy__chevron",
      "what": "20×20"
     },
     {
@@ -1634,7 +2093,7 @@
     },
     {
      "key": "28×28",
-     "where": "span.footer__soc, catalog/ span.footer__soc, coffee/keniya-kisii/ span.footer__soc, coffee/q-optimistic/ span.footer__soc",
+     "where": "a.footer__soc, catalog/ a.footer__soc, coffee/keniya-kisii/ a.footer__soc, coffee/q-optimistic/ a.footer__soc",
      "what": "28×28"
     },
     {
@@ -1714,7 +2173,7 @@
    "kind": "tolerance",
    "title": "Pictures are sharp",
    "how": "Every picture outside the drawings: the file's width against the device pixels it covers (its drawn width × the screen's pixel ratio: 3 on phones, 2 on tablets and the 1440 laptop). Below 0.95 it is upscaled.",
-   "value": 16,
+   "value": 17,
    "unit": "upscaled",
    "status": "warn",
    "items": [
@@ -1738,6 +2197,13 @@
      "what": "life-sweater-1200-C0cEvpL4.avif: 1200px wide for 1062 device px (×3)",
      "value": 0.9,
      "at": "390x844 844x390"
+    },
+    {
+     "key": "promo-packs-1600.avif",
+     "where": "picture.promo__image img",
+     "what": "promo-packs-1600-qFo8lE5i.avif: 1600px wide for 2426 device px (×3)",
+     "value": 0.66,
+     "at": "844x390"
     },
     {
      "key": "approach-bean-1208.avif",
@@ -1833,7 +2299,7 @@
    ],
    "webkit": {
     "status": "warn",
-    "value": 16
+    "value": 17
    },
    "accepted": 0,
    "was": {
@@ -1918,21 +2384,21 @@
      "at": "768x1024 1366x650"
     },
     {
+     "key": "promo-packs-1280.avif",
+     "where": "picture.promo__image img",
+     "what": "promo-packs-1280-B07NtzbU.avif is on the first screen but waits (loading=lazy)",
+     "at": "1024x768 2560x1440"
+    },
+    {
      "key": "life-box-1200.avif",
      "where": "catalog/ picture.card__photo img",
      "what": "life-box-1200-CMKT4Nbr.avif is on the first screen but waits (loading=lazy)",
      "at": "1024x768 1440x900 1920x1080 2560x1440"
-    },
-    {
-     "key": "life-jacket-1200.avif",
-     "where": "div.featured__media img",
-     "what": "life-jacket-1200-DS7mzr4o.avif is on the first screen but waits (loading=lazy)",
-     "at": "2560x1440"
     }
    ],
    "webkit": {
     "status": "fail",
-    "value": 2
+    "value": 3
    },
    "accepted": 0,
    "was": {
@@ -2003,15 +2469,15 @@
      "value": 25
     },
     {
-     "key": "about",
-     "where": ".about",
-     "what": "25 on the page",
-     "value": 25
-    },
-    {
      "key": "buy",
      "where": ".buy",
      "what": "25 on the page · variants: —, buy--dark",
+     "value": 25
+    },
+    {
+     "key": "props",
+     "where": ".props",
+     "what": "25 on the page",
      "value": 25
     },
     {
@@ -2087,6 +2553,12 @@
      "value": 1
     },
     {
+     "key": "promo",
+     "where": ".promo",
+     "what": "1 on the page",
+     "value": 1
+    },
+    {
      "key": "featured",
      "where": ".featured",
      "what": "1 on the page",
@@ -2101,6 +2573,12 @@
     {
      "key": "taste",
      "where": ".taste",
+     "what": "1 on the page",
+     "value": 1
+    },
+    {
+     "key": "pick",
+     "where": ".pick",
      "what": "1 on the page",
      "value": 1
     },
@@ -2341,15 +2819,15 @@
     {
      "key": "390x844",
      "where": "390x844",
-     "what": "46.3% of the text shown, 6 of 9 headings, h1 shown",
+     "what": "46.3% of the text shown, 8 of 11 headings, h1 shown",
      "value": 46.3,
      "at": "390x844"
     },
     {
      "key": "1440x900",
      "where": "1440x900",
-     "what": "35% of the text shown, 6 of 9 headings, h1 shown",
-     "value": 35,
+     "what": "46.3% of the text shown, 8 of 11 headings, h1 shown",
+     "value": 46.3,
      "at": "1440x900"
     }
    ],
@@ -2403,10 +2881,17 @@
    "kind": "tolerance",
    "title": "The fallback font keeps the layout",
    "how": "The web fonts never arrive (blocked): every heading, text and button against the normal page; a change of line count or more than 6% of width warns (the text would jump when the font comes).",
-   "value": 14,
+   "value": 16,
    "unit": "texts that jump",
    "status": "warn",
    "items": [
+    {
+     "key": "a.btnВ каталог",
+     "where": "a.btn",
+     "what": "«В каталог» 1 → 1 lines, 132 → 146px wide with the fallback font",
+     "value": 10.61,
+     "at": "390x844 1440x900"
+    },
     {
      "key": "p.featured__aboutКения Найваша PB — регио",
      "where": "p.featured__about",
@@ -2440,6 +2925,13 @@
      "where": "p.featured__about",
      "what": "«Кооператив Wonosalam объ» 17 → 20 lines, 303 → 303px wide with the fallback font",
      "value": 0,
+     "at": "390x844 1440x900"
+    },
+    {
+     "key": "span.btnПодобрать",
+     "where": "span.btn",
+     "what": "«Подобрать» 1 → 1 lines, 138 → 155px wide with the fallback font",
+     "value": 12.32,
      "at": "390x844 1440x900"
     },
     {
@@ -3306,37 +3798,37 @@
    "kind": "trend",
    "title": "A first visit does not get heavier",
    "how": "The bytes of a first visit scrolled top to bottom at 1440×900 (×2), as sent (Brotli for text), against the last deploy of main: more than 10% more warns (scripts alone: 5%).",
-   "value": 749,
+   "value": 627,
    "unit": "KB",
    "was": {
-    "status": "pass",
-    "value": 563
+    "status": "warn",
+    "value": 749
    },
-   "status": "warn",
+   "status": "pass",
    "items": [
     {
      "key": "html",
      "where": "html",
-     "what": "1 files, 18 KB sent (was 18 KB)",
-     "value": 18
+     "what": "1 files, 19 KB sent (was 18 KB)",
+     "value": 19
     },
     {
      "key": "js",
      "where": "js",
-     "what": "8 files, 52 KB sent (was 62 KB)",
+     "what": "8 files, 52 KB sent (was 52 KB)",
      "value": 52
+    },
+    {
+     "key": "images",
+     "where": "images",
+     "what": "14 files, 474 KB sent (was 597 KB)",
+     "value": 474
     },
     {
      "key": "css",
      "where": "css",
      "what": "1 files, 19 KB sent (was 19 KB)",
      "value": 19
-    },
-    {
-     "key": "images",
-     "where": "images",
-     "what": "15 files, 597 KB sent (was 402 KB)",
-     "value": 597
     },
     {
      "key": "fonts",
@@ -3454,7 +3946,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "Every var() defined, every token used",
-   "how": "143 custom properties used, 85 tokens in tokens.gen.css (read from the code).",
+   "how": "142 custom properties used, 85 tokens in tokens.gen.css (read from the code).",
    "status": "fail",
    "value": 4,
    "unit": "places",
@@ -3492,7 +3984,7 @@
    "area": "Layout",
    "kind": "hard",
    "title": "Layouts change only at the shared steps or a declared own step",
-   "how": "74 width container queries against 22rem, 43rem, 58rem, 1520px and the declared own steps () (read from the code).",
+   "how": "77 width container queries against 22rem, 43rem, 58rem, 1520px and the declared own steps () (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -3526,7 +4018,7 @@
    "area": "Decisions",
    "kind": "hard",
    "title": "Every decision complete",
-   "how": "71 entries: id, kind, what, why, decided; ids unique (read from the code).",
+   "how": "76 entries: id, kind, what, why, decided; ids unique (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -3798,7 +4290,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "Every token defined and used",
-   "how": "132 variables used, 36 scale roles (build/rules.mjs) (read from the code).",
+   "how": "131 variables used, 36 scale roles (build/rules.mjs) (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -3832,7 +4324,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "Every decision complete",
-   "how": "71 decisions: 46 decisions, 9 exceptions, 16 placeholders (build/rules.mjs) (read from the code).",
+   "how": "76 decisions: 51 decisions, 9 exceptions, 16 placeholders (build/rules.mjs) (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -3928,7 +4420,7 @@
    "key": "shape.borders::1",
    "rule": "shape.borders",
    "status": "warn",
-   "where": "nav.tabbar, ul.hero__links, button.pager__dot, div.arrows, button.arrows__btn, div.featured__facts",
+   "where": "nav.tabbar, ul.hero__links, button.promo__code, button.pager__dot, div.arrows, button.arrows__btn",
    "what": "1px",
    "at": "",
    "new": false
@@ -3964,7 +4456,7 @@
    "key": "layers.z::1",
    "rule": "layers.z",
    "status": "warn",
-   "where": "div.story__text, ul.footer__social, catalog/ ul.footer__social, coffee/keniya-kisii/ ul.footer__social, coffee/q-optimistic/ ul.footer__social",
+   "where": "picture.promo__image, div.story__text",
    "what": "z-index 1",
    "at": "",
    "new": false
@@ -3991,7 +4483,7 @@
    "key": "layers.z::7",
    "rule": "layers.z",
    "status": "warn",
-   "where": "button.fav, div.about, form.buy, catalog/ button.fav, catalog/ div.about, catalog/ form.buy",
+   "where": "button.fav, form.buy, catalog/ button.fav, catalog/ form.buy, coffee/keniya-kisii/ button.fav, coffee/keniya-kisii/ form.buy",
    "what": "z-index 7",
    "at": "",
    "new": false
@@ -4024,6 +4516,24 @@
    "new": false
   },
   {
+   "key": "align.edges::a.footer__soc|left|16",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "a.footer__soc",
+   "what": "left edge +1px off the line at 16 (43 blocks on it)",
+   "at": "320x568",
+   "new": true
+  },
+  {
+   "key": "align.edges::a.footer__soc|right|304",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "a.footer__soc",
+   "what": "right edge -1px off the line at 304 (18 blocks on it)",
+   "at": "320x568",
+   "new": true
+  },
+  {
    "key": "align.edges::div.footer__group a|right|144",
    "rule": "align.edges",
    "status": "warn",
@@ -4031,6 +4541,15 @@
    "what": "right edge -3px off the line at 144 (4 blocks on it)",
    "at": "320x568",
    "new": false
+  },
+  {
+   "key": "align.edges::catalog/ a.footer__soc|left|16",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "catalog/ a.footer__soc",
+   "what": "left edge +1px off the line at 16 (72 blocks on it)",
+   "at": "320x568",
+   "new": true
   },
   {
    "key": "align.edges::catalog/ div.footer__legal p|right|256",
@@ -4042,6 +4561,24 @@
    "new": false
   },
   {
+   "key": "align.edges::catalog/ a.footer__soc|right|304",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "catalog/ a.footer__soc",
+   "what": "right edge -1px off the line at 304 (50 blocks on it)",
+   "at": "320x568",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|left|16",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/keniya-kisii/ a.footer__soc",
+   "what": "left edge +1px off the line at 16 (47 blocks on it)",
+   "at": "320x568",
+   "new": true
+  },
+  {
    "key": "align.edges::coffee/keniya-kisii/ div.footer__legal p|right|256",
    "rule": "align.edges",
    "status": "warn",
@@ -4049,6 +4586,33 @@
    "what": "right edge -3px off the line at 256 (6 blocks on it)",
    "at": "320x568",
    "new": false
+  },
+  {
+   "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|right|304",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/keniya-kisii/ a.footer__soc",
+   "what": "right edge -1px off the line at 304 (24 blocks on it)",
+   "at": "320x568",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/q-optimistic/ a.footer__soc|left|16",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/q-optimistic/ a.footer__soc",
+   "what": "left edge +1px off the line at 16 (44 blocks on it)",
+   "at": "320x568",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/q-optimistic/ a.footer__soc|left|88",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/q-optimistic/ a.footer__soc",
+   "what": "left edge +0.75px off the line at 88 (24 blocks on it)",
+   "at": "320x568",
+   "new": true
   },
   {
    "key": "align.edges::coffee/q-optimistic/ div.footer__legal p|right|256",
@@ -4060,6 +4624,60 @@
    "new": false
   },
   {
+   "key": "align.edges::coffee/q-optimistic/ a.footer__soc|right|304",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/q-optimistic/ a.footer__soc",
+   "what": "right edge -1px off the line at 304 (45 blocks on it)",
+   "at": "320x568",
+   "new": true
+  },
+  {
+   "key": "align.edges::a.footer__soc|left|18",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "a.footer__soc",
+   "what": "left edge +1px off the line at 18 (33 blocks on it)",
+   "at": "390x844",
+   "new": true
+  },
+  {
+   "key": "align.edges::a.btn|right|177",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "a.btn",
+   "what": "right edge -1.61px off the line at 177 (4 blocks on it)",
+   "at": "390x844",
+   "new": true
+  },
+  {
+   "key": "align.edges::a.footer__soc|right|372",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "a.footer__soc",
+   "what": "right edge -1px off the line at 372 (18 blocks on it)",
+   "at": "390x844",
+   "new": true
+  },
+  {
+   "key": "align.edges::catalog/ a.footer__soc|left|18",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "catalog/ a.footer__soc",
+   "what": "left edge +1px off the line at 18 (62 blocks on it)",
+   "at": "390x844",
+   "new": true
+  },
+  {
+   "key": "align.edges::catalog/ a.footer__soc|right|372",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "catalog/ a.footer__soc",
+   "what": "right edge -1px off the line at 372 (50 blocks on it)",
+   "at": "390x844",
+   "new": true
+  },
+  {
    "key": "align.edges::catalog/ div.footer__group a|right|323",
    "rule": "align.edges",
    "status": "warn",
@@ -4069,6 +4687,24 @@
    "new": false
   },
   {
+   "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|left|18",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/keniya-kisii/ a.footer__soc",
+   "what": "left edge +1px off the line at 18 (37 blocks on it)",
+   "at": "390x844",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|right|372",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/keniya-kisii/ a.footer__soc",
+   "what": "right edge -1px off the line at 372 (24 blocks on it)",
+   "at": "390x844",
+   "new": true
+  },
+  {
    "key": "align.edges::coffee/keniya-kisii/ div.footer__group a|right|323",
    "rule": "align.edges",
    "status": "warn",
@@ -4076,6 +4712,24 @@
    "what": "right edge +1.57px off the line at 323.43 (7 blocks on it)",
    "at": "390x844",
    "new": false
+  },
+  {
+   "key": "align.edges::coffee/q-optimistic/ a.footer__soc|left|18",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/q-optimistic/ a.footer__soc",
+   "what": "left edge +1px off the line at 18 (34 blocks on it)",
+   "at": "390x844",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/q-optimistic/ a.footer__soc|right|372",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/q-optimistic/ a.footer__soc",
+   "what": "right edge -1px off the line at 372 (45 blocks on it)",
+   "at": "390x844",
+   "new": true
   },
   {
    "key": "align.edges::coffee/q-optimistic/ div.footer__group a|right|323",
@@ -4096,6 +4750,87 @@
    "new": false
   },
   {
+   "key": "align.edges::a.footer__soc|left|439",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "a.footer__soc",
+   "what": "left edge +1px off the line at 438.84 (10 blocks on it)",
+   "at": "844x390",
+   "new": true
+  },
+  {
+   "key": "align.edges::a.btn|right|416",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "a.btn",
+   "what": "right edge +1.91px off the line at 415.67 (4 blocks on it)",
+   "at": "844x390",
+   "new": true
+  },
+  {
+   "key": "align.edges::a.footer__soc|right|826",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "a.footer__soc",
+   "what": "right edge -1px off the line at 826.28 (9 blocks on it)",
+   "at": "844x390",
+   "new": true
+  },
+  {
+   "key": "align.edges::catalog/ a.footer__soc|left|441",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "catalog/ a.footer__soc",
+   "what": "left edge -0.89px off the line at 440.73 (12 blocks on it)",
+   "at": "844x390",
+   "new": true
+  },
+  {
+   "key": "align.edges::catalog/ a.footer__soc|right|826",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "catalog/ a.footer__soc",
+   "what": "right edge -1px off the line at 826.28 (24 blocks on it)",
+   "at": "844x390",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|left|439",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/keniya-kisii/ a.footer__soc",
+   "what": "left edge +1px off the line at 438.84 (10 blocks on it)",
+   "at": "844x390",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|right|826",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/keniya-kisii/ a.footer__soc",
+   "what": "right edge -1px off the line at 826.28 (17 blocks on it)",
+   "at": "844x390",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/q-optimistic/ a.footer__soc|left|439",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/q-optimistic/ a.footer__soc",
+   "what": "left edge +1px off the line at 438.84 (10 blocks on it)",
+   "at": "844x390",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/q-optimistic/ a.footer__soc|right|826",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/q-optimistic/ a.footer__soc",
+   "what": "right edge -1px off the line at 826.28 (28 blocks on it)",
+   "at": "844x390",
+   "new": true
+  },
+  {
    "key": "align.edges::h3.card__title|left|406",
    "rule": "align.edges",
    "status": "warn",
@@ -4103,6 +4838,69 @@
    "what": "left edge +1.18px off the line at 406.38 (10 blocks on it)",
    "at": "768x1024",
    "new": false
+  },
+  {
+   "key": "align.edges::a.footer__soc|left|406",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "a.footer__soc",
+   "what": "left edge +1px off the line at 406.38 (10 blocks on it)",
+   "at": "768x1024",
+   "new": true
+  },
+  {
+   "key": "align.edges::a.footer__soc|right|739",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "a.footer__soc",
+   "what": "right edge -0.99px off the line at 739.18 (9 blocks on it)",
+   "at": "768x1024",
+   "new": true
+  },
+  {
+   "key": "align.edges::catalog/ a.footer__soc|right|739",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "catalog/ a.footer__soc",
+   "what": "right edge -1px off the line at 739.19 (24 blocks on it)",
+   "at": "768x1024",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|right|739",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/keniya-kisii/ a.footer__soc",
+   "what": "right edge -1px off the line at 739.19 (18 blocks on it)",
+   "at": "768x1024",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/q-optimistic/ a.footer__soc|right|739",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/q-optimistic/ a.footer__soc",
+   "what": "right edge -1px off the line at 739.19 (29 blocks on it)",
+   "at": "768x1024",
+   "new": true
+  },
+  {
+   "key": "align.edges::a.footer__soc|left|776",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "a.footer__soc",
+   "what": "left edge +1px off the line at 775.97 (10 blocks on it)",
+   "at": "1024x768",
+   "new": true
+  },
+  {
+   "key": "align.edges::a.footer__soc|right|988",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "a.footer__soc",
+   "what": "right edge -0.99px off the line at 987.87 (9 blocks on it)",
+   "at": "1024x768",
+   "new": true
   },
   {
    "key": "align.edges::catalog/ h2.card__title|left|538",
@@ -4114,6 +4912,33 @@
    "new": false
   },
   {
+   "key": "align.edges::catalog/ a.footer__soc|left|776",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "catalog/ a.footer__soc",
+   "what": "left edge +1px off the line at 775.97 (10 blocks on it)",
+   "at": "1024x768",
+   "new": true
+  },
+  {
+   "key": "align.edges::catalog/ a.footer__soc|right|935",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "catalog/ a.footer__soc",
+   "what": "right edge -0.72px off the line at 934.86 (9 blocks on it)",
+   "at": "1024x768",
+   "new": true
+  },
+  {
+   "key": "align.edges::catalog/ a.footer__soc|right|988",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "catalog/ a.footer__soc",
+   "what": "right edge -1px off the line at 987.88 (18 blocks on it)",
+   "at": "1024x768",
+   "new": true
+  },
+  {
    "key": "align.edges::catalog/ div.footer__group a|right|611",
    "rule": "align.edges",
    "status": "warn",
@@ -4121,6 +4946,24 @@
    "what": "right edge +2.95px off the line at 611.08 (8 blocks on it)",
    "at": "1024x768",
    "new": false
+  },
+  {
+   "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|left|776",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/keniya-kisii/ a.footer__soc",
+   "what": "left edge +1px off the line at 775.97 (10 blocks on it)",
+   "at": "1024x768",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|right|988",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/keniya-kisii/ a.footer__soc",
+   "what": "right edge -1px off the line at 987.88 (14 blocks on it)",
+   "at": "1024x768",
+   "new": true
   },
   {
    "key": "align.edges::coffee/keniya-kisii/ div.footer__group a|right|611",
@@ -4132,6 +4975,24 @@
    "new": false
   },
   {
+   "key": "align.edges::coffee/q-optimistic/ a.footer__soc|left|776",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/q-optimistic/ a.footer__soc",
+   "what": "left edge +1px off the line at 775.97 (10 blocks on it)",
+   "at": "1024x768",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/q-optimistic/ a.footer__soc|right|988",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/q-optimistic/ a.footer__soc",
+   "what": "right edge -1px off the line at 987.88 (25 blocks on it)",
+   "at": "1024x768",
+   "new": true
+  },
+  {
    "key": "align.edges::coffee/q-optimistic/ div.footer__group a|right|611",
    "rule": "align.edges",
    "status": "warn",
@@ -4139,6 +5000,24 @@
    "what": "right edge +2.96px off the line at 611.07 (3 blocks on it)",
    "at": "1024x768",
    "new": false
+  },
+  {
+   "key": "align.edges::a.footer__soc|left|1032",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "a.footer__soc",
+   "what": "left edge +1px off the line at 1032.48 (10 blocks on it)",
+   "at": "1366x650",
+   "new": true
+  },
+  {
+   "key": "align.edges::a.footer__soc|right|1333",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "a.footer__soc",
+   "what": "right edge -0.99px off the line at 1333.41 (9 blocks on it)",
+   "at": "1366x650",
+   "new": true
   },
   {
    "key": "align.edges::catalog/ h2.card__title|left|707",
@@ -4150,6 +5029,132 @@
    "new": false
   },
   {
+   "key": "align.edges::catalog/ a.footer__soc|left|1032",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "catalog/ a.footer__soc",
+   "what": "left edge +1px off the line at 1032.48 (10 blocks on it)",
+   "at": "1366x650",
+   "new": true
+  },
+  {
+   "key": "align.edges::catalog/ a.footer__soc|right|1333",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "catalog/ a.footer__soc",
+   "what": "right edge -0.99px off the line at 1333.41 (18 blocks on it)",
+   "at": "1366x650",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|left|1032",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/keniya-kisii/ a.footer__soc",
+   "what": "left edge +1px off the line at 1032.48 (10 blocks on it)",
+   "at": "1366x650",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|right|1333",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/keniya-kisii/ a.footer__soc",
+   "what": "right edge -1px off the line at 1333.42 (12 blocks on it)",
+   "at": "1366x650",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/q-optimistic/ a.footer__soc|left|1032",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/q-optimistic/ a.footer__soc",
+   "what": "left edge +1px off the line at 1032.48 (10 blocks on it)",
+   "at": "1366x650",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/q-optimistic/ a.footer__soc|right|1333",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/q-optimistic/ a.footer__soc",
+   "what": "right edge -1px off the line at 1333.42 (23 blocks on it)",
+   "at": "1366x650",
+   "new": true
+  },
+  {
+   "key": "align.edges::a.footer__soc|left|1088",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "a.footer__soc",
+   "what": "left edge +1px off the line at 1087.98 (10 blocks on it)",
+   "at": "1440x900",
+   "new": true
+  },
+  {
+   "key": "align.edges::a.footer__soc|right|1393",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "a.footer__soc",
+   "what": "right edge -0.99px off the line at 1393.13 (9 blocks on it)",
+   "at": "1440x900",
+   "new": true
+  },
+  {
+   "key": "align.edges::catalog/ a.footer__soc|left|1088",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "catalog/ a.footer__soc",
+   "what": "left edge +1px off the line at 1087.98 (10 blocks on it)",
+   "at": "1440x900",
+   "new": true
+  },
+  {
+   "key": "align.edges::catalog/ a.footer__soc|right|1393",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "catalog/ a.footer__soc",
+   "what": "right edge -1px off the line at 1393.14 (18 blocks on it)",
+   "at": "1440x900",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|left|1088",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/keniya-kisii/ a.footer__soc",
+   "what": "left edge +1px off the line at 1087.98 (10 blocks on it)",
+   "at": "1440x900",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|right|1393",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/keniya-kisii/ a.footer__soc",
+   "what": "right edge -1px off the line at 1393.14 (12 blocks on it)",
+   "at": "1440x900",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/q-optimistic/ a.footer__soc|left|1088",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/q-optimistic/ a.footer__soc",
+   "what": "left edge +1px off the line at 1087.98 (10 blocks on it)",
+   "at": "1440x900",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/q-optimistic/ a.footer__soc|right|1393",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/q-optimistic/ a.footer__soc",
+   "what": "right edge -1px off the line at 1393.14 (23 blocks on it)",
+   "at": "1440x900",
+   "new": true
+  },
+  {
    "key": "align.edges::li.fact|left|200",
    "rule": "align.edges",
    "status": "warn",
@@ -4157,6 +5162,15 @@
    "what": "left edge +1px off the line at 200 (11 blocks on it)",
    "at": "1920x1080",
    "new": false
+  },
+  {
+   "key": "align.edges::a.footer__soc|left|1372",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "a.footer__soc",
+   "what": "left edge +1px off the line at 1371.5 (10 blocks on it)",
+   "at": "1920x1080",
+   "new": true
   },
   {
    "key": "align.edges::li.fact|right|1720",
@@ -4168,6 +5182,24 @@
    "new": false
   },
   {
+   "key": "align.edges::catalog/ a.footer__soc|left|1372",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "catalog/ a.footer__soc",
+   "what": "left edge +1px off the line at 1371.5 (10 blocks on it)",
+   "at": "1920x1080",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|left|1372",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/keniya-kisii/ a.footer__soc",
+   "what": "left edge +1px off the line at 1371.5 (10 blocks on it)",
+   "at": "1920x1080",
+   "new": true
+  },
+  {
    "key": "align.edges::coffee/keniya-kisii/ p.pstage__people|right|1314",
    "rule": "align.edges",
    "status": "warn",
@@ -4175,6 +5207,15 @@
    "what": "right edge +2.5px off the line at 1313.5 (3 blocks on it)",
    "at": "1920x1080",
    "new": false
+  },
+  {
+   "key": "align.edges::coffee/q-optimistic/ a.footer__soc|left|1372",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/q-optimistic/ a.footer__soc",
+   "what": "left edge +1px off the line at 1371.5 (10 blocks on it)",
+   "at": "1920x1080",
+   "new": true
   },
   {
    "key": "align.edges::li.fact|left|520",
@@ -4186,6 +5227,15 @@
    "new": false
   },
   {
+   "key": "align.edges::a.footer__soc|left|1692",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "a.footer__soc",
+   "what": "left edge +1px off the line at 1691.5 (10 blocks on it)",
+   "at": "2560x1440",
+   "new": true
+  },
+  {
    "key": "align.edges::li.fact|right|2040",
    "rule": "align.edges",
    "status": "warn",
@@ -4193,6 +5243,24 @@
    "what": "right edge -0.99px off the line at 2039.99 (8 blocks on it)",
    "at": "2560x1440",
    "new": false
+  },
+  {
+   "key": "align.edges::catalog/ a.footer__soc|left|1692",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "catalog/ a.footer__soc",
+   "what": "left edge +1px off the line at 1691.5 (10 blocks on it)",
+   "at": "2560x1440",
+   "new": true
+  },
+  {
+   "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|left|1692",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/keniya-kisii/ a.footer__soc",
+   "what": "left edge +1px off the line at 1691.5 (10 blocks on it)",
+   "at": "2560x1440",
+   "new": true
   },
   {
    "key": "align.edges::coffee/keniya-kisii/ p.pstage__people|right|1634",
@@ -4204,21 +5272,21 @@
    "new": false
   },
   {
+   "key": "align.edges::coffee/q-optimistic/ a.footer__soc|left|1692",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/q-optimistic/ a.footer__soc",
+   "what": "left edge +1px off the line at 1691.5 (10 blocks on it)",
+   "at": "2560x1440",
+   "new": true
+  },
+  {
    "key": "align.icons::a.nav__tool",
    "rule": "align.icons",
    "status": "warn",
    "where": "a.nav__tool",
    "what": "higher than its text's line by 8.5px",
    "at": "320x568 390x844 844x390 768x1024 1024x768 1366x650 1440x900 1920x1080 2560x1440",
-   "new": false
-  },
-  {
-   "key": "align.icons::button.about__info",
-   "rule": "align.icons",
-   "status": "warn",
-   "where": "button.about__info",
-   "what": "higher than its text's line by 8.5px",
-   "at": "320x568 390x844 844x390 768x1024 1024x768",
    "new": false
   },
   {
@@ -4249,15 +5317,6 @@
    "new": false
   },
   {
-   "key": "align.icons::catalog/ button.about__info",
-   "rule": "align.icons",
-   "status": "warn",
-   "where": "catalog/ button.about__info",
-   "what": "higher than its text's line by 8.5px",
-   "at": "320x568 390x844 844x390 768x1024 1024x768",
-   "new": false
-  },
-  {
    "key": "align.icons::catalog/ svg.buy__chevron",
    "rule": "align.icons",
    "status": "warn",
@@ -4285,15 +5344,6 @@
    "new": false
   },
   {
-   "key": "align.icons::coffee/keniya-kisii/ button.about__info",
-   "rule": "align.icons",
-   "status": "warn",
-   "where": "coffee/keniya-kisii/ button.about__info",
-   "what": "higher than its text's line by 8.5px",
-   "at": "320x568 390x844 844x390 768x1024 1024x768",
-   "new": false
-  },
-  {
    "key": "align.icons::coffee/keniya-kisii/ svg.buy__chevron",
    "rule": "align.icons",
    "status": "warn",
@@ -4318,15 +5368,6 @@
    "where": "coffee/q-optimistic/ a.nav__tool",
    "what": "higher than its text's line by 8.5px",
    "at": "320x568 390x844 844x390 768x1024 1024x768 1366x650 1440x900 1920x1080 2560x1440",
-   "new": false
-  },
-  {
-   "key": "align.icons::coffee/q-optimistic/ button.about__info",
-   "rule": "align.icons",
-   "status": "warn",
-   "where": "coffee/q-optimistic/ button.about__info",
-   "what": "higher than its text's line by 8.5px",
-   "at": "320x568 390x844 844x390 768x1024 1024x768",
    "new": false
   },
   {
@@ -4369,7 +5410,7 @@
    "key": "icons.sizes::20×20",
    "rule": "icons.sizes",
    "status": "warn",
-   "where": "button.hero__info-btn, svg.buy__chevron, catalog/ svg.buy__chevron, coffee/keniya-kisii/ svg.buy__chevron, coffee/q-optimistic/ svg.buy__chevron",
+   "where": "button.hero__info-btn, button.promo__code, svg.buy__chevron, catalog/ svg.buy__chevron, coffee/keniya-kisii/ svg.buy__chevron",
    "what": "20×20",
    "at": "",
    "new": false
@@ -4396,7 +5437,7 @@
    "key": "icons.sizes::28×28",
    "rule": "icons.sizes",
    "status": "warn",
-   "where": "span.footer__soc, catalog/ span.footer__soc, coffee/keniya-kisii/ span.footer__soc, coffee/q-optimistic/ span.footer__soc",
+   "where": "a.footer__soc, catalog/ a.footer__soc, coffee/keniya-kisii/ a.footer__soc, coffee/q-optimistic/ a.footer__soc",
    "what": "28×28",
    "at": "",
    "new": false
@@ -4537,6 +5578,15 @@
    "new": false
   },
   {
+   "key": "images.sharp::promo-packs-1600.avif",
+   "rule": "images.sharp",
+   "status": "warn",
+   "where": "picture.promo__image img",
+   "what": "promo-packs-1600-qFo8lE5i.avif: 1600px wide for 2426 device px (×3)",
+   "at": "844x390",
+   "new": true
+  },
+  {
    "key": "images.sharp::approach-bean-1208.avif",
    "rule": "images.sharp",
    "status": "warn",
@@ -4663,21 +5713,21 @@
    "new": false
   },
   {
+   "key": "images.first::promo-packs-1280.avif",
+   "rule": "images.first",
+   "status": "fail",
+   "where": "picture.promo__image img",
+   "what": "promo-packs-1280-B07NtzbU.avif is on the first screen but waits (loading=lazy)",
+   "at": "1024x768 2560x1440",
+   "new": true
+  },
+  {
    "key": "images.first::life-box-1200.avif",
    "rule": "images.first",
    "status": "fail",
    "where": "catalog/ picture.card__photo img",
    "what": "life-box-1200-CMKT4Nbr.avif is on the first screen but waits (loading=lazy)",
    "at": "1024x768 1440x900 1920x1080 2560x1440",
-   "new": false
-  },
-  {
-   "key": "images.first::life-jacket-1200.avif",
-   "rule": "images.first",
-   "status": "fail",
-   "where": "div.featured__media img",
-   "what": "life-jacket-1200-DS7mzr4o.avif is on the first screen but waits (loading=lazy)",
-   "at": "2560x1440",
    "new": false
   },
   {
@@ -4703,7 +5753,7 @@
    "rule": "fallback.nojs",
    "status": "fail",
    "where": "390x844",
-   "what": "46.3% of the text shown, 6 of 9 headings, h1 shown",
+   "what": "46.3% of the text shown, 8 of 11 headings, h1 shown",
    "at": "390x844",
    "new": false
   },
@@ -4712,9 +5762,18 @@
    "rule": "fallback.nojs",
    "status": "fail",
    "where": "1440x900",
-   "what": "35% of the text shown, 6 of 9 headings, h1 shown",
+   "what": "46.3% of the text shown, 8 of 11 headings, h1 shown",
    "at": "1440x900",
    "new": false
+  },
+  {
+   "key": "fallback.fonts::a.btnВ каталог",
+   "rule": "fallback.fonts",
+   "status": "warn",
+   "where": "a.btn",
+   "what": "«В каталог» 1 → 1 lines, 132 → 146px wide with the fallback font",
+   "at": "390x844 1440x900",
+   "new": true
   },
   {
    "key": "fallback.fonts::p.featured__aboutКения Найваша PB — регио",
@@ -4760,6 +5819,15 @@
    "what": "«Кооператив Wonosalam объ» 17 → 20 lines, 303 → 303px wide with the fallback font",
    "at": "390x844 1440x900",
    "new": false
+  },
+  {
+   "key": "fallback.fonts::span.btnПодобрать",
+   "rule": "fallback.fonts",
+   "status": "warn",
+   "where": "span.btn",
+   "what": "«Подобрать» 1 → 1 lines, 138 → 155px wide with the fallback font",
+   "at": "390x844 1440x900",
+   "new": true
   },
   {
    "key": "fallback.fonts::p.card__textКофе с классическим и чи",
@@ -5025,43 +6093,43 @@
   {
    "key": "weight.total::html",
    "rule": "weight.total",
-   "status": "warn",
+   "status": "pass",
    "where": "html",
-   "what": "1 files, 18 KB sent (was 18 KB)",
+   "what": "1 files, 19 KB sent (was 18 KB)",
    "at": "",
    "new": false
   },
   {
    "key": "weight.total::js",
    "rule": "weight.total",
-   "status": "warn",
+   "status": "pass",
    "where": "js",
-   "what": "8 files, 52 KB sent (was 62 KB)",
-   "at": "",
-   "new": false
-  },
-  {
-   "key": "weight.total::css",
-   "rule": "weight.total",
-   "status": "warn",
-   "where": "css",
-   "what": "1 files, 19 KB sent (was 19 KB)",
+   "what": "8 files, 52 KB sent (was 52 KB)",
    "at": "",
    "new": false
   },
   {
    "key": "weight.total::images",
    "rule": "weight.total",
-   "status": "warn",
+   "status": "pass",
    "where": "images",
-   "what": "15 files, 597 KB sent (was 402 KB)",
+   "what": "14 files, 474 KB sent (was 597 KB)",
+   "at": "",
+   "new": false
+  },
+  {
+   "key": "weight.total::css",
+   "rule": "weight.total",
+   "status": "pass",
+   "where": "css",
+   "what": "1 files, 19 KB sent (was 19 KB)",
    "at": "",
    "new": false
   },
   {
    "key": "weight.total::fonts",
    "rule": "weight.total",
-   "status": "warn",
+   "status": "pass",
    "where": "fonts",
    "what": "4 files, 63 KB sent (was 63 KB)",
    "at": "",
@@ -5104,7 +6172,38 @@
    "new": false
   }
  ],
- "fixed": [],
+ "fixed": [
+  {
+   "key": "align.icons::button.about__info",
+   "rule": "align.icons",
+   "where": "button.about__info",
+   "what": "higher than its text's line by 8.5px"
+  },
+  {
+   "key": "align.icons::catalog/ button.about__info",
+   "rule": "align.icons",
+   "where": "catalog/ button.about__info",
+   "what": "higher than its text's line by 8.5px"
+  },
+  {
+   "key": "align.icons::coffee/keniya-kisii/ button.about__info",
+   "rule": "align.icons",
+   "where": "coffee/keniya-kisii/ button.about__info",
+   "what": "higher than its text's line by 8.5px"
+  },
+  {
+   "key": "align.icons::coffee/q-optimistic/ button.about__info",
+   "rule": "align.icons",
+   "where": "coffee/q-optimistic/ button.about__info",
+   "what": "higher than its text's line by 8.5px"
+  },
+  {
+   "key": "images.first::life-jacket-1200.avif",
+   "rule": "images.first",
+   "where": "div.featured__media img",
+   "what": "life-jacket-1200-DS7mzr4o.avif is on the first screen but waits (loading=lazy)"
+  }
+ ],
  "decisions": [
   {
    "id": "font-headings",
@@ -5236,7 +6335,7 @@
    "id": "quiz",
    "kind": "decision",
    "state": "unbound",
-   "what": "Since Tim's 26 Nov round: a dialog of the catalogue, «Подобрать кофе», opened by the button at the left of the filters' row and by catalog/?quiz (footer, profile); no page (start/ is gone) and no section on the home page; ← → in place of «Назад»; no «Вопрос N из 4», «или выбираю в подарок», «Это начало, а не приговор…», «Нажмите на ответ…» or «start here» set; «Показать в каталоге» ticks «Для вас»; the last answer closes the dialog onto the catalogue with «Для вас» ticked, and the dialog shows no coffees (opened again: the questions with the answers beside them, «Показать в каталоге», «Пройти заново»; Tim, 26 Nov); no taste map in the result, and no result shared by link (Tim: fine). Before: The quiz «Выбрать кофе за минуту» (session 4 of choosing coffee; docs/quiz.md) is one quiz on one page, «Заказываю кофе впервые» (start/), entered from the home page (a section after the hero that answers the first question in place), from the catalogue (a line under the tabs) and from the footer. Four questions, one tap each: how you brew (the catalogue's eight methods and «Пока не знаю»), milk, what you drink now (an anchor of the taste model), what is closer in taste (four food groups and «Не знаю»); B2B is a link on the first screen, not a result. The answers place the visitor on the taste map as a wide region. The result is one coffee and two moves away from it (the coffee page's «Что взять еще» moves when they suit the visitor), or for «Не знаю» three different coffees (soft, middle, bright) with a 50 g set; each with its reasons in plain words and at most one downside; the region on the taste map; a link to the part of the catalogue that fits. The answers live in the address (Back, sharing, «Изменить» on each) and are saved in this browser (localStorage qq-taste) for the catalogue, a coffee's page (the roast and grind for the visitor's method; the closeness in «Впечатления») and the profile",
+   "what": "Since Tim's 10 Dec comments: the home page has a block «Подобрать кофе» after «Новинки»: «Кофе по вашему вкусу», a box in the titles' ink (#2d2f33, as the offer; Tim, 10 Dec) on the column with the title and «Подобрать», the whole box one link that opens the quiz (catalog/?quiz). Still one quiz. Since Tim's 26 Nov round: a dialog of the catalogue, «Подобрать кофе», opened by the button at the left of the filters' row and by catalog/?quiz (footer, profile); no page (start/ is gone) and no section on the home page; ← → in place of «Назад»; no «Вопрос N из 4», «или выбираю в подарок», «Это начало, а не приговор…», «Нажмите на ответ…» or «start here» set; «Показать в каталоге» ticks «Для вас»; the last answer closes the dialog onto the catalogue with «Для вас» ticked, and the dialog shows no coffees (opened again: the questions with the answers beside them, «Показать в каталоге», «Пройти заново»; Tim, 26 Nov); no taste map in the result, and no result shared by link (Tim: fine). Before: The quiz «Выбрать кофе за минуту» (session 4 of choosing coffee; docs/quiz.md) is one quiz on one page, «Заказываю кофе впервые» (start/), entered from the home page (a section after the hero that answers the first question in place), from the catalogue (a line under the tabs) and from the footer. Four questions, one tap each: how you brew (the catalogue's eight methods and «Пока не знаю»), milk, what you drink now (an anchor of the taste model), what is closer in taste (four food groups and «Не знаю»); B2B is a link on the first screen, not a result. The answers place the visitor on the taste map as a wide region. The result is one coffee and two moves away from it (the coffee page's «Что взять еще» moves when they suit the visitor), or for «Не знаю» three different coffees (soft, middle, bright) with a 50 g set; each with its reasons in plain words and at most one downside; the region on the taste map; a link to the part of the catalogue that fits. The answers live in the address (Back, sharing, «Изменить» on each) and are saved in this browser (localStorage qq-taste) for the catalogue, a coffee's page (the roast and grind for the visitor's method; the closeness in «Впечатления») and the profile",
    "decided": "Claude, 2026-11-26 (session 4), for Tim to confirm in the PR"
   },
   {
@@ -5320,7 +6419,7 @@
    "id": "card-scale",
    "kind": "decision",
    "state": "unbound",
-   "what": "Since Tim's 26 Nov round: a panel apart from the buy row and the card's edges, at most 22rem, in a hairline frame; with a mouse shown on the card's hover with no info button to see; on touch the button in the corner (equal space to the edge and the row) shows it above. Every product card has a small taste scale in place of «Плотность 3 из 5. Кислотность 3 из 5.»: three rows, a dot on a line between the taste model's words («мягкий · яркий», «лёгкий · плотный», «классический · необычный», both columns as wide as the longest word, left-aligned: Tim, 26 Nov), the line QQ's own range (its softest to its brightest coffee…), positions from src/data/taste.json. It is hidden in the card's picture until asked for (Tim, 25 Nov): an info button in the bottom left corner, just above the buy row; hovered with a mouse or pressed (scripts/about.js), a sheet of the card's own ground rises from the buy row with the rows. The button's name reads «Вкус: Кислотность 3 из 5, средняя для QQ…» to a screen reader. The line is ink-60 (white-60 on a dark card) drawn as a 1px band, not a border, the dot ink (paper); no sweetness, no «Горечь», never «Оценка Q»",
+   "what": "Since Tim's 10 Dec comments the product card has no taste panel (Tim: «remove this» on a screenshot of it): the four bars under the picture (decision card-props) say the coffee's taste; the info button and scripts/about.js are gone. The same rows (tasteRows) stay as a coffee's «Свойства» tile. Before: Since Tim's 26 Nov round: a panel apart from the buy row and the card's edges, at most 22rem, in a hairline frame; with a mouse shown on the card's hover with no info button to see; on touch the button in the corner (equal space to the edge and the row) shows it above. Every product card has a small taste scale in place of «Плотность 3 из 5. Кислотность 3 из 5.»: three rows, a dot on a line between the taste model's words («мягкий · яркий», «лёгкий · плотный», «классический · необычный», both columns as wide as the longest word, left-aligned: Tim, 26 Nov), the line QQ's own range (its softest to its brightest coffee…), positions from src/data/taste.json. It is hidden in the card's picture until asked for (Tim, 25 Nov): an info button in the bottom left corner, just above the buy row; hovered with a mouse or pressed (scripts/about.js), a sheet of the card's own ground rises from the buy row with the rows. The button's name reads «Вкус: Кислотность 3 из 5, средняя для QQ…» to a screen reader. The line is ink-60 (white-60 on a dark card) drawn as a 1px band, not a border, the dot ink (paper); no sweetness, no «Горечь», never «Оценка Q»",
    "decided": "Claude, 2026-11-24 (session 3, for Tim's review in the PR)"
   },
   {
@@ -5355,7 +6454,7 @@
    "id": "nav-links-pages",
    "kind": "placeholder",
    "state": "unbound",
-   "what": "Navbar and tab-bar items link only to pages that exist: the catalog, «Кофейням» / «Бизнесу» (business/), «Контакты», favourites, bag and profile do; «Каскара», «Дрипы», «Сеты», «Офисам», «Журнал» and search are labels without a link",
+   "what": "Navbar and tab-bar items link only to pages that exist: the catalog, «Бизнесу» (business/), «Контакты», favourites, bag and profile do; «Каскара», «Дрипы», «Сеты», «Журнал» and search are labels without a link",
    "decided": "Tim, 2026-10-20; round 4 (the new pages), 2026-10-20"
   },
   {
@@ -5605,6 +6704,41 @@
    "state": "unbound",
    "what": "The feedback after delivery (session 6 of choosing coffee; docs/feedback.md). The order page asks «Как вам кофе?» per coffee from day 4 (filter) / 7 (espresso) after delivery: how it was brewed (set from the grind), milk, then three rows in the taste model's words, «Слишком ярко · В самый раз · Хочу ярче», «Слишком плотно · В самый раз · Хочу плотнее», and for a fermented coffee «Слишком необычно · В самый раз · Хочу необычнее»; «Не про вкус» (помол, with how you want it next time; не как в описании) kept apart. The orders list, the profile's question and purchases (in place of the thumbs) point to it; a letter's buttons open it with the first answer tapped (?fb=<slug>&bright=…). Every taste answer moves the visitor's region with update() of taste.js (half for a roast brewed the wrong way; never for «не про вкус»). The profile shows «Ваш вкус» on the taste map (the region and its path, in place of the radar of purchases; grey dots, lavender for the coffees bought, that show the coffee's card above them on hover and open it on click, the axes named without arrows, the path dotted grey, the visitor now a «+», no words: Tim, 26 Nov), a question «Как вам <coffees>?» that × hides (qq-fb-closed) and «Следующий кофе» (in place of «Подобрали для вас»): a move that honours the last answer, a second one, «Снова» for a coffee called «в самый раз» or «По вашему вкусу», each with why, under the lead «Вы отметили «…».» (Tim, 26 Nov). Nothing is said about a coffee not yet delivered. The reply under each answer says what counted and names the next coffee. Nothing is sent: answers live in this browser (qq-feedback) over the placeholder visitor's own (data/account.json feedback).",
    "decided": "Claude, 2026-11-26 (session 6), for Tim to confirm in the PR"
+  },
+  {
+   "id": "card-props",
+   "kind": "decision",
+   "state": "unbound",
+   "what": "Under every product card's picture, four properties (Tim, 10 Dec): плотность, кислотность, сладость, фермент from the table, each its name in the description's size and colour and a bar on the right of five 4px segments, the whole bar a pill (its ends round, the segments inside square), as many in ink as the value and the rest ink-20, a half point half filled; the bar takes at most half its row; ferment, 0–4 in the table, fills at most four of its five; two to a row where the card holds them, else one. A screen reader hears «Плотность 3 из 5». This brings sweetness back onto the card, which card-scale had left out (3–5 everywhere); the taste panel in the picture (card-scale) is gone (Tim, 10 Dec)",
+   "decided": "Tim, 2026-12-10 (Claude's form, for Tim's review in the PR)"
+  },
+  {
+   "id": "promo-block",
+   "kind": "decision",
+   "state": "unbound",
+   "what": "A special offer after the hero (Tim, 10 Dec: Black Friday): a box in the titles' ink on the column, first in one white run with the new arrivals, «Кофе по вашему вкусу» and «Рекомендуем». Its words on the left at the top, padded as the new arrivals' grey card (--block-pad), no grid (Tim): the eyebrow in lavender, the offer in display capitals, until when under it, then, 8px below, one row — the promo code in one line (a press copies it) and «В каталог», the page's light button; on the right the floating packs (promo-packs: four packs with their own lots, rendered on transparency in the 3D project, sketch/site/float.py), under the words below L. data/site.json promo; promo.show false takes it off. Its discount, code and last day are PLACEHOLDERS, and no bag applies the code (no shop behind the site)",
+   "decided": "Tim, 2026-12-10 (Claude's form and placeholder texts, for Tim's review in the PR)"
+  },
+  {
+   "id": "footer-social-purple",
+   "kind": "decision",
+   "state": "unbound",
+   "what": "The footer's and the contacts page's social marks are semi-transparent ink, ink-60 (Tim, 10 Dec, after the brand's purple, the bag badge's lavender and plain ink); in the footer they have their own cell beside the newsletter, «Мы в соцсетях» over them (side by side from M, one under the other below), one row of equal cells across the cell's width, as tall as the e-mail field and drawn like it (cells on the footer's cloud, hairline frame and dividers), on the field's line from M, the 24px marks in their middle (Tim, 10 Dec); hovered or pressed a link's cell turns white and its mark ink (Tim, 10 Dec). Every network is a link: VK, YouTube and Дзен to the platforms' home pages as PLACEHOLDERS (Tim: «use youtube.com etc for now») until QQ gives its pages. Дзен's mark is Dzen's own file from Tim (src/assets/icons/dzen.svg)",
+   "decided": "Tim, 2026-12-10"
+  },
+  {
+   "id": "contacts-social",
+   "kind": "decision",
+   "state": "unbound",
+   "what": "The contacts page has «Мы в соцсетях» between the places and «Юридическая информация» (Tim, 10 Dec): the networks of data/site.json footer.social (one source with the footer) as cells divided by hairlines, two a row, four from M; each the mark in ink and the name, no arrow; the whole cell is the link (a new tab)",
+   "decided": "Tim, 2026-12-10 (Claude's form, for Tim's review in the PR)"
+  },
+  {
+   "id": "packshots",
+   "kind": "decision",
+   "state": "unbound",
+   "what": "Cards and coffee pages show each coffee's own packshot (assets-src/img/shot-<slug>.jpg; Tim, 10 Dec): its pack standing with its lot printed on it, on the grey seamless #F6F6F6 (the cards' cloud), 1600², rendered in the 3D project (scene_hero11_sq's rig and exposure, the lot's atlas swapped in: sketch/site/run.sh, swap.py, bg_plate.py shadow 1.5, camera_post). They replace the concrete sculptures of rounds 32–33 (lot-<slug>.jpg, removed; kept in the 3D project)",
+   "decided": "Tim, 2026-12-10"
   }
  ],
  "questions": [
@@ -5956,9 +7090,88 @@
     "src/templates/account.mjs"
    ],
    "state": "open"
+  },
+  {
+   "since": "2026-12-10",
+   "from": "Tim's comments on the home page, 10 Dec",
+   "status": "open",
+   "id": "promo-terms",
+   "ask": "The Black Friday block carries stand-ins: −10% on all coffee (Tim, 10 Dec; was −20%), code BLACKQQ, until 30 November. Black Friday 2026 was 27 November, so the date has passed. What are the real offer, code and last day — or is this for next year (then promo.show stays false until then)?",
+   "needs": [
+    "choice"
+   ],
+   "options": [
+    "I'll send the terms",
+    "Hide it until next year"
+   ],
+   "about": [
+    "data/site.json"
+   ],
+   "state": "open"
+  },
+  {
+   "since": "2026-12-10",
+   "from": "Tim's comments on the home page, 10 Dec",
+   "status": "answered",
+   "id": "card-props-and-scale",
+   "ask": "Cards now show плотность, кислотность, сладость and фермент in dots under the picture, and still have the taste scale (мягкий · яркий…) in the picture on hover / the «i». Two pictures of the same taste: keep both, or drop the scale in the picture?",
+   "needs": [
+    "choice"
+   ],
+   "options": [
+    "Keep both",
+    "Drop the scale in the picture"
+   ],
+   "about": [
+    "src/templates/components.mjs",
+    "src/styles/components/card.css"
+   ],
+   "answer": {
+    "choice": "Drop the scale in the picture",
+    "note": "Tim, 10 Dec: «remove this» on a screenshot of the card's taste panel; the card keeps the four bars",
+    "when": "2026-12-10",
+    "by": "Tim",
+    "hashes": {
+     "src/templates/components.mjs": "fb1253e16848abb7b9696f564df0ef752245d047",
+     "src/styles/components/card.css": "e3d013ce4620ad8b6469a730392cd66ff9f8b628"
+    }
+   },
+   "state": "reopened",
+   "changed": [
+    "src/templates/components.mjs",
+    "src/styles/components/card.css"
+   ]
+  },
+  {
+   "since": "2026-12-10",
+   "from": "Tim's comments on the home page, 10 Dec",
+   "status": "answered",
+   "id": "dzen-mark",
+   "ask": "Дзен is in the footer's list but shows only once its official mark is in src/assets/icons/dzen.svg (no free icon set has it, and the site doesn't redraw logos). Can you send the file from Dzen's brand kit, and QQ's Dzen address?",
+   "needs": [
+    "choice"
+   ],
+   "options": [
+    "I'll send them",
+    "Leave Дзен out"
+   ],
+   "about": [
+    "src/assets/icons/dzen.svg"
+   ],
+   "answer": {
+    "choice": "I'll send them",
+    "note": "Tim sent Dzen's mark on 10 Dec (src/assets/icons/dzen.svg); QQ's Dzen address still to come",
+    "when": "2026-12-10",
+    "by": "Tim",
+    "hashes": {
+     "src/assets/icons/dzen.svg": "6f642715d3c2a4f0fb18af90a46b7cc3b37e001c"
+    }
+   },
+   "state": "answered",
+   "changed": []
   }
  ],
- "from": "the last deploy of main",
- "whose": "measured on main at bbafe7d, before this change (home-comments-dec10 at 74f8002)",
- "own": false
+ "from": "this build",
+ "whose": "measured on this commit (74f8002)",
+ "own": true
 }
