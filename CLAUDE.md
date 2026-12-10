@@ -97,15 +97,16 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
   edges (a positioned line with `--out-l` / `--out-r` = `--gutter`); from the max the block is framed instead. The
   hero goes further: its cells themselves reach over the gutters (`--bleed`) and each is padded by the gutter on both
   sides (Tim, round 6: a cell's padding is its own, never a higher box's).
-- **The card's taste scale** (`tasteScale()` in components.mjs, `scripts/about.js`; decision `card-scale`): three
-  rows, a dot on a line between «мягкий · яркий», «лёгкий · плотный», «классический · необычный» (both columns of words
-  as wide as the longest, left-aligned), the line QQ's own range; positions from taste.json, never computed in a
-  template; no sweetness, no «Горечь», no «Оценка Q». A panel in the picture, apart from the buy row and the card's
-  edges by the card's padding, at most 22rem, in a hairline frame (z-index 7, like the heart). With a mouse it shows
-  while the card is hovered and the info button is not seen (a keyboard's focus shows it); on a touch screen the button
-  sits in the bottom left corner, as far from the edge as from the buy row, and a press shows the panel above it (it
-  never follows the card's link); the button's name reads the values. The card's text no
-  longer says «… из 5». The same rows are a coffee's «Свойства» tile (`tasteRows()`).
+- **No taste panel on a card** (Tim, 10 Dec; decision `card-scale`): the card's picture holds no scale and no info
+  button; the taste scale's rows (`tasteRows()` in components.mjs: «мягкий · яркий», «лёгкий · плотный», «классический ·
+  необычный», positions from taste.json) are a coffee's «Свойства» tile only.
+- **The card's four properties** (`tasteDots()` in components.mjs; decision `card-props`; Tim, 10 Dec): under the
+  picture, плотность, кислотность, сладость, фермент from the table in the description's size and colour, each a bar of
+  five 4px segments, its ends round (a pill) (as many in ink as the value, the rest ink-20; ferment, 0–4, fills at most four; a half point half
+  filled) at most half its row wide, two to a row where the card holds them.
+- **Packshots** (decision `packshots`; Tim, 10 Dec): a card's and a coffee page's picture is the coffee's own packshot,
+  `shot-<slug>` (`lotImage()` in components.mjs; rendered in the 3D project, `sketch/site/`), its pack on the grey
+  seamless #F6F6F6, edge to edge; without one, the static pack picture.
 - **Photos** on cards only for Special coffees (`photoOf` in `components.mjs`; decision `photos-in-catalog`).
 - **Choosing in the catalogue** (`docs/choose.md`; decision `catalog-choose`): one row of menu cells (Сортировка, Цена,
   Вкус, Приготовление, Страна, Обработка, Особенности — моносорт, смесь, Classic, Special: two a row below M, four from M,
@@ -180,7 +181,10 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
   forms: `design/people-bench/` (`npm run people:bench`).
 - **The quiz «Подобрать кофе»** (a dialog of the catalogue: `src/templates/quiz.mjs` `quizDialog()`,
   `scripts/quizpage.js`; decision `quiz`; `docs/quiz.md`): one quiz, opened by the button at the left of the filters'
-  row and by `catalog/?quiz` (the footer, the profile); no page and no section of its own (Tim, 26 Nov); never a
+  row, by `catalog/?quiz` (the footer, the profile) and by the home page's «Подобрать кофе» after «Новинки» (Tim, 10 Dec:
+  «Кофе по вашему вкусу», a box in the titles' ink on the column, the title at --type-h3 and «Подобрать», the whole box one
+  link to `catalog/?quiz`; with the offer above, the new
+  arrivals and «Рекомендуем» one white run: decision promo-block); no page of its own; never a
   second one. ← → at the top; the options are cells whose lines are the grid's own (gap + line colour), never
   overlapping borders. The questions and their effects are `data/quiz.json`; the methods are the catalogue's (`data/choose.json`),
   the anchors and moves the taste model's; `build/quiz.mjs` → `src/data/quiz.json`; the arithmetic is

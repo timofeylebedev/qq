@@ -13,7 +13,7 @@
     "$about": "The navbar's items at its four steps (src/styles/base/media.css): all the sections in one row on a wide screen (the groups order the menu); four short ones below that; then the burger (the menu lists the groups); on a phone the bag, favourites and profile move to the tab bar at the foot of the screen. An item links only to a page that exists: one without a second value is a label without a link until its page is made.",
     "groups": [
       [["Кофе", "catalog/"], ["Каскара"], ["Дрипы"], ["Сеты"]],
-      [["Кофейням", "business/"], ["Офисам"]],
+      [["Бизнесу", "business/"]],
       [["Журнал"], ["Контакты", "contacts/"]]
     ],
     "short": [["Каталог", "catalog/"], ["Бизнесу", "business/"], ["Журнал"], ["Контакты", "contacts/"]],
@@ -24,6 +24,23 @@
   "hero": {
     "title": "Кофе свежей обжарки",
     "links": [["Каталог", "catalog/", "arrow-right"], ["Бизнесу", "business/", "arrow-steps"], ["Контакты", "contacts/", "arrow-to-line"]]
+  },
+
+  "promo": {
+    "$about": "The special offer after the hero (Tim, 10 Dec: «a block after the hero with a special offer for Black Friday»). PLACEHOLDER: the discount, what it covers, the code and the last day are stand-ins until QQ sets the offer; nothing in the bag applies the code yet (no shop behind the site). The whole block goes when `show` is false.",
+    "placeholder": true,
+    "show": true,
+    "eyebrow": "Чёрная пятница",
+    "title": "−10% на весь кофе",
+    "until": "До 30 ноября включительно",
+    "code": "BLACKQQ",
+    "action": ["В каталог", "catalog/"]
+  },
+
+  "pick": {
+    "$about": "The block after «Новинки» (Tim, 10 Dec): a black box with the title and «Подобрать», the whole box a link that opens the quiz (catalog/?quiz).",
+    "title": "Кофе по вашему вкусу",
+    "action": "Подобрать"
   },
 
   "featured": { "title": "Новинки", "count": 5, "$about": "the coffees tagged «Новинка» first, then the newest by date, up to count. Every slide shows a photo: the coffee's own (photos.bySlug), else the next of photos (PLACEHOLDER, the moodboard's, until each new coffee has its own)",
@@ -71,11 +88,12 @@
       ["Бизнесу", [["Кофейням", "business/"], ["Офисам", "#business"], ["Корпоративные подарки", "#"]]],
       ["Компания", [["О компании", "about/"], ["Работа в QQ", "#"], ["Контакты", "contacts/"]]]
     ],
-    "$social": "Marketing's row 6: QQ's social pages as icons in the top left corner of the flame's cell. [name, icon in src/assets/icons, address]. Telegram: the channel qqcoffee.ru itself links to («Подписывайся на наш Телеграм канал»). An address of null is a placeholder (the icon shows, without a link) until QQ gives the official page: no VK, YouTube or Rutube page of QQ was found on the web (26 Nov). Rutube waits for its logo (no free icon set carries it).",
+    "$social": "Marketing's row 6: QQ's social pages as icons in the top left corner of the flame's cell. [name, icon in src/assets/icons, address]. Telegram: the channel qqcoffee.ru itself links to («Подписывайся на наш Телеграм канал»). PLACEHOLDER addresses: VK, YouTube and Дзен link to the platforms' own home pages (Tim, 10 Dec: «use youtube.com etc for now») until QQ gives its pages. An address of null would show the icon without a link: no VK, YouTube or Rutube page of QQ was found on the web (26 Nov). Rutube waits for its logo (no free icon set carries it). Дзен (Tim, 10 Dec): its mark is Dzen's own file, from Tim (10 Dec), in one colour (src/assets/icons/dzen.svg). The contacts page lists the same networks (info.mjs socialBlock).",
     "social": [
       ["Telegram", "telegram", "https://t.me/QQ_COFFEE"],
-      ["ВКонтакте", "vk", null],
-      ["YouTube", "youtube", null]
+      ["ВКонтакте", "vk", "https://vk.com"],
+      ["YouTube", "youtube", "https://youtube.com"],
+      ["Дзен", "dzen", "https://dzen.ru"]
     ],
     "copyright": "2026 © QQ Coffee. Раскрывая потенциал",
     "privacy": ["Политика конфиденциальности", "privacy/"]

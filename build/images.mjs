@@ -19,7 +19,8 @@ const WIDTHS = {
   "approach-people": [720, 1080, 1440],
   "approach-bean": [600, 900, 1208],
   "farm-drying": [672, 1008, 1344],
-  "pack-flat": [512]
+  "pack-flat": [512],
+  "promo-packs": [640, 960, 1280, 1600]
 };
 const DEFAULT = [480, 800, 1200];
 

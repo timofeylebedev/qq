@@ -81,7 +81,8 @@ export function dialog({ id, title, body, wide = false, open = false, home = "",
 }
 
 // ── the contacts of the company (the contacts, business and about pages): two places on their maps, the legal details
-export function contacts(ctx, { level = 2, id = "contacts-title" } = {}) {
+// `before`: a block between the places and the legal details (the contacts page's «Мы в соцсетях»)
+export function contacts(ctx, { level = 2, id = "contacts-title", before = "" } = {}) {
   const c = ctx.company;
   const tel = (t) => `<a href="tel:${t.replace(/[^\d+]/g, "")}">${esc(t).replace(/ /g, "&nbsp;")}</a>`;
   const places = c.places.map((p) => `<li class="place">
@@ -95,7 +96,8 @@ export function contacts(ctx, { level = 2, id = "contacts-title" } = {}) {
     </li>`).join("\n    ");
   return `<ul class="places">
     ${places}
-  </ul>
+  </ul>${before ? `
+  ${before}` : ""}
   <h${level + 1} class="legal__title">${esc(c.legal.title)}</h${level + 1}>
   ${tiles(c.legal.rows.map(([k, v]) => ({ html: `<p class="legal__key">${esc(k)}</p><p class="legal__value">${/^\+7/.test(v) ? tel(v) : /@/.test(v) ? `<a href="mailto:${esc(v)}">${esc(v)}</a>` : esc(v)}</p>` })), { cols: "5", cls: "legal" })}`;
 }

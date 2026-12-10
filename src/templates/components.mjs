@@ -47,9 +47,6 @@ const AXES = [
 });
 // both columns of words are as wide as the longest word of all (each word carries it, unseen: card.css .scale__end)
 const LONGEST = AXES.flatMap((a) => a.ends).reduce((w, x) => (x.length > w.length ? x : w), "");
-// On a card the scale lies in the picture, a panel apart from the buy row: with a mouse it shows while the card is
-// hovered (no button to see); on a touch screen the info button in the picture's bottom left corner shows it
-// (scripts/about.js). The button's name reads the values to a screen reader.
 // the same rows on their own, for a coffee's page (its «Свойства» tile): seen, with the values read to a screen reader
 export function tasteRows(p) {
   const pos = POS.get(p.slug);
@@ -60,31 +57,33 @@ export function tasteRows(p) {
     `<span class="scale__end" data-w="${esc(LONGEST)}">${esc(a.ends[0])}</span><span class="scale__line"><i class="scale__dot" style="--t: ${at(a).toFixed(3)}"></i></span><span class="scale__end" data-w="${esc(LONGEST)}">${esc(a.ends[1])}</span>`).join("")}</div><p class="sr">${esc(say)}</p></div>`;
 }
 
-export function tasteScale(p) {
-  const pos = POS.get(p.slug);
-  if (!pos) return "";
-  const at = (a) => (a.hi > a.lo ? (pos[a.id] - a.lo) / (a.hi - a.lo) : 0.5);
-  const say = AXES.map((a) => {
-    const t = at(a), w = a.words[t < 1 / 3 ? 0 : t < 2 / 3 ? 1 : 2], v = String(p.taste[a.coded] ?? "").replace(".", ",");
-    return `${a.label} ${v} из ${a.of}, ${w} для QQ`;
-  }).join(". ") + ".";
-  const rows = `<div class="scale__rows">${AXES.map((a) =>
-    `<span class="scale__end" data-w="${esc(LONGEST)}">${esc(a.ends[0])}</span><span class="scale__line"><i class="scale__dot" style="--t: ${at(a).toFixed(3)}"></i></span><span class="scale__end" data-w="${esc(LONGEST)}">${esc(a.ends[1])}</span>`).join("")}</div>`;
-  return `<div class="about" data-about>
-        <div class="about__sheet scale" aria-hidden="true">${rows}</div>
-        <button class="about__info" type="button" aria-expanded="false" data-about-toggle>${icon("info")}<span class="sr">Вкус: ${esc(say)}</span></button>
-      </div>`;
+// ── the four properties under a card (Tim, 10 Dec: «под каждой карточкой 4 свойства: плотность, кислотность,
+// сладость, фермент; точками»): the table's values (products.csv), five dots each, as many filled as the value
+// (density, acidity and sweetness are 1–5; ferment is 0–4, so it fills at most four of its five: Tim, 10 Dec, five dots
+// on every row); a half point (4.5) fills half a dot. Two to a row where the card is wide enough, else one (card.css). The dots are a picture
+// for the eye: a screen reader hears «Плотность 3 из 5». These are the coffee's own numbers; the card has no taste panel
+// in its picture any more (Tim, 10 Dec; decision card-props).
+const PROPS = [["density", "Плотность", 5], ["acidity", "Кислотность", 5], ["sweetness", "Сладость", 5], ["ferment", "Фермент", 4]];
+export function tasteDots(p) {
+  const rows = PROPS.filter(([k]) => p.taste?.[k] != null && p.taste[k] !== "");
+  if (!rows.length) return "";
+  const dot = (v, j) => `<i${v >= j + 1 ? " data-on" : v > j ? " data-half" : ""}></i>`;
+  return `<dl class="props">${rows.map(([k, label, of]) => {
+    const v = Number(p.taste[k]);
+    return `<div class="props__row"><dt>${label}</dt><dd><span class="props__dots" aria-hidden="true">${Array.from({ length: 5 }, (_, j) => dot(v, j)).join("")}</span><span class="sr">${String(v).replace(".", ",")} из ${of}</span></dd></div>`;
+  }).join("")}</dl>`;
 }
 
 // ── the pack ─────────────────────────────────────────────────────────────────────────────────────────────────────
-// A coffee's lot image (assets-src/img/lot-<slug>.jpg: its pack set down in a concrete sculpture of the lot's story,
-// rounds 32–33 of the 3D project) fills its slot edge to edge, cropped to the slot's shape (Tim, 26 Nov: «the image
+// A coffee's packshot (assets-src/img/shot-<slug>.jpg: its own pack, its lot printed on it, standing on the grey
+// seamless #F6F6F6 — the cards' cloud; Tim, 10 Dec, in place of the concrete sculptures of rounds 32–33; rendered in
+// the 3D project, sketch/site/) fills its slot edge to edge, cropped to the slot's shape (Tim, 26 Nov: «the image
 // should always fit the card, no space around it»). A coffee without one keeps the static pack picture
 // (src/assets/pack/: a square on a transparent ground, the pack at 0.9 of it; a coffee's own <slug>-512/-1024.webp is
-// picked up). No 3D (Tim, 26 Nov).
+// picked up). No 3D in the page (Tim, 26 Nov).
 const PACKS = new URL("../assets/pack/", import.meta.url);
 const LOTS = read("src/data/images.json");
-export const lotImage = (p) => (LOTS[`lot-${p.slug}`] ? `lot-${p.slug}` : null);
+export const lotImage = (p) => (LOTS[`shot-${p.slug}`] ? `shot-${p.slug}` : null);
 export const packSrc = (slug, px) => existsSync(new URL(`${slug}-${px}.webp`, PACKS)) ? `/assets/pack/${slug}-${px}.webp` : `/assets/pack/pack-${px}.webp`;
 export function pack(p, { size = "card", eager = false, sizes } = {}) {
   const lot = lotImage(p);
@@ -144,9 +143,9 @@ export function card(ctx, p, { size = "third", heading = 3, wait = false, text =
         <h${heading} class="card__title"><a class="card__link" href="${href(ctx, `coffee/${p.slug}/`)}">${esc(p.name)}</a></h${heading}>
         <button class="fav" type="button" aria-pressed="false" aria-label="В избранное: ${esc(p.name)}" data-fav="${p.slug}">${icon("heart", 'class="i-off"')}${icon("heart-fill", 'class="i-on"')}</button>
       </div>
-      ${tasteScale(p)}
       ${buyRow(p, { tone, idp: id, out: ctx.site.shop.unavailable.includes(p.slug), choose })}
-    </div>${choose ? `
+    </div>
+    ${tasteDots(p)}${choose ? `
     <p class="card__tag" data-tag hidden></p>` : ""}
     <p class="card__text">${text ?? esc(cardText(p))}</p>
   </article>`;

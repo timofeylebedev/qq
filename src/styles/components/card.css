@@ -4,7 +4,7 @@
      light   the 3D pack on the cloud ground (every coffee without a photo)
      dark    a photo, white text (a coffee that has one in data/site.json)
    Over the picture: the name and the heart on top, the buy row at the bottom over a fade into the ground. Under the
-   picture: one paragraph, at most three lines. The whole card, its text too, is the link to the coffee (the name's
+   picture: the four properties as bars (Tim, 10 Dec), then one paragraph, at most three lines. The whole card, its text too, is the link to the coffee (the name's
    link stretched over the card); the heart and the buy row sit above it.
 
    The picture's layers share one grid cell (nothing in it is positioned, so the stretched link reaches past it to
@@ -43,6 +43,20 @@
   padding: 16px 24px 0 0; font-size: var(--type-body); line-height: var(--lh-text);
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
 }
+
+/* the four properties under the picture (components.mjs tasteDots; Tim, 10 Dec; decision card-props): плотность,
+   кислотность, сладость, фермент, each its name in the description's size and colour and a bar on the right: five
+   4px segments a hairline-and-a-bit apart, the whole bar's ends rounded (a pill), as many in ink as the value and the rest ink-20; a half point fills the left
+   half of its segment. The bar takes at most half its row (Tim). Two to a row while a half holds the longest name and
+   its bar, else one a row (no container query: the card is not the column, so the grid wraps by itself). */
+.props { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 8px 24px; padding-top: 16px; font-size: var(--type-body); line-height: var(--lh-compact); }
+.props__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.props dt { white-space: nowrap; }
+.props dd { flex: 0 1 50%; min-width: 40px; }
+.props__dots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; height: 4px; border-radius: 999px; overflow: hidden; }   /* the whole bar a pill: its two ends round, the segments inside square (Tim, 10 Dec) */
+.props__dots i { position: relative; background: var(--c-ink-20); overflow: hidden; }
+.props__dots i[data-on] { background: var(--c-ink); }
+.props__dots i[data-half]::before { content: ""; position: absolute; inset: 0 50% 0 0; background: var(--c-ink); }
 
 /* the buy row: weights on the left, the add-to-bag button with the price on the right, divided by hairlines. Its
    fade's lead-in lets clicks through to the card's link (only the two cells take them). Each cell is one control:
@@ -100,39 +114,7 @@
 .pack__scene img { object-fit: cover; transition: scale var(--t-move) var(--ease-out); }
 @media (--mouse) { .card:hover .pack__scene img { scale: 1.04; } }   /* the picture comes a little closer, as a photo does (decision "hover-zoom") */   /* the picture holds the pack at a card's fit (0.9 of its square); the big pack stands at 0.82 */
 
-/* the taste panel (components.mjs tasteScale, scripts/about.js; decision card-scale): in the picture, apart from the buy
-   row and from the card's edges by the card's padding, at most 22rem wide: the card's own ground in a hairline frame,
-   three rows of the scale — a dot on a line between the axis's words, the line QQ's own range. It only fades: it
-   never moves anything. With a mouse it shows while the card is hovered, and the info button is not seen (only a
-   keyboard's focus shows it). On a touch screen the button sits in the bottom left corner, as far from the card's
-   edge as from the buy row (the icon, not its 40px target), and a press shows the panel above it (Tim, 26 Nov).
-   The line is ink-60 (3.8 : 1 on cloud… 3.7 : 1), white-60 on a dark card, the dot ink / paper: a graphic that carries
-   meaning needs 3 : 1 (WCAG 1.4.11), the hairlines' ink-20 would not. */
-.about {
-  position: relative; z-index: 7; align-self: end; margin-bottom: var(--control-h); pointer-events: none;
-  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
-  padding: 0 var(--card-pad) calc(var(--card-pad) - 8px) calc(var(--card-pad) - 8px);
-}
-.about__info {
-  position: relative; display: grid; place-items: center; width: 40px; height: 40px;
-  color: var(--fg); pointer-events: auto; transition: background-color var(--t-out) var(--ease-out), opacity var(--t-out) var(--ease-out);
-}
-.about__info svg { width: 24px; height: 24px; }
-.about__info:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
-.about__sheet {
-  width: calc(100% - 8px); max-width: 22rem; margin-left: 8px; padding: 12px 16px;
-  background: var(--ground); border: var(--hair) solid var(--line);
-  opacity: 0; transition: opacity var(--t-out) var(--ease-out);
-}
-.about[data-open] .about__sheet { opacity: 1; transition-duration: var(--t-in); }
-@media (--mouse) {
-  /* no button to see: the panel stands the card's padding above the buy row; the button keeps its place for a keyboard */
-  .about { padding-bottom: var(--card-pad); }
-  .about__info { position: absolute; left: calc(var(--card-pad) - 8px); bottom: calc(var(--card-pad) - 8px); opacity: 0; }
-  .about__info:focus-visible { opacity: 1; transition-duration: var(--t-in); }
-  .about:has(.about__info:focus-visible) .about__sheet { margin-bottom: 48px; }
-  .card:hover .about__sheet, .about:has(.about__info:focus-visible) .about__sheet { opacity: 1; transition-duration: var(--t-in); }
-}
+/* the taste scale's rows: a coffee's «Свойства» tile (components.mjs tasteRows; the card's panel is gone, Tim, 10 Dec) */
 .scale__rows { display: grid; grid-template-columns: max-content minmax(24px, 1fr) max-content; align-items: center; gap: 4px 12px; font-size: var(--type-small); line-height: var(--lh-compact); color: var(--c-ink-70); }
 .card--dark .scale__rows { color: var(--c-white-80); }
 @container col (width < 22rem) { .scale__rows { column-gap: 8px; } }   /* 320 with 24px text: «классический» and «необычный» leave the line 24px or more */

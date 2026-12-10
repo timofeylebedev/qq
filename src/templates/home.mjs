@@ -1,4 +1,5 @@
-// The home page: hero with the roast countdown, new arrivals, recommended, two image blocks, business, facts.
+// The home page: hero with the roast countdown, the special offer, new arrivals, «Подобрать кофе», recommended, two
+// image blocks, business, facts.
 import { page, head, arrows } from "./layout.mjs";
 import { card, pills, tasteChart, cardText, photoOf } from "./components.mjs";
 import { esc, icon, href, picture, cls, heroVideo } from "./util.mjs";
@@ -13,7 +14,7 @@ export function render(ctx) {
     .slice(0, site.featured.count);
   const recommended = site.recommended.slugs.map((s) => bySlug.get(s)).filter(Boolean);
 
-  const body = [hero(ctx), featured(ctx, fresh), recs(ctx, recommended), ...site.approach.map((b) => imageBlock(ctx, b)), business(ctx), facts(ctx)].join("\n");
+  const body = [hero(ctx), promo(ctx), featured(ctx, fresh), pick(ctx), recs(ctx, recommended), ...site.approach.map((b) => imageBlock(ctx, b)), business(ctx), facts(ctx)].join("\n");
   return page(ctx, {
     title: "QQ Coffee — кофе свежей обжарки",
     description: "QQ Coffee — обжарщик спешелти-кофе: свежая обжарка каждый будний день, доставка по Москве и России.",
@@ -50,6 +51,31 @@ function hero(ctx) {
 </section>`;
 }
 
+// The special offer (Tim, 10 Dec: Black Friday), right after the hero: a box in the titles' ink on the column (not the
+// full width), first in the white run of the offer, the new arrivals, «Кофе по вашему вкусу» and «Рекомендуем». Its
+// words on the left, no grid (Tim): the eyebrow, the offer, until when under it, then on one row the promo code (one
+// line: «Промокод BLACKQQ» and the copy mark; a press copies it: ui.js [data-copy]) and «В каталог» as the page's
+// other buttons; on the right the floating packs (a render, promo-packs: 3D project sketch/site/float.py), under
+// the words below L. data/site.json promo (PLACEHOLDER terms); with promo.show false the block is not written.
+function promo(ctx) {
+  const o = ctx.site.promo;
+  if (!o?.show) return "";
+  return `<section class="section section--first promo" data-ground="paper" aria-labelledby="promo-title">
+  <div class="col"><div class="promo__box" data-tone="ink">
+    <div class="promo__main">
+      <p class="promo__eyebrow">${esc(o.eyebrow)}</p>
+      <h2 class="promo__title" id="promo-title">${esc(o.title)}</h2>
+      <p class="promo__until">${esc(o.until)}</p>
+      <div class="promo__actions">
+        <button class="promo__code" type="button" data-copy="${esc(o.code)}" aria-label="Скопировать промокод ${esc(o.code)}"><span class="promo__label">Промокод</span><span class="promo__value">${esc(o.code)}</span>${icon("copy")}</button>
+        <a class="btn btn--light" href="${href(ctx, o.action[1])}">${esc(o.action[0])}</a>
+      </div>
+    </div>
+    ${picture("promo-packs", "", { sizes: "(min-width: 64em) 50vw, 100vw", cls: "promo__image", decorative: true })}
+  </div></div>
+</section>`;
+}
+
 // New arrivals: one coffee at a time, a text square and a photo square, turned like the pages of a magazine
 // (scripts/curl.js). Every slide shows a photo: the coffee's own (site.json photos), else one of the section's
 // stand-ins in turn (featured.photos, a placeholder). The whole slide is the link to the coffee. The slides lie on one
@@ -75,13 +101,26 @@ function featured(ctx, list) {
       <div class="featured__media">${picture(photo[0], photo[1], { sizes: "(min-width: 64em) 50vw, 100vw", decorative: true })}<p class="featured__caption">${esc(p.short)}</p></div>
     </article>`;
   }).join("\n    ");
-  return `<section class="section section--first featured" data-ground="paper" aria-labelledby="featured-title">
+  return `<section class="section section--after-tight featured" data-ground="paper" aria-labelledby="featured-title">
   <div class="col">
     ${head({ title: ctx.site.featured.title, id: "featured-title", middle: pager, aside: arrows("Новинки", "featured") })}
     <div class="featured__track" data-curl="featured">
     ${slides}
     </div>
   </div>
+</section>`;
+}
+
+// «Кофе по вашему вкусу» (Tim, 10 Dec), after the new arrivals: a box in the titles' ink (#2d2f33, as the offer) on the column (not the full width), the
+// title on the left and «Подобрать» on the right; the whole box is one link that opens the quiz, the catalogue's dialog
+// (catalog/?quiz; decision quiz). The button is its picture of a control, not a second link.
+function pick(ctx) {
+  const t = ctx.site.pick;
+  return `<section class="section section--after-tight pick" data-ground="paper" aria-labelledby="pick-title">
+  <div class="col"><a class="pick__box" data-tone="ink" href="${href(ctx, "catalog/?quiz")}">
+    <h2 class="pick__title" id="pick-title">${esc(t.title)}</h2>
+    <span class="btn btn--light pick__go" aria-hidden="true">${esc(t.action)}</span>
+  </a></div>
 </section>`;
 }
 
