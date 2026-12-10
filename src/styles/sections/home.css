@@ -228,7 +228,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
   .promo__about { grid-column: 2 / span 2; }
 }
 
-/* ── «Кофе по вашему вкусу» (Tim, 10 Dec; home.mjs pick): a black box, one link, on the column (the page's white around it, not the full
+/* ── «Кофе по вашему вкусу» (Tim, 10 Dec; home.mjs pick): a box in the titles' ink, one link, on the column (the page's white around it, not the full
    width), the title (40px at 1440: --type-h3, Tim) on the left and the button on the right, on one row from S; below S
    the button under the title, across the box. Less space around it than around a block with content (Tim): the new
    arrivals and the box itself end with the tighter --section-y-s. */

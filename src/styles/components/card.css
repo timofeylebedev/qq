@@ -46,14 +46,14 @@
 
 /* the four properties under the picture (components.mjs tasteDots; Tim, 10 Dec; decision card-props): плотность,
    кислотность, сладость, фермент, each its name in the description's size and colour and a bar on the right: five
-   4px segments a hairline-and-a-bit apart, as many in ink as the value and the rest ink-20; a half point fills the left
+   4px segments a hairline-and-a-bit apart, the whole bar's ends rounded (a pill), as many in ink as the value and the rest ink-20; a half point fills the left
    half of its segment. The bar takes at most half its row (Tim). Two to a row while a half holds the longest name and
    its bar, else one a row (no container query: the card is not the column, so the grid wraps by itself). */
 .props { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 8px 24px; padding-top: 16px; font-size: var(--type-body); line-height: var(--lh-compact); }
 .props__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
 .props dt { white-space: nowrap; }
 .props dd { flex: 0 1 50%; min-width: 40px; }
-.props__dots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; height: 4px; }
+.props__dots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; height: 4px; border-radius: 999px; overflow: hidden; }   /* the whole bar a pill: its two ends round, the segments inside square (Tim, 10 Dec) */
 .props__dots i { position: relative; background: var(--c-ink-20); overflow: hidden; }
 .props__dots i[data-on] { background: var(--c-ink); }
 .props__dots i[data-half]::before { content: ""; position: absolute; inset: 0 50% 0 0; background: var(--c-ink); }

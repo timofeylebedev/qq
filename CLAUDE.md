@@ -102,7 +102,7 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
   необычный», positions from taste.json) are a coffee's «Свойства» tile only.
 - **The card's four properties** (`tasteDots()` in components.mjs; decision `card-props`; Tim, 10 Dec): under the
   picture, плотность, кислотность, сладость, фермент from the table in the description's size and colour, each a bar of
-  five 4px segments (as many in ink as the value, the rest ink-20; ferment, 0–4, fills at most four; a half point half
+  five 4px segments, its ends round (a pill) (as many in ink as the value, the rest ink-20; ferment, 0–4, fills at most four; a half point half
   filled) at most half its row wide, two to a row where the card holds them.
 - **Photos** on cards only for Special coffees (`photoOf` in `components.mjs`; decision `photos-in-catalog`).
 - **Choosing in the catalogue** (`docs/choose.md`; decision `catalog-choose`): one row of menu cells (Сортировка, Цена,
@@ -179,7 +179,7 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
 - **The quiz «Подобрать кофе»** (a dialog of the catalogue: `src/templates/quiz.mjs` `quizDialog()`,
   `scripts/quizpage.js`; decision `quiz`; `docs/quiz.md`): one quiz, opened by the button at the left of the filters'
   row, by `catalog/?quiz` (the footer, the profile) and by the home page's «Подобрать кофе» after «Новинки» (Tim, 10 Dec:
-  «Кофе по вашему вкусу», a black box on the column, the title at --type-h3 and «Подобрать», the whole box one
+  «Кофе по вашему вкусу», a box in the titles' ink on the column, the title at --type-h3 and «Подобрать», the whole box one
   link to `catalog/?quiz`; with the offer above, the new
   arrivals and «Рекомендуем» one white run: decision promo-block); no page of its own; never a
   second one. ← → at the top; the options are cells whose lines are the grid's own (gap + line colour), never
