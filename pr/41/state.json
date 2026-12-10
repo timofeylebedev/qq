@@ -1,24 +1,24 @@
 {
  "schema": 1,
  "site": "QQ Coffee",
- "generated": "2026-12-10T11:41:51.204Z",
- "commit": "bbd89a885d0a946160222eef6a975b14761d46fe",
+ "generated": "2026-12-10T11:59:08.523Z",
+ "commit": "af80452aa2f967d1e9489ea8111d5b3217ba834f",
  "ref": "home-comments-dec10",
  "pr": "41",
  "errors": [],
  "engines": {
   "chromium": {
    "version": "141.0.7390.37",
-   "when": "2026-12-10T11:27:30.299Z",
+   "when": "2026-12-10T11:44:12.373Z",
    "quick": false,
-   "seconds": 484,
+   "seconds": 500,
    "errors": []
   },
   "webkit": {
    "version": "26.0",
-   "when": "2026-12-10T11:35:33.390Z",
+   "when": "2026-12-10T11:52:32.958Z",
    "quick": true,
-   "seconds": 378,
+   "seconds": 395,
    "errors": []
   }
  },
@@ -3793,16 +3793,16 @@
      "value": 52
     },
     {
-     "key": "css",
-     "where": "css",
-     "what": "1 files, 19 KB sent (was 19 KB)",
-     "value": 19
-    },
-    {
      "key": "images",
      "where": "images",
      "what": "13 files, 521 KB sent (was 597 KB)",
      "value": 521
+    },
+    {
+     "key": "css",
+     "where": "css",
+     "what": "1 files, 19 KB sent (was 19 KB)",
+     "value": 19
     },
     {
      "key": "fonts",
@@ -6065,20 +6065,20 @@
    "new": false
   },
   {
-   "key": "weight.total::css",
-   "rule": "weight.total",
-   "status": "pass",
-   "where": "css",
-   "what": "1 files, 19 KB sent (was 19 KB)",
-   "at": "",
-   "new": false
-  },
-  {
    "key": "weight.total::images",
    "rule": "weight.total",
    "status": "pass",
    "where": "images",
    "what": "13 files, 521 KB sent (was 597 KB)",
+   "at": "",
+   "new": false
+  },
+  {
+   "key": "weight.total::css",
+   "rule": "weight.total",
+   "status": "pass",
+   "where": "css",
+   "what": "1 files, 19 KB sent (was 19 KB)",
    "at": "",
    "new": false
   },
@@ -6679,7 +6679,7 @@
    "id": "footer-social-purple",
    "kind": "decision",
    "state": "unbound",
-   "what": "The footer's and the contacts page's social marks are semi-transparent ink, ink-60 (Tim, 10 Dec, after the brand's purple, the bag badge's lavender and plain ink); in the footer they have their own cell beside the newsletter, «Мы в соцсетях» over them (side by side from M, one under the other below), one row of equal cells across the cell's width, as tall as the e-mail field and drawn like it (cells on the footer's cloud, hairline frame and dividers), on the field's line from M, the 24px marks in their middle (Tim, 10 Dec); hovered or pressed a link's own cell is tinted. Every network is a link: VK, YouTube and Дзен to the platforms' home pages as PLACEHOLDERS (Tim: «use youtube.com etc for now») until QQ gives its pages. Дзен's mark is Dzen's own file from Tim (src/assets/icons/dzen.svg)",
+   "what": "The footer's and the contacts page's social marks are semi-transparent ink, ink-60 (Tim, 10 Dec, after the brand's purple, the bag badge's lavender and plain ink); in the footer they have their own cell beside the newsletter, «Мы в соцсетях» over them (side by side from M, one under the other below), one row of equal cells across the cell's width, as tall as the e-mail field and drawn like it (cells on the footer's cloud, hairline frame and dividers), on the field's line from M, the 24px marks in their middle (Tim, 10 Dec); hovered or pressed a link's cell turns white and its mark ink (Tim, 10 Dec). Every network is a link: VK, YouTube and Дзен to the platforms' home pages as PLACEHOLDERS (Tim: «use youtube.com etc for now») until QQ gives its pages. Дзен's mark is Dzen's own file from Tim (src/assets/icons/dzen.svg)",
    "decided": "Tim, 2026-12-10"
   },
   {
