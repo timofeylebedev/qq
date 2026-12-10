@@ -1,24 +1,24 @@
 {
  "schema": 1,
  "site": "QQ Coffee",
- "generated": "2026-12-10T12:42:25.784Z",
- "commit": "ec7453cd5fe4aec6c7407009459725ff3fbfd38e",
+ "generated": "2026-12-10T13:15:11.901Z",
+ "commit": "74f80027096c0460ce4adbba22b7cc30b766da79",
  "ref": "home-comments-dec10",
  "pr": "41",
  "errors": [],
  "engines": {
   "chromium": {
    "version": "141.0.7390.37",
-   "when": "2026-12-10T12:27:33.470Z",
+   "when": "2026-12-10T13:00:36.582Z",
    "quick": false,
-   "seconds": 498,
+   "seconds": 489,
    "errors": []
   },
   "webkit": {
    "version": "26.0",
-   "when": "2026-12-10T12:35:52.038Z",
+   "when": "2026-12-10T13:08:46.219Z",
    "quick": true,
-   "seconds": 393,
+   "seconds": 385,
    "errors": []
   }
  },
@@ -60,7 +60,7 @@
    "fresh": 1,
    "sample": [
     "catalog/ picture.card__photo img: life-box-800-DpMwwL7W.avif is on the first screen but waits (loading=lazy) (768x1024 1366x650)",
-    "picture.promo__image img: promo-packs-1280-BfgM1JYi.avif is on the first screen but waits (loading=lazy) (1024x768 2560x1440)",
+    "picture.promo__image img: promo-packs-1280-B07NtzbU.avif is on the first screen but waits (loading=lazy) (1024x768 2560x1440)",
     "catalog/ picture.card__photo img: life-box-1200-CMKT4Nbr.avif is on the first screen but waits (loading=lazy) (1024x768 1440x900 1920x1080 2560x1440)"
    ],
    "rank": 353
@@ -1816,7 +1816,7 @@
     {
      "key": "picture.promo__image img",
      "where": "picture.promo__image img",
-     "what": "0.75 – 1.73 · css auto 1600 / 1200 · changes with the screen",
+     "what": "0.75 – 1.73 · css auto 1600 / 1401 · changes with the screen",
      "value": 5
     },
     {
@@ -2201,7 +2201,7 @@
     {
      "key": "promo-packs-1600.avif",
      "where": "picture.promo__image img",
-     "what": "promo-packs-1600-DSZk0acJ.avif: 1600px wide for 2426 device px (×3)",
+     "what": "promo-packs-1600-qFo8lE5i.avif: 1600px wide for 2426 device px (×3)",
      "value": 0.66,
      "at": "844x390"
     },
@@ -2386,7 +2386,7 @@
     {
      "key": "promo-packs-1280.avif",
      "where": "picture.promo__image img",
-     "what": "promo-packs-1280-BfgM1JYi.avif is on the first screen but waits (loading=lazy)",
+     "what": "promo-packs-1280-B07NtzbU.avif is on the first screen but waits (loading=lazy)",
      "at": "1024x768 2560x1440"
     },
     {
@@ -3798,7 +3798,7 @@
    "kind": "trend",
    "title": "A first visit does not get heavier",
    "how": "The bytes of a first visit scrolled top to bottom at 1440×900 (×2), as sent (Brotli for text), against the last deploy of main: more than 10% more warns (scripts alone: 5%).",
-   "value": 604,
+   "value": 627,
    "unit": "KB",
    "was": {
     "status": "warn",
@@ -3821,8 +3821,8 @@
     {
      "key": "images",
      "where": "images",
-     "what": "14 files, 450 KB sent (was 597 KB)",
-     "value": 450
+     "what": "14 files, 474 KB sent (was 597 KB)",
+     "value": 474
     },
     {
      "key": "css",
@@ -5582,7 +5582,7 @@
    "rule": "images.sharp",
    "status": "warn",
    "where": "picture.promo__image img",
-   "what": "promo-packs-1600-DSZk0acJ.avif: 1600px wide for 2426 device px (×3)",
+   "what": "promo-packs-1600-qFo8lE5i.avif: 1600px wide for 2426 device px (×3)",
    "at": "844x390",
    "new": true
   },
@@ -5717,7 +5717,7 @@
    "rule": "images.first",
    "status": "fail",
    "where": "picture.promo__image img",
-   "what": "promo-packs-1280-BfgM1JYi.avif is on the first screen but waits (loading=lazy)",
+   "what": "promo-packs-1280-B07NtzbU.avif is on the first screen but waits (loading=lazy)",
    "at": "1024x768 2560x1440",
    "new": true
   },
@@ -6113,7 +6113,7 @@
    "rule": "weight.total",
    "status": "pass",
    "where": "images",
-   "what": "14 files, 450 KB sent (was 597 KB)",
+   "what": "14 files, 474 KB sent (was 597 KB)",
    "at": "",
    "new": false
   },
