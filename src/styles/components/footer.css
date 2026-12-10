@@ -24,12 +24,11 @@
    wide (28 × 20 beside 24) it reads as large as they do */
 .footer__soc[data-net="youtube"] svg { width: 28px; height: 28px; }
 .footer__soc:focus-visible { outline: 2px solid var(--c-ink); outline-offset: -4px; }
-/* a link is the whole cell: the pointer, and the tint laid over its own paper when hovered or pressed (a layer under
-   the mark, so the grid's line colour never shows through) */
-a.footer__soc { cursor: pointer; }
-a.footer__soc::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tint); opacity: 0; transition: opacity var(--t-out) var(--ease-out); }
-a.footer__soc:active::before { opacity: 1; }
-@media (--mouse) { a.footer__soc:hover::before { opacity: 1; transition-duration: var(--t-in); } }
+/* a link is the whole cell: the pointer; hovered or pressed, the cell turns white, as the e-mail field, and the mark
+   takes the titles' ink (Tim, 10 Dec); nothing moves */
+a.footer__soc { cursor: pointer; transition: background-color var(--t-out) var(--ease-out), color var(--t-out) var(--ease-out); }
+a.footer__soc:active { background-color: var(--c-paper); color: var(--c-ink); }
+@media (--mouse) { a.footer__soc:hover { background-color: var(--c-paper); color: var(--c-ink); transition-duration: var(--t-in); } }
 
 /* the copyright and the policy: one size, one colour, one baseline; trimmed to their capitals, as far from the foot
    of the footer as from its side (the column's edge, or the frame's line once it is framed: --legal-pad, Tim, round 7) */
