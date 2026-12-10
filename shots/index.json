@@ -1,6 +1,6 @@
 {
- "generated": "2026-11-26T13:15:47.995Z",
- "commit": "bbafe7d7d969cbcbe3d3e36c9f42b81fa5668d95",
+ "generated": "2026-12-10T14:19:58.243Z",
+ "commit": "1efc36fad864d8f7c83ab9b4b97c9108d9f35492",
  "mode": "changed",
  "sizes": [
   "390x844",
@@ -14,10 +14,10 @@
    "files": {
     "src/styles/components/nav.css": "a544e408c71ff88323e633533a3c866660965bc5",
     "src/scripts/nav.js": "7d6711be143e9f481bcd319e2a7a6c3b1188db3d",
-    "src/templates/layout.mjs": "faa09fd11ac852076d633c617ddf4d766ffea3c8"
+    "src/templates/layout.mjs": "2898a93db85cb36123e5f649b990a1aab4df5042"
    },
-   "taken": "2026-11-26T10:14:04.192Z",
-   "commit": "93d2e820a1f47c0ce85bfd5e0898623ca3f84e13",
+   "taken": "2026-12-10T14:20:19.251Z",
+   "commit": "1efc36fad864d8f7c83ab9b4b97c9108d9f35492",
    "sizes": [
     {
      "w": 390,
@@ -37,7 +37,7 @@
       "w": 1440,
       "h": 48
      },
-     "bytes": 5866
+     "bytes": 5405
     }
    ]
   },
@@ -46,16 +46,16 @@
    "page": "",
    "selector": ".hero",
    "files": {
-    "src/styles/sections/home.css": "3a3b97e8fc5e14eb2ea63e444d3f68388739d284",
+    "src/styles/sections/home.css": "cb4faedfaa729e1c731478e32fd54454b842adf8",
     "src/scripts/hero.js": "a5a5d82b0599e9d831b712f368283974fef858df",
     "src/scripts/digits.js": "4c038d78be29bee6ea50a68bd80648512e522bc0",
     "src/scripts/video.js": "204f2987ab3a1b765c0ff473ab51441c5c85540b",
-    "src/templates/home.mjs": "25aae15cd0af455aeeeb97ec5c6c48c1bc49f151",
+    "src/templates/home.mjs": "f5a85e97e7fe290c4717f4515b1ec11e4fe9f166",
     "design/intro.json": "1628583911de615243f392bb4c1408f812ee9b1b",
     "design/digits.json": "a3abd7629034ac24b76129e94cdec254c61fbec3"
    },
-   "taken": "2026-11-26T06:01:37.671Z",
-   "commit": "27ef7ed00fe357723690d38c2252c19b0685e4cf",
+   "taken": "2026-12-10T14:20:19.251Z",
+   "commit": "1efc36fad864d8f7c83ab9b4b97c9108d9f35492",
    "sizes": [
     {
      "w": 390,
@@ -65,7 +65,7 @@
       "w": 390,
       "h": 764
      },
-     "bytes": 102431
+     "bytes": 101737
     },
     {
      "w": 1440,
@@ -75,7 +75,7 @@
       "w": 1440,
       "h": 876
      },
-     "bytes": 72584
+     "bytes": 72288
     }
    ]
   },
@@ -84,13 +84,13 @@
    "page": "",
    "selector": ".featured",
    "files": {
-    "src/styles/sections/home.css": "3a3b97e8fc5e14eb2ea63e444d3f68388739d284",
+    "src/styles/sections/home.css": "cb4faedfaa729e1c731478e32fd54454b842adf8",
     "src/scripts/curl.js": "dc8f7e174f65540850a9ab088930374014c03027",
     "src/scripts/slider.js": "6ce6c59b5553a2c621224b8d4e1007a18af1d912",
-    "src/templates/home.mjs": "25aae15cd0af455aeeeb97ec5c6c48c1bc49f151"
+    "src/templates/home.mjs": "f5a85e97e7fe290c4717f4515b1ec11e4fe9f166"
    },
-   "taken": "2026-11-26T13:15:58.603Z",
-   "commit": "bbafe7d7d969cbcbe3d3e36c9f42b81fa5668d95",
+   "taken": "2026-12-10T14:20:19.251Z",
+   "commit": "1efc36fad864d8f7c83ab9b4b97c9108d9f35492",
    "sizes": [
     {
      "w": 390,
@@ -98,9 +98,9 @@
      "file": "featured/390x844.jpg",
      "css": {
       "w": 390,
-      "h": 1111
+      "h": 1051
      },
-     "bytes": 148509
+     "bytes": 145991
     },
     {
      "w": 1440,
@@ -108,9 +108,9 @@
      "file": "featured/1440x900.jpg",
      "css": {
       "w": 1440,
-      "h": 991
+      "h": 873
      },
-     "bytes": 71489
+     "bytes": 72587
     }
    ]
   },
@@ -119,12 +119,12 @@
    "page": "",
    "selector": "main > section:nth-of-type(3)",
    "files": {
-    "src/styles/components/card.css": "20673cb838f3666be12df0d4d14b9f950dcb2714",
+    "src/styles/components/card.css": "6757423d346ae2c22e1536990ea9eead4c2f7f13",
     "src/scripts/slider.js": "6ce6c59b5553a2c621224b8d4e1007a18af1d912",
-    "src/templates/components.mjs": "d069a4f3bf6b7485b9d42490bc21b888838239c3"
+    "src/templates/components.mjs": "25fbbdd5dbf5c00a4210214413cc3f13b405b9f8"
    },
-   "taken": "2026-11-26T13:15:58.603Z",
-   "commit": "bbafe7d7d969cbcbe3d3e36c9f42b81fa5668d95",
+   "taken": "2026-12-10T14:20:19.251Z",
+   "commit": "1efc36fad864d8f7c83ab9b4b97c9108d9f35492",
    "sizes": [
     {
      "w": 390,
@@ -132,9 +132,9 @@
      "file": "recs/390x844.jpg",
      "css": {
       "w": 390,
-      "h": 643
+      "h": 1051
      },
-     "bytes": 76702
+     "bytes": 145991
     },
     {
      "w": 1440,
@@ -142,9 +142,9 @@
      "file": "recs/1440x900.jpg",
      "css": {
       "w": 1440,
-      "h": 807
+      "h": 873
      },
-     "bytes": 52615
+     "bytes": 72587
     }
    ]
   },
@@ -153,11 +153,11 @@
    "page": "",
    "selector": "#approach",
    "files": {
-    "src/styles/sections/home.css": "3a3b97e8fc5e14eb2ea63e444d3f68388739d284",
-    "src/templates/home.mjs": "25aae15cd0af455aeeeb97ec5c6c48c1bc49f151"
+    "src/styles/sections/home.css": "cb4faedfaa729e1c731478e32fd54454b842adf8",
+    "src/templates/home.mjs": "f5a85e97e7fe290c4717f4515b1ec11e4fe9f166"
    },
-   "taken": "2026-11-26T06:01:37.671Z",
-   "commit": "27ef7ed00fe357723690d38c2252c19b0685e4cf",
+   "taken": "2026-12-10T14:20:19.251Z",
+   "commit": "1efc36fad864d8f7c83ab9b4b97c9108d9f35492",
    "sizes": [
     {
      "w": 390,
@@ -167,7 +167,7 @@
       "w": 390,
       "h": 456
      },
-     "bytes": 56945
+     "bytes": 57025
     },
     {
      "w": 1440,
@@ -177,7 +177,7 @@
       "w": 1440,
       "h": 670
      },
-     "bytes": 29764
+     "bytes": 32295
     }
    ]
   },
@@ -186,11 +186,11 @@
    "page": "",
    "selector": "#about",
    "files": {
-    "src/styles/sections/home.css": "3a3b97e8fc5e14eb2ea63e444d3f68388739d284",
-    "src/templates/home.mjs": "25aae15cd0af455aeeeb97ec5c6c48c1bc49f151"
+    "src/styles/sections/home.css": "cb4faedfaa729e1c731478e32fd54454b842adf8",
+    "src/templates/home.mjs": "f5a85e97e7fe290c4717f4515b1ec11e4fe9f166"
    },
-   "taken": "2026-11-26T06:01:37.671Z",
-   "commit": "27ef7ed00fe357723690d38c2252c19b0685e4cf",
+   "taken": "2026-12-10T14:20:19.251Z",
+   "commit": "1efc36fad864d8f7c83ab9b4b97c9108d9f35492",
    "sizes": [
     {
      "w": 390,
@@ -200,7 +200,7 @@
       "w": 390,
       "h": 391
      },
-     "bytes": 46533
+     "bytes": 46040
     },
     {
      "w": 1440,
@@ -210,7 +210,7 @@
       "w": 1440,
       "h": 670
      },
-     "bytes": 40112
+     "bytes": 40309
     }
    ]
   },
@@ -219,12 +219,12 @@
    "page": "",
    "selector": "#business",
    "files": {
-    "src/styles/sections/home.css": "3a3b97e8fc5e14eb2ea63e444d3f68388739d284",
+    "src/styles/sections/home.css": "cb4faedfaa729e1c731478e32fd54454b842adf8",
     "src/styles/components/blocks.css": "371b43ebd4f444be2f98c7aff6352e9feea92f9e",
-    "src/templates/home.mjs": "25aae15cd0af455aeeeb97ec5c6c48c1bc49f151"
+    "src/templates/home.mjs": "f5a85e97e7fe290c4717f4515b1ec11e4fe9f166"
    },
-   "taken": "2026-11-26T13:15:58.603Z",
-   "commit": "bbafe7d7d969cbcbe3d3e36c9f42b81fa5668d95",
+   "taken": "2026-12-10T14:20:19.251Z",
+   "commit": "1efc36fad864d8f7c83ab9b4b97c9108d9f35492",
    "sizes": [
     {
      "w": 390,
@@ -234,7 +234,7 @@
       "w": 390,
       "h": 1128
      },
-     "bytes": 185396
+     "bytes": 185276
     },
     {
      "w": 1440,
@@ -244,7 +244,7 @@
       "w": 1440,
       "h": 1178
      },
-     "bytes": 83190
+     "bytes": 83937
     }
    ]
   },
@@ -253,12 +253,12 @@
    "page": "",
    "selector": ".facts",
    "files": {
-    "src/styles/sections/home.css": "3a3b97e8fc5e14eb2ea63e444d3f68388739d284",
+    "src/styles/sections/home.css": "cb4faedfaa729e1c731478e32fd54454b842adf8",
     "src/scripts/facts.js": "4378462418fa7898f191a823fbd993be72168fd0",
-    "src/templates/home.mjs": "25aae15cd0af455aeeeb97ec5c6c48c1bc49f151"
+    "src/templates/home.mjs": "f5a85e97e7fe290c4717f4515b1ec11e4fe9f166"
    },
-   "taken": "2026-11-26T06:01:37.671Z",
-   "commit": "27ef7ed00fe357723690d38c2252c19b0685e4cf",
+   "taken": "2026-12-10T14:20:19.251Z",
+   "commit": "1efc36fad864d8f7c83ab9b4b97c9108d9f35492",
    "sizes": [
     {
      "w": 390,
@@ -268,7 +268,7 @@
       "w": 390,
       "h": 540
      },
-     "bytes": 44279
+     "bytes": 44821
     },
     {
      "w": 1440,
@@ -278,7 +278,7 @@
       "w": 1440,
       "h": 303
      },
-     "bytes": 17074
+     "bytes": 15810
     }
    ]
   },
@@ -287,11 +287,11 @@
    "page": "",
    "selector": "footer",
    "files": {
-    "src/styles/components/footer.css": "8a74954cb01758d0603c73f42a00093df0716825",
-    "src/templates/layout.mjs": "faa09fd11ac852076d633c617ddf4d766ffea3c8"
+    "src/styles/components/footer.css": "32d18c4e21b1dfcc9c36c2d0e8e51476af43176a",
+    "src/templates/layout.mjs": "2898a93db85cb36123e5f649b990a1aab4df5042"
    },
-   "taken": "2026-11-26T12:21:04.555Z",
-   "commit": "50fdb94f6b16f890587f1d4224da6ac96612e449",
+   "taken": "2026-12-10T14:20:19.251Z",
+   "commit": "1efc36fad864d8f7c83ab9b4b97c9108d9f35492",
    "sizes": [
     {
      "w": 390,
@@ -299,9 +299,9 @@
      "file": "footer/390x844.jpg",
      "css": {
       "w": 390,
-      "h": 855
+      "h": 973
      },
-     "bytes": 82771
+     "bytes": 90671
     },
     {
      "w": 1440,
@@ -309,9 +309,9 @@
      "file": "footer/1440x900.jpg",
      "css": {
       "w": 1440,
-      "h": 673
+      "h": 705
      },
-     "bytes": 28944
+     "bytes": 30432
     }
    ]
   },
@@ -322,10 +322,10 @@
    "files": {
     "src/styles/components/nav.css": "a544e408c71ff88323e633533a3c866660965bc5",
     "src/scripts/nav.js": "7d6711be143e9f481bcd319e2a7a6c3b1188db3d",
-    "src/templates/layout.mjs": "faa09fd11ac852076d633c617ddf4d766ffea3c8"
+    "src/templates/layout.mjs": "2898a93db85cb36123e5f649b990a1aab4df5042"
    },
-   "taken": "2026-11-26T10:14:04.192Z",
-   "commit": "93d2e820a1f47c0ce85bfd5e0898623ca3f84e13",
+   "taken": "2026-12-10T14:20:19.251Z",
+   "commit": "1efc36fad864d8f7c83ab9b4b97c9108d9f35492",
    "sizes": [
     {
      "w": 390,
