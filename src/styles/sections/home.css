@@ -196,13 +196,13 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
    words on the left, no grid of cells (Tim): the eyebrow in lavender (the brand's one colour: eyebrows and the active
    state), the offer at the display size, until when under it, then one row — the promo code in one line, framed by a
    hairline (a press copies it; hovered, its ground tinted) and «В каталог», the page's light button. On the right the
-   floating packs (a render on transparency, laid over the ink), contained in their half; below L under the words. The words stand at the top of the box (Tim, 10 Dec). */
+   five floating packs (a render on transparency), reaching out of the card; below L under the words. The words stand at the top of the box (Tim, 10 Dec). */
 .promo__box { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--g-bg); color: var(--g-fg); }
 .promo__main { display: grid; align-content: start; gap: var(--text-gap); padding: var(--block-pad); }   /* the new arrivals' grey card's padding (Tim, 10 Dec) */
 .promo__eyebrow { font: 700 var(--type-control) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); color: var(--c-lavender); }
 .promo__title { font-size: var(--type-display); overflow-wrap: anywhere; text-box: trim-both cap alphabetic; margin-top: var(--text-gap); }
 .promo__until { font: 700 var(--type-control) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); color: var(--g-soft); }
-.promo__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }   /* close under the offer (Tim, 10 Dec): the row's gap and 8px */
+.promo__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--text-gap); }   /* as far below «до …» as the offer is below the eyebrow (Tim, 10 Dec): the grid's gap + --text-gap, as the title's margin */
 .promo__code {
   position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 12px; min-height: var(--control-h);
   padding: 0 calc(var(--control-x) + 8px); border: var(--hair) solid var(--line); color: var(--g-fg); cursor: pointer; white-space: nowrap;
@@ -214,11 +214,15 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 .promo__code:active::before { opacity: 1; }
 @media (--mouse) { .promo__code:hover::before { opacity: 1; transition-duration: var(--t-in); } }
 .promo__code:focus-visible { outline: 2px solid var(--g-fg); outline-offset: 2px; }
-.promo__image { display: block; aspect-ratio: 4 / 3; }
+/* the five packs reach out of the card (Tim, 10 Dec): the picture is larger than its place and laid over the card's
+   edges onto the page's white (sideways never past half the gutter, so the page never scrolls sideways); it takes no
+   clicks */
+.promo__box { position: relative; }
+.promo__image { position: relative; z-index: 1; display: block; aspect-ratio: 8 / 7; margin: -6% calc(-0.5 * var(--gutter)) -16%; pointer-events: none; }
 .promo__image img { display: block; width: 100%; height: 100%; object-fit: contain; }
 @container col (width >= 58rem) {
   .promo__box { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .promo__image { aspect-ratio: auto; min-height: 100%; }
+  .promo__image { position: absolute; top: -16%; bottom: -16%; left: 50%; right: calc(-0.5 * var(--gutter)); aspect-ratio: auto; margin: 0; }
 }
 
 /* ── «Кофе по вашему вкусу» (Tim, 10 Dec; home.mjs pick): a box in the titles' ink, one link, on the column (the page's white around it, not the full
