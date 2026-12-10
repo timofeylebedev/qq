@@ -1,24 +1,24 @@
 {
  "schema": 1,
  "site": "QQ Coffee",
- "generated": "2026-12-10T10:41:18.910Z",
- "commit": "bb8ffe0fc156faa5dfd25c8c03c306c4a23fc5c7",
+ "generated": "2026-12-10T10:58:16.281Z",
+ "commit": "426e8fb53754dabf6bac64de42f7dce86b013f3f",
  "ref": "home-comments-dec10",
  "pr": "41",
  "errors": [],
  "engines": {
   "chromium": {
    "version": "141.0.7390.37",
-   "when": "2026-12-10T10:26:58.743Z",
+   "when": "2026-12-10T10:43:11.105Z",
    "quick": false,
-   "seconds": 486,
+   "seconds": 505,
    "errors": []
   },
   "webkit": {
    "version": "26.0",
-   "when": "2026-12-10T10:35:03.992Z",
+   "when": "2026-12-10T10:51:37.366Z",
    "quick": true,
-   "seconds": 375,
+   "seconds": 399,
    "errors": []
   }
  },
@@ -42,8 +42,8 @@
   "warn": 8,
   "fail": 6,
   "info": 6,
-  "findings": 148,
-  "new": 15,
+  "findings": 140,
+  "new": 7,
   "fixed": 1,
   "accepted": 91,
   "questions": 19
@@ -507,14 +507,14 @@
    "area": "Alignment",
    "title": "Edges line up",
    "kind": "tolerance",
-   "why": "33 places",
-   "fresh": 13,
+   "why": "25 places",
+   "fresh": 5,
    "sample": [
-    "h2.pick__title: right edge +1px off the line at 287 (4 blocks on it) (320x568)",
-    "a.btn: right edge +1px off the line at 287 (4 blocks on it) (320x568)",
-    "div.footer__group a: right edge -3px off the line at 144 (4 blocks on it) (320x568)"
+    "div.footer__group a: right edge -3px off the line at 144 (5 blocks on it) (320x568)",
+    "catalog/ div.footer__legal p: right edge -3px off the line at 256 (25 blocks on it) (320x568)",
+    "coffee/keniya-kisii/ div.footer__legal p: right edge -3px off the line at 256 (6 blocks on it) (320x568)"
    ],
-   "rank": 183
+   "rank": 175
   },
   {
    "type": "rule",
@@ -526,7 +526,7 @@
    "why": "16 places",
    "fresh": 2,
    "sample": [
-    "p.promo__text: «Зерно, дрипы и сеты со с» 3 → 4 lines, 318 → 318px wide with the fallback font (390x844)",
+    "p.promo__text: «Зерно, дрипы и сеты со с» 3 → 4 lines, 320 → 320px wide with the fallback font (390x844)",
     "p.featured__about: «Кения Найваша PB — регио» 16 → 17 lines, 303 → 303px wide with the fallback font (390x844 1440x900)",
     "p.featured__about: «Куа Мон в переводе с вье» 14 → 16 lines, 303 → 303px wide with the fallback font (390x844)"
    ],
@@ -606,7 +606,7 @@
    "why": "3 places · 1 widths",
    "fresh": 0,
    "sample": [
-    "nav.tabbar, ul.hero__links, div.promo__box, button.pager__dot, div.arrows, button.arrows__btn: 1px",
+    "nav.tabbar, ul.hero__links, button.pager__dot, div.arrows, button.arrows__btn, div.featured__facts: 1px",
     "catalog/ input.box: 1.5px",
     "catalog/ input.box: 1.33px"
    ],
@@ -636,8 +636,8 @@
    "how": "Every text holder at every measured size: its size against each role of the scale at that screen (±0.6px). Objects sized as a whole or fitted to their box (checks.typeObjects) are left out.",
    "value": 99.9,
    "unit": "% of text holders",
-   "on": 4051,
-   "total": 4054,
+   "on": 4060,
+   "total": 4063,
    "pass": 97,
    "warn": 90,
    "status": "pass",
@@ -673,8 +673,8 @@
    "webkit": {
     "status": "pass",
     "value": 99.9,
-    "on": 4051,
-    "total": 4054
+    "on": 4060,
+    "total": 4063
    },
    "accepted": 0,
    "was": {
@@ -730,8 +730,8 @@
    "how": "Every text, background, border and icon colour the browser drew (drawings and canvases left out) against the colours of the palette (±1.5 a channel, ±1.5% alpha).",
    "value": 100,
    "unit": "% of colour uses",
-   "on": 10044,
-   "total": 10044,
+   "on": 10035,
+   "total": 10035,
    "pass": 99,
    "warn": 95,
    "status": "pass",
@@ -739,8 +739,8 @@
    "webkit": {
     "status": "pass",
     "value": 100,
-    "on": 10050,
-    "total": 10050
+    "on": 10033,
+    "total": 10033
    },
    "accepted": 0,
    "was": {
@@ -757,7 +757,7 @@
    "items": [
     {
      "key": "solid",
-     "where": "a.skip, header.nav, div.nav__bar, nav.tabbar, section.hero, section.section",
+     "where": "a.skip, header.nav, div.nav__bar, nav.tabbar, section.hero, div.promo__box",
      "what": "solid",
      "value": 306
     },
@@ -769,7 +769,7 @@
     },
     {
      "key": "alpha",
-     "where": "div.promo__box, span.props__dots i, catalog/ span.props__dots i, coffee/keniya-kisii/ span.props__dots i, coffee/q-optimistic/ span.buyer__meter, coffee/q-optimistic/ span.props__dots i",
+     "where": "div.promo__grid, span.props__dots i, catalog/ span.props__dots i, coffee/keniya-kisii/ span.props__dots i, coffee/q-optimistic/ span.buyer__meter, coffee/q-optimistic/ span.props__dots i",
      "what": "alpha",
      "value": 233
     }
@@ -822,7 +822,7 @@
    "items": [
     {
      "key": "1",
-     "where": "nav.tabbar, ul.hero__links, div.promo__box, button.pager__dot, div.arrows, button.arrows__btn",
+     "where": "nav.tabbar, ul.hero__links, button.pager__dot, div.arrows, button.arrows__btn, div.featured__facts",
      "what": "1px",
      "value": 64
     },
@@ -1084,28 +1084,14 @@
    "kind": "tolerance",
    "title": "Edges line up",
    "how": "The left and right edges of headings, texts, buttons and cards at every measured size, grouped into lines (3+ edges within 0.5px). An edge 0.5–3px from a line is a near miss: it looks aligned and is not.",
-   "value": 33,
+   "value": 25,
    "unit": "near misses",
    "status": "warn",
    "items": [
     {
-     "key": "h2.pick__title|right|287",
-     "where": "h2.pick__title",
-     "what": "right edge +1px off the line at 287 (4 blocks on it)",
-     "value": 1,
-     "at": "320x568"
-    },
-    {
-     "key": "a.btn|right|287",
-     "where": "a.btn",
-     "what": "right edge +1px off the line at 287 (4 blocks on it)",
-     "value": 1,
-     "at": "320x568"
-    },
-    {
      "key": "div.footer__group a|right|144",
      "where": "div.footer__group a",
-     "what": "right edge -3px off the line at 144 (4 blocks on it)",
+     "what": "right edge -3px off the line at 144 (5 blocks on it)",
      "value": 3,
      "at": "320x568"
     },
@@ -1152,13 +1138,6 @@
      "at": "390x844"
     },
     {
-     "key": "h2.pick__title|left|36",
-     "where": "h2.pick__title",
-     "what": "left edge -1px off the line at 35.56 (4 blocks on it)",
-     "value": 1,
-     "at": "844x390"
-    },
-    {
      "key": "h3.card__title|left|439",
      "where": "h3.card__title",
      "what": "left edge +1.89px off the line at 438.84 (10 blocks on it)",
@@ -1166,45 +1145,10 @@
      "at": "844x390"
     },
     {
-     "key": "h3.bcard__title|left|36",
-     "where": "h3.bcard__title",
-     "what": "left edge -1px off the line at 35.56 (4 blocks on it)",
-     "value": 1,
-     "at": "844x390"
-    },
-    {
-     "key": "a.btn|right|808",
-     "where": "a.btn",
-     "what": "right edge +1px off the line at 808.44 (3 blocks on it)",
-     "value": 1,
-     "at": "844x390"
-    },
-    {
-     "key": "h2.pick__title|left|52",
-     "where": "h2.pick__title",
-     "what": "left edge -1px off the line at 52.19 (4 blocks on it)",
-     "value": 1,
-     "at": "768x1024"
-    },
-    {
      "key": "h3.card__title|left|406",
      "where": "h3.card__title",
      "what": "left edge +1.18px off the line at 406.38 (10 blocks on it)",
      "value": 1.18,
-     "at": "768x1024"
-    },
-    {
-     "key": "h3.bcard__title|left|52",
-     "where": "h3.bcard__title",
-     "what": "left edge -1px off the line at 52.19 (4 blocks on it)",
-     "value": 1,
-     "at": "768x1024"
-    },
-    {
-     "key": "a.btn|right|716",
-     "where": "a.btn",
-     "what": "right edge +1px off the line at 715.8 (3 blocks on it)",
-     "value": 1,
      "at": "768x1024"
     },
     {
@@ -1250,23 +1194,16 @@
      "at": "1366x650"
     },
     {
-     "key": "h2.pick__title|left|233",
-     "where": "h2.pick__title",
-     "what": "left edge -1px off the line at 233 (3 blocks on it)",
-     "value": 1,
-     "at": "1920x1080"
-    },
-    {
-     "key": "h3.bcard__title|left|233",
-     "where": "h3.bcard__title",
-     "what": "left edge -1px off the line at 233 (3 blocks on it)",
-     "value": 1,
-     "at": "1920x1080"
-    },
-    {
      "key": "li.fact|left|200",
      "where": "li.fact",
      "what": "left edge +1px off the line at 200 (11 blocks on it)",
+     "value": 1,
+     "at": "1920x1080"
+    },
+    {
+     "key": "div.footer__legal p|left|232",
+     "where": "div.footer__legal p",
+     "what": "left edge +1px off the line at 232 (4 blocks on it)",
      "value": 1,
      "at": "1920x1080"
     },
@@ -1285,23 +1222,23 @@
      "at": "1920x1080"
     },
     {
-     "key": "h2.pick__title|left|553",
-     "where": "h2.pick__title",
-     "what": "left edge -1px off the line at 553 (3 blocks on it)",
+     "key": "coffee/q-optimistic/ a.footer__soc|left|272",
+     "where": "coffee/q-optimistic/ a.footer__soc",
+     "what": "left edge +1px off the line at 272 (12 blocks on it)",
      "value": 1,
-     "at": "2560x1440"
-    },
-    {
-     "key": "h3.bcard__title|left|553",
-     "where": "h3.bcard__title",
-     "what": "left edge -1px off the line at 553 (3 blocks on it)",
-     "value": 1,
-     "at": "2560x1440"
+     "at": "1920x1080"
     },
     {
      "key": "li.fact|left|520",
      "where": "li.fact",
      "what": "left edge +1px off the line at 520 (11 blocks on it)",
+     "value": 1,
+     "at": "2560x1440"
+    },
+    {
+     "key": "div.footer__legal p|left|552",
+     "where": "div.footer__legal p",
+     "what": "left edge +1px off the line at 552 (4 blocks on it)",
      "value": 1,
      "at": "2560x1440"
     },
@@ -1317,6 +1254,13 @@
      "where": "coffee/keniya-kisii/ p.pstage__people",
      "what": "right edge +2.5px off the line at 1633.5 (3 blocks on it)",
      "value": 2.5,
+     "at": "2560x1440"
+    },
+    {
+     "key": "coffee/q-optimistic/ a.footer__soc|left|592",
+     "where": "coffee/q-optimistic/ a.footer__soc",
+     "what": "left edge +1px off the line at 592 (12 blocks on it)",
+     "value": 1,
      "at": "2560x1440"
     }
    ],
@@ -1744,7 +1688,7 @@
     },
     {
      "key": "28×28",
-     "where": "span.footer__soc, catalog/ span.footer__soc, coffee/keniya-kisii/ span.footer__soc, coffee/q-optimistic/ span.footer__soc",
+     "where": "a.footer__soc, catalog/ a.footer__soc, coffee/keniya-kisii/ a.footer__soc, coffee/q-optimistic/ a.footer__soc",
      "what": "28×28"
     },
     {
@@ -2532,7 +2476,7 @@
     {
      "key": "p.promo__textЗерно, дрипы и сеты со с",
      "where": "p.promo__text",
-     "what": "«Зерно, дрипы и сеты со с» 3 → 4 lines, 318 → 318px wide with the fallback font",
+     "what": "«Зерно, дрипы и сеты со с» 3 → 4 lines, 320 → 320px wide with the fallback font",
      "value": 0,
      "at": "390x844"
     },
@@ -3442,7 +3386,7 @@
    "kind": "trend",
    "title": "A first visit does not get heavier",
    "how": "The bytes of a first visit scrolled top to bottom at 1440×900 (×2), as sent (Brotli for text), against the last deploy of main: more than 10% more warns (scripts alone: 5%).",
-   "value": 674,
+   "value": 675,
    "unit": "KB",
    "was": {
     "status": "warn",
@@ -4064,7 +4008,7 @@
    "key": "shape.borders::1",
    "rule": "shape.borders",
    "status": "warn",
-   "where": "nav.tabbar, ul.hero__links, div.promo__box, button.pager__dot, div.arrows, button.arrows__btn",
+   "where": "nav.tabbar, ul.hero__links, button.pager__dot, div.arrows, button.arrows__btn, div.featured__facts",
    "what": "1px",
    "at": "",
    "new": false
@@ -4160,29 +4104,11 @@
    "new": false
   },
   {
-   "key": "align.edges::h2.pick__title|right|287",
-   "rule": "align.edges",
-   "status": "warn",
-   "where": "h2.pick__title",
-   "what": "right edge +1px off the line at 287 (4 blocks on it)",
-   "at": "320x568",
-   "new": true
-  },
-  {
-   "key": "align.edges::a.btn|right|287",
-   "rule": "align.edges",
-   "status": "warn",
-   "where": "a.btn",
-   "what": "right edge +1px off the line at 287 (4 blocks on it)",
-   "at": "320x568",
-   "new": true
-  },
-  {
    "key": "align.edges::div.footer__group a|right|144",
    "rule": "align.edges",
    "status": "warn",
    "where": "div.footer__group a",
-   "what": "right edge -3px off the line at 144 (4 blocks on it)",
+   "what": "right edge -3px off the line at 144 (5 blocks on it)",
    "at": "320x568",
    "new": false
   },
@@ -4241,15 +4167,6 @@
    "new": false
   },
   {
-   "key": "align.edges::h2.pick__title|left|36",
-   "rule": "align.edges",
-   "status": "warn",
-   "where": "h2.pick__title",
-   "what": "left edge -1px off the line at 35.56 (4 blocks on it)",
-   "at": "844x390",
-   "new": true
-  },
-  {
    "key": "align.edges::h3.card__title|left|439",
    "rule": "align.edges",
    "status": "warn",
@@ -4259,33 +4176,6 @@
    "new": false
   },
   {
-   "key": "align.edges::h3.bcard__title|left|36",
-   "rule": "align.edges",
-   "status": "warn",
-   "where": "h3.bcard__title",
-   "what": "left edge -1px off the line at 35.56 (4 blocks on it)",
-   "at": "844x390",
-   "new": true
-  },
-  {
-   "key": "align.edges::a.btn|right|808",
-   "rule": "align.edges",
-   "status": "warn",
-   "where": "a.btn",
-   "what": "right edge +1px off the line at 808.44 (3 blocks on it)",
-   "at": "844x390",
-   "new": true
-  },
-  {
-   "key": "align.edges::h2.pick__title|left|52",
-   "rule": "align.edges",
-   "status": "warn",
-   "where": "h2.pick__title",
-   "what": "left edge -1px off the line at 52.19 (4 blocks on it)",
-   "at": "768x1024",
-   "new": true
-  },
-  {
    "key": "align.edges::h3.card__title|left|406",
    "rule": "align.edges",
    "status": "warn",
@@ -4293,24 +4183,6 @@
    "what": "left edge +1.18px off the line at 406.38 (10 blocks on it)",
    "at": "768x1024",
    "new": false
-  },
-  {
-   "key": "align.edges::h3.bcard__title|left|52",
-   "rule": "align.edges",
-   "status": "warn",
-   "where": "h3.bcard__title",
-   "what": "left edge -1px off the line at 52.19 (4 blocks on it)",
-   "at": "768x1024",
-   "new": true
-  },
-  {
-   "key": "align.edges::a.btn|right|716",
-   "rule": "align.edges",
-   "status": "warn",
-   "where": "a.btn",
-   "what": "right edge +1px off the line at 715.8 (3 blocks on it)",
-   "at": "768x1024",
-   "new": true
   },
   {
    "key": "align.edges::a.btn|left|776",
@@ -4367,24 +4239,6 @@
    "new": false
   },
   {
-   "key": "align.edges::h2.pick__title|left|233",
-   "rule": "align.edges",
-   "status": "warn",
-   "where": "h2.pick__title",
-   "what": "left edge -1px off the line at 233 (3 blocks on it)",
-   "at": "1920x1080",
-   "new": true
-  },
-  {
-   "key": "align.edges::h3.bcard__title|left|233",
-   "rule": "align.edges",
-   "status": "warn",
-   "where": "h3.bcard__title",
-   "what": "left edge -1px off the line at 233 (3 blocks on it)",
-   "at": "1920x1080",
-   "new": true
-  },
-  {
    "key": "align.edges::li.fact|left|200",
    "rule": "align.edges",
    "status": "warn",
@@ -4392,6 +4246,15 @@
    "what": "left edge +1px off the line at 200 (11 blocks on it)",
    "at": "1920x1080",
    "new": false
+  },
+  {
+   "key": "align.edges::div.footer__legal p|left|232",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "div.footer__legal p",
+   "what": "left edge +1px off the line at 232 (4 blocks on it)",
+   "at": "1920x1080",
+   "new": true
   },
   {
    "key": "align.edges::li.fact|right|1720",
@@ -4412,21 +4275,12 @@
    "new": false
   },
   {
-   "key": "align.edges::h2.pick__title|left|553",
+   "key": "align.edges::coffee/q-optimistic/ a.footer__soc|left|272",
    "rule": "align.edges",
    "status": "warn",
-   "where": "h2.pick__title",
-   "what": "left edge -1px off the line at 553 (3 blocks on it)",
-   "at": "2560x1440",
-   "new": true
-  },
-  {
-   "key": "align.edges::h3.bcard__title|left|553",
-   "rule": "align.edges",
-   "status": "warn",
-   "where": "h3.bcard__title",
-   "what": "left edge -1px off the line at 553 (3 blocks on it)",
-   "at": "2560x1440",
+   "where": "coffee/q-optimistic/ a.footer__soc",
+   "what": "left edge +1px off the line at 272 (12 blocks on it)",
+   "at": "1920x1080",
    "new": true
   },
   {
@@ -4437,6 +4291,15 @@
    "what": "left edge +1px off the line at 520 (11 blocks on it)",
    "at": "2560x1440",
    "new": false
+  },
+  {
+   "key": "align.edges::div.footer__legal p|left|552",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "div.footer__legal p",
+   "what": "left edge +1px off the line at 552 (4 blocks on it)",
+   "at": "2560x1440",
+   "new": true
   },
   {
    "key": "align.edges::li.fact|right|2040",
@@ -4455,6 +4318,15 @@
    "what": "right edge +2.5px off the line at 1633.5 (3 blocks on it)",
    "at": "2560x1440",
    "new": false
+  },
+  {
+   "key": "align.edges::coffee/q-optimistic/ a.footer__soc|left|592",
+   "rule": "align.edges",
+   "status": "warn",
+   "where": "coffee/q-optimistic/ a.footer__soc",
+   "what": "left edge +1px off the line at 592 (12 blocks on it)",
+   "at": "2560x1440",
+   "new": true
   },
   {
    "key": "align.icons::a.nav__tool",
@@ -4649,7 +4521,7 @@
    "key": "icons.sizes::28×28",
    "rule": "icons.sizes",
    "status": "warn",
-   "where": "span.footer__soc, catalog/ span.footer__soc, coffee/keniya-kisii/ span.footer__soc, coffee/q-optimistic/ span.footer__soc",
+   "where": "a.footer__soc, catalog/ a.footer__soc, coffee/keniya-kisii/ a.footer__soc, coffee/q-optimistic/ a.footer__soc",
    "what": "28×28",
    "at": "",
    "new": false
@@ -4965,7 +4837,7 @@
    "rule": "fallback.fonts",
    "status": "warn",
    "where": "p.promo__text",
-   "what": "«Зерно, дрипы и сеты со с» 3 → 4 lines, 318 → 318px wide with the fallback font",
+   "what": "«Зерно, дрипы и сеты со с» 3 → 4 lines, 320 → 320px wide with the fallback font",
    "at": "390x844",
    "new": true
   },
@@ -5886,21 +5758,21 @@
    "id": "promo-block",
    "kind": "decision",
    "state": "unbound",
-   "what": "A special offer after the hero (Tim, 10 Dec: Black Friday): one framed box of cells on the ink ground — the eyebrow in lavender and the offer in display capitals, what it covers and until when, the promo code (a press copies it), «В каталог». data/site.json promo; promo.show false takes it off. Its discount, code and last day are PLACEHOLDERS, and no bag applies the code (no shop behind the site)",
+   "what": "A special offer after the hero (Tim, 10 Dec: Black Friday): a dark box on the column (data-tone ink, not the full width: Tim), first in one white run with the new arrivals, «Подобрать кофе» and «Рекомендуем» (no top padding after it, and --section-y-s between the blocks of the run). Its cells: the eyebrow in lavender and the offer in display capitals, what it covers and until when, the promo code (a press copies it), «В каталог». data/site.json promo; promo.show false takes it off. Its discount, code and last day are PLACEHOLDERS, and no bag applies the code (no shop behind the site)",
    "decided": "Tim, 2026-12-10 (Claude's form and placeholder texts, for Tim's review in the PR)"
   },
   {
    "id": "footer-social-purple",
    "kind": "decision",
    "state": "unbound",
-   "what": "The footer's social marks are the bag badge's lavender (Tim, 10 Dec: first «purple», then «the same color as the \"1\" badge on the bag»); hovered or pressed, a link's own 40px cell is tinted (the mark keeps its colour). Дзен is in the list (Tim, 10 Dec) with Dzen's own mark, the file Tim sent, in one colour (src/assets/icons/dzen.svg: the square with the star cut out). The contacts page shows the same list (decision contacts-social)",
+   "what": "The footer's and the contacts page's social marks are ink (Tim, 10 Dec, third round; he tried the brand's purple and the bag badge's lavender first); hovered or pressed a link's own 40px cell is tinted. Every network is a link: VK, YouTube and Дзен to the platforms' home pages as PLACEHOLDERS (Tim: «use youtube.com etc for now») until QQ gives its pages. Дзен's mark is Dzen's own file from Tim (src/assets/icons/dzen.svg)",
    "decided": "Tim, 2026-12-10"
   },
   {
    "id": "contacts-social",
    "kind": "decision",
    "state": "unbound",
-   "what": "The contacts page has «Мы в соцсетях» under the legal details (Tim, 10 Dec): QQ's social pages from data/site.json footer.social (the footer's list, the same filter), as cells divided by hairlines, two a row, four from M; each the mark in the bag badge's lavender, the name and, for a page with an address, the arrow out; a link is the whole cell (a new tab), a page without an address yet a cell without a link",
+   "what": "The contacts page has «Мы в соцсетях» between the places and «Юридическая информация» (Tim, 10 Dec): the networks of data/site.json footer.social (one source with the footer) as cells divided by hairlines, two a row, four from M; each the mark in ink and the name, no arrow; the whole cell is the link (a new tab)",
    "decided": "Tim, 2026-12-10 (Claude's form, for Tim's review in the PR)"
   }
  ],
