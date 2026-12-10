@@ -51,30 +51,28 @@ function hero(ctx) {
 </section>`;
 }
 
-// The special offer (Tim, 10 Dec: Black Friday), right after the hero: a dark box on the column (data-tone ink, not the
-// full width: Tim), at the top of the white run of the offer, the new arrivals, «Подобрать кофе» and «Рекомендуем»
-// (one white section to the eye: the three after it have no top padding). Its cells are divided by hairlines — the eyebrow and the offer in big capitals, what it covers and until when, the promo code (a press
-// copies it: ui.js [data-copy]) and the way to the catalogue. data/site.json promo (PLACEHOLDER values); with
-// promo.show false the block is not written.
+// The special offer (Tim, 10 Dec: Black Friday), right after the hero: a box in the titles' ink on the column (not the
+// full width), first in the white run of the offer, the new arrivals, «Кофе по вашему вкусу» and «Рекомендуем». Its
+// words on the left, no grid (Tim): the eyebrow, the offer, until when under it, then on one row the promo code (one
+// line: «Промокод BLACKQQ» and the copy mark; a press copies it: ui.js [data-copy]) and «В каталог» as the page's
+// other buttons; on the right the floating packs (a render, promo-packs: 3D project sketch/site/float.py), under
+// the words below L. data/site.json promo (PLACEHOLDER terms); with promo.show false the block is not written.
 function promo(ctx) {
   const o = ctx.site.promo;
   if (!o?.show) return "";
   return `<section class="section section--first promo" data-ground="paper" aria-labelledby="promo-title">
-  <div class="col"><div class="promo__box" data-tone="ink"><div class="promo__grid">
-    <div class="promo__cell promo__main">
+  <div class="col"><div class="promo__box" data-tone="ink">
+    <div class="promo__main">
       <p class="promo__eyebrow">${esc(o.eyebrow)}</p>
       <h2 class="promo__title" id="promo-title">${esc(o.title)}</h2>
-    </div>
-    <div class="promo__cell promo__about">
-      <p class="promo__text">${esc(o.text)}</p>
       <p class="promo__until">${esc(o.until)}</p>
+      <div class="promo__actions">
+        <button class="promo__code" type="button" data-copy="${esc(o.code)}" aria-label="Скопировать промокод ${esc(o.code)}"><span class="promo__label">Промокод</span><span class="promo__value">${esc(o.code)}</span>${icon("copy")}</button>
+        <a class="btn btn--light" href="${href(ctx, o.action[1])}">${esc(o.action[0])}</a>
+      </div>
     </div>
-    <button class="promo__cell promo__code" type="button" data-copy="${esc(o.code)}" aria-label="Скопировать промокод ${esc(o.code)}">
-      <span class="promo__label">Промокод</span>
-      <span class="promo__value">${esc(o.code)}${icon("copy")}</span>
-    </button>
-    <a class="promo__cell promo__go" href="${href(ctx, o.action[1])}"><span>${esc(o.action[0])}</span>${icon("arrow-right")}</a>
-  </div></div></div>
+    ${picture("promo-packs", "", { sizes: "(min-width: 64em) 50vw, 100vw", cls: "promo__image", decorative: true })}
+  </div></div>
 </section>`;
 }
 

@@ -191,41 +191,35 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 }
 
 /* ── the special offer (Black Friday, Tim, 10 Dec; home.mjs promo) ────────────────────────────────────────────────
-   A dark box on the column (data-tone ink; not the full width, Tim), first in the white run that goes on with the new
-   arrivals, «Подобрать кофе» and «Рекомендуем» (one white section to the eye: the blocks after it have no top
-   padding, so one section's space stands between each two). Its cells are divided by hairlines: the grid's own lines
-   (the line colour under cells a hairline apart, as the quiz's options) on the box's own ink, so a tinted cell never
-   covers a neighbour's line; no frame, the box's edge is its own. Below M every cell is a row; M → L the offer and its
-   words across, the code and the way to the catalogue side by side; from L the offer takes the left half, two rows
-   tall, and the rest stand on its right. The eyebrow is lavender (the brand's one colour: eyebrows and the active
-   state), the offer the display size in mono capitals. The code and the link are whole cells: hovered, a cell's own
-   ground is tinted; nothing moves. */
-.promo__box { background: var(--g-bg); color: var(--g-fg); }
-.promo__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--hair); background: var(--line); }
-.promo__cell { position: relative; isolation: isolate; display: grid; align-content: start; gap: var(--text-gap); min-width: 0; padding: var(--tile-pad); background: var(--g-bg); color: var(--g-fg); text-align: left; }
+   A box in the titles' ink on the column (data-tone ink; not the full width), first in the white run that goes on with
+   the new arrivals, «Кофе по вашему вкусу» and «Рекомендуем» (one gap between them: the run's own top padding). Its
+   words on the left, no grid of cells (Tim): the eyebrow in lavender (the brand's one colour: eyebrows and the active
+   state), the offer at the display size, until when under it, then one row — the promo code in one line, framed by a
+   hairline (a press copies it; hovered, its ground tinted) and «В каталог», the page's light button. On the right the
+   floating packs (a render on transparency, laid over the ink), contained in their half; below L under the words. */
+.promo__box { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--g-bg); color: var(--g-fg); }
+.promo__main { display: grid; align-content: start; gap: var(--text-gap); padding: var(--tile-pad); }
 .promo__eyebrow { font: 700 var(--type-control) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); color: var(--c-lavender); }
-.promo__title { font-size: var(--type-display); overflow-wrap: anywhere; text-box: trim-both cap alphabetic; }
-.promo__main { gap: var(--section-gap); }
-.promo__text { font-size: var(--type-body-l); line-height: var(--lh-text); color: var(--g-soft); max-width: 30em; }
-.promo__until { font: 700 var(--type-control) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); }
-.promo__label { font-size: var(--type-small); color: var(--g-soft); }
-.promo__value { display: flex; align-items: center; justify-content: space-between; gap: 16px; font: 700 var(--type-title) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); }
-.promo__value svg, .promo__go svg { width: 24px; height: 24px; flex: none; }
-.promo__code { cursor: pointer; }
-.promo__go { grid-auto-flow: column; justify-content: space-between; align-content: end; align-items: center; min-height: calc(var(--control-h) + 2 * var(--tile-pad)); font: 700 var(--type-control) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); }
-.promo__code::before, .promo__go::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tint); opacity: 0; transition: opacity var(--t-out) var(--ease-out); }
-.promo__code:active::before, .promo__go:active::before { opacity: 1; }
-@media (--mouse) { .promo__code:hover::before, .promo__go:hover::before { opacity: 1; transition-duration: var(--t-in); } }
-.promo__code:focus-visible, .promo__go:focus-visible { outline: 2px solid var(--g-fg); outline-offset: -4px; }
-@container col (width >= 43rem) {
-  .promo__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .promo__main, .promo__about { grid-column: 1 / -1; }
-  .promo__go { align-content: stretch; }
+.promo__title { font-size: var(--type-display); overflow-wrap: anywhere; text-box: trim-both cap alphabetic; margin-top: var(--text-gap); }
+.promo__until { font: 700 var(--type-control) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); color: var(--g-soft); }
+.promo__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--section-gap); }
+.promo__code {
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 12px; min-height: var(--control-h);
+  padding: 0 calc(var(--control-x) + 8px); border: var(--hair) solid var(--line); color: var(--g-fg); cursor: pointer; white-space: nowrap;
 }
+.promo__label { font-size: var(--type-body); color: var(--g-soft); }
+.promo__value { font: 700 var(--type-control) / 1 var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); }
+.promo__code svg { width: 20px; height: 20px; flex: none; }
+.promo__code::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tint); opacity: 0; transition: opacity var(--t-out) var(--ease-out); }
+.promo__code:active::before { opacity: 1; }
+@media (--mouse) { .promo__code:hover::before { opacity: 1; transition-duration: var(--t-in); } }
+.promo__code:focus-visible { outline: 2px solid var(--g-fg); outline-offset: 2px; }
+.promo__image { display: block; aspect-ratio: 4 / 3; }
+.promo__image img { display: block; width: 100%; height: 100%; object-fit: contain; }
 @container col (width >= 58rem) {
-  .promo__grid { grid-template-columns: 2fr 1fr 1fr; }
-  .promo__main { grid-column: 1; grid-row: 1 / span 2; align-content: space-between; }
-  .promo__about { grid-column: 2 / span 2; }
+  .promo__box { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .promo__main { align-content: center; }
+  .promo__image { aspect-ratio: auto; min-height: 100%; }
 }
 
 /* ── «Кофе по вашему вкусу» (Tim, 10 Dec; home.mjs pick): a box in the titles' ink, one link, on the column (the page's white around it, not the full

@@ -104,6 +104,9 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
   picture, плотность, кислотность, сладость, фермент from the table in the description's size and colour, each a bar of
   five 4px segments, its ends round (a pill) (as many in ink as the value, the rest ink-20; ferment, 0–4, fills at most four; a half point half
   filled) at most half its row wide, two to a row where the card holds them.
+- **Packshots** (decision `packshots`; Tim, 10 Dec): a card's and a coffee page's picture is the coffee's own packshot,
+  `shot-<slug>` (`lotImage()` in components.mjs; rendered in the 3D project, `sketch/site/`), its pack on the grey
+  seamless #F6F6F6, edge to edge; without one, the static pack picture.
 - **Photos** on cards only for Special coffees (`photoOf` in `components.mjs`; decision `photos-in-catalog`).
 - **Choosing in the catalogue** (`docs/choose.md`; decision `catalog-choose`): one row of menu cells (Сортировка, Цена,
   Вкус, Приготовление, Страна, Обработка, Особенности — моносорт, смесь, Classic, Special: two a row below M, four from M,

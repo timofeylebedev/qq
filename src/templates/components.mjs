@@ -75,14 +75,15 @@ export function tasteDots(p) {
 }
 
 // ── the pack ─────────────────────────────────────────────────────────────────────────────────────────────────────
-// A coffee's lot image (assets-src/img/lot-<slug>.jpg: its pack set down in a concrete sculpture of the lot's story,
-// rounds 32–33 of the 3D project) fills its slot edge to edge, cropped to the slot's shape (Tim, 26 Nov: «the image
+// A coffee's packshot (assets-src/img/shot-<slug>.jpg: its own pack, its lot printed on it, standing on the grey
+// seamless #F6F6F6 — the cards' cloud; Tim, 10 Dec, in place of the concrete sculptures of rounds 32–33; rendered in
+// the 3D project, sketch/site/) fills its slot edge to edge, cropped to the slot's shape (Tim, 26 Nov: «the image
 // should always fit the card, no space around it»). A coffee without one keeps the static pack picture
 // (src/assets/pack/: a square on a transparent ground, the pack at 0.9 of it; a coffee's own <slug>-512/-1024.webp is
-// picked up). No 3D (Tim, 26 Nov).
+// picked up). No 3D in the page (Tim, 26 Nov).
 const PACKS = new URL("../assets/pack/", import.meta.url);
 const LOTS = read("src/data/images.json");
-export const lotImage = (p) => (LOTS[`lot-${p.slug}`] ? `lot-${p.slug}` : null);
+export const lotImage = (p) => (LOTS[`shot-${p.slug}`] ? `shot-${p.slug}` : null);
 export const packSrc = (slug, px) => existsSync(new URL(`${slug}-${px}.webp`, PACKS)) ? `/assets/pack/${slug}-${px}.webp` : `/assets/pack/pack-${px}.webp`;
 export function pack(p, { size = "card", eager = false, sizes } = {}) {
   const lot = lotImage(p);

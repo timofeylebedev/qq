@@ -166,206 +166,6 @@
   ],
   "ratio": 1
  },
- "lot-braziliya-rancho-grande": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-braziliya-santa-mariya": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-efiopiya-bekele": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-efiopiya-gudzhi": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-indoneziya-meruri": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-indoneziya-vonosalam": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-keniya-kisii": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-keniya-nayvasha-pb": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-kolumbiya-antiokiya": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-kolumbiya-chayna-alta": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-kolumbiya-dekaf": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-kolumbiya-el-plaser-ipa": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-kolumbiya-la-sirena": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-kolumbiya-vush-vush": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-peru-monte-verde": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-peru-palma-real": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-q-berry": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-q-finch": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-q-optimistic": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-q-profit": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-q-punch": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-ruanda-gitsumbi": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-ruanda-nyaki": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-uganda-luna": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
- "lot-vetnam-kua-mon": {
-  "widths": [
-   480,
-   800,
-   1200
-  ],
-  "ratio": 1
- },
  "map-office": {
   "widths": [
    480,
@@ -383,6 +183,215 @@
  "pack-flat": {
   "widths": [
    512
+  ],
+  "ratio": 1
+ },
+ "promo-packs": {
+  "widths": [
+   640,
+   960,
+   1280,
+   1600
+  ],
+  "ratio": 1.3333
+ },
+ "shot-braziliya-rancho-grande": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-braziliya-santa-mariya": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-efiopiya-bekele": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-efiopiya-gudzhi": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-indoneziya-meruri": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-indoneziya-vonosalam": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-keniya-kisii": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-keniya-nayvasha-pb": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-kolumbiya-antiokiya": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-kolumbiya-chayna-alta": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-kolumbiya-dekaf": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-kolumbiya-el-plaser-ipa": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-kolumbiya-la-sirena": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-kolumbiya-vush-vush": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-peru-monte-verde": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-peru-palma-real": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-q-berry": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-q-finch": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-q-optimistic": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-q-profit": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-q-punch": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-ruanda-gitsumbi": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-ruanda-nyaki": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-uganda-luna": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 1
+ },
+ "shot-vetnam-kua-mon": {
+  "widths": [
+   480,
+   800,
+   1200
   ],
   "ratio": 1
  },
