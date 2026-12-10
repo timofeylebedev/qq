@@ -31,7 +31,7 @@
     "placeholder": true,
     "show": true,
     "eyebrow": "Чёрная пятница",
-    "title": "−20% на весь кофе",
+    "title": "−10% на весь кофе",
     "until": "До 30 ноября включительно",
     "code": "BLACKQQ",
     "action": ["В каталог", "catalog/"]
