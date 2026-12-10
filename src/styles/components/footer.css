@@ -12,20 +12,24 @@
 .footer__mark { display: block; width: var(--footer-logo); align-self: center; }   /* in the middle of its block at every size (Tim, round 7) */
 .footer__mark img { width: 100%; height: auto; }
 /* QQ's social pages (marketing's row 6), in their own cell beside the newsletter under «Мы в соцсетях» (Tim, 10 Dec):
-   filled marks in ink-60, 32px in 48px cells, 32px between the marks at every size; the row starts at the cell's text
-   edge (the mark, not its 48px target: −8px). */
-.footer__social { display: flex; flex-wrap: wrap; gap: 16px; margin: -8px 0 -8px -8px; }
-.footer__soc { display: grid; place-items: center; width: 48px; height: 48px; color: var(--c-ink-60); transition: background-color var(--t-out) var(--ease-out); }   /* semi-transparent ink (Tim, 10 Dec): ink-60, 3.8 : 1 on cloud, over the 3 : 1 an icon needs; the cell 48px, the mark 32px, 8px around it as before */
+   one row of equal cells across the cell's width (its padding aside), as tall as the e-mail field and drawn like it —
+   paper cells in a hairline frame, a hairline between them (the grid's own lines, as the quiz's options) — the marks
+   in ink-60, 32px, in their middle. From M the row stands on the field's line (both cells put their last row at the
+   foot: align-content space-between). */
+.footer__social { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--hair); background: var(--line) padding-box; border: var(--hair) solid var(--line); }
+.footer__social > li { display: grid; }
+.footer__soc { position: relative; isolation: isolate; display: grid; place-items: center; min-height: calc(var(--control-h) - 2 * var(--hair)); background: var(--c-paper); color: var(--c-ink-60); }   /* the frame's hairlines make the row as tall as the field (control-h with its border) */
 .footer__soc svg { width: 32px; height: 32px; }
 /* YouTube's mark is a wide, low rectangle (24 × 17 in its 24 box) beside a full circle and a full square: drawn 28px
    wide (36 × 26 beside 32) it reads as large as they do */
 .footer__soc[data-net="youtube"] svg { width: 36px; height: 36px; }
 .footer__soc:focus-visible { outline: 2px solid var(--c-ink); outline-offset: -4px; }
-/* a link is the whole 48px cell: the pointer, and its own ground tinted when hovered or pressed (a hover tints only
-   its own item) */
+/* a link is the whole cell: the pointer, and the tint laid over its own paper when hovered or pressed (a layer under
+   the mark, so the grid's line colour never shows through) */
 a.footer__soc { cursor: pointer; }
-a.footer__soc:active { background-color: var(--tint); }
-@media (--mouse) { a.footer__soc:hover { background-color: var(--tint); transition-duration: var(--t-in); } }
+a.footer__soc::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tint); opacity: 0; transition: opacity var(--t-out) var(--ease-out); }
+a.footer__soc:active::before { opacity: 1; }
+@media (--mouse) { a.footer__soc:hover::before { opacity: 1; transition-duration: var(--t-in); } }
 
 /* the copyright and the policy: one size, one colour, one baseline; trimmed to their capitals, as far from the foot
    of the footer as from its side (the column's edge, or the frame's line once it is framed: --legal-pad, Tim, round 7) */
@@ -60,7 +64,7 @@ a.footer__soc:active { background-color: var(--tint); }
 /* from M the two cells of the top row stand side by side, on the groups' divider (narrower, the field would cut its
    placeholder) */
 @container col (width >= 43rem) {
-  .footer__news, .footer__follow { grid-column: auto; }
+  .footer__news, .footer__follow { grid-column: auto; align-content: space-between; }
   .footer__news { border-right: var(--hair) solid var(--line); padding-right: var(--tile-pad); --out-r: 0px; }
   .footer__follow { padding-left: var(--tile-pad); --out-l: 0px; }
 }
