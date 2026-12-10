@@ -5958,7 +5958,7 @@
    "state": "open"
   }
  ],
- "from": "this build",
- "whose": "measured on this commit (bbafe7d)",
- "own": true
+ "from": "the last deploy of main",
+ "whose": "measured on main at bbafe7d, an earlier commit than this one (1efc36f)",
+ "own": false
 }
