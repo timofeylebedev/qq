@@ -97,20 +97,13 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
   edges (a positioned line with `--out-l` / `--out-r` = `--gutter`); from the max the block is framed instead. The
   hero goes further: its cells themselves reach over the gutters (`--bleed`) and each is padded by the gutter on both
   sides (Tim, round 6: a cell's padding is its own, never a higher box's).
-- **The card's taste scale** (`tasteScale()` in components.mjs, `scripts/about.js`; decision `card-scale`): three
-  rows, a dot on a line between «мягкий · яркий», «лёгкий · плотный», «классический · необычный» (both columns of words
-  as wide as the longest, left-aligned), the line QQ's own range; positions from taste.json, never computed in a
-  template; no sweetness, no «Горечь», no «Оценка Q». A panel in the picture, apart from the buy row and the card's
-  edges by the card's padding, at most 22rem, in a hairline frame (z-index 7, like the heart). With a mouse it shows
-  while the card is hovered and the info button is not seen (a keyboard's focus shows it); on a touch screen the button
-  sits in the bottom left corner, as far from the edge as from the buy row, and a press shows the panel above it (it
-  never follows the card's link); the button's name reads the values. The card's text no
-  longer says «… из 5». The same rows are a coffee's «Свойства» tile (`tasteRows()`).
+- **No taste panel on a card** (Tim, 10 Dec; decision `card-scale`): the card's picture holds no scale and no info
+  button; the taste scale's rows (`tasteRows()` in components.mjs: «мягкий · яркий», «лёгкий · плотный», «классический ·
+  необычный», positions from taste.json) are a coffee's «Свойства» tile only.
 - **The card's four properties** (`tasteDots()` in components.mjs; decision `card-props`; Tim, 10 Dec): under the
   picture, плотность, кислотность, сладость, фермент from the table in the description's size and colour, each a bar of
   five 4px segments (as many in ink as the value, the rest ink-20; ferment, 0–4, fills at most four; a half point half
-  filled) at most half its row wide, two to a row where the card holds them. The coffee's own numbers, beside
-  the taste scale's place among QQ's coffees (question `card-props-and-scale`).
+  filled) at most half its row wide, two to a row where the card holds them.
 - **Photos** on cards only for Special coffees (`photoOf` in `components.mjs`; decision `photos-in-catalog`).
 - **Choosing in the catalogue** (`docs/choose.md`; decision `catalog-choose`): one row of menu cells (Сортировка, Цена,
   Вкус, Приготовление, Страна, Обработка, Особенности — моносорт, смесь, Classic, Special: two a row below M, four from M,

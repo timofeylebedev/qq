@@ -47,9 +47,6 @@ const AXES = [
 });
 // both columns of words are as wide as the longest word of all (each word carries it, unseen: card.css .scale__end)
 const LONGEST = AXES.flatMap((a) => a.ends).reduce((w, x) => (x.length > w.length ? x : w), "");
-// On a card the scale lies in the picture, a panel apart from the buy row: with a mouse it shows while the card is
-// hovered (no button to see); on a touch screen the info button in the picture's bottom left corner shows it
-// (scripts/about.js). The button's name reads the values to a screen reader.
 // the same rows on their own, for a coffee's page (its «Свойства» tile): seen, with the values read to a screen reader
 export function tasteRows(p) {
   const pos = POS.get(p.slug);
@@ -60,28 +57,12 @@ export function tasteRows(p) {
     `<span class="scale__end" data-w="${esc(LONGEST)}">${esc(a.ends[0])}</span><span class="scale__line"><i class="scale__dot" style="--t: ${at(a).toFixed(3)}"></i></span><span class="scale__end" data-w="${esc(LONGEST)}">${esc(a.ends[1])}</span>`).join("")}</div><p class="sr">${esc(say)}</p></div>`;
 }
 
-export function tasteScale(p) {
-  const pos = POS.get(p.slug);
-  if (!pos) return "";
-  const at = (a) => (a.hi > a.lo ? (pos[a.id] - a.lo) / (a.hi - a.lo) : 0.5);
-  const say = AXES.map((a) => {
-    const t = at(a), w = a.words[t < 1 / 3 ? 0 : t < 2 / 3 ? 1 : 2], v = String(p.taste[a.coded] ?? "").replace(".", ",");
-    return `${a.label} ${v} из ${a.of}, ${w} для QQ`;
-  }).join(". ") + ".";
-  const rows = `<div class="scale__rows">${AXES.map((a) =>
-    `<span class="scale__end" data-w="${esc(LONGEST)}">${esc(a.ends[0])}</span><span class="scale__line"><i class="scale__dot" style="--t: ${at(a).toFixed(3)}"></i></span><span class="scale__end" data-w="${esc(LONGEST)}">${esc(a.ends[1])}</span>`).join("")}</div>`;
-  return `<div class="about" data-about>
-        <div class="about__sheet scale" aria-hidden="true">${rows}</div>
-        <button class="about__info" type="button" aria-expanded="false" data-about-toggle>${icon("info")}<span class="sr">Вкус: ${esc(say)}</span></button>
-      </div>`;
-}
-
 // ── the four properties under a card (Tim, 10 Dec: «под каждой карточкой 4 свойства: плотность, кислотность,
 // сладость, фермент; точками»): the table's values (products.csv), five dots each, as many filled as the value
 // (density, acidity and sweetness are 1–5; ferment is 0–4, so it fills at most four of its five: Tim, 10 Dec, five dots
 // on every row); a half point (4.5) fills half a dot. Two to a row where the card is wide enough, else one (card.css). The dots are a picture
-// for the eye: a screen reader hears «Плотность 3 из 5». These are the coffee's own numbers; the taste scale in the
-// picture (tasteScale, above) still says where it stands among QQ's coffees (decision card-props).
+// for the eye: a screen reader hears «Плотность 3 из 5». These are the coffee's own numbers; the card has no taste panel
+// in its picture any more (Tim, 10 Dec; decision card-props).
 const PROPS = [["density", "Плотность", 5], ["acidity", "Кислотность", 5], ["sweetness", "Сладость", 5], ["ferment", "Фермент", 4]];
 export function tasteDots(p) {
   const rows = PROPS.filter(([k]) => p.taste?.[k] != null && p.taste[k] !== "");
@@ -161,7 +142,6 @@ export function card(ctx, p, { size = "third", heading = 3, wait = false, text =
         <h${heading} class="card__title"><a class="card__link" href="${href(ctx, `coffee/${p.slug}/`)}">${esc(p.name)}</a></h${heading}>
         <button class="fav" type="button" aria-pressed="false" aria-label="В избранное: ${esc(p.name)}" data-fav="${p.slug}">${icon("heart", 'class="i-off"')}${icon("heart-fill", 'class="i-on"')}</button>
       </div>
-      ${tasteScale(p)}
       ${buyRow(p, { tone, idp: id, out: ctx.site.shop.unavailable.includes(p.slug), choose })}
     </div>
     ${tasteDots(p)}${choose ? `

@@ -100,9 +100,6 @@ function footer(ctx) {
   return `<footer class="footer" data-ground="cloud">
  <div class="col"><div class="footer__inner">
   <div class="footer__brand">
-    <ul class="footer__social" aria-label="QQ Coffee в соцсетях">${f.social.filter(([, ic]) => existsSync(new URL(`../assets/icons/${ic}.svg`, import.meta.url))).map(([name, ic, to]) => `<li>${to
-      ? `<a class="footer__soc" data-net="${ic}" href="${esc(to)}" target="_blank" rel="noopener" aria-label="${esc(name)}" title="${esc(name)}">${icon(ic)}</a>`
-      : `<span class="footer__soc" data-net="${ic}" role="img" aria-label="${esc(name)}" title="${esc(name)}">${icon(ic)}</span>`}</li>`).join("")}</ul>
     <picture class="footer__mark"><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/logo-flame-still.svg"><img src="/assets/img/logo-flame.svg" alt="QQ Coffee" width="218" height="332" loading="lazy" decoding="async"></picture>
     <div class="footer__legal">
       <p>${esc(f.copyright)}</p>
@@ -111,12 +108,18 @@ function footer(ctx) {
   </div>
   <div class="footer__links">
     <form class="footer__news" data-newsletter>
-      <label class="footer__news-label" for="news-email">${esc(f.newsletter)}</label>
+      <label class="footer__label" for="news-email">${esc(f.newsletter)}</label>
       <div class="field">
         <input id="news-email" type="email" name="email" placeholder="Ваш Email" autocomplete="email" required>
         <button type="submit" aria-label="Подписаться">${icon("arrow-right")}</button>
       </div>
     </form>
+    <section class="footer__follow" aria-labelledby="footer-social">
+      <h2 class="footer__label" id="footer-social">Мы в соцсетях</h2>
+      <ul class="footer__social" aria-labelledby="footer-social">${f.social.filter(([, ic]) => existsSync(new URL(`../assets/icons/${ic}.svg`, import.meta.url))).map(([name, ic, to]) => `<li>${to
+      ? `<a class="footer__soc" data-net="${ic}" href="${esc(to)}" target="_blank" rel="noopener" aria-label="${esc(name)}" title="${esc(name)}">${icon(ic)}</a>`
+      : `<span class="footer__soc" data-net="${ic}" role="img" aria-label="${esc(name)}" title="${esc(name)}">${icon(ic)}</span>`}</li>`).join("")}</ul>
+    </section>
     ${groups}
   </div>
  </div></div>

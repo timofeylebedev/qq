@@ -2,27 +2,27 @@
    above (Tim, round 7); a section whose own lines run down to the footer (the home page's facts) closes itself with
    its hairline. From L two squares: on
    the left the animated flame, centred by its mass (not by its box: the flame's tip is thin and its bowl heavy, so
-   the box's middle would set it low), the copyright and the policy at its foot; on the right the newsletter and the
-   four groups of links, each a cell divided by hairlines. A square grows taller only when the links need more room
+   the box's middle would set it low), the copyright and the policy at its foot; on the right the newsletter beside «Мы в
+   соцсетях» and the four groups of links, each a cell divided by hairlines. A square grows taller only when the links need more room
    (at the narrowest L). Below L the links come first and the flame closes the page. Once the column has stopped at
    its 1520px, the two squares are framed by a hairline on each side, as the hero's cells are. */
 .footer { background: var(--c-cloud); }
 .footer__inner { display: grid; grid-template-columns: minmax(0, 1fr); }
-.footer__brand { --legal-pad: var(--gutter); order: 2; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding-block: max(var(--block-pad), calc(var(--legal-pad) + 40px + var(--gap))) calc(var(--legal-pad) + env(safe-area-inset-bottom, 0px)); }   /* the flame clears the row of social marks (48px cells from legal-pad − 8px) by --gap: they grew to 32px (Tim, 10 Dec) */
+.footer__brand { --legal-pad: var(--gutter); order: 2; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding-block: var(--block-pad) calc(var(--legal-pad) + env(safe-area-inset-bottom, 0px)); }
 .footer__mark { display: block; width: var(--footer-logo); align-self: center; }   /* in the middle of its block at every size (Tim, round 7) */
 .footer__mark img { width: 100%; height: auto; }
-/* QQ's social pages (marketing's row 6): filled icons in ink-60 (a see-through ink; 3 : 1 and more on cloud, as a
-   graphic needs), ink when hovered; in the cell's top left corner, as far from its top and side as the copyright is
-   from its foot and side (the icon, not its 40px target). --brand-x is the cell's own left padding. */
-.footer__social { --brand-x: 0px; position: absolute; z-index: 1; top: calc(var(--legal-pad) - 8px); left: calc(var(--brand-x) - 8px); display: flex; gap: 16px; }   /* 32px between the marks at every size (Tim, 10 Dec: larger, with a larger gap, the same on a phone) */
+/* QQ's social pages (marketing's row 6), in their own cell beside the newsletter under «Мы в соцсетях» (Tim, 10 Dec):
+   filled marks in ink-60, 32px in 48px cells, 32px between the marks at every size; the row starts at the cell's text
+   edge (the mark, not its 48px target: −8px). */
+.footer__social { display: flex; flex-wrap: wrap; gap: 16px; margin: -8px 0 -8px -8px; }
 .footer__soc { display: grid; place-items: center; width: 48px; height: 48px; color: var(--c-ink-60); transition: background-color var(--t-out) var(--ease-out); }   /* semi-transparent ink (Tim, 10 Dec): ink-60, 3.8 : 1 on cloud, over the 3 : 1 an icon needs; the cell 48px, the mark 32px, 8px around it as before */
 .footer__soc svg { width: 32px; height: 32px; }
 /* YouTube's mark is a wide, low rectangle (24 × 17 in its 24 box) beside a full circle and a full square: drawn 28px
    wide (36 × 26 beside 32) it reads as large as they do */
 .footer__soc[data-net="youtube"] svg { width: 36px; height: 36px; }
 .footer__soc:focus-visible { outline: 2px solid var(--c-ink); outline-offset: -4px; }
-/* a link is the whole 40px cell: the pointer, and its own ground tinted when hovered or pressed (the mark keeps its
-   purple; a hover tints only its own item) */
+/* a link is the whole 48px cell: the pointer, and its own ground tinted when hovered or pressed (a hover tints only
+   its own item) */
 a.footer__soc { cursor: pointer; }
 a.footer__soc:active { background-color: var(--tint); }
 @media (--mouse) { a.footer__soc:hover { background-color: var(--tint); transition-duration: var(--t-in); } }
@@ -36,14 +36,15 @@ a.footer__soc:active { background-color: var(--tint); }
 .footer__legal a { transition: color var(--t-out) var(--ease-out); }
 
 .footer__links { order: 1; display: grid; grid-template-columns: minmax(0, 1fr); }
-/* the newsletter: its line above the field; from M the two are equal halves side by side (Tim, round 5) */
-.footer__news { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 16px var(--gap); padding-block: var(--tile-pad); }
-.footer__news-label { font-weight: 700; font-size: var(--type-body-l); line-height: var(--lh-compact); }
+/* the top row, two cells divided by a hairline as the groups under it (Tim, 10 Dec): the newsletter (its line above
+   the field) and «Мы в соцсетях» (its title above the marks); one under the other below M */
+.footer__news, .footer__follow { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px; padding-block: var(--tile-pad); }
+.footer__label { font: 700 var(--type-body-l) / var(--lh-compact) var(--sans); text-transform: none; letter-spacing: 0; }
 .footer__group { padding-block: var(--tile-pad); }
 /* the hairline under each cell runs out to the screen's edge on the sides where the column ends (--out-l, --out-r),
    until the column stops and the footer is framed */
-.footer__news, .footer__group { --out-l: var(--gutter); --out-r: var(--gutter); position: relative; }
-.footer__news::after, .footer__group::after { content: ""; position: absolute; bottom: 0; left: calc(-1 * var(--out-l)); right: calc(-1 * var(--out-r)); border-bottom: var(--hair) solid var(--line); pointer-events: none; }
+.footer__news, .footer__follow, .footer__group { --out-l: var(--gutter); --out-r: var(--gutter); position: relative; }
+.footer__news::after, .footer__follow::after, .footer__group::after { content: ""; position: absolute; bottom: 0; left: calc(-1 * var(--out-l)); right: calc(-1 * var(--out-r)); border-bottom: var(--hair) solid var(--line); pointer-events: none; }
 .footer__title { font-size: var(--type-card-title); margin-bottom: 16px; }
 .footer__group ul { display: grid; gap: 2px; }
 .footer__group a { display: inline-block; padding-block: 4px; font-size: var(--type-body); }
@@ -52,38 +53,37 @@ a.footer__soc:active { background-color: var(--tint); }
 
 @container col (width >= 22rem) {
   .footer__links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .footer__news { grid-column: 1 / -1; }
+  .footer__news, .footer__follow { grid-column: 1 / -1; }
   .footer__group:nth-of-type(odd) { border-right: var(--hair) solid var(--line); padding-right: var(--tile-pad); --out-r: 0px; }
   .footer__group:nth-of-type(even) { padding-left: var(--tile-pad); --out-l: 0px; }
 }
-/* from M the newsletter's line and its field are the two halves: the field from the middle (the links' divider) to the
-   end, the line kept clear of it by the cells' padding (Tim, round 7) */
-@container col (width >= 43rem) { .footer__news { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0; } .footer__news-label { padding-right: var(--tile-pad); } }
+/* from M the two cells of the top row stand side by side, on the groups' divider (narrower, the field would cut its
+   placeholder) */
+@container col (width >= 43rem) {
+  .footer__news, .footer__follow { grid-column: auto; }
+  .footer__news { border-right: var(--hair) solid var(--line); padding-right: var(--tile-pad); --out-r: 0px; }
+  .footer__follow { padding-left: var(--tile-pad); --out-l: 0px; }
+}
 @container col (width >= 58rem) {
   .footer__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer__brand { order: 0; aspect-ratio: 1; place-self: stretch; justify-content: flex-end; border-right: var(--hair) solid var(--line); padding-right: var(--tile-pad); }
   /* the flame's mass centre (measured over its whole animation: 50.5% across, 62.9% down its box) on the square's middle */
   .footer__mark { position: absolute; left: 50%; top: 50%; transform: translate(-50.5%, -62.9%); }
   .footer__links { order: 0; grid-template-rows: auto auto 1fr; }
-  .footer__news { --out-l: 0px; }
-  .footer__news-label { padding-left: var(--tile-pad); }   /* the padding on the line, not the row, so the field starts on the links' divider */
+  .footer__news { --out-l: 0px; padding-left: var(--tile-pad); }
   .footer__group:nth-of-type(odd) { padding-left: var(--tile-pad); --out-l: 0px; }
   .footer__group:nth-last-of-type(-n + 2)::after { content: none; }
 }
 @container col (width >= 1520px) {
   .footer__inner { border-inline: var(--hair) solid var(--line); }
-  .footer__news, .footer__group { --out-l: 0px; --out-r: 0px; }
+  .footer__news, .footer__follow, .footer__group { --out-l: 0px; --out-r: 0px; }
   .footer__brand { padding-left: var(--tile-pad); --legal-pad: var(--tile-pad); }
-  .footer__social { --brand-x: var(--tile-pad); }
-  .footer__group:nth-of-type(even) { padding-right: var(--tile-pad); }
-  .footer__news .field { margin-right: var(--tile-pad); }
+  .footer__follow, .footer__group:nth-of-type(even) { padding-right: var(--tile-pad); }
 }
 /* the same as a page condition, for Safari zoomed out (media.css --framed) */
 @media (--framed) {
   .footer__inner { border-inline: var(--hair) solid var(--line); }
-  .footer__news, .footer__group { --out-l: 0px; --out-r: 0px; }
+  .footer__news, .footer__follow, .footer__group { --out-l: 0px; --out-r: 0px; }
   .footer__brand { padding-left: var(--tile-pad); --legal-pad: var(--tile-pad); }
-  .footer__social { --brand-x: var(--tile-pad); }
-  .footer__group:nth-of-type(even) { padding-right: var(--tile-pad); }
-  .footer__news .field { margin-right: var(--tile-pad); }
+  .footer__follow, .footer__group:nth-of-type(even) { padding-right: var(--tile-pad); }
 }
