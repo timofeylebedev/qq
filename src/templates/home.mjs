@@ -51,15 +51,16 @@ function hero(ctx) {
 </section>`;
 }
 
-// The special offer (Tim, 10 Dec: Black Friday), right after the hero: one framed box of cells divided by hairlines on
-// the ink ground — the eyebrow and the offer in big capitals, what it covers and until when, the promo code (a press
+// The special offer (Tim, 10 Dec: Black Friday), right after the hero: a dark box on the column (data-tone ink, not the
+// full width: Tim), at the top of the white run of the offer, the new arrivals, «Подобрать кофе» and «Рекомендуем»
+// (one white section to the eye: the three after it have no top padding). Its cells are divided by hairlines — the eyebrow and the offer in big capitals, what it covers and until when, the promo code (a press
 // copies it: ui.js [data-copy]) and the way to the catalogue. data/site.json promo (PLACEHOLDER values); with
 // promo.show false the block is not written.
 function promo(ctx) {
   const o = ctx.site.promo;
   if (!o?.show) return "";
-  return `<section class="section promo" data-ground="ink" aria-labelledby="promo-title">
-  <div class="col"><div class="promo__box">
+  return `<section class="section section--first promo" data-ground="paper" aria-labelledby="promo-title">
+  <div class="col"><div class="promo__box" data-tone="ink"><div class="promo__grid">
     <div class="promo__cell promo__main">
       <p class="promo__eyebrow">${esc(o.eyebrow)}</p>
       <h2 class="promo__title" id="promo-title">${esc(o.title)}</h2>
@@ -73,7 +74,7 @@ function promo(ctx) {
       <span class="promo__value">${esc(o.code)}${icon("copy")}</span>
     </button>
     <a class="promo__cell promo__go" href="${href(ctx, o.action[1])}"><span>${esc(o.action[0])}</span>${icon("arrow-right")}</a>
-  </div></div>
+  </div></div></div>
 </section>`;
 }
 
@@ -102,7 +103,7 @@ function featured(ctx, list) {
       <div class="featured__media">${picture(photo[0], photo[1], { sizes: "(min-width: 64em) 50vw, 100vw", decorative: true })}<p class="featured__caption">${esc(p.short)}</p></div>
     </article>`;
   }).join("\n    ");
-  return `<section class="section featured" data-ground="paper" aria-labelledby="featured-title">
+  return `<section class="section section--after-tight featured" data-ground="paper" aria-labelledby="featured-title">
   <div class="col">
     ${head({ title: ctx.site.featured.title, id: "featured-title", middle: pager, aside: arrows("Новинки", "featured") })}
     <div class="featured__track" data-curl="featured">
@@ -116,7 +117,7 @@ function featured(ctx, list) {
 // the left and one button on the right that opens the quiz, the catalogue's dialog (catalog/?quiz; decision quiz).
 function pick(ctx) {
   const t = ctx.site.pick;
-  return `<section class="section pick" data-ground="paper" aria-labelledby="pick-title">
+  return `<section class="section section--after-tight pick" data-ground="paper" aria-labelledby="pick-title">
   <div class="col"><div class="pick__box" data-tone="cloud">
     <h2 class="pick__title" id="pick-title">${esc(t.title)}</h2>
     <a class="btn pick__go" href="${href(ctx, "catalog/?quiz")}">${esc(t.action)}</a>
@@ -125,7 +126,7 @@ function pick(ctx) {
 }
 
 function recs(ctx, list) {
-  return `<section class="section" data-ground="paper" aria-labelledby="recs-title">
+  return `<section class="section section--after-tight" data-ground="paper" aria-labelledby="recs-title">
   <div class="col">
     ${head({ title: ctx.site.recommended.title, id: "recs-title", aside: arrows("Рекомендуем", "recs") })}
     <div class="reel" data-slider="recs" tabindex="-1">

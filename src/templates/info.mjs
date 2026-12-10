@@ -97,19 +97,18 @@ function contactsSection(ctx, extra = "", level = 2) {
 function socialBlock(ctx) {
   const list = ctx.site.footer.social.filter(([, ic]) => existsSync(new URL(`../assets/icons/${ic}.svg`, import.meta.url)));
   if (!list.length) return "";
-  const inner = (name, ic, to) => `<span class="social__icon">${icon(ic)}</span><span class="social__name">${esc(name)}</span>${to ? `<span class="social__out" aria-hidden="true">${icon("arrow-out")}</span>` : ""}`;
+  const inner = (name, ic) => `<span class="social__icon">${icon(ic)}</span><span class="social__name">${esc(name)}</span>`;   // no ↗ (Tim, 10 Dec)
   return `<h2 class="legal__title" id="social-title">Мы в соцсетях</h2>
     <ul class="social" aria-labelledby="social-title">${list.map(([name, ic, to]) => `<li>${to
-      ? `<a class="social__cell" data-net="${ic}" href="${esc(to)}" target="_blank" rel="noopener">${inner(name, ic, to)}</a>`
-      : `<span class="social__cell" data-net="${ic}">${inner(name, ic, to)}</span>`}</li>`).join("")}</ul>`;
+      ? `<a class="social__cell" data-net="${ic}" href="${esc(to)}" target="_blank" rel="noopener">${inner(name, ic)}</a>`
+      : `<span class="social__cell" data-net="${ic}">${inner(name, ic)}</span>`}</li>`).join("")}</ul>`;
 }
 
 export function contactsPage(ctx) {
   const body = `<section class="section section--first" data-ground="paper" aria-labelledby="contacts-title">
   <div class="col">
     ${pageHead({ title: "Контакты", id: "contacts-title" })}
-    ${contacts(ctx, { level: 1 })}
-    ${socialBlock(ctx)}
+    ${contacts(ctx, { level: 1, before: socialBlock(ctx) })}
   </div>
 </section>`;
   return page(ctx, { title: "Контакты — QQ Coffee", description: "Офис и производство QQ Coffee: адреса, телефоны, почта и реквизиты.", main: "contacts-page", body });

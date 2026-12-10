@@ -191,14 +191,17 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 }
 
 /* ── the special offer (Black Friday, Tim, 10 Dec; home.mjs promo) ────────────────────────────────────────────────
-   On the ink ground right after the hero's black, one framed box of cells. The lines are the grid's own (its line
-   colour between cells a hairline apart, and a frame), as the quiz's options: a tinted cell never covers a neighbour's
-   line. Below M every cell is a row; M → L the offer and its words across, the code and the way to the catalogue side by
-   side; from L the offer takes the left half, two rows tall, and the rest stand on its right. The eyebrow is lavender
-   (the brand's one colour: eyebrows and the active state), the offer the display size in mono capitals. The code and
-   the link are whole cells: hovered, a cell's own ground is tinted; nothing moves. */
-.promo { background: var(--g-bg); color: var(--g-fg); }
-.promo__box { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--hair); background: var(--line) padding-box; border: var(--hair) solid var(--line); }
+   A dark box on the column (data-tone ink; not the full width, Tim), first in the white run that goes on with the new
+   arrivals, «Подобрать кофе» and «Рекомендуем» (one white section to the eye: the blocks after it have no top
+   padding, so one section's space stands between each two). Its cells are divided by hairlines: the grid's own lines
+   (the line colour under cells a hairline apart, as the quiz's options) on the box's own ink, so a tinted cell never
+   covers a neighbour's line; no frame, the box's edge is its own. Below M every cell is a row; M → L the offer and its
+   words across, the code and the way to the catalogue side by side; from L the offer takes the left half, two rows
+   tall, and the rest stand on its right. The eyebrow is lavender (the brand's one colour: eyebrows and the active
+   state), the offer the display size in mono capitals. The code and the link are whole cells: hovered, a cell's own
+   ground is tinted; nothing moves. */
+.promo__box { background: var(--g-bg); color: var(--g-fg); }
+.promo__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--hair); background: var(--line); }
 .promo__cell { position: relative; isolation: isolate; display: grid; align-content: start; gap: var(--text-gap); min-width: 0; padding: var(--tile-pad); background: var(--g-bg); color: var(--g-fg); text-align: left; }
 .promo__eyebrow { font: 700 var(--type-control) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); color: var(--c-lavender); }
 .promo__title { font-size: var(--type-display); overflow-wrap: anywhere; text-box: trim-both cap alphabetic; }
@@ -215,21 +218,23 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 @media (--mouse) { .promo__code:hover::before, .promo__go:hover::before { opacity: 1; transition-duration: var(--t-in); } }
 .promo__code:focus-visible, .promo__go:focus-visible { outline: 2px solid var(--g-fg); outline-offset: -4px; }
 @container col (width >= 43rem) {
-  .promo__box { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .promo__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .promo__main, .promo__about { grid-column: 1 / -1; }
   .promo__go { align-content: stretch; }
 }
 @container col (width >= 58rem) {
-  .promo__box { grid-template-columns: 2fr 1fr 1fr; }
+  .promo__grid { grid-template-columns: 2fr 1fr 1fr; }
   .promo__main { grid-column: 1; grid-row: 1 / span 2; align-content: space-between; }
   .promo__about { grid-column: 2 / span 2; }
 }
 
 /* ── «Подобрать кофе» (Tim, 10 Dec; home.mjs pick): a cloud box on the column (the page's white around it, not the full
-   width), the title on the left and the button on the right, on one row from S; below S the button under the title,
-   across the box. */
+   width), the title (40px at 1440: --type-h3, Tim) on the left and the button on the right, on one row from S; below S
+   the button under the title, across the box. Less space around it than around a block with content (Tim): the new
+   arrivals and the box itself end with the tighter --section-y-s. */
+.promo, .featured, .pick { padding-bottom: var(--section-y-s); }   /* one rhythm down the white run */
 .pick__box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--text-gap) var(--gap); padding: var(--tile-pad); background: var(--g-bg); color: var(--g-fg); }
-.pick__title { font-size: var(--type-h2); text-box: trim-both cap alphabetic; }
+.pick__title { font-size: var(--type-h3); text-box: trim-both cap alphabetic; }
 .pick__go { flex: 1 1 100%; }
 @container col (width >= 22rem) { .pick__go { flex: none; } }
 

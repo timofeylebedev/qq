@@ -186,7 +186,8 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
 - **The quiz «Подобрать кофе»** (a dialog of the catalogue: `src/templates/quiz.mjs` `quizDialog()`,
   `scripts/quizpage.js`; decision `quiz`; `docs/quiz.md`): one quiz, opened by the button at the left of the filters'
   row, by `catalog/?quiz` (the footer, the profile) and by the home page's «Подобрать кофе» after «Новинки» (Tim, 10 Dec:
-  a grey box on the column, the title and one button to `catalog/?quiz`); no page of its own; never a
+  a grey box on the column, the title at --type-h3 and one button to `catalog/?quiz`; with the offer above, the new
+  arrivals and «Рекомендуем» one white run: decision promo-block); no page of its own; never a
   second one. ← → at the top; the options are cells whose lines are the grid's own (gap + line colour), never
   overlapping borders. The questions and their effects are `data/quiz.json`; the methods are the catalogue's (`data/choose.json`),
   the anchors and moves the taste model's; `build/quiz.mjs` → `src/data/quiz.json`; the arithmetic is
