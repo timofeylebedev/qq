@@ -77,9 +77,9 @@ export function tasteScale(p) {
 }
 
 // ── the four properties under a card (Tim, 10 Dec: «под каждой карточкой 4 свойства: плотность, кислотность,
-// сладость, фермент; точками»): the table's values (products.csv), each a row of dots, as many filled as the value —
-// density, acidity and sweetness of five, ferment of four (it is 0–4 in the table, so 0 leaves every dot hollow); a half
-// point (4.5) fills half a dot. Two to a row where the card is wide enough, else one (card.css). The dots are a picture
+// сладость, фермент; точками»): the table's values (products.csv), five dots each, as many filled as the value
+// (density, acidity and sweetness are 1–5; ferment is 0–4, so it fills at most four of its five: Tim, 10 Dec, five dots
+// on every row); a half point (4.5) fills half a dot. Two to a row where the card is wide enough, else one (card.css). The dots are a picture
 // for the eye: a screen reader hears «Плотность 3 из 5». These are the coffee's own numbers; the taste scale in the
 // picture (tasteScale, above) still says where it stands among QQ's coffees (decision card-props).
 const PROPS = [["density", "Плотность", 5], ["acidity", "Кислотность", 5], ["sweetness", "Сладость", 5], ["ferment", "Фермент", 4]];
@@ -89,7 +89,7 @@ export function tasteDots(p) {
   const dot = (v, j) => `<i${v >= j + 1 ? " data-on" : v > j ? " data-half" : ""}></i>`;
   return `<dl class="props">${rows.map(([k, label, of]) => {
     const v = Number(p.taste[k]);
-    return `<div class="props__row"><dt>${label}</dt><dd><span class="props__dots" aria-hidden="true">${Array.from({ length: of }, (_, j) => dot(v, j)).join("")}</span><span class="sr">${String(v).replace(".", ",")} из ${of}</span></dd></div>`;
+    return `<div class="props__row"><dt>${label}</dt><dd><span class="props__dots" aria-hidden="true">${Array.from({ length: 5 }, (_, j) => dot(v, j)).join("")}</span><span class="sr">${String(v).replace(".", ",")} из ${of}</span></dd></div>`;
   }).join("")}</dl>`;
 }
 

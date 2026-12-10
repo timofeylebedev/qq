@@ -137,3 +137,21 @@
 .strip__photo img { width: 100%; height: 100%; object-fit: cover; }
 @container col (width >= 43rem) { .strip { --per: 3; } }
 @container col (width >= 58rem) { .strip { --per: 5; } }
+
+/* ── QQ's social pages on the contacts page (info.mjs socialBlock; Tim, 10 Dec; decision contacts-social): cells
+   divided by hairlines — the lines are the grid's own (its line colour a hairline apart, and a frame), as the quiz's
+   options; two a row, four from M. Each: the mark in the bag badge's lavender (as the footer's), the name, the arrow out
+   for a page with an address. A link is the whole cell; hovered or pressed, its own ground is tinted (a layer under
+   its content); nothing moves. */
+.social { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--hair); background: var(--line) padding-box; border: var(--hair) solid var(--line); }
+@container col (width >= 43rem) { .social { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.social > li { display: grid; }
+.social__cell { position: relative; isolation: isolate; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: var(--control-h); padding: var(--tile-pad); background: var(--g-bg); color: var(--g-fg); font-size: var(--type-body); text-decoration: none; }
+.social__icon { display: grid; color: var(--c-lavender); }
+.social__icon svg, .social__out svg { width: 24px; height: 24px; }
+.social__name { overflow-wrap: anywhere; }
+.social__cell[data-net="youtube"] .social__icon svg { width: 28px; height: 28px; margin-inline: -2px; }   /* the wide, low mark reads as large as the others (as in the footer) */
+a.social__cell::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tint); opacity: 0; transition: opacity var(--t-out) var(--ease-out); }
+a.social__cell:active::before { opacity: 1; }
+@media (--mouse) { a.social__cell:hover::before { opacity: 1; transition-duration: var(--t-in); } }
+a.social__cell:focus-visible { outline: 2px solid var(--g-fg); outline-offset: -4px; }

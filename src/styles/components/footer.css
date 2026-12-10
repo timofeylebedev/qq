@@ -15,7 +15,7 @@
    graphic needs), ink when hovered; in the cell's top left corner, as far from its top and side as the copyright is
    from its foot and side (the icon, not its 40px target). --brand-x is the cell's own left padding. */
 .footer__social { --brand-x: 0px; position: absolute; z-index: 1; top: calc(var(--legal-pad) - 8px); left: calc(var(--brand-x) - 8px); display: flex; gap: 8px; }   /* 8px more between the icons (Tim, 26 Nov): 24px between the marks */
-.footer__soc { display: grid; place-items: center; width: 40px; height: 40px; color: var(--c-lavender-ink); transition: background-color var(--t-out) var(--ease-out); }   /* the brand's purple (Tim, 10 Dec): lavender-ink, 4.5 : 1 and more on cloud; plain lavender would be 2.3 : 1, under the 3 : 1 an icon needs */
+.footer__soc { display: grid; place-items: center; width: 40px; height: 40px; color: var(--c-lavender); transition: background-color var(--t-out) var(--ease-out); }   /* the bag badge's lavender (Tim, 10 Dec: «the same color as the "1" badge on the bag»): 2.4 : 1 on cloud, under the 3 : 1 an icon needs (WCAG 1.4.11), on Tim's word (decision footer-social-purple) */
 .footer__soc svg { width: 24px; height: 24px; }
 /* YouTube's mark is a wide, low rectangle (24 × 17 in its 24 box) beside a full circle and a full square: drawn 28px
    wide (28 × 20) it reads as large as they do */

@@ -39,9 +39,9 @@
   },
 
   "pick": {
-    "$about": "The block «Подобрать кофе» after «Новинки» (Tim, 10 Dec): the quiz's first question with its answers as cells; an answer opens the one quiz, the catalogue's dialog, on its second question (catalog/?quiz=<method>, scripts/quizpage.js). Not a second quiz: the questions and answers are the quiz's own (src/data/quiz.json).",
+    "$about": "The block «Подобрать кофе» after «Новинки» (Tim, 10 Dec): a grey box with the title and one button that opens the quiz (catalog/?quiz).",
     "title": "Подобрать кофе",
-    "lead": "Четыре вопроса — и мы отметим в каталоге кофе, с которых стоит начать."
+    "action": "Пройти тест"
   },
 
   "featured": { "title": "Новинки", "count": 5, "$about": "the coffees tagged «Новинка» first, then the newest by date, up to count. Every slide shows a photo: the coffee's own (photos.bySlug), else the next of photos (PLACEHOLDER, the moodboard's, until each new coffee has its own)",
@@ -89,7 +89,7 @@
       ["Бизнесу", [["Кофейням", "business/"], ["Офисам", "#business"], ["Корпоративные подарки", "#"]]],
       ["Компания", [["О компании", "about/"], ["Работа в QQ", "#"], ["Контакты", "contacts/"]]]
     ],
-    "$social": "Marketing's row 6: QQ's social pages as icons in the top left corner of the flame's cell. [name, icon in src/assets/icons, address]. Telegram: the channel qqcoffee.ru itself links to («Подписывайся на наш Телеграм канал»). An address of null is a placeholder (the icon shows, without a link) until QQ gives the official page: no VK, YouTube or Rutube page of QQ was found on the web (26 Nov). Rutube waits for its logo (no free icon set carries it). Дзен (Tim, 10 Dec) waits the same way for its official mark: no free icon set carries it, so the footer shows it once src/assets/icons/dzen.svg exists (a 24 × 24 file filled with currentColor, from Dzen's own brand kit); until then the entry is skipped (layout.mjs footer).",
+    "$social": "Marketing's row 6: QQ's social pages as icons in the top left corner of the flame's cell. [name, icon in src/assets/icons, address]. Telegram: the channel qqcoffee.ru itself links to («Подписывайся на наш Телеграм канал»). An address of null is a placeholder (the icon shows, without a link) until QQ gives the official page: no VK, YouTube or Rutube page of QQ was found on the web (26 Nov). Rutube waits for its logo (no free icon set carries it). Дзен (Tim, 10 Dec): its mark is Dzen's own file, from Tim (10 Dec), in one colour (src/assets/icons/dzen.svg). The contacts page lists the same networks (info.mjs socialBlock).",
     "social": [
       ["Telegram", "telegram", "https://t.me/QQ_COFFEE"],
       ["ВКонтакте", "vk", null],

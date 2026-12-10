@@ -225,14 +225,13 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
   .promo__about { grid-column: 2 / span 2; }
 }
 
-/* ── «Подобрать кофе» (Tim, 10 Dec; home.mjs pick): the quiz's first question on the cloud ground, its answers in the
-   quiz's own cells (pages/quiz.css .qopts, .qopt as links): each opens the quiz with its answer given. Over the question, «Вопрос 1 из 4» in ink-70. */
-.pick { background: var(--g-bg); }
-.pick__step { display: grid; gap: 8px; }
-.pick__ask { display: grid; gap: 8px; margin-bottom: 4px; }
-.pick__n { font-size: var(--type-small); color: var(--g-soft); }
-.pick .qstep__hint { margin-bottom: 8px; }
-.pick .qopt { text-decoration: none; color: var(--c-ink); }
+/* ── «Подобрать кофе» (Tim, 10 Dec; home.mjs pick): a cloud box on the column (the page's white around it, not the full
+   width), the title on the left and the button on the right, on one row from S; below S the button under the title,
+   across the box. */
+.pick__box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--text-gap) var(--gap); padding: var(--tile-pad); background: var(--g-bg); color: var(--g-fg); }
+.pick__title { font-size: var(--type-h2); text-box: trim-both cap alphabetic; }
+.pick__go { flex: 1 1 100%; }
+@container col (width >= 22rem) { .pick__go { flex: none; } }
 
 /* ── new arrivals ───────────────────────────────────────────────────────────────────────────────────────────────
    One coffee at a time, turned like the pages of a magazine (scripts/curl.js, «Изгиб» from Tim's artifact, round 7):

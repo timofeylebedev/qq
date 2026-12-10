@@ -2,7 +2,7 @@
 // image blocks, business, facts.
 import { page, head, arrows } from "./layout.mjs";
 import { card, pills, tasteChart, cardText, photoOf } from "./components.mjs";
-import { esc, icon, href, picture, cls, heroVideo, read } from "./util.mjs";
+import { esc, icon, href, picture, cls, heroVideo } from "./util.mjs";
 import { digitsSVG } from "../../build/digits.mjs";
 
 export function render(ctx) {
@@ -112,24 +112,15 @@ function featured(ctx, list) {
 </section>`;
 }
 
-// «Подобрать кофе» (Tim, 10 Dec), after the new arrivals: the quiz's first question, its answers as cells (the quiz's
-// own look, pages/quiz.css). An answer is a link that opens the one quiz, the catalogue's dialog, with that answer
-// given and on its second question (catalog/?quiz=<answer>, scripts/quizpage.js); «Пока не знаю» is one of them. The questions and answers are src/data/quiz.json's (decision quiz): never a second quiz here.
+// «Подобрать кофе» (Tim, 10 Dec), after the new arrivals: a grey box on the column (not the full width), its title on
+// the left and one button on the right that opens the quiz, the catalogue's dialog (catalog/?quiz; decision quiz).
 function pick(ctx) {
   const t = ctx.site.pick;
-  const Q = read("src/data/quiz.json");
-  const first = Q.steps[0], n = Q.steps.length;
-  return `<section class="section pick" data-ground="cloud" aria-labelledby="pick-title">
-  <div class="col">
-    ${head({ title: t.title, id: "pick-title", lead: t.lead })}
-    <div class="pick__step">
-      <p class="pick__ask"><span class="pick__n">Вопрос 1 из ${n}</span><span class="qstep__q">${esc(first.ask)}</span></p>
-      ${first.hint ? `<p class="qstep__hint">${esc(first.hint)}</p>` : ""}
-      <div class="qopts qopts--${first.options.length > 6 ? "many" : first.options.length > 3 ? "some" : "few"}">
-        ${first.options.map((o) => `<a class="qopt" href="${href(ctx, "catalog/")}?quiz=${encodeURIComponent(o.id)}"><span class="qopt__name">${esc(o.ru)}</span>${o.hint ? `<span class="qopt__hint">${esc(o.hint)}</span>` : ""}</a>`).join("\n        ")}
-      </div>
-    </div>
-  </div>
+  return `<section class="section pick" data-ground="paper" aria-labelledby="pick-title">
+  <div class="col"><div class="pick__box" data-tone="cloud">
+    <h2 class="pick__title" id="pick-title">${esc(t.title)}</h2>
+    <a class="btn pick__go" href="${href(ctx, "catalog/?quiz")}">${esc(t.action)}</a>
+  </div></div>
 </section>`;
 }
 

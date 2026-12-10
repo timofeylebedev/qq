@@ -45,18 +45,17 @@
 }
 
 /* the four properties under the picture (components.mjs tasteDots; Tim, 10 Dec; decision card-props): плотность,
-   кислотность, сладость, фермент, each its name in ink-70 and a row of dots on the right — as many filled as the value,
-   the rest hollow rings, as the weights' dots (8px, a hairline ring, filled with the text's colour); a half point fills
-   the left half. Two to a row while a half holds the longest name and its dots, else one a row (no container query:
-   the card is not the column, so the grid wraps by itself). The dots carry the meaning, so they are ink (3 : 1 at least,
-   WCAG 1.4.11), never a light grey. */
-.props { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); gap: 6px 24px; padding-top: 16px; font-size: var(--type-small); line-height: var(--lh-compact); }
+   кислотность, сладость, фермент, each its name in ink-70 at the description's size and five dots on the right — as
+   many in ink as the value, the rest ink-20 (semi-transparent dots, not rings: Tim, 10 Dec); a half point fills the left
+   half. Two to a row while a half holds the longest name and its dots, else one a row (no container query: the card is
+   not the column, so the grid wraps by itself). */
+.props { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 6px 24px; padding-top: 16px; font-size: var(--type-body); line-height: var(--lh-compact); }
 .props__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
 .props dt { color: var(--g-soft, var(--c-ink-70)); }
 .props__dots { display: flex; gap: 4px; }
-.props__dots i { position: relative; width: 8px; height: 8px; border-radius: 50%; border: var(--hair) solid currentColor; overflow: hidden; }
-.props__dots i[data-on] { background: currentColor; }
-.props__dots i[data-half]::before { content: ""; position: absolute; inset: 0 50% 0 0; background: currentColor; }
+.props__dots i { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--c-ink-20); overflow: hidden; }
+.props__dots i[data-on] { background: var(--c-ink); }
+.props__dots i[data-half]::before { content: ""; position: absolute; inset: 0 50% 0 0; background: var(--c-ink); }
 
 /* the buy row: weights on the left, the add-to-bag button with the price on the right, divided by hairlines. Its
    fade's lead-in lets clicks through to the card's link (only the two cells take them). Each cell is one control:

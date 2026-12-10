@@ -1,5 +1,6 @@
 // The information pages: business (for coffee shops), questions and answers, delivery and payment, contacts, the
 // privacy policy, about the company. Texts from data/*.json; blocks from blocks.mjs.
+import { existsSync } from "node:fs";
 import { page, head } from "./layout.mjs";
 import { imageBlock } from "./home.mjs";
 import { pageHead, tiles, field, check, dialog, contacts, linked } from "./blocks.mjs";
@@ -89,11 +90,26 @@ function contactsSection(ctx, extra = "", level = 2) {
 </section>`;
 }
 
+// QQ's social pages on the contacts page only (Tim, 10 Dec; decision contacts-social): the footer's list
+// (data/site.json footer.social, one source, the same filter: a network shows once its mark is in src/assets/icons),
+// as cells divided by hairlines — the mark, the name and, for a page with an address, the arrow out; the whole cell is
+// the link. A network without an address yet is a cell without a link.
+function socialBlock(ctx) {
+  const list = ctx.site.footer.social.filter(([, ic]) => existsSync(new URL(`../assets/icons/${ic}.svg`, import.meta.url)));
+  if (!list.length) return "";
+  const inner = (name, ic, to) => `<span class="social__icon">${icon(ic)}</span><span class="social__name">${esc(name)}</span>${to ? `<span class="social__out" aria-hidden="true">${icon("arrow-out")}</span>` : ""}`;
+  return `<h2 class="legal__title" id="social-title">Мы в соцсетях</h2>
+    <ul class="social" aria-labelledby="social-title">${list.map(([name, ic, to]) => `<li>${to
+      ? `<a class="social__cell" data-net="${ic}" href="${esc(to)}" target="_blank" rel="noopener">${inner(name, ic, to)}</a>`
+      : `<span class="social__cell" data-net="${ic}">${inner(name, ic, to)}</span>`}</li>`).join("")}</ul>`;
+}
+
 export function contactsPage(ctx) {
   const body = `<section class="section section--first" data-ground="paper" aria-labelledby="contacts-title">
   <div class="col">
     ${pageHead({ title: "Контакты", id: "contacts-title" })}
     ${contacts(ctx, { level: 1 })}
+    ${socialBlock(ctx)}
   </div>
 </section>`;
   return page(ctx, { title: "Контакты — QQ Coffee", description: "Офис и производство QQ Coffee: адреса, телефоны, почта и реквизиты.", main: "contacts-page", body });
