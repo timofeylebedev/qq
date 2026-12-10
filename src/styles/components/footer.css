@@ -8,18 +8,18 @@
    its 1520px, the two squares are framed by a hairline on each side, as the hero's cells are. */
 .footer { background: var(--c-cloud); }
 .footer__inner { display: grid; grid-template-columns: minmax(0, 1fr); }
-.footer__brand { --legal-pad: var(--gutter); order: 2; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding-block: var(--block-pad) calc(var(--legal-pad) + env(safe-area-inset-bottom, 0px)); }
+.footer__brand { --legal-pad: var(--gutter); order: 2; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding-block: max(var(--block-pad), calc(var(--legal-pad) + 40px + var(--gap))) calc(var(--legal-pad) + env(safe-area-inset-bottom, 0px)); }   /* the flame clears the row of social marks (48px cells from legal-pad − 8px) by --gap: they grew to 32px (Tim, 10 Dec) */
 .footer__mark { display: block; width: var(--footer-logo); align-self: center; }   /* in the middle of its block at every size (Tim, round 7) */
 .footer__mark img { width: 100%; height: auto; }
 /* QQ's social pages (marketing's row 6): filled icons in ink-60 (a see-through ink; 3 : 1 and more on cloud, as a
    graphic needs), ink when hovered; in the cell's top left corner, as far from its top and side as the copyright is
    from its foot and side (the icon, not its 40px target). --brand-x is the cell's own left padding. */
-.footer__social { --brand-x: 0px; position: absolute; z-index: 1; top: calc(var(--legal-pad) - 8px); left: calc(var(--brand-x) - 8px); display: flex; gap: 8px; }   /* 8px more between the icons (Tim, 26 Nov): 24px between the marks */
-.footer__soc { display: grid; place-items: center; width: 40px; height: 40px; color: var(--c-ink); transition: background-color var(--t-out) var(--ease-out); }   /* ink, the site's black (Tim, 10 Dec, after trying the brand's purple and the bag badge's lavender) */
-.footer__soc svg { width: 24px; height: 24px; }
+.footer__social { --brand-x: 0px; position: absolute; z-index: 1; top: calc(var(--legal-pad) - 8px); left: calc(var(--brand-x) - 8px); display: flex; gap: 16px; }   /* 32px between the marks at every size (Tim, 10 Dec: larger, with a larger gap, the same on a phone) */
+.footer__soc { display: grid; place-items: center; width: 48px; height: 48px; color: var(--c-ink-60); transition: background-color var(--t-out) var(--ease-out); }   /* semi-transparent ink (Tim, 10 Dec): ink-60, 3.8 : 1 on cloud, over the 3 : 1 an icon needs; the cell 48px, the mark 32px, 8px around it as before */
+.footer__soc svg { width: 32px; height: 32px; }
 /* YouTube's mark is a wide, low rectangle (24 × 17 in its 24 box) beside a full circle and a full square: drawn 28px
-   wide (28 × 20) it reads as large as they do */
-.footer__soc[data-net="youtube"] svg { width: 28px; height: 28px; }
+   wide (36 × 26 beside 32) it reads as large as they do */
+.footer__soc[data-net="youtube"] svg { width: 36px; height: 36px; }
 .footer__soc:focus-visible { outline: 2px solid var(--c-ink); outline-offset: -4px; }
 /* a link is the whole 40px cell: the pointer, and its own ground tinted when hovered or pressed (the mark keeps its
    purple; a hover tints only its own item) */

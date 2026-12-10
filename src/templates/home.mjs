@@ -113,15 +113,16 @@ function featured(ctx, list) {
 </section>`;
 }
 
-// «Подобрать кофе» (Tim, 10 Dec), after the new arrivals: a grey box on the column (not the full width), its title on
-// the left and one button on the right that opens the quiz, the catalogue's dialog (catalog/?quiz; decision quiz).
+// «Кофе по вашему вкусу» (Tim, 10 Dec), after the new arrivals: a black box on the column (not the full width), the
+// title on the left and «Подобрать» on the right; the whole box is one link that opens the quiz, the catalogue's dialog
+// (catalog/?quiz; decision quiz). The button is its picture of a control, not a second link.
 function pick(ctx) {
   const t = ctx.site.pick;
   return `<section class="section section--after-tight pick" data-ground="paper" aria-labelledby="pick-title">
-  <div class="col"><div class="pick__box" data-tone="cloud">
+  <div class="col"><a class="pick__box" data-tone="black" href="${href(ctx, "catalog/?quiz")}">
     <h2 class="pick__title" id="pick-title">${esc(t.title)}</h2>
-    <a class="btn pick__go" href="${href(ctx, "catalog/?quiz")}">${esc(t.action)}</a>
-  </div></div>
+    <span class="btn btn--light pick__go" aria-hidden="true">${esc(t.action)}</span>
+  </a></div>
 </section>`;
 }
 

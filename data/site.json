@@ -39,9 +39,9 @@
   },
 
   "pick": {
-    "$about": "The block «Подобрать кофе» after «Новинки» (Tim, 10 Dec): a grey box with the title and one button that opens the quiz (catalog/?quiz).",
-    "title": "Подобрать кофе",
-    "action": "Пройти тест"
+    "$about": "The block after «Новинки» (Tim, 10 Dec): a black box with the title and «Подобрать», the whole box a link that opens the quiz (catalog/?quiz).",
+    "title": "Кофе по вашему вкусу",
+    "action": "Подобрать"
   },
 
   "featured": { "title": "Новинки", "count": 5, "$about": "the coffees tagged «Новинка» first, then the newest by date, up to count. Every slide shows a photo: the coffee's own (photos.bySlug), else the next of photos (PLACEHOLDER, the moodboard's, until each new coffee has its own)",

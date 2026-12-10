@@ -107,9 +107,9 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
   never follows the card's link); the button's name reads the values. The card's text no
   longer says «… из 5». The same rows are a coffee's «Свойства» tile (`tasteRows()`).
 - **The card's four properties** (`tasteDots()` in components.mjs; decision `card-props`; Tim, 10 Dec): under the
-  picture, плотность, кислотность, сладость, фермент from the table at the description's size, each five dots (as many in
-  ink as the value, the rest ink-20 dots, not rings; ferment, 0–4, fills at most four; a half point half filled), two
-  to a row where the card holds them. The coffee's own numbers, beside
+  picture, плотность, кислотность, сладость, фермент from the table in the description's size and colour, each a bar of
+  five 4px segments (as many in ink as the value, the rest ink-20; ferment, 0–4, fills at most four; a half point half
+  filled) at most half its row wide, two to a row where the card holds them. The coffee's own numbers, beside
   the taste scale's place among QQ's coffees (question `card-props-and-scale`).
 - **Photos** on cards only for Special coffees (`photoOf` in `components.mjs`; decision `photos-in-catalog`).
 - **Choosing in the catalogue** (`docs/choose.md`; decision `catalog-choose`): one row of menu cells (Сортировка, Цена,
@@ -186,7 +186,8 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
 - **The quiz «Подобрать кофе»** (a dialog of the catalogue: `src/templates/quiz.mjs` `quizDialog()`,
   `scripts/quizpage.js`; decision `quiz`; `docs/quiz.md`): one quiz, opened by the button at the left of the filters'
   row, by `catalog/?quiz` (the footer, the profile) and by the home page's «Подобрать кофе» after «Новинки» (Tim, 10 Dec:
-  a grey box on the column, the title at --type-h3 and one button to `catalog/?quiz`; with the offer above, the new
+  «Кофе по вашему вкусу», a black box on the column, the title at --type-h3 and «Подобрать», the whole box one
+  link to `catalog/?quiz`; with the offer above, the new
   arrivals and «Рекомендуем» one white run: decision promo-block); no page of its own; never a
   second one. ← → at the top; the options are cells whose lines are the grid's own (gap + line colour), never
   overlapping borders. The questions and their effects are `data/quiz.json`; the methods are the catalogue's (`data/choose.json`),
