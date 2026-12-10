@@ -76,6 +76,23 @@ export function tasteScale(p) {
       </div>`;
 }
 
+// ── the four properties under a card (Tim, 10 Dec: «под каждой карточкой 4 свойства: плотность, кислотность,
+// сладость, фермент; точками»): the table's values (products.csv), each a row of dots, as many filled as the value —
+// density, acidity and sweetness of five, ferment of four (it is 0–4 in the table, so 0 leaves every dot hollow); a half
+// point (4.5) fills half a dot. Two to a row where the card is wide enough, else one (card.css). The dots are a picture
+// for the eye: a screen reader hears «Плотность 3 из 5». These are the coffee's own numbers; the taste scale in the
+// picture (tasteScale, above) still says where it stands among QQ's coffees (decision card-props).
+const PROPS = [["density", "Плотность", 5], ["acidity", "Кислотность", 5], ["sweetness", "Сладость", 5], ["ferment", "Фермент", 4]];
+export function tasteDots(p) {
+  const rows = PROPS.filter(([k]) => p.taste?.[k] != null && p.taste[k] !== "");
+  if (!rows.length) return "";
+  const dot = (v, j) => `<i${v >= j + 1 ? " data-on" : v > j ? " data-half" : ""}></i>`;
+  return `<dl class="props">${rows.map(([k, label, of]) => {
+    const v = Number(p.taste[k]);
+    return `<div class="props__row"><dt>${label}</dt><dd><span class="props__dots" aria-hidden="true">${Array.from({ length: of }, (_, j) => dot(v, j)).join("")}</span><span class="sr">${String(v).replace(".", ",")} из ${of}</span></dd></div>`;
+  }).join("")}</dl>`;
+}
+
 // ── the pack ─────────────────────────────────────────────────────────────────────────────────────────────────────
 // A coffee's lot image (assets-src/img/lot-<slug>.jpg: its pack set down in a concrete sculpture of the lot's story,
 // rounds 32–33 of the 3D project) fills its slot edge to edge, cropped to the slot's shape (Tim, 26 Nov: «the image
@@ -146,7 +163,8 @@ export function card(ctx, p, { size = "third", heading = 3, wait = false, text =
       </div>
       ${tasteScale(p)}
       ${buyRow(p, { tone, idp: id, out: ctx.site.shop.unavailable.includes(p.slug), choose })}
-    </div>${choose ? `
+    </div>
+    ${tasteDots(p)}${choose ? `
     <p class="card__tag" data-tag hidden></p>` : ""}
     <p class="card__text">${text ?? esc(cardText(p))}</p>
   </article>`;

@@ -6,7 +6,8 @@
 // and the catalogue learns of it (event "qq:taste"). The last answer closes the dialog with «Для вас» ticked under the
 // filters (with the visitor's method): the coffees are seen in the catalogue, never in the dialog (Tim, 26 Nov).
 // Opened again, the dialog shows the questions with the answers beside them, «Показать в каталоге», «Пройти заново».
-// catalog/?quiz opens the dialog on load (the footer, the profile).
+// catalog/?quiz opens the dialog on load (the footer, the profile); catalog/?quiz=<answer> also gives the first
+// question's answer (the home page's «Подобрать кофе»).
 import { result, answered } from "./quiz.js";
 import { focusFrom } from "./focus.js";
 import { saveTaste, loadTaste } from "./tastesaved.js";
@@ -114,6 +115,10 @@ export function initQuiz() {
   draw(false);
   const q = new URLSearchParams(location.search);
   if (q.has("quiz")) {
+    // catalog/?quiz=<answer> (the home page's «Подобрать кофе», Tim, 10 Dec): the first question answered there, so the
+    // quiz starts over from that answer, on its second question. An answer the first question does not have is ignored.
+    const first = D.steps[0], v = q.get("quiz");
+    if (v && first.options.some((o) => o.id === v)) { S.a = { [first.id]: v }; S.at = 1; S.ret = false; }
     q.delete("quiz");
     const s = q.toString();
     history.replaceState(history.state, "", location.pathname + (s ? "?" + s : "") + location.hash);

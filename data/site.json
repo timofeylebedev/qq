@@ -13,7 +13,7 @@
     "$about": "The navbar's items at its four steps (src/styles/base/media.css): all the sections in one row on a wide screen (the groups order the menu); four short ones below that; then the burger (the menu lists the groups); on a phone the bag, favourites and profile move to the tab bar at the foot of the screen. An item links only to a page that exists: one without a second value is a label without a link until its page is made.",
     "groups": [
       [["Кофе", "catalog/"], ["Каскара"], ["Дрипы"], ["Сеты"]],
-      [["Кофейням", "business/"], ["Офисам"]],
+      [["Бизнесу", "business/"]],
       [["Журнал"], ["Контакты", "contacts/"]]
     ],
     "short": [["Каталог", "catalog/"], ["Бизнесу", "business/"], ["Журнал"], ["Контакты", "contacts/"]],
@@ -24,6 +24,24 @@
   "hero": {
     "title": "Кофе свежей обжарки",
     "links": [["Каталог", "catalog/", "arrow-right"], ["Бизнесу", "business/", "arrow-steps"], ["Контакты", "contacts/", "arrow-to-line"]]
+  },
+
+  "promo": {
+    "$about": "The special offer after the hero (Tim, 10 Dec: «a block after the hero with a special offer for Black Friday»). PLACEHOLDER: the discount, what it covers, the code and the last day are stand-ins until QQ sets the offer; nothing in the bag applies the code yet (no shop behind the site). The whole block goes when `show` is false.",
+    "placeholder": true,
+    "show": true,
+    "eyebrow": "Чёрная пятница",
+    "title": "−20% на весь кофе",
+    "text": "Зерно, дрипы и сеты со скидкой при заказе на сайте. Обжарим в ближайший будний день, как всегда.",
+    "until": "До 30 ноября включительно",
+    "code": "BLACKQQ",
+    "action": ["В каталог", "catalog/"]
+  },
+
+  "pick": {
+    "$about": "The block «Подобрать кофе» after «Новинки» (Tim, 10 Dec): the quiz's first question with its answers as cells; an answer opens the one quiz, the catalogue's dialog, on its second question (catalog/?quiz=<method>, scripts/quizpage.js). Not a second quiz: the questions and answers are the quiz's own (src/data/quiz.json).",
+    "title": "Подобрать кофе",
+    "lead": "Четыре вопроса — и мы отметим в каталоге кофе, с которых стоит начать."
   },
 
   "featured": { "title": "Новинки", "count": 5, "$about": "the coffees tagged «Новинка» first, then the newest by date, up to count. Every slide shows a photo: the coffee's own (photos.bySlug), else the next of photos (PLACEHOLDER, the moodboard's, until each new coffee has its own)",
@@ -71,11 +89,12 @@
       ["Бизнесу", [["Кофейням", "business/"], ["Офисам", "#business"], ["Корпоративные подарки", "#"]]],
       ["Компания", [["О компании", "about/"], ["Работа в QQ", "#"], ["Контакты", "contacts/"]]]
     ],
-    "$social": "Marketing's row 6: QQ's social pages as icons in the top left corner of the flame's cell. [name, icon in src/assets/icons, address]. Telegram: the channel qqcoffee.ru itself links to («Подписывайся на наш Телеграм канал»). An address of null is a placeholder (the icon shows, without a link) until QQ gives the official page: no VK, YouTube or Rutube page of QQ was found on the web (26 Nov). Rutube waits for its logo (no free icon set carries it).",
+    "$social": "Marketing's row 6: QQ's social pages as icons in the top left corner of the flame's cell. [name, icon in src/assets/icons, address]. Telegram: the channel qqcoffee.ru itself links to («Подписывайся на наш Телеграм канал»). An address of null is a placeholder (the icon shows, without a link) until QQ gives the official page: no VK, YouTube or Rutube page of QQ was found on the web (26 Nov). Rutube waits for its logo (no free icon set carries it). Дзен (Tim, 10 Dec) waits the same way for its official mark: no free icon set carries it, so the footer shows it once src/assets/icons/dzen.svg exists (a 24 × 24 file filled with currentColor, from Dzen's own brand kit); until then the entry is skipped (layout.mjs footer).",
     "social": [
       ["Telegram", "telegram", "https://t.me/QQ_COFFEE"],
       ["ВКонтакте", "vk", null],
-      ["YouTube", "youtube", null]
+      ["YouTube", "youtube", null],
+      ["Дзен", "dzen", null]
     ],
     "copyright": "2026 © QQ Coffee. Раскрывая потенциал",
     "privacy": ["Политика конфиденциальности", "privacy/"]

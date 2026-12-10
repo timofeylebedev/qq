@@ -1,7 +1,8 @@
-// The home page: hero with the roast countdown, new arrivals, recommended, two image blocks, business, facts.
+// The home page: hero with the roast countdown, the special offer, new arrivals, «Подобрать кофе», recommended, two
+// image blocks, business, facts.
 import { page, head, arrows } from "./layout.mjs";
 import { card, pills, tasteChart, cardText, photoOf } from "./components.mjs";
-import { esc, icon, href, picture, cls, heroVideo } from "./util.mjs";
+import { esc, icon, href, picture, cls, heroVideo, read } from "./util.mjs";
 import { digitsSVG } from "../../build/digits.mjs";
 
 export function render(ctx) {
@@ -13,7 +14,7 @@ export function render(ctx) {
     .slice(0, site.featured.count);
   const recommended = site.recommended.slugs.map((s) => bySlug.get(s)).filter(Boolean);
 
-  const body = [hero(ctx), featured(ctx, fresh), recs(ctx, recommended), ...site.approach.map((b) => imageBlock(ctx, b)), business(ctx), facts(ctx)].join("\n");
+  const body = [hero(ctx), promo(ctx), featured(ctx, fresh), pick(ctx), recs(ctx, recommended), ...site.approach.map((b) => imageBlock(ctx, b)), business(ctx), facts(ctx)].join("\n");
   return page(ctx, {
     title: "QQ Coffee — кофе свежей обжарки",
     description: "QQ Coffee — обжарщик спешелти-кофе: свежая обжарка каждый будний день, доставка по Москве и России.",
@@ -50,6 +51,32 @@ function hero(ctx) {
 </section>`;
 }
 
+// The special offer (Tim, 10 Dec: Black Friday), right after the hero: one framed box of cells divided by hairlines on
+// the ink ground — the eyebrow and the offer in big capitals, what it covers and until when, the promo code (a press
+// copies it: ui.js [data-copy]) and the way to the catalogue. data/site.json promo (PLACEHOLDER values); with
+// promo.show false the block is not written.
+function promo(ctx) {
+  const o = ctx.site.promo;
+  if (!o?.show) return "";
+  return `<section class="section promo" data-ground="ink" aria-labelledby="promo-title">
+  <div class="col"><div class="promo__box">
+    <div class="promo__cell promo__main">
+      <p class="promo__eyebrow">${esc(o.eyebrow)}</p>
+      <h2 class="promo__title" id="promo-title">${esc(o.title)}</h2>
+    </div>
+    <div class="promo__cell promo__about">
+      <p class="promo__text">${esc(o.text)}</p>
+      <p class="promo__until">${esc(o.until)}</p>
+    </div>
+    <button class="promo__cell promo__code" type="button" data-copy="${esc(o.code)}" aria-label="Скопировать промокод ${esc(o.code)}">
+      <span class="promo__label">Промокод</span>
+      <span class="promo__value">${esc(o.code)}${icon("copy")}</span>
+    </button>
+    <a class="promo__cell promo__go" href="${href(ctx, o.action[1])}"><span>${esc(o.action[0])}</span>${icon("arrow-right")}</a>
+  </div></div>
+</section>`;
+}
+
 // New arrivals: one coffee at a time, a text square and a photo square, turned like the pages of a magazine
 // (scripts/curl.js). Every slide shows a photo: the coffee's own (site.json photos), else one of the section's
 // stand-ins in turn (featured.photos, a placeholder). The whole slide is the link to the coffee. The slides lie on one
@@ -75,7 +102,7 @@ function featured(ctx, list) {
       <div class="featured__media">${picture(photo[0], photo[1], { sizes: "(min-width: 64em) 50vw, 100vw", decorative: true })}<p class="featured__caption">${esc(p.short)}</p></div>
     </article>`;
   }).join("\n    ");
-  return `<section class="section section--first featured" data-ground="paper" aria-labelledby="featured-title">
+  return `<section class="section featured" data-ground="paper" aria-labelledby="featured-title">
   <div class="col">
     ${head({ title: ctx.site.featured.title, id: "featured-title", middle: pager, aside: arrows("Новинки", "featured") })}
     <div class="featured__track" data-curl="featured">
@@ -85,8 +112,29 @@ function featured(ctx, list) {
 </section>`;
 }
 
+// «Подобрать кофе» (Tim, 10 Dec), after the new arrivals: the quiz's first question, its answers as cells (the quiz's
+// own look, pages/quiz.css). An answer is a link that opens the one quiz, the catalogue's dialog, with that answer
+// given and on its second question (catalog/?quiz=<answer>, scripts/quizpage.js); «Пока не знаю» is one of them. The questions and answers are src/data/quiz.json's (decision quiz): never a second quiz here.
+function pick(ctx) {
+  const t = ctx.site.pick;
+  const Q = read("src/data/quiz.json");
+  const first = Q.steps[0], n = Q.steps.length;
+  return `<section class="section pick" data-ground="cloud" aria-labelledby="pick-title">
+  <div class="col">
+    ${head({ title: t.title, id: "pick-title", lead: t.lead })}
+    <div class="pick__step">
+      <p class="pick__ask"><span class="pick__n">Вопрос 1 из ${n}</span><span class="qstep__q">${esc(first.ask)}</span></p>
+      ${first.hint ? `<p class="qstep__hint">${esc(first.hint)}</p>` : ""}
+      <div class="qopts qopts--${first.options.length > 6 ? "many" : first.options.length > 3 ? "some" : "few"}">
+        ${first.options.map((o) => `<a class="qopt" href="${href(ctx, "catalog/")}?quiz=${encodeURIComponent(o.id)}"><span class="qopt__name">${esc(o.ru)}</span>${o.hint ? `<span class="qopt__hint">${esc(o.hint)}</span>` : ""}</a>`).join("\n        ")}
+      </div>
+    </div>
+  </div>
+</section>`;
+}
+
 function recs(ctx, list) {
-  return `<section class="section section--after-tight" data-ground="paper" aria-labelledby="recs-title">
+  return `<section class="section" data-ground="paper" aria-labelledby="recs-title">
   <div class="col">
     ${head({ title: ctx.site.recommended.title, id: "recs-title", aside: arrows("Рекомендуем", "recs") })}
     <div class="reel" data-slider="recs" tabindex="-1">

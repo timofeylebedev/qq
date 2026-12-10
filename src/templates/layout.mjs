@@ -3,6 +3,7 @@
 // Safari's top bar stays solid (site-kit/runtime/box.js, inlined first in <head> by build/plugins.js inlineScripts;
 // ?qqbox=1 / ?qqbox=0 turn it on or off in any browser; scripts/scroller.js). Elsewhere it is an ordinary block. The
 // bar guard keeps Safari's bottom bar on iPhone plain glass (site-kit/runtime/safari.css).
+import { existsSync } from "node:fs";
 import { esc, icon, href, cls } from "./util.mjs";
 
 export function page(ctx, { title, description, body, ground = "paper", main = "" }) {
@@ -42,7 +43,7 @@ ${footer(ctx)}
 }
 
 // The navbar: the logo, the sections, the tools (search, favourites, bag, profile), in four steps (media.css):
-//   wide        every section in one row («Кофе, Каскара, Дрипы, Сеты, Кофейням, Офисам, Журнал, Контакты»)
+//   wide        every section in one row («Кофе, Каскара, Дрипы, Сеты, Бизнесу, Журнал, Контакты»; «Бизнесу» in place of «Кофейням» and «Офисам», Tim, 10 Dec)
 //   --links     four short sections («Каталог, Бизнесу, Журнал, Контакты»)
 //   below       the burger: the menu, every section in cells (two columns from the tab bar's step up), sliding in
 //               from under the bar
@@ -86,7 +87,9 @@ function navbar(ctx, ground) {
 
 // The footer: the animated flame (the logo from Tim, round 3) with QQ's social pages in its cell's top left corner
 // (marketing's row 6: filled icons in a see-through ink) and the copyright at its foot on the left, the newsletter and
-// four groups of links on the right. A social page without an address yet is the icon alone (no link). From L the two halves are squares. The flame is a file (SMIL, about 27 KB gzipped,
+// four groups of links on the right. A social page without an address yet is the icon alone (no link).
+// A page whose mark is not in src/assets/icons yet (Дзен, until its official file) is left out. The marks are
+// lavender-ink (Tim, 10 Dec). From L the two halves are squares. The flame is a file (SMIL, about 27 KB gzipped,
 // loaded lazily); with «reduce motion» its first frame stands still.
 function footer(ctx) {
   const f = ctx.site.footer;
@@ -97,7 +100,7 @@ function footer(ctx) {
   return `<footer class="footer" data-ground="cloud">
  <div class="col"><div class="footer__inner">
   <div class="footer__brand">
-    <ul class="footer__social" aria-label="QQ Coffee в соцсетях">${f.social.map(([name, ic, to]) => `<li>${to
+    <ul class="footer__social" aria-label="QQ Coffee в соцсетях">${f.social.filter(([, ic]) => existsSync(new URL(`../assets/icons/${ic}.svg`, import.meta.url))).map(([name, ic, to]) => `<li>${to
       ? `<a class="footer__soc" data-net="${ic}" href="${esc(to)}" target="_blank" rel="noopener" aria-label="${esc(name)}" title="${esc(name)}">${icon(ic)}</a>`
       : `<span class="footer__soc" data-net="${ic}" role="img" aria-label="${esc(name)}" title="${esc(name)}">${icon(ic)}</span>`}</li>`).join("")}</ul>
     <picture class="footer__mark"><source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/logo-flame-still.svg"><img src="/assets/img/logo-flame.svg" alt="QQ Coffee" width="218" height="332" loading="lazy" decoding="async"></picture>

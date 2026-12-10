@@ -4,7 +4,7 @@
      light   the 3D pack on the cloud ground (every coffee without a photo)
      dark    a photo, white text (a coffee that has one in data/site.json)
    Over the picture: the name and the heart on top, the buy row at the bottom over a fade into the ground. Under the
-   picture: one paragraph, at most three lines. The whole card, its text too, is the link to the coffee (the name's
+   picture: the four properties in dots (Tim, 10 Dec), then one paragraph, at most three lines. The whole card, its text too, is the link to the coffee (the name's
    link stretched over the card); the heart and the buy row sit above it.
 
    The picture's layers share one grid cell (nothing in it is positioned, so the stretched link reaches past it to
@@ -43,6 +43,20 @@
   padding: 16px 24px 0 0; font-size: var(--type-body); line-height: var(--lh-text);
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
 }
+
+/* the four properties under the picture (components.mjs tasteDots; Tim, 10 Dec; decision card-props): плотность,
+   кислотность, сладость, фермент, each its name in ink-70 and a row of dots on the right — as many filled as the value,
+   the rest hollow rings, as the weights' dots (8px, a hairline ring, filled with the text's colour); a half point fills
+   the left half. Two to a row while a half holds the longest name and its dots, else one a row (no container query:
+   the card is not the column, so the grid wraps by itself). The dots carry the meaning, so they are ink (3 : 1 at least,
+   WCAG 1.4.11), never a light grey. */
+.props { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); gap: 6px 24px; padding-top: 16px; font-size: var(--type-small); line-height: var(--lh-compact); }
+.props__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.props dt { color: var(--g-soft, var(--c-ink-70)); }
+.props__dots { display: flex; gap: 4px; }
+.props__dots i { position: relative; width: 8px; height: 8px; border-radius: 50%; border: var(--hair) solid currentColor; overflow: hidden; }
+.props__dots i[data-on] { background: currentColor; }
+.props__dots i[data-half]::before { content: ""; position: absolute; inset: 0 50% 0 0; background: currentColor; }
 
 /* the buy row: weights on the left, the add-to-bag button with the price on the right, divided by hairlines. Its
    fade's lead-in lets clicks through to the card's link (only the two cells take them). Each cell is one control:

@@ -106,6 +106,10 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
   sits in the bottom left corner, as far from the edge as from the buy row, and a press shows the panel above it (it
   never follows the card's link); the button's name reads the values. The card's text no
   longer says «… из 5». The same rows are a coffee's «Свойства» tile (`tasteRows()`).
+- **The card's four properties** (`tasteDots()` in components.mjs; decision `card-props`; Tim, 10 Dec): under the
+  picture, плотность, кислотность, сладость, фермент from the table, each a row of dots (as many filled as the value;
+  ferment of four; a half point half filled), two to a row where the card holds them. The coffee's own numbers, beside
+  the taste scale's place among QQ's coffees (question `card-props-and-scale`).
 - **Photos** on cards only for Special coffees (`photoOf` in `components.mjs`; decision `photos-in-catalog`).
 - **Choosing in the catalogue** (`docs/choose.md`; decision `catalog-choose`): one row of menu cells (Сортировка, Цена,
   Вкус, Приготовление, Страна, Обработка, Особенности — моносорт, смесь, Classic, Special: two a row below M, four from M,
@@ -180,7 +184,9 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
   forms: `design/people-bench/` (`npm run people:bench`).
 - **The quiz «Подобрать кофе»** (a dialog of the catalogue: `src/templates/quiz.mjs` `quizDialog()`,
   `scripts/quizpage.js`; decision `quiz`; `docs/quiz.md`): one quiz, opened by the button at the left of the filters'
-  row and by `catalog/?quiz` (the footer, the profile); no page and no section of its own (Tim, 26 Nov); never a
+  row, by `catalog/?quiz` (the footer, the profile) and by the home page's «Подобрать кофе» after «Новинки» (Tim, 10 Dec:
+  the first question's answers as links to `catalog/?quiz=<answer>`, which opens the dialog on the second question); no
+  page of its own; never a
   second one. ← → at the top; the options are cells whose lines are the grid's own (gap + line colour), never
   overlapping borders. The questions and their effects are `data/quiz.json`; the methods are the catalogue's (`data/choose.json`),
   the anchors and moves the taste model's; `build/quiz.mjs` → `src/data/quiz.json`; the arithmetic is
