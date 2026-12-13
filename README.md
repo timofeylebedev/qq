@@ -24,6 +24,7 @@ decisions are explained in [`design/README.md`](design/README.md).
 ```sh
 npm install          # once (Node 22 or newer)
 npm run dev          # the site at http://localhost:5173, reloads on every change (also of a template or the data)
+npm run studio       # the same dev server, opened at /__studio/: the live design tool (below)
 npm run build        # the finished site in dist/
 npm run preview      # dist/ at http://localhost:4173
 npm run rules        # the rules of the system (build/rules.mjs: colours, sizes, steps, motion, decisions; fails), then
@@ -36,6 +37,21 @@ npm run report       # site-kit report: the review page into .site-kit/report/ (
 npm run images       # assets-src/img → src/assets/img (AVIF/WebP; commit the outputs)
 npm run fonts        # assets-src/fonts → src/assets/fonts (pip install fonttools brotli)
 ```
+
+## The studio
+
+`npm run studio` starts the dev server and opens http://localhost:5173/__studio/ (it is also there under `npm run dev`).
+It shows the home page, the catalog and a coffee page at all nine screens as live frames on a board that zooms and pans
+(⌘-scroll or pinch; Space-drag; ⇧1 fits). Under the board is the scale's chart, «Across the range»: drag a role's end
+and every frame follows; on release the value is written to `design/scale.json` and built by `build/tokens.mjs`, which
+refuses (and the studio shows why) anything that breaks the system's rules. Click any element to see the tokens that
+size and colour it, the CSS rules with file and line, and the template that writes it; change a token there. ⌘Z undoes.
+E switches between editing and using the site (hold it to peek). «Send to Claude» (C) writes a request with pictures
+from every frame into `design/requests/`. Boards are `design/boards/*.json` (B to switch or save one). How it works,
+and what an agent does with a request: site-kit's `studio/README.md`.
+
+The studio changes `design/scale.json` and `design/colors.json` for real, like an edit in an editor: what it changed
+shows in `git diff`, and goes to Tim in a pull request like any other change.
 
 ## Where things are
 

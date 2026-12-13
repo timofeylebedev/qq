@@ -20,6 +20,9 @@ a 900px screen — all of them together, so their proportions hold.
 **Above 1440 nothing grows.** The content column stops at 1520px (as in the Figma frames of 1920 and 2560) and the
 margins grow. Type is written in rem, so a visitor's bigger browser text makes everything bigger.
 
+**To try a size on every screen at once**, use the studio (`npm run studio`, README.md): its chart is this range, and
+dragging a role's end writes it here through the generator.
+
 **One ladder for every size:** 0, 2 … 24 (steps of 2), 28 … 64 (4), 72 … 128 (8), 144 … 256 (16). Both ends of every
 role sit on it (sizes of blocks, marked `size`, excepted). Figma's values were the starting point and were moved to the
 ladder.

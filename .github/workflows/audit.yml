@@ -28,7 +28,7 @@ concurrency:
 
 jobs:
   audit:
-    uses: timofeylebedev/site-kit/.github/workflows/audit.yml@v0.1.2
+    uses: timofeylebedev/site-kit/.github/workflows/audit.yml@4aaab25ef1659dcb009ddcbaf61c9139631cde4d
     with:
       build: npm run build
       engines: '["chromium", "firefox", "webkit"]'

@@ -15,8 +15,9 @@ project's notes for the claude.ai project "QQ" are in its doc `claude/website-sy
 - **site-kit** (https://github.com/timofeylebedev/site-kit): Tim's shared kit for his sites. The checks, the review
   page, the audit, the lessons learned as code rules and the CI workflows are the kit's; what is particular to QQ is in
   its adapter, `site-kit.config.mjs` (pages, sizes, palette groups, probes, scenarios, QQ's rules, audit, report blocks).
-  The kit is pinned to a release tag (now `v0.1.2`) in two places: `package.json` (`"site-kit": "github:timofeylebedev/site-kit#v0.1.2"`)
-  and the `uses: …@…` lines of `.github/workflows/`. Raise both together, on purpose, in a PR of its own. A change to
+  The kit is pinned to a release tag in two places: `package.json` (`"site-kit": "github:timofeylebedev/site-kit#<tag>"`)
+  and the `uses: …@…` lines of `.github/workflows/`. Raise both together, on purpose, in a PR of its own. (The studio's
+  PR pins a site-kit commit, `4aaab25`, until the kit's studio PR is merged and tagged; then both go to that tag.) A change to
   the kit's code goes in a site-kit PR, never into `node_modules/`. The kit's own lessons: `node_modules/site-kit/AGENTS.md`.
 - **The review page of the design system** (every colour, size, step, rule, finding, decision, question, and the review
   rounds of `design/report/data.json`): site-kit's page, built by `npm run report` into `.site-kit/report/` (open its
@@ -54,6 +55,13 @@ project's notes for the claude.ai project "QQ" are in its doc `claude/website-sy
 - Anything decided on purpose (an exception, a stand-in) goes into `design/decisions.json`. When it covers what a check
   finds, bind it: `"checks": [{ "rule": "<id>", "match": "<regex>", "band": [least, greatest] }]` (site-kit's
   checks/README.md): the check then accepts it and brings it back when its value moves.
+- **The studio** (site-kit's live design tool, `npm run studio` → http://localhost:5173/__studio/; development only,
+  `studio()` in vite.config.js, settings under `studio` in the adapter): the board of live frames, the scale's chart
+  and the inspector write `design/scale.json` and `design/colors.json` through `build/tokens.mjs`. Boards are
+  `design/boards/*.json`. A request Tim sends from it is a folder in `design/requests/` (`request.md` first, pictures
+  in `shots/`); picking one up: site-kit's `studio/README.md` «For an agent». Make the change in a branch and a PR,
+  check it with the request's `npx site-kit studio shoot … --selector '…'` (before and after: font sizes and boxes per
+  frame, `sheet.png`), say in the PR what moved that was not asked for, and set the request's `status`.
 - A question for Tim that a check cannot answer (a look on his iPhone, a choice) goes into `design/questions.json` (with
   the files it is about): the review page shows it with answer buttons.
 
