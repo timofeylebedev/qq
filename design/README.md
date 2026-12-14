@@ -21,7 +21,7 @@ a 900px screen — all of them together, so their proportions hold.
 margins grow. Type is written in rem, so a visitor's bigger browser text makes everything bigger.
 
 **To try a size on every screen at once**, use the studio (`npm run studio`, README.md): its chart is this range, and
-dragging a role's end writes it here through the generator.
+dragging a role's end tries it in the prototype (checked by the generator); «Make it real» writes it here.
 
 **One ladder for every size:** 0, 2 … 24 (steps of 2), 28 … 64 (4), 72 … 128 (8), 144 … 256 (16). Both ends of every
 role sit on it (sizes of blocks, marked `size`, excepted). Figma's values were the starting point and were moved to the
