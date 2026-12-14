@@ -1,0 +1,666 @@
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 594ff00..861c3bd 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -109,7 +109,7 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
+   solid band under it; or a solid band for a line. Never a hand-written transparent → colour.
+ - **Lines run out**: below the column's max, the hairlines between a full-width block's cells run to the screen's
+   edges (a positioned line with `--out-l` / `--out-r` = `--gutter`); from the max the block is framed instead. The
+-  hero goes further: its cells themselves reach over the gutters (`--bleed`) and each is padded by the gutter on both
++  hero goes further: its cells themselves reach over the gutters (a negative margin of `--gutter`) and each is padded by the gutter on both
+   sides (Tim, round 6: a cell's padding is its own, never a higher box's).
+ - **No taste panel on a card** (Tim, 10 Dec; decision `card-scale`): the card's picture holds no scale and no info
+   button; the taste scale's rows (`tasteRows()` in components.mjs: «мягкий · яркий», «лёгкий · плотный», «классический ·
+@@ -164,7 +164,8 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
+ - **The hero's entrance** is GSAP (`scripts/hero.js`, loaded only on the home page): `html[data-intro]`, set by the
+   inline script in `<head>`, hides its parts from the first frame. Its numbers are `design/intro.json` (tuned in the
+   artifact «QQ Intro Tuner», `design/intro-tuner/`); `window.qqHero` is the timeline, `qqIntro.play(settings)` plays it.
+-- **The heroes' video** (home, about): `heroVideo()` in `src/templates/util.mjs`, files from `npm run video` (`build/video.mjs`; the original in `source/`, outside the repo); `scripts/video.js` plays it only on screen, never with «reduce motion» (decision `hero-video`).
++- **The home's hero** is light, on paper and without the video (Tim, 14 Dec, made real from the studio's option «Светлый, без видео»; decision `hero-light`): the words, the countdown as a dial in its own cell, the links a row of cells (`hero()` in `src/templates/home.mjs`, the hero of `src/styles/sections/home.css`).
++- **The about page's hero video**: `heroVideo()` in `src/templates/util.mjs`, files from `npm run video` (`build/video.mjs`; the original in `source/`, outside the repo); `scripts/video.js` plays it only on screen, never with «reduce motion» (decision `hero-video`).
+ - **Icons**: `<svg data-icon="name">` → a sprite per page (`build/plugins.js`). Parts of an icon cannot be styled
+   inside `<use>`: two states are two icons (`heart` / `heart-fill`).
+ - **The taste model** (`build/taste.mjs` → `src/data/taste.json`; `docs/taste-model.md`): every surface that says
+diff --git a/design/README.md b/design/README.md
+index 9efc674..95ae885 100644
+--- a/design/README.md
++++ b/design/README.md
+@@ -36,7 +36,7 @@ its cell where the caption takes two lines (decision `countdown-as-caption`); a
+ 
+ | Role | 320 → 1440 | Family | Used by |
+ |---|---|---|---|
+-| `type/hero` | 48 → 88 | mono | the home hero's title «Кофе свежей обжарки» (from L it fills its cell, between 48 and this; round 6) |
++| `type/hero` | 48 → 88 | mono | the home hero's title «Кофе свежей обжарки» (the light hero: this size at every width; Tim, 14 Dec) |
+ | `type/display` | 40 → 64 | mono | the titles of the business and about heroes |
+ | `type/h2` | 32 → 48 | mono | section headings, the catalog tabs, the product's name on its page |
+ | `type/h3` | 28 → 40 | mono | headings of the image blocks (approach, about) |
+@@ -71,11 +71,10 @@ card-title/body-l, and hero/display. Labels (control text, prices) are set apart
+ | `action/gap` | `--action-gap` | 24 → 40 | a text → its button |
+ | `control/h` | `--control-h` | 48 → 56 | height of the card's buy row and of big buttons |
+ | `control/pad-x` | `--control-x` | 16 → 24 | side padding of buttons and controls |
+-| `hero/cell-y` | `--hero-cell-y` | 12 → 20 | padding above and below each row of the hero's cells (three rows shared by the countdown and the links) |
+-| `hero/photo` | `--hero-photo` | 48 → 120 (size) | the least photo the hero shows under the navbar |
++| `hero/cell-y` | `--hero-cell-y` | 12 → 20 | padding of the hero's cells: the countdown's dial and its parts, the links |
++| `hero/photo` | `--hero-photo` | 48 → 120 (size) | the room above and below the hero's words, from L |
+ | `fact/icon` | `--fact-icon` | 40 → 56 (size) | the icon of an info block and of its modal |
+ | `fact/plus` | `--fact-plus` | 24 → 32 (size) | the plus of an info block and the cross of its modal (32 at most, Tim, round 7) |
+-| `hero/fade` | `--hero-fade` | 64 → 160 (size) | the lead-in of the hero's fade above its cells (the fade runs under the whole block) |
+ | `hero/max` | `--hero-max` | 960 → 1200 (size) | the most the hero may be tall; below it the hero is the screen less a 24px peek |
+ | `story/min-h` | `--story-h` | 400 → 680 (size) | least height of the image blocks (approach, about) |
+ | `footer/logo` | `--footer-logo` | 104 → 216 (size) | width of the flame mark in the footer |
+@@ -89,8 +88,8 @@ changes its layout when the column reaches one of three shared widths:
+ | Step | Column | Viewport (about) | What changes |
+ |---|---|---|---|
+ | S | 22rem (352px) | 390 | the featured coffee's facts side by side; the footer's links in two columns |
+-| M | 43rem (688px) | 768 (with room for a classic scrollbar) | two columns of cards; image blocks side by side; three info blocks; the hero's countdown and links side by side in two rows |
+-| L | 58rem (928px) | 1024 | three columns of cards (the catalog: halves, then thirds); the featured coffee as two squares; the hero in a row of three; the product's fact tiles scattered; the buy bar in one row; the footer in two halves |
++| M | 43rem (688px) | 768 (with room for a classic scrollbar) | two columns of cards; image blocks side by side; three info blocks; the hero's three links side by side |
++| L | 58rem (928px) | 1024 | three columns of cards (the catalog: halves, then thirds); the featured coffee as two squares; the hero's words and countdown side by side; the product's fact tiles scattered; the buy bar in one row; the footer in two halves |
+ 
+ Full-width blocks (hero, image blocks, info blocks, footer, buy bar) put their content on the column too, so they
+ change together with everything else and every block's text starts at the same edge. The only page-level steps:
+@@ -104,7 +103,7 @@ padded by the gutter on both sides, so their text still starts on the column (Ti
+ ## Colour
+ 
+ One ink, cool grey `#2d2f33`, in alpha steps on light grounds; white in alpha steps on dark ones. Grounds: white page,
+-cloud `#f6f6f6` for cards and tiles, cool grey for the business block, black for the hero and photos. Lavender
++cloud `#f6f6f6` for cards and tiles, cool grey for the business block, black for photos (the home hero is paper since 14 Dec). Lavender
+ `#b190ec` (on dark) / `#7f4fc9` (on light) is the brand's one colour: icons and marks of data, never a surface (the eyebrows above the image blocks' headings went in round 7).
+ Descriptor dots have a palette by flavour family (chocolate, nuts, citrus, berry, orchard, sweet, tea, tropical, vine,
+ spice). Fourteen text/ground pairs are checked for contrast at every build; secondary text is ink-70 (the Figma greys
+diff --git a/design/decisions.json b/design/decisions.json
+index 96e056e..2be93ba 100644
+--- a/design/decisions.json
++++ b/design/decisions.json
+@@ -55,7 +55,7 @@
+       "decided": "Claude, 2026-10-19 (to replace before launch)",
+       "fix": "QQ's own photos into assets-src/img under the same names, npm run images" },
+     { "id": "hero-video", "kind": "decision",
+-      "what": "The home's and the about page's heroes show Tim's looped video (build/video.mjs: 1280 and 1920 px H.264, 3.4 and 6.5 MB, poster its first frame) instead of the roast photo; it plays only on screen, and with «reduce motion» or Save-Data the poster stays. The photo's slow drift went with it. Not measured across widths this time (Tim asked to skip it)",
++      "what": "The about page's hero shows Tim's looped video (the home's did too until Tim chose the light hero without it, 14 Dec: decision hero-light) (build/video.mjs: 1280 and 1920 px H.264, 3.4 and 6.5 MB, poster its first frame) instead of the roast photo; it plays only on screen, and with «reduce motion» or Save-Data the poster stays. The photo's slow drift went with it. Not measured across widths this time (Tim asked to skip it)",
+       "why": "Tim, 2026-10-21: «upload a video to fill the hero instead of a picture», the about page too, looping forever",
+       "decided": "Tim, 2026-10-21",
+       "fix": "the original stays outside the repo (source/hero.mp4); npm run video re-encodes it" },
+@@ -115,18 +115,17 @@
+       "why": "a control, not a block: as in every Figma frame; Tim, round 2: the side padding «small», a systematic max width counting the air around the logo and the icons",
+       "decided": "Claude, 2026-10-19; Tim, 2026-10-20",
+       "fix": "" },
++    { "id": "hero-light", "kind": "decision",
++      "what": "The home's hero is on paper, without the video: the title at --type-hero and the roast's promise in words («Обжариваем по будням в <hour>:00 по Москве…», always shown: the «i» and its note are gone) on the left, the countdown as a dial in its own cell (the caption, the digits, the day and the time now) on the right from L and under the words below it, the three links a row of cells at the foot (stacked below M). The navbar follows its ground (paper). It replaces the black hero with the video, the dock of three shared rows and the title that filled its cell (decisions hero-title-fills-cell, roast-note-swap and hero-equal-rows, removed); the hero/fade role went with it",
++      "why": "Tim, 14 Dec: of three options of the hero in the studio («Обжарка — главное», «Плакат», «Светлый, без видео») he chose «Светлый, без видео» and made it real",
++      "decided": "Tim, 2026-12-14",
++      "fix": "" },
+     { "id": "hero-height", "kind": "exception",
+-      "what": "The hero is the screen less a 24px peek (less the tab bar on a phone), at most --hero-max (960 → 1200); never less than its cells, the fade and --hero-photo need",
++      "what": "The hero is the screen less a 24px peek (less the tab bar on a phone), at most --hero-max (960 → 1200); never less than its parts need",
+       "why": "a screen-sized block (the rule of the system: such blocks are measured by the screen's height directly); Tim, round 2: «full minus 24px» with a min and a max by screen size",
+       "decided": "Tim, 2026-10-20 (round 2)",
+       "fix": "",
+       "css": [".hero"] },
+-    { "id": "hero-title-fills-cell", "kind": "exception",
+-      "what": "From L the hero's title fills its cell: its longest word «обжарки» (4.55em) runs from padding to padding, so its size is the cell less its two gutters, ÷ 4.55 (the cell: a third of the column and its two gutters below the max, a third of the column from it), held between 48px and --type-hero (48 → 88), both ends on the ladder: 58px at 1024, 84 at 1440, 88 from about 1540. Below L the title is --type-hero itself. From about 1366 its three lines and their padding set the height of the cells and the countdown's and the links' three rows share it; on narrower L screens the countdown's digits are taller and lead",
+-      "why": "Tim, round 5: «the title should shape the height of the whole bottom container; on larger screens its size should be larger than now»; round 6: 48px at least, and its largest size on the ladder (it was 90px, off the ladder, while the report's chart showed --type-display's 64; the home title now has its own role, type/hero, and --type-display stays 40 → 64 for the business and about pages). The size follows the cell, which only a container unit (cqi of the column) knows",
+-      "decided": "Tim, 2026-10-20 (rounds 5 and 6)",
+-      "fix": "",
+-      "css": [".hero__title", ".hero__grid"] },
+     { "id": "product-pin", "kind": "exception",
+       "what": "The product stage's pack is pinned (from M, in the left half) at the height of the screen less the navbar and the buy bar. Before Tim's 26 Nov round the fact tiles also floated, spaced by 40% of the screen's height; now they are a grid beside the pack (decision product-dense)",
+       "why": "the pack stays in view as the right half scrolls past it, and must fit between the navbar and the buy bar: the pin is measured in screens",
+@@ -135,29 +134,29 @@
+       "css": [".pstage"],
+       "rules": [{ "rule": "fluid-from-scale", "files": "src/styles/pages/product\\.css", "selectors": "\\.pstage(__facts)?\\b" }] },
+     { "id": "qq-digits", "kind": "decision",
+-      "what": "The countdown's digits are QQ Digits, drawn as SVG segments by the build (build/digits.mjs from Tim's settings in design/digits.json, the artifact «QQ Digits»): seven segments per digit and the colon's dots, the unlit ones shown as a trace (white 12% on black), each segment fading on in 120ms and off in 200ms. Not a font: Technology Bold is gone",
++      "what": "The countdown's digits are QQ Digits, drawn as SVG segments by the build (build/digits.mjs from Tim's settings in design/digits.json, the artifact «QQ Digits»): seven segments per digit and the colon's dots, the unlit ones shown as a trace (12% of the text's colour: ink on the light hero, --trace-light), each segment fading on in 120ms and off in 200ms. Not a font: Technology Bold is gone",
+       "why": "Tim, round 6: «the program, so that we can animate the segments later». The SVG is in the page from the start (all unlit until the clock runs), so it needs no font file and works without the script",
+       "decided": "Tim, 2026-10-20 (round 6)",
+       "fix": "" },
+     { "id": "hero-entrance", "kind": "decision",
+-      "what": "When the home page opens, the hero's dock rises into place over 1.4s (--t-intro; from L the whole row of cells), and inside it each cell part by part, a third of a part's 0.9s apart: the title line by line (GSAP SplitText, the lines as set at that width), the countdown row by row, the links one by one. A click, a key or a scroll ends it at once. GSAP (with SplitText and CustomEase, about 34 KB gzipped) loads only on the home page, after the page; an inline script in <head> hides the parts from the first frame, and if the script never runs they show after 3s. Nothing of it with «reduce motion»",
++      "what": "When the home page opens, the hero's dock rises into place over 1.4s (--t-intro; from L the whole of its words, dial and links), and inside it each cell part by part, a third of a part's 0.9s apart: the title line by line (GSAP SplitText, the lines as set at that width), the countdown row by row, the links one by one. A click, a key or a scroll ends it at once. GSAP (with SplitText and CustomEase, about 34 KB gzipped) loads only on the home page, after the page; an inline script in <head> hides the parts from the first frame, and if the script never runs they show after 3s. Nothing of it with «reduce motion»",
+       "why": "Tim, round 6: «the bottom block should move in its place slower; each cell element by element: line by line for the title (use gsap), row by row for the clock, link by link»",
+       "decided": "Tim, 2026-10-20 (round 6)",
+       "fix": "" },
+     { "id": "hero-layers-full-width", "kind": "exception",
+-      "what": "From L the hero's fade into black and the hairline above its cells are layers of the cells' grid that reach the screen's edges (50% − 50vw on each side), past the frame from the column's max; below L the fade over the title runs from its box to the screen's right edge (100% − 100vw); the hero clips them",
+-      "why": "the grid is inside the content column (a container query can only style what is inside the column), but the fade and the line belong to the whole screen's width, as they did on the block around the column",
+-      "decided": "Claude, 2026-10-20 (round 6)",
++      "what": "The hero's hairlines that belong to the whole screen's width — above the countdown's cell (below L) and above the row of links — are layers of those cells that reach the screen's edges (50% − 50vw on each side), past the frame from the column's max; the hero clips them",
++      "why": "the cells are inside the content column (a container query can only style what is inside the column), but the lines belong to the whole screen's width (CLAUDE.md «Lines run out»)",
++      "decided": "Claude, 2026-10-20 (round 6); the light hero's lines, Tim, 2026-12-14",
+       "fix": "",
+-      "css": [".hero__grid::before, .hero__grid::after", ".hero__title::before"],
+-      "rules": [{ "rule": "fluid-from-scale", "files": "src/styles/sections/home\\.css", "selectors": "\\.hero__(grid|title)::(before|after)" }] },
++      "css": [".hero__roast::before", ".hero__links::before"],
++      "rules": [{ "rule": "fluid-from-scale", "files": "src/styles/sections/home\\.css", "selectors": "\\.hero__(roast|links)::before" }] },
+     { "id": "countdown-as-caption", "kind": "exception",
+-      "what": "Everything in the roast cell is as wide as its caption «До ближайшей обжарки» (13.9em of --type-control), or as wide as the cell allows where it is narrower and the caption takes two lines (below M, and between M and L where the countdown's parts stand side by side): the digits (QQ Digits, SVG, «00:00:00» 3em) fill that width, the date (more than a day to wait) fills it with its letters, 0.65em each in mono (a container unit of the digits' box)",
+-      "why": "Tim, round 2: «the elements should be the max width of the caption»; round 6: the countdown in two columns below M and side by side between M and L, where the one-line caption no longer fits. QQ Digits have no letters, so the date «Пт, 9 Окт» is set in the mono of the headings",
+-      "decided": "Tim, 2026-10-20 (rounds 2 and 6)",
++      "what": "The countdown's digits (QQ Digits, SVG, «00:00:00» 3em) are as wide as its caption «До ближайшей обжарки» from L (13.9em of --type-control), and below L 4 × (below M) or 6 × (from M) the title's --type-hero, never wider than the column; the date (more than a day to wait) fills the digits' box with its letters, 0.65em each in mono (a container unit of that box)",
++      "why": "Tim, round 2: «the elements should be the max width of the caption»; Tim, 14 Dec: the light hero (decision hero-light), whose dial is larger than its caption below L. QQ Digits have no letters, so the date «Пт, 9 Окт» is set in the mono of the headings",
++      "decided": "Tim, 2026-10-20 (rounds 2 and 6); 2026-12-14 (the light hero)",
+       "fix": "",
+-      "css": [".hero__date", ".hero__roast > .hero__caption"],
+-      "rules": [{ "rule": "fluid-from-scale", "files": "src/styles/sections/home\\.css", "selectors": "\\.hero__(date|roast > \\.hero__caption)" }] },
++      "css": [".hero__date"],
++      "rules": [{ "rule": "fluid-from-scale", "files": "src/styles/sections/home\\.css", "selectors": "\\.hero__date" }] },
+     { "id": "photos-in-catalog", "kind": "decision",
+       "what": "Only a Special coffee may show a photo on its card instead of the pack (components.mjs photoOf over data/site.json photos); three do (Вьетнам Куа Мон, the second card of the catalog, Кения Киси, Перу Монте Верде), as the Figma catalog mixes photos with packs. A Classic coffee always shows its pack",
+       "why": "the rhythm of the Figma catalog; Tim, round 7: «photos should be used only for special coffee», «use photos in the second card (it should be special)»",
+@@ -199,7 +198,7 @@
+       "decided": "Tim, 2026-10-20",
+       "fix": "" },
+     { "id": "hover-tint", "kind": "decision",
+-      "what": "Hover on a control (the navbar's links and icons, the tab bar, the hero's links and «i», the pager's numbers, the arrows, a card's two cells and its heart): a tint behind the one item, white at 20% on dark grounds, ink at 6% on light ones (white would not show on white); nothing moves. A pointer's focus changes nothing; the keyboard's draws the ring",
++      "what": "Hover on a control (the navbar's links and icons, the tab bar, the hero's links, the pager's numbers, the arrows, a card's two cells and its heart): a tint behind the one item, white at 20% on dark grounds, ink at 6% on light ones (white would not show on white); nothing moves. A pointer's focus changes nothing; the keyboard's draws the ring",
+       "why": "Tim, round 2: «semi-transparent white, not affecting other elements»; round 5: «these elements on hover should change the color of the container to semi-transparent cool gray or white… in the focused state nothing should be changed», «the icon shouldn't move», «the picture should not move on hover»",
+       "decided": "Tim, 2026-10-20 (rounds 2 and 5); Claude (the light-ground tint, the keyboard's ring kept)",
+       "fix": "" },
+@@ -310,16 +309,6 @@
+       "why": "Tim, round 7: a lag close to the end of the entrance, and «I want to tweak the animation of the bottom block and its elements, including the curve (and its numbers)»",
+       "decided": "Tim, 2026-10-21 (round 7)",
+       "fix": "" },
+-    { "id": "roast-note-swap", "kind": "decision",
+-      "what": "The «i» of the countdown keeps its row: the digits and then the caption step away upwards, and the note comes in where they stood, as wide as the digits; closing, the note goes first and the two come back",
+-      "why": "Tim, round 7: the «i» moved and its row vanished; the note should be as wide as the clock; the bottom text and the clock should move away one after another",
+-      "decided": "Tim, 2026-10-21 (round 7)",
+-      "fix": "" },
+-    { "id": "hero-equal-rows", "kind": "decision",
+-      "what": "The hero's three shared rows are equal (1fr): the three links are one height, the countdown's parts keep lining up with them",
+-      "why": "Tim, round 7: «the links are of uneven height»",
+-      "decided": "Tim, 2026-10-21 (round 7)",
+-      "fix": "" },
+     { "id": "reel-whole-cards", "kind": "decision",
+       "what": "The recommended row shows whole cards only, as many as the column holds (1 below M, 2 from M, 3 from L), clipped at the column: no peek of the next card, no card beyond the column",
+       "why": "Tim, round 7: «the container of the cards should always fit specific number of cards, nothing in the middle, no card visible outside of it» (round 5's run-out to the screen's edges is gone)",
+diff --git a/design/fade-tuner/build.mjs b/design/fade-tuner/build.mjs
+index 244cb55..7b1effd 100644
+--- a/design/fade-tuner/build.mjs
++++ b/design/fade-tuner/build.mjs
+@@ -16,8 +16,8 @@ const base = readFileSync(join(root, "src/styles/base/base.css"), "utf8");
+ const fades = {};
+ for (const [k, f] of Object.entries(colors.fades)) if (!k.startsWith("$")) fades[k] = { curve: f.curve, stops: f.stops, reach: f.reach ?? 1 };
+ const lead = (name) => +base.match(new RegExp(`--lead-${name}:\\s*(\\d+)px`))[1];
+-const site = { linked: false, fades, lead: { hero: scale.space.roles["hero/fade"]?.px || findRole("hero/fade"), caption: lead("caption"), card: lead("card"), panel: lead("panel") } };
+-function findRole(name) { for (const g of Object.values(scale)) if (g?.roles?.[name]) return g.roles[name].px; throw new Error("no role " + name); }
++const site = { linked: false, fades, lead: { hero: scale.space.roles["hero/fade"]?.px || [64, 160], caption: lead("caption"), card: lead("card"), panel: lead("panel") } };
++// the hero/fade role went with the light hero (Tim, 14 Dec): the tuner keeps its last lead-in, 64 → 160, for its sample
+ 
+ const fonts = readdirSync(join(dist, "assets")).filter((f) => f.endsWith(".woff2"));
+ const font = (stem) => fonts.find((f) => f.startsWith(stem + "-"));
+diff --git a/design/scale.json b/design/scale.json
+index 8d643c3..7b73a27 100644
+--- a/design/scale.json
++++ b/design/scale.json
+@@ -55,10 +55,9 @@
+       "control/h":       { "px": [48, 56], "css": "--control-h", "use": "height of the card's buy row and of big buttons" },
+       "control/pad-x":   { "px": [16, 24], "css": "--control-x", "use": "side padding of buttons and controls" },
+       "hero/cell-y":     { "px": [12, 20], "css": "--hero-cell-y", "use": "padding above and below each row of the hero's cells (three rows: the roast's parts beside the three links)" },
+-      "hero/photo":      { "px": [48, 120], "size": true, "css": "--hero-photo", "use": "the least photo the hero shows between the navbar and the fade into its cells" },
++      "hero/photo":      { "px": [48, 120], "size": true, "css": "--hero-photo", "use": "the room above and below the hero's words, from L (the light hero, Tim, 14 Dec; once the least photo above its cells)" },
+       "fact/icon":       { "px": [40, 56], "size": true, "css": "--fact-icon", "use": "the icon of an info block and of its modal (roasting, payment, delivery): larger on larger screens (Tim, round 5)" },
+       "fact/plus":       { "px": [24, 24], "size": true, "css": "--fact-plus", "use": "the plus of an info block and the cross of its modal: 24 at every width (Tim, round 9)" },
+-      "hero/fade":       { "px": [64, 160], "size": true, "css": "--hero-fade", "use": "the eased fade from the hero's photo into the black of its cells" },
+       "hero/max":        { "px": [960, 1200], "size": true, "css": "--hero-max", "use": "the most the hero may be tall: below it, the screen less a 24px peek (a tall portrait or 2560 screen stops here)" },
+       "story/min-h":     { "px": [400, 680], "size": true, "css": "--story-h", "use": "least height of the image blocks (approach, about)" },
+       "footer/logo":     { "px": [104, 216], "size": true, "css": "--footer-logo", "use": "width of the flame mark in the footer" },
+diff --git a/site-kit.config.mjs b/site-kit.config.mjs
+index c63ff7a..1e13124 100644
+--- a/site-kit.config.mjs
++++ b/site-kit.config.mjs
+@@ -121,9 +121,8 @@ export default {
+     // the hero's video, the icon sprite, QQ Digits (an SVG drawing of the countdown)
+     skip: "canvas, .pack, .curl-sheet, video, .hero__bg, .sprite, .digits",
+     notIcons: ".pack, .digits, .sprite",
+-    // text sized to fit its box, not a role of the scale: the hero's title fills its cell (decision hero-title-fills-cell);
+-    // QQ Digits are a drawing (decision qq-digits)
+-    typeObjects: ".hero__title, .digits",
++    // text sized to fit its box, not a role of the scale: QQ Digits are a drawing (decision qq-digits)
++    typeObjects: ".digits",
+     // what lines up: headings, texts, buttons and cards of the sections
+     align: "main section h1, main section h2, main section h3, main section p, main section .btn, .card, .fact, .bcard, .ptile, .head, footer p, footer a",
+     cards: ".card, .fact, .bcard, .ptile, .cell, .tile",
+@@ -157,11 +156,11 @@ export default {
+       const kids = (sel) => { const e = vis(sel); if (!e) return null; const bs = [...e.children].filter(shown).map((k) => k.getBoundingClientRect()); if (!bs.length) return null; let most = 1; for (const a of bs) { const row = bs.filter((b) => Math.abs(b.top - a.top) < 4).sort((x, y) => x.left - y.left); let n = 0, end = -Infinity; for (const b of row) if (b.left >= end - 1) { n++; end = b.right; } most = Math.max(most, n); } return most; };
+       const inView = (sel) => all(sel).filter((e) => { const r = e.getBoundingClientRect(); return r.left >= -2 && r.right <= innerWidth + 2; }).length;
+       return {
+-        heroTitle: f(".hero__title"), h2: f(".head h2, section h2"), cardTitle: f(".card__title"), body: f("main p"), navLink: f(".nav__links a"),
++        heroTitle: f(".li__title"), h2: f(".head h2, section h2"), cardTitle: f(".card__title"), body: f("main p"), navLink: f(".nav__links a"),
+         gutter: tok("var(--gutter)"), navH: h(".nav"), heroH: h(".hero"), column: w(".featured .col") || w("main .col"), cardW: w(".reel .card"),
+         "@nav": vis(".nav__links--full") ? "links (full)" : vis(".nav__links--short") ? "links (short)" : vis(".nav__burger") ? "burger" : "none",
+         "@tabbar": vis(".tabbar") && vis(".tabbar").getBoundingClientRect().height > 0 ? "tab bar" : "none",
+-        "@hero": (() => { const e = vis(".hero__grid"); if (!e) return null; const c = gridCols(".hero__grid"); return c ? c + (c > 1 ? " cols" : " col") : "stack"; })(),   // a flex column below L
++        "@hero": (() => { const e = vis(".li__grid"); if (!e) return null; const c = gridCols(".li__grid"); return c ? c + (c > 1 ? " cols" : " col") : "stack"; })(),   // a flex column below L
+         "@reel": (() => { const n = inView(".reel .card"); return n ? n + " in view" : null; })(),
+         "@story": (() => { const c = kids(".story__col"); return c ? c + (c > 1 ? " cols" : " col") : null; })(),
+         "@business": (() => { const c = cols(".business .bcard"); return c ? c + (c > 1 ? " cols" : " col") : null; })(),
+@@ -221,13 +220,13 @@ export default {
+           await page.mouse.click(8, 600); await h.wait(300);
+           return (await open()).length ? `a click elsewhere left ${(await open()).join()} open` : true;
+         } },
+-      { id: "nav-ground", area: "Navbar", given: "the home page (the hero is black, the next section paper)", when: "the page is scrolled from the hero into the next section", then: "the navbar takes the ground under it: black over the hero, paper below", size: [1440, 900],
++      { id: "nav-ground", area: "Navbar", given: "the home page (the hero is paper; decision hero-light)", when: "the page is scrolled from the hero into the first section on another ground", then: "the navbar takes the ground under it: paper over the hero, that section's below", size: [1440, 900],
+         run: async (page, h) => {
+           await page.goto(h.url); await h.wait(1500);
+           const g = () => page.evaluate(() => document.querySelector("[data-nav]")?.dataset.ground);
+-          if ((await g()) !== "black") return `over the hero the navbar is ${await g()}`;
+-          await page.evaluate(() => { const s = document.querySelector("main > section:nth-of-type(2)"); scrollTo(0, s.getBoundingClientRect().top + scrollY + 40); }); await h.wait(1200);
+-          const want = await page.evaluate(() => document.querySelector("main > section:nth-of-type(2)").dataset.ground);
++          if ((await g()) !== "paper") return `over the hero the navbar is ${await g()}`;
++          const want = await page.evaluate(() => { const s = [...document.querySelectorAll("main > section[data-ground]")].find((x) => x.dataset.ground !== "paper"); if (!s) return null; scrollTo(0, s.getBoundingClientRect().top + scrollY + 40); return s.dataset.ground; });
++          if (!want) return "no section on another ground than paper to scroll to"; await h.wait(1200);
+           return (await g()) === want ? true : `over the second section (${want}) the navbar is ${await g()}`;
+         } },
+       { id: "reload-place", area: "Page", given: "the catalog scrolled down", when: "the page is reloaded", then: "it comes back at the same place (scripts/scroll.js)", size: [1440, 900],
+@@ -264,8 +263,8 @@ export default {
+       const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+       return list.map((r) => ({ id: `qq.${slug(r.title)}`, area: "Code", title: r.title, how: `${r.how} (build/rules.mjs)`, fails: r.fails }));
+     },
+-    // text sized as a part of an object: the hero's title fills its cell
+-    objectType: ["--hero-title"],
++    // text sized as a part of an object: none since the light hero (its title is --type-hero; decision hero-light)
++    objectType: [],
+     // container queries on the column at S, M, L and max; the page steps are media.css's
+     steps: { shared: ["22rem", "43rem", "58rem", "1520px"], own: [] },
+     // what every decision must say (build/rules.mjs rule 9)
+@@ -304,8 +303,8 @@ export default {
+     // the curl's canvas draws a turning page, not a ground under text
+     canvases: null,
+     // QQ's own: the navbar's sections never run into the logo or the tools (each step of media.css must fit its row);
+-    // the hero's countdown: the day row and the digits (or the date) as wide as a one-line caption, a caption on two
+-    // lines no wider than the digits (decision countdown-as-caption)
++    // the hero's countdown: from L the digits (or the date) as wide as the caption on one line (decision
++    // countdown-as-caption; below L they are sized by the title, decision hero-light)
+     probe: () => {
+       const out = [];
+       const shown = (e) => { for (let x = e; x; x = x.parentElement) { const s = getComputedStyle(x); if (s.display === "none" || s.visibility === "hidden" || +s.opacity === 0) return false; } const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+@@ -315,15 +314,14 @@ export default {
+         const a = logo.getBoundingClientRect(), b = links.querySelector("ul").getBoundingClientRect(), c = tools.getBoundingClientRect();
+         if (b.left < a.right + 8 || b.right > c.left - 8) out.push(`bar: navbar: the sections (${Math.round(b.left)}–${Math.round(b.right)}) run into the logo or the tools (${Math.round(a.right)}, ${Math.round(c.left)})`);
+       }
+-      const cap = vis(".hero__caption");
+-      if (cap) {
++      const cap = vis(".li__caption"), col = cap && cap.closest(".col");
++      if (cap && col.getBoundingClientRect().width >= 58 * parseFloat(getComputedStyle(document.documentElement).fontSize)) {
+         const tw = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().width; };
+         const lines = new Set([...(() => { const r = document.createRange(); r.selectNodeContents(cap); return r.getClientRects(); })()].map((x) => Math.round(x.top))).size;
+-        const w = tw(cap), dial = vis(".hero__count .digits") || vis(".hero__date"), now = vis(".hero__now");
++        const w = tw(cap), dial = vis(".li__count .digits") || vis(".hero__date");
+         const dw = dial.getBoundingClientRect().width;
+-        const side = getComputedStyle(cap.parentElement).gridTemplateColumns.split(" ").length > 1;
+-        if (lines === 1 && !side) for (const [n, x] of [["digits", dw], ["day row", now.getBoundingClientRect().width]]) { if (Math.abs(x - w) > w * 0.04) out.push(`bar: hero: the ${n} ${Math.round(x)}px, the caption ${Math.round(w)}px`); }
+-        if (lines > 1 && w > dw + 1 && !side) out.push(`bar: hero: the caption ${Math.round(w)}px on ${lines} lines, wider than the digits ${Math.round(dw)}px`);
++        if (lines === 1 && Math.abs(dw - w) > w * 0.04) out.push(`bar: hero: the digits ${Math.round(dw)}px, the caption ${Math.round(w)}px`);
++        if (lines > 1 && w > dw + 1) out.push(`bar: hero: the caption ${Math.round(w)}px on ${lines} lines, wider than the digits ${Math.round(dw)}px`);
+       }
+       return out;
+     },
+diff --git a/src/styles/base/base.css b/src/styles/base/base.css
+index a1550ee..eb6b9c7 100644
+--- a/src/styles/base/base.css
++++ b/src/styles/base/base.css
+@@ -5,7 +5,7 @@
+   --nav-h: 48px;          /* the navbar: one height at every size (a control, not fluid) */
+   --hair: 1px;            /* every line of the site */
+   --col-max: 1520px;      /* the content column stops here; above, the margins grow */
+-  /* the lead-in of each fade (colors.json fades): how far above its block's content the fade starts (the hero's: --hero-fade) */
++  /* the lead-in of each fade (colors.json fades): how far above its block's content the fade starts */
+   --lead-caption: 64px;   /* a new arrival's caption over its photo */
+   --lead-panel: 40px;     /* the text of a business card */
+   --lead-card: 56px;      /* the buy row of a product card, of a line in the bag */
+diff --git a/src/styles/base/tokens.gen.css b/src/styles/base/tokens.gen.css
+index 4f9b2a5..e929c80 100644
+--- a/src/styles/base/tokens.gen.css
++++ b/src/styles/base/tokens.gen.css
+@@ -34,10 +34,9 @@
+   --control-x: clamp(16px, calc(16px + (var(--vp) - 20rem) * 8 / 1120), 24px);             /* 16 → 24: side padding of buttons and controls */
+   --hero-cell-y: clamp(12px, calc(12px + (var(--vp) - 20rem) * 8 / 1120), 20px);           /* 12 → 20: padding above and below each row of the hero's cells (three rows: the roast's parts beside the three links) */
+   /* size */
+-  --hero-photo: clamp(48px, calc(48px + (var(--vp) - 20rem) * 72 / 1120), 120px);            /* 48 → 120: the least photo the hero shows between the navbar and the fade into its cells */
++  --hero-photo: clamp(48px, calc(48px + (var(--vp) - 20rem) * 72 / 1120), 120px);            /* 48 → 120: the room above and below the hero's words, from L (the light hero, Tim, 14 Dec; once the least photo above its cells) */
+   --fact-icon: clamp(40px, calc(40px + (var(--vp) - 20rem) * 16 / 1120), 56px);             /* 40 → 56: the icon of an info block and of its modal (roasting, payment, delivery): larger on larger screens (Tim, round 5) */
+   --fact-plus: 24px;             /* 24 → 24: the plus of an info block and the cross of its modal: 24 at every width (Tim, round 9) */
+-  --hero-fade: clamp(64px, calc(64px + (var(--vp) - 20rem) * 96 / 1120), 160px);             /* 64 → 160: the eased fade from the hero's photo into the black of its cells */
+   --hero-max: clamp(960px, calc(960px + (var(--vp) - 20rem) * 240 / 1120), 1200px);              /* 960 → 1200: the most the hero may be tall: below it, the screen less a 24px peek (a tall portrait or 2560 screen stops here) */
+   --story-h: clamp(400px, calc(400px + (var(--vp) - 20rem) * 280 / 1120), 680px);               /* 400 → 680: least height of the image blocks (approach, about) */
+   --footer-logo: clamp(104px, calc(104px + (var(--vp) - 20rem) * 112 / 1120), 216px);           /* 104 → 216: width of the flame mark in the footer */
+diff --git a/src/styles/sections/home.css b/src/styles/sections/home.css
+index cb4faed..1c68468 100644
+--- a/src/styles/sections/home.css
++++ b/src/styles/sections/home.css
+@@ -1,193 +1,130 @@
+ /* The blocks of the home page. */
+ 
+ /* ── hero ───────────────────────────────────────────────────────────────────────────────────────────────────────
+-   A black screen with the looped video, the title, and a dock of two cells at its foot: the countdown to the
+-   next roast and three links. Each of the two has three parts (the day and the time, the digits, the caption;
+-   «Каталог», «Бизнесу», «Контакты») and they line up part by part:
+-        below M    the title at the top of the section; under the photo the dock in two columns, three shared rows
+-        M → L      the title at the top; the dock in two rows, three shared columns (the parts side by side)
+-        from L     one row of three cells, the title first, the dock's three shared rows beside it
+-   Every cell owns its padding, the same on both sides (Tim, round 6): the gutter, so its text still starts where
+-   the page's column does. Below the column's max the cells run to the screen's edges (the grid reaches over the
+-   gutters), so their hairlines do too and no padding of a higher box shows; from the max they are framed.
++   On paper, without the video (Tim, 14 Dec: the studio's option «Светлый, без видео»; decision "hero-light"): the
++   title at --type-hero and the roast's promise in words; the countdown as a dial in its own cell (the caption, the
++   digits, the day and the time now); the three links a row of cells at the foot.
++        below M    the words, the dial under them (the hairline above it runs to the screen's edges), the links stacked
++        M → L      the same, the three links side by side
++        from L     the words over two thirds, the dial in the last third (a hairline on its left, from the navbar to
++                   the links), the links one row of three under both
++   Every cell owns its padding, the same on both sides (Tim, round 6): the gutter. Below the column's max the cells
++   run to the screen's edges, so their hairlines do too; from the max they are framed.
+ 
+    Height: the screen less a 24px peek of what follows (and less the tab bar on a phone), at most --hero-max, and
+-   never less than its parts need (a phone sideways: there the hero is taller than the screen).
+-
+-   The title: from L it fills its cell, «обжарки» (4.55em) from padding to padding, between 48px and --type-hero
+-   (88px at most, both on the ladder; decision "hero-title-fills-cell"), its three lines setting the height of the
+-   cells; below L it is --type-hero (48 → 88), at most two words a line (Tim, round 6), at the top over an eased
+-   fade from the navbar's black. The text of every cell is trimmed to its capitals and baseline, so a cell's padding
+-   is the space you see. The countdown's digits are as wide as its caption, or as their cell allows where the
+-   caption has to take two lines (decision "countdown-as-caption"). The whole dock rises in when the page opens,
+-   and inside it each cell part by part, the title line by line (scripts/hero.js). */
++   never less than its parts need (decision "hero-height"). The whole dock rises in when the page opens, and inside
++   it the dial part by part and the links one by one, the title line by line (scripts/hero.js). */
+ .hero {
+   position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+   min-height: min(100vh - 24px - var(--tabbar-h), var(--hero-max)); min-height: min(100svh - 24px - var(--tabbar-h), var(--hero-max));
+-  padding-top: var(--nav-h); background: var(--c-black); color: var(--c-paper); overflow: hidden;
++  padding-top: var(--nav-h); background: var(--g-bg); color: var(--g-fg); overflow: hidden;
+ }
+-.hero__bg { position: absolute; inset: 0; }
+-.hero__bg video { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+-
+ .hero__info { position: relative; display: flex; flex-direction: column; flex: 1; }
+ .hero__info > .col { display: flex; flex: 1; }
+-/* the cells reach over the gutters to the screen's edges (until the column stops, below) */
+-.hero__grid { --bleed: var(--gutter); position: relative; isolation: isolate; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: var(--hero-photo); margin-inline: calc(-1 * var(--bleed)); min-width: 0; }
+-.hero__grid > * { min-width: 0; }
+-.hero__title, .hero__now, .hero__caption, .hero__link > span, .hero__count > .hero__date { text-box: trim-both cap alphabetic; }
+ 
+-/* below L the title stands at the top, over a fade from the navbar's black (colors.json fades.top, laid upside
+-   down from above the section to --hero-fade past the title's foot) */
+-.hero__title {
+-  position: relative; isolation: isolate; padding: calc(var(--gutter) + 0.05em) var(--gutter) var(--gutter); width: fit-content; max-width: calc(11em + 2 * var(--gutter));
+-  font-size: var(--type-hero); line-height: var(--lh-display); text-wrap: wrap;
++/* rows: the words · the dial · the links (from L: the words and the dial side by side) */
++.li__grid {
++  position: relative; flex: 1; min-width: 0;
++  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto auto;
++  padding-top: calc(2 * var(--hero-cell-y));
+ }
+-.hero__title::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--nav-h)) calc(100% - 100vw) calc(-1 * var(--hero-fade)) 0; background: linear-gradient(to top, var(--fade-top)); pointer-events: none; }   /* to the screen's right edge (the title starts at its left one; the hero clips the rest) */
++.li__words { grid-row: 1; grid-column: 1; align-self: center; display: grid; gap: var(--text-gap); padding-bottom: calc(2 * var(--hero-cell-y)); }
++.li__title { max-width: 9em; font-size: var(--type-hero); line-height: var(--lh-display); text-wrap: balance; text-box: trim-both cap alphabetic; }
++/* while split into lines (the entrance), the title's trim moves onto its first and last line, so its height holds */
++.li__title > .hero__line:first-child { text-box: trim-start cap alphabetic; }
++.li__title > .hero__line:last-child { text-box: trim-end cap alphabetic; }
++.li__lead { max-width: 26em; margin-top: var(--text-gap); font-size: var(--type-body-l); line-height: var(--lh-text); color: var(--g-soft); text-wrap: pretty; }
+ 
+-/* the dock: the countdown and the links, over the eased fade into black (colors.json fades.hero) with its lead-in
+-   (--hero-fade) above the hairline */
++/* the dock: the dial and the links, sharing the grid's rows (and from L its columns); it takes no clicks of its own
++   (from L it lies over the words) */
+ .hero__dock {
+-  position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, 1fr); align-self: stretch;
+-  padding-top: var(--hero-fade); background: linear-gradient(to bottom, var(--fade-hero));
++  position: relative; grid-row: 2 / 4; grid-column: 1; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid;
++  align-self: stretch; pointer-events: none;
+ }
+-.hero__dock::before { content: ""; position: absolute; left: 0; right: 0; top: var(--hero-fade); border-top: var(--hair) solid var(--line); pointer-events: none; }
+-.hero__roast, .hero__links { position: relative; display: grid; grid-row: 1 / 4; grid-template-rows: subgrid; }
+-.hero__links { grid-column: 2; border-left: var(--hair) solid var(--line); }
+-.hero__links li { position: relative; }
+-.hero__links li + li::before { content: ""; position: absolute; top: 0; left: 0; right: 0; border-top: var(--hair) solid var(--line); pointer-events: none; }
++.hero__dock > * { pointer-events: auto; }
+ 
+-/* the countdown: its parts one width, the caption's (13.9em of its own size), or the cell's where that is less */
++/* the dial: the caption, the digits, the day and the time now; a cell with the hairline above it, run out to the
++   screen's edges */
+ .hero__roast {
+-  --dial: calc(13.9 * var(--type-control)); --hero-step: 16px;   /* the note and the parts it replaces: how far they move as they swap */
+-  grid-column: 1; grid-template-columns: minmax(0, 1fr); justify-items: center; align-items: center; text-align: center; padding-inline: var(--gutter);
+-  font: 700 var(--type-control) / 1.2 var(--sans); text-transform: uppercase; letter-spacing: var(--track-control);
++  position: relative; grid-row: 1; grid-column: 1; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto;
++  justify-items: center; align-items: center; align-content: center; row-gap: var(--hero-cell-y); padding: var(--hero-cell-y) 0 calc(2 * var(--hero-cell-y));
++  text-align: center; font: 700 var(--type-control) / 1.2 var(--sans); text-transform: uppercase; letter-spacing: var(--track-control);
+ }
+-.hero__roast > :not(.hero__note) { width: var(--dial); max-width: 100%; padding-block: var(--hero-cell-y); }
+-/* each part in its own row (the note, over all three, must not push them to new ones) */
+-.hero__now { grid-area: 1 / 1; } .hero__count { grid-area: 2 / 1; } .hero__caption { grid-area: 3 / 1; }
+-.hero__now { white-space: nowrap; }
+-/* the caption keeps one line wherever it fits (its own width), else takes two, balanced; in the narrowest cells (a
+-   280 screen, a big browser text) it grows no larger than its longer line «До ближайшей» allows (8.6–9em, by the
+-   browser's rendering; 9.4 leaves air), never under 12px */
+-.hero__roast > .hero__caption { width: max-content; text-wrap: balance; font-size: max(12px, min(var(--type-control), ((100cqi + 2 * var(--bleed)) / 2 - 2 * var(--gutter)) / 9.4)); }   /* 100cqi: the column; a cell is half of it and its bleed (no container of its own: it would undo the shared rows) */
+-.hero__now { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+-.hero__now > :first-child { justify-self: start; }
+-.hero__clock { font-feature-settings: "lnum" 1, "tnum" 1; }
+-.hero__info-btn { justify-self: end; display: grid; place-items: center; width: 40px; height: 40px; margin: -12px -10px; transition: background-color var(--t-out) var(--ease-out); }
+-.hero__info-btn[aria-expanded="true"] { background-color: var(--tint); }   /* open: it stays lit, as when hovered */
+-.hero__info-btn svg { width: 20px; height: 20px; }
+-/* the digits: QQ Digits as SVG segments (build/digits.mjs), «00:00:00» drawn 3em wide, so as wide as their box; the
+-   date (more than a day to wait) fills the box with its letters, 0.65em each in mono (scripts/roast.js gives --n) */
+-.hero__count { display: grid; place-items: center; container-type: inline-size; }
+-.hero__count > * { grid-area: 1 / 1; }
++.hero__roast::before { content: ""; position: absolute; top: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); border-top: var(--hair) solid var(--line); pointer-events: none; }
++.hero__roast > * { max-width: 100%; justify-self: center; }
++.li__caption { grid-area: 1 / 1; padding-top: var(--hero-cell-y); color: var(--g-soft); text-box: trim-both cap alphabetic; }
++/* the digits: QQ Digits as SVG segments (build/digits.mjs), «00:00:00» drawn 3em wide, so as wide as their box: below
++   M 4 × the title's size, from M 6 ×, from L as wide as the caption (13.9em of its size); the date (more than a day
++   to wait) fills the box with its letters, 0.65em each in mono (scripts/roast.js gives --n) */
++.li__count { grid-area: 2 / 1; width: min(100%, calc(var(--type-hero) * 4)); display: grid; place-items: center; container-type: inline-size; }
++.li__count > * { grid-area: 1 / 1; }
++.li__count .digits[hidden] { display: none; }
+ .hero__date { font: 700 max(var(--type-small), calc(100cqi / (0.65 * var(--n, 10)))) / 1 var(--mono); letter-spacing: var(--track-mono); white-space: nowrap; }
+ .digits { width: 100%; height: auto; overflow: visible; fill: currentColor; }
+-.digits .sg { fill-opacity: var(--trace-dark); transition: fill-opacity var(--t-seg-off) var(--ease-glass); }
++.digits .sg { fill-opacity: var(--trace-light); transition: fill-opacity var(--t-seg-off) var(--ease-glass); }
+ .digits .sg.on { fill-opacity: 1; transition-duration: var(--t-seg-on); }
+-.hero__count .digits[hidden] { display: none; }
+-
+-/* the «i» opens a note in the place of the clock and its caption: the day row stays as it is (the «i» never moves),
+-   the digits and then the caption step away upwards one after another, and the note comes in where they stood, as
+-   wide as the digits, trimmed and balanced, in the middle of their two rows (Tim, round 7). Closing, the note goes
+-   first and the two come back, the caption last. Where the text needs more room than the two rows have (the narrowest
+-   phones, a big browser text) the rows grow instead of cutting it (scripts/toggle.js marks it data-open) */
+-.hero__note {
+-  grid-area: 2 / 1 / 4 / 2; z-index: 1; align-self: center; padding-block: var(--hero-cell-y); justify-self: center; width: var(--dial); max-width: 100%;
+-  font: 400 var(--type-body) / var(--lh-text) var(--sans); text-transform: none; letter-spacing: 0; color: var(--c-white-80);
+-  visibility: hidden; opacity: 0; transform: translateY(var(--hero-step));
+-  transition: opacity var(--t-out) var(--ease-leave), transform var(--t-out) var(--ease-leave), visibility 0s var(--t-out);
+-}
+-.hero__note > span { display: block; text-box: trim-both cap alphabetic; text-wrap: balance; }
+-.hero__roast > :is(.hero__count, .hero__caption) { transition: opacity var(--t-out) var(--ease-out), transform var(--t-move) var(--ease-out); transition-delay: calc(var(--t-step) * 2); }
+-.hero__roast > .hero__caption { transition-delay: calc(var(--t-step) * 3); }
+-.hero__roast:has(.hero__note[data-open]) > :is(.hero__count, .hero__caption) { opacity: 0; transform: translateY(calc(-1 * var(--hero-step))); transition-timing-function: var(--ease-leave); transition-duration: var(--t-out); transition-delay: 0s; }
+-.hero__roast:has(.hero__note[data-open]) > .hero__caption { transition-delay: var(--t-step); }
+-.hero__note[data-open] { visibility: visible; opacity: 1; transform: none; transition: opacity var(--t-move) var(--ease-out), transform var(--t-move) var(--ease-out), visibility 0s; transition-delay: calc(var(--t-step) * 2); }
+-.hero__info-btn { position: relative; z-index: 2; }
++.li__now { grid-area: 3 / 1; display: flex; gap: 1.5em; white-space: nowrap; color: var(--g-soft); }
++.li__now > span { text-box: trim-both cap alphabetic; }
++.hero__clock { font-feature-settings: "lnum" 1, "tnum" 1; }
+ .hero[data-entering] .hero__roast > * { transition: none; }   /* while the entrance moves them (scripts/hero.js) */
+ 
++/* the links: cells over the gutters to the screen's edges, each padded by the gutter; stacked below M */
++.hero__links {
++  position: relative; grid-row: 2; grid-column: 1; display: grid; grid-template-columns: minmax(0, 1fr);
++  margin-inline: calc(-1 * var(--gutter));
++}
++.hero__links::before { content: ""; position: absolute; top: 0; left: calc(50% - 50vw); right: calc(50% - 50vw); border-top: var(--hair) solid var(--line); pointer-events: none; }
++.hero__links li { position: relative; }
++.hero__links li + li::before { content: ""; position: absolute; top: 0; left: 0; right: 0; border-top: var(--hair) solid var(--line); pointer-events: none; }
+ .hero__link {
+   display: flex; align-items: center; justify-content: space-between; gap: 16px;
+   min-height: 56px; height: 100%; padding: var(--hero-cell-y) var(--gutter);
+   font: 700 var(--type-control) / 1.2 var(--sans); text-transform: uppercase; letter-spacing: var(--track-control);
+   transition: background-color var(--t-out) var(--ease-out);
+ }
+-.hero__links { grid-template-columns: minmax(0, 1fr); }
++.hero__link > span { text-box: trim-both cap alphabetic; }
+ .hero__link svg { flex: none; width: 32px; height: 32px; }
+ /* the narrowest columns (below S: a 280–380 screen): a smaller arrow closer to the text, so «Контакты» and its arrow fit */
+ @container col (width < 22rem) {
+   .hero__link { gap: 4px; } .hero__link svg { width: 24px; height: 24px; }
+-  .hero__roast > .hero__caption { letter-spacing: 0; }   /* its 12 letters' tracking is the 4% it lacks in a 108px cell (GitHub's Ubuntu renders it wider) */
+ }
+ @media (--mouse) {
+-  .hero__link:hover, .hero__info-btn:hover { background-color: var(--tint); transition-duration: var(--t-in); }
++  .hero__link:hover { background-color: var(--tint); transition-duration: var(--t-in); }
+ }
+ 
+ /* the entrance (scripts/hero.js): from the first frame the parts wait hidden (html[data-intro], set in <head> unless
+    «reduce motion»), and the script takes them from there; should it never run, they fade in after --t-wait */
+-html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: hero-wait var(--t-in) var(--ease-out) var(--t-wait) both; }
++html[data-intro] :is(.hero__info, [data-hero-title], [data-hero-part]) { animation: hero-wait var(--t-in) var(--ease-out) var(--t-wait) both; }
+ @keyframes hero-wait { from { opacity: 0; } }
+-/* while split into lines (the entrance), the title's trim moves onto its first and last line, so its height holds */
+-.hero__title > .hero__line:first-child { text-box: trim-start cap alphabetic; }
+-.hero__title > .hero__line:last-child { text-box: trim-end cap alphabetic; }
+ 
+-/* M → L: the dock in two rows, the countdown's parts side by side over the three links */
++/* from M: the links side by side, the digits larger */
+ @container col (width >= 43rem) {
+-  .hero__dock { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; }
+-  .hero__roast, .hero__links { grid-row: auto; grid-column: 1 / -1; grid-template-rows: none; grid-template-columns: subgrid; }
+-  .hero__roast { grid-row: 1; padding-inline: 0; }
+-  .hero__roast > :not(.hero__note) { width: auto; max-width: none; justify-self: stretch; padding-inline: var(--gutter); }
+-  .hero__roast > .hero__caption { font-size: var(--type-control); }
+-  .hero__now { grid-area: 1 / 1; } .hero__count { grid-area: 1 / 2; } .hero__caption { grid-area: 1 / 3; }
+-  .hero__roast > .hero__count { justify-self: center; width: min(var(--dial), 100% - 2 * var(--gutter)); padding-inline: 0; }
+-  .hero__links { grid-row: 2; border-left: 0; }
+-  .hero__links::before { content: ""; position: absolute; top: 0; left: 0; right: 0; border-top: var(--hair) solid var(--line); pointer-events: none; }
++  .li__count { width: min(100%, calc(var(--type-hero) * 6)); }
++  .hero__links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+   .hero__links li + li { border-left: var(--hair) solid var(--line); }
+   .hero__links li + li::before { content: none; }
+-  .hero__note { grid-area: 1 / 2 / 2 / 3; width: min(var(--dial), 100% - 2 * var(--gutter)); padding-block: var(--hero-cell-y); }   /* side by side: in the digits' cell, as wide as they are */
+ }
+-/* from L: one row of three cells; the title fills its cell, and the cells share three rows */
++/* from L: the words and the dial side by side, the dial a cell with a hairline on its left, from the navbar to the
++   links; the links one row of three under both */
+ @container col (width >= 58rem) {
+-  /* the row stands at the photo's foot, at least --hero-photo under the navbar, over the eased fade into black
+-     (fades.hero) with its lead-in above the hairline; the fade and the hairline run the screen's whole width, past
+-     the frame too (the hero clips them) */
+-  .hero__grid {
+-    --cell: calc((100cqi + 2 * var(--bleed)) / 3);
+-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, 1fr); gap: 0;
+-    flex: 1; align-self: flex-end; margin-top: calc(var(--hero-photo) + var(--hero-fade));
+-  }
+-  .hero__grid::before, .hero__grid::after { content: ""; position: absolute; left: calc(50% - 50vw); right: calc(50% - 50vw); pointer-events: none; }
+-  .hero__grid::before { z-index: -1; top: calc(-1 * var(--hero-fade)); bottom: 0; background: linear-gradient(to bottom, var(--fade-hero)); }
+-  .hero__grid::after { top: 0; border-top: var(--hair) solid var(--line); }
+-  .hero__title {
+-    grid-row: 1 / 4; align-self: center; width: auto; max-width: none;
+-    font-size: max(48px, min(var(--type-hero), (var(--cell) - 2 * var(--gutter)) / 4.55));
+-  }
+-  .hero__title::before { content: none; }
+-  .hero__dock { grid-column: 2 / 4; grid-row: 1 / 4; grid-template-columns: subgrid; grid-template-rows: subgrid; padding-top: 0; background: none; }
+-  .hero__dock::before { content: none; }
+-  .hero__roast, .hero__links { grid-row: 1 / 4; grid-column: auto; grid-template-columns: none; grid-template-rows: subgrid; border-left: var(--hair) solid var(--line); }
+-  .hero__roast { padding-inline: var(--gutter); }
+-  .hero__now { grid-area: 1 / 1; } .hero__count { grid-area: 2 / 1; } .hero__caption { grid-area: 3 / 1; }
+-  .hero__roast > :not(.hero__note), .hero__roast > .hero__count { width: var(--dial); max-width: 100%; justify-self: center; padding-inline: 0; }
+-  .hero__roast > .hero__caption { width: max-content; }
+-  .hero__links::before { content: none; }
+-  .hero__links li + li { border-left: 0; }
+-  .hero__links li + li::before { content: ""; }
+-  .hero__note { grid-area: 2 / 1 / 4 / 2; width: var(--dial); }
++  .li__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 1fr auto; padding-top: 0; }   /* the dial's line runs from the navbar */
++  .li__words { grid-column: 1 / 3; grid-row: 1; padding: var(--hero-photo) var(--gutter) var(--hero-photo) 0; }
++  .hero__dock { grid-row: 1 / 3; grid-column: 1 / -1; grid-template-columns: subgrid; }
++  .hero__roast { grid-row: 1; grid-column: 3; margin-right: calc(-1 * var(--gutter)); padding-inline: var(--gutter); border-left: var(--hair) solid var(--line); }
++  .hero__roast::before { content: none; }
++  .li__count { width: min(100%, calc(13.9 * var(--type-control))); }
++  .hero__links { grid-row: 2; grid-column: 1 / -1; grid-template-columns: subgrid; }
+ }
+-/* the column at its most (the step max, 1520px): the margins grow beside it, so the cells stay on the column,
+-   framed by a hairline on each side. Also as a page condition (--framed: a screen of 1616px, where the column is
+-   at its most at any height): Safari zoomed out measures the column's container query in its own units, and the
+-   frame vanished (Tim, round 6). The frame is drawn by the dock (half a cell further left is the title's edge), above
+-   the row's fade: the grid's own border lay under its fade and was lost in it (Tim, round 7) */
++/* the column at its most (the step max, 1520px): the dial and the row of links stay on the column, framed. Also as a
++   page condition (--framed: a screen of 1616px, where the column is at its most at any height): Safari zoomed out
++   measures the column's container query in its own units (Tim, round 6) */
+ @container col (width >= 1520px) {
+-  .hero__grid { --bleed: 0px; --cell: calc(100cqi / 3); }
+-  .hero__dock::before { content: ""; top: 0; bottom: 0; left: -50%; right: 0; border: 0; border-inline: var(--hair) solid var(--line); }
++  .hero__links { margin-inline: 0; border-inline: var(--hair) solid var(--line); }
++  .hero__roast { margin-right: 0; border-right: var(--hair) solid var(--line); }
+ }
+ @media (--framed) {
+-  .hero__grid { --bleed: 0px; --cell: calc(100cqi / 3); }
+-  .hero__dock::before { content: ""; top: 0; bottom: 0; left: -50%; right: 0; border: 0; border-inline: var(--hair) solid var(--line); }
++  .hero__links { margin-inline: 0; border-inline: var(--hair) solid var(--line); }
++  .hero__roast { margin-right: 0; border-right: var(--hair) solid var(--line); }
+ }
+ 
+ /* ── the special offer (Black Friday, Tim, 10 Dec; home.mjs promo) ────────────────────────────────────────────────
+diff --git a/src/templates/home.mjs b/src/templates/home.mjs
+index f5a85e9..4e82126 100644
+--- a/src/templates/home.mjs
++++ b/src/templates/home.mjs
+@@ -2,7 +2,7 @@
+ // image blocks, business, facts.
+ import { page, head, arrows } from "./layout.mjs";
+ import { card, pills, tasteChart, cardText, photoOf } from "./components.mjs";
+-import { esc, icon, href, picture, cls, heroVideo } from "./util.mjs";
++import { esc, icon, href, picture, cls } from "./util.mjs";
+ import { digitsSVG } from "../../build/digits.mjs";
+ 
+ export function render(ctx) {
+@@ -18,33 +18,32 @@ export function render(ctx) {
+   return page(ctx, {
+     title: "QQ Coffee — кофе свежей обжарки",
+     description: "QQ Coffee — обжарщик спешелти-кофе: свежая обжарка каждый будний день, доставка по Москве и России.",
+-    ground: "black", main: "home", body
++    ground: "paper", main: "home", body
+   });
+ }
+ 
+-// The hero: the looped video (heroVideo), the title, the roast countdown and three links. The countdown and the links stand in a dock
+-// at the foot of the photo; their three parts each (the day and the time, the digits, the caption; «Каталог»,
+-// «Бизнесу», «Контакты») line up: in three shared rows from L (the title beside them) and below M, in three shared
+-// columns between M and L. From L the title is the first of three cells in a row; below L it stands at the top of
+-// the section, two words a line at most. The digits are QQ Digits drawn as SVG segments (build/digits.mjs), all
+-// unlit until the script lights them (scripts/digits.js).
++// The hero (Tim, 14 Dec: the option «Светлый, без видео» of the studio): on paper, no video. The title and the
++// roast's promise in words on the left; the countdown as a dial in its own cell on the right (below L under the
++// words): the caption, the digits, the day and the time now; the three links a row of cells at the foot (stacked
++// below M). The digits are QQ Digits drawn as SVG segments (build/digits.mjs), all unlit until the script lights
++// them (scripts/digits.js).
+ function hero(ctx) {
+   const { hero, roast } = ctx.site;
+   const data = esc(JSON.stringify({ days: roast.days, hour: roast.hour, tz: roast.timezoneOffset }));
+-  return `<section class="hero" data-hero data-ground="black" aria-labelledby="hero-title">
+-  ${heroVideo("hero__bg")}
++  return `<section class="hero" data-hero data-ground="paper" aria-labelledby="hero-title">
+   <div class="hero__info">
+-    <div class="col"><div class="hero__grid">
+-      <h1 class="hero__title" id="hero-title" data-hero-title>${esc(hero.title)}</h1>
+-      <div class="hero__dock">
+-        <div class="hero__roast" data-roast="${data}">
+-          <p class="hero__now" data-hero-part><span data-roast-day>&nbsp;</span><span class="hero__clock" data-roast-clock>&nbsp;</span>
+-            <button class="hero__info-btn" type="button" aria-expanded="false" aria-controls="roast-note" aria-label="Как мы обжариваем" data-toggle>${icon("info")}</button></p>
+-          <p class="hero__count" data-hero-part><span class="sr"><span data-roast-say>Следующая обжарка через </span><span data-roast-count>00:00:00</span></span>${digitsSVG("00:00:00", { lit: false })}<span class="hero__date" data-roast-date hidden></span></p>
+-          <p class="hero__caption" aria-hidden="true" data-hero-part>До ближайшей обжарки</p>
+-          <p class="hero__note" id="roast-note" data-reveal><span>Обжариваем по будням в ${roast.hour}:00 по Москве. Заказ, оформленный до обжарки, уходит в неё.</span></p>
++    <div class="col"><div class="li__grid">
++      <div class="li__words">
++        <h1 class="li__title" id="hero-title" data-hero-title>${esc(hero.title)}</h1>
++        <p class="li__lead">Обжариваем по будням в ${roast.hour}:00 по Москве. Заказ, оформленный до обжарки, уходит в неё.</p>
++      </div>
++      <div class="hero__dock li__dock">
++        <div class="hero__roast li__roast" data-roast="${data}">
++          <p class="li__caption" aria-hidden="true" data-hero-part>До ближайшей обжарки</p>
++          <p class="li__count" data-hero-part><span class="sr"><span data-roast-say>Следующая обжарка через </span><span data-roast-count>00:00:00</span></span>${digitsSVG("00:00:00", { lit: false })}<span class="hero__date" data-roast-date hidden></span></p>
++          <p class="li__now" data-hero-part><span data-roast-day>&nbsp;</span><span class="hero__clock" data-roast-clock>&nbsp;</span></p>
+         </div>
+-        <ul class="hero__links">${hero.links.map(([t, to, ic]) => `<li data-hero-part><a class="hero__link" href="${href(ctx, to)}"><span>${esc(t)}</span>${icon(ic)}</a></li>`).join("")}</ul>
++        <ul class="hero__links li__links">${hero.links.map(([t, to, ic]) => `<li data-hero-part><a class="hero__link" href="${href(ctx, to)}"><span>${esc(t)}</span>${icon(ic)}</a></li>`).join("")}</ul>
+       </div>
+     </div></div>
+   </div>
