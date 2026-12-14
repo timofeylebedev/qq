@@ -91,6 +91,20 @@ export default {
     templates: ["src/templates"],
     boards: "design/boards",
     requests: "design/requests",
+    // round 2: the prototype (what the studio and Claude change before it is made real) and the comments on the canvas
+    prototype: "design/prototype",
+    comments: "design/comments",
+    // the components page: the blocks' rules and the functions that write them
+    components: ["src/styles/components", "src/templates/components.mjs"],
+    // generated data → where it is really written (the source map names the true source of a data-made element)
+    sources: {
+      "src/data/products.json": "data/products.csv (build/data.mjs)",
+      "src/data/choose.json": "data/choose.json (build/choose.mjs)",
+      "src/data/quiz.json": "data/quiz.json (build/quiz.mjs)",
+      "src/data/feedback.json": "data/feedback.json (build/feedback.mjs)",
+      "src/data/people.json": "data/people.json (build/people.mjs)",
+      "src/data/taste.json": "data/products.csv (build/taste.mjs)",
+    },
   },
 
   checks: {
