@@ -41,9 +41,11 @@ npm run fonts        # assets-src/fonts → src/assets/fonts (pip install fontto
 ## The studio
 
 `npm run studio` starts the dev server and opens http://localhost:5173/__studio/ (it is also there under `npm run dev`).
-Once per computer, run `npx playwright install chromium` first: the studio takes its pictures (the sleeping frames,
+After pulling a branch that changes `package.json` (a new site-kit, say), run `npm install` first. Once per computer,
+also run `npx playwright install chromium`: the studio takes its pictures (the sleeping frames,
 «Send to Claude», `site-kit studio shoot`) with it. Without it the live frames and every edit still work, and the
 studio says what is missing.
+
 It shows the home page, the catalog and a coffee page at all nine screens as live frames on a board that zooms and pans
 (⌘-scroll or pinch; Space-drag; ⇧1 fits). Under the board is the scale's chart, «Across the range»: drag a role's end
 and every frame follows; on release the value is written to `design/scale.json` and built by `build/tokens.mjs`, which
