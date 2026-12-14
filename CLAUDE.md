@@ -17,7 +17,7 @@ project's notes for the claude.ai project "QQ" are in its doc `claude/website-sy
   its adapter, `site-kit.config.mjs` (pages, sizes, palette groups, probes, scenarios, QQ's rules, audit, report blocks).
   The kit is pinned to a release tag in two places: `package.json` (`"site-kit": "github:timofeylebedev/site-kit#<tag>"`)
   and the `uses: …@…` lines of `.github/workflows/`. Raise both together, on purpose, in a PR of its own. (The studio's
-  PR pins a site-kit commit, `4aaab25`, until the kit's studio PR is merged and tagged; then both go to that tag.) A change to
+  PR pins a site-kit commit, `f0875ae`, until the kit's studio PR is merged and tagged; then both go to that tag.) A change to
   the kit's code goes in a site-kit PR, never into `node_modules/`. The kit's own lessons: `node_modules/site-kit/AGENTS.md`.
 - **The review page of the design system** (every colour, size, step, rule, finding, decision, question, and the review
   rounds of `design/report/data.json`): site-kit's page, built by `npm run report` into `.site-kit/report/` (open its

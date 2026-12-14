@@ -1,0 +1,19 @@
+{
+ "toks": [
+  "--type-card-title23.8px | type/card-title · font-size (inherited from .card__title)"
+ ],
+ "rules": [
+  ".card__link @ components/card.css:32",
+  "a @ base/base.css:56",
+  ".card__link::after (::after) @ components/card.css:33",
+  "*, ::before, ::after (::before) @ base/base.css:33 ≈ found by a selector of the list"
+ ],
+ "tpl": [
+  "templates/components.mjs:143<h${heading} class=\"card__title\"><a class=\"card__link\" href=\"$",
+  "templates/account.mjs:72<h3 class=\"pcard__name\"><a class=\"card__link\" href=\"${href(ctx, `c"
+ ],
+ "hl": 24
+}
+request ms 12531
+✓Request written: design/requests/2026-12-13-235631-the-card-titles-look-small-next-to-the-p/ · 27 pictures · 12.1 s✕
+

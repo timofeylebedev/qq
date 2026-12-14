@@ -1,0 +1,11 @@
+after E tap: live
+after 2nd tap: edit
+holding: live true
+released: edit
+clicking nav__tool nav__burger
+tokens --g-bg → --c-paper#ffffff | --line → --c-ink-20#2d2f3333 | --g-fg → --c-ink#2d2f33
+toasts: ✓paper → #fbfbf9 · built in 46 ms · on screen in 792 ms · 24 frames on the built CSS by 0.2 s✕
+colour edit #ffffff {"build":46,"shown":792,"how":"patched","first":91,"last":165,"frames":24,"missed":0,"label":"paper → #fbfbf9"}
+undo {"build":43,"shown":124,"how":"patched","first":56,"last":60,"frames":4,"missed":0,"label":"Undo paper → #fbfbf9"}
+all board {"frames":210,"live":0,"k":0.013987452432376838}
+

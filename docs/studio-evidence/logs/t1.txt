@@ -1,0 +1,9 @@
+board {"ms":7270,"frames":24,"slowest":1466}
+type/hero|0 type/hero|1 type/display|0 type/display|1 type/h2|0 type/h2|1
+paints [366,322,334]
+lastEdit {"build":48,"shown":1522,"how":"patched","first":123,"last":357,"frames":24,"missed":0,"label":"type/hero: 48–88 → 48–112"} wall 1673 preview ms 5.1
+["1200x800:69.8265px","844x390:51.4286px","768x1024:73.6px","1024x768:59.1435px","1366x650:81.1429px","1440x900:84.8976px","1920x1080:90.2564px","2560x1440:90.2564px"]
+undoEdit {"build":52,"shown":807,"how":"patched","first":231,"last":289,"frames":24,"missed":0,"label":"Undo type/hero: 48–88 → 48–112"}
+after undo ["1200x800:69.8265px","844x390:50.1429px","768x1024:64px","1024x768:59.1435px","1366x650:68.7143px","1440x900:84.8976px","1920x1080:88px","2560x1440:88px"]
+
+served hero: --type-hero: clamp(3rem, calc(3rem + (var(--vp) - 20rem) * 40 / 1120), 5.5rem)
