@@ -1,30 +1,30 @@
 {
  "schema": 1,
  "site": "QQ Coffee",
- "generated": "2026-12-10T14:19:57.408Z",
- "commit": "1efc36fad864d8f7c83ab9b4b97c9108d9f35492",
- "ref": "main",
- "pr": null,
+ "generated": "2026-12-14T00:53:11.474Z",
+ "commit": "ee14b455a9ae9c3cd559b906bbe53edfabdc7c32",
+ "ref": "claude/epic-bardeen-kscyz5",
+ "pr": "42",
  "errors": [],
  "engines": {
   "chromium": {
    "version": "141.0.7390.37",
-   "when": "2026-12-10T14:04:58.623Z",
+   "when": "2026-12-14T00:38:16.362Z",
    "quick": false,
-   "seconds": 502,
+   "seconds": 500,
    "errors": []
   },
   "webkit": {
    "version": "26.0",
-   "when": "2026-12-10T14:13:21.439Z",
+   "when": "2026-12-14T00:46:36.798Z",
    "quick": true,
-   "seconds": 395,
+   "seconds": 394,
    "errors": []
   }
  },
  "base": {
-  "commit": "bbafe7d7d969cbcbe3d3e36c9f42b81fa5668d95",
-  "generated": "2026-11-26T13:15:47.533Z"
+  "commit": "1efc36fad864d8f7c83ab9b4b97c9108d9f35492",
+  "generated": "2026-12-10T14:19:57.408Z"
  },
  "kinds": {
   "hard": "any item is a failure",
@@ -43,28 +43,12 @@
   "fail": 6,
   "info": 6,
   "findings": 198,
-  "new": 69,
-  "fixed": 5,
+  "new": 0,
+  "fixed": 0,
   "accepted": 91,
   "questions": 19
  },
  "needs": [
-  {
-   "type": "rule",
-   "id": "images.first",
-   "severity": "fail",
-   "area": "Images",
-   "title": "The first screen does not wait",
-   "kind": "hard",
-   "why": "3 places",
-   "fresh": 1,
-   "sample": [
-    "catalog/ picture.card__photo img: life-box-800-DpMwwL7W.avif is on the first screen but waits (loading=lazy) (768x1024 1366x650)",
-    "picture.promo__image img: promo-packs-1280-B07NtzbU.avif is on the first screen but waits (loading=lazy) (1024x768 2560x1440)",
-    "catalog/ picture.card__photo img: life-box-1200-CMKT4Nbr.avif is on the first screen but waits (loading=lazy) (1024x768 1440x900 1920x1080 2560x1440)"
-   ],
-   "rank": 353
-  },
   {
    "type": "rule",
    "id": "code.tokens-wired",
@@ -80,6 +64,22 @@
     "Code: defined, never used: --trace-light"
    ],
    "rank": 304
+  },
+  {
+   "type": "rule",
+   "id": "images.first",
+   "severity": "fail",
+   "area": "Images",
+   "title": "The first screen does not wait",
+   "kind": "hard",
+   "why": "3 places",
+   "fresh": 0,
+   "sample": [
+    "catalog/ picture.card__photo img: life-box-800-DpMwwL7W.avif is on the first screen but waits (loading=lazy) (768x1024 1366x650)",
+    "picture.promo__image img: promo-packs-1280-B07NtzbU.avif is on the first screen but waits (loading=lazy) (1024x768 2560x1440)",
+    "catalog/ picture.card__photo img: life-box-1200-CMKT4Nbr.avif is on the first screen but waits (loading=lazy) (1024x768 1440x900 1920x1080 2560x1440)"
+   ],
+   "rank": 303
   },
   {
    "type": "rule",
@@ -158,7 +158,7 @@
    "since": "2026-12-10",
    "from": "Tim's comments on the home page, 10 Dec",
    "why": "changed since your answer (src/templates/components.mjs, src/styles/components/card.css)",
-   "rank": 231
+   "rank": 234
   },
   {
    "type": "question",
@@ -196,7 +196,7 @@
    "since": "2026-11-23",
    "from": "PR #17 (site-kit), PR #18 (the guard)",
    "why": "open since 2026-11-23 (PR #17 (site-kit), PR #18 (the guard))",
-   "rank": 218
+   "rank": 221
   },
   {
    "type": "question",
@@ -215,7 +215,7 @@
    "since": "2026-11-23",
    "from": "PR #17 (site-kit: the checks found no 404.html)",
    "why": "open since 2026-11-23 (PR #17 (site-kit: the checks found no 404.html))",
-   "rank": 218
+   "rank": 221
   },
   {
    "type": "question",
@@ -234,7 +234,7 @@
    "since": "2026-11-23",
    "from": "PR #18",
    "why": "open since 2026-11-23 (PR #18)",
-   "rank": 218
+   "rank": 221
   },
   {
    "type": "question",
@@ -253,7 +253,7 @@
    "since": "2026-11-23",
    "from": "PR #17 (the kit's audit in Firefox and WebKit at 280 × 653)",
    "why": "open since 2026-11-23 (PR #17 (the kit's audit in Firefox and WebKit at 280 × 653))",
-   "rank": 218
+   "rank": 221
   },
   {
    "type": "question",
@@ -273,7 +273,7 @@
    "since": "2026-11-24",
    "from": "session 3 of choosing coffee (data/choose.json asks; docs/choose-check/survey.md)",
    "why": "open since 2026-11-24 (session 3 of choosing coffee (data/choose.json asks; docs/choose-check/survey.md))",
-   "rank": 217
+   "rank": 220
   },
   {
    "type": "question",
@@ -292,7 +292,7 @@
    "since": "2026-11-24",
    "from": "session 5 of choosing coffee (PR #23)",
    "why": "open since 2026-11-24 (session 5 of choosing coffee (PR #23))",
-   "rank": 217
+   "rank": 220
   },
   {
    "type": "question",
@@ -311,7 +311,7 @@
    "since": "2026-11-24",
    "from": "session 5 of choosing coffee (docs/people-backend.md, decision 10)",
    "why": "open since 2026-11-24 (session 5 of choosing coffee (docs/people-backend.md, decision 10))",
-   "rank": 217
+   "rank": 220
   },
   {
    "type": "question",
@@ -330,7 +330,7 @@
    "since": "2026-11-26",
    "from": "session 4 of choosing coffee (docs/quiz.md; bench design/quiz-bench/)",
    "why": "open since 2026-11-26 (session 4 of choosing coffee (docs/quiz.md; bench design/quiz-bench/))",
-   "rank": 215
+   "rank": 218
   },
   {
    "type": "question",
@@ -351,7 +351,7 @@
    "since": "2026-11-26",
    "from": "session 4 of choosing coffee (docs/quiz-research.md)",
    "why": "open since 2026-11-26 (session 4 of choosing coffee (docs/quiz-research.md))",
-   "rank": 215
+   "rank": 218
   },
   {
    "type": "question",
@@ -371,7 +371,7 @@
    "since": "2026-11-26",
    "from": "session 4 of choosing coffee (marketing row 4)",
    "why": "open since 2026-11-26 (session 4 of choosing coffee (marketing row 4))",
-   "rank": 215
+   "rank": 218
   },
   {
    "type": "question",
@@ -390,7 +390,7 @@
    "since": "2026-11-26",
    "from": "session 4 of choosing coffee (session 0: «не знаю» → a tasting set)",
    "why": "open since 2026-11-26 (session 4 of choosing coffee (session 0: «не знаю» → a tasting set))",
-   "rank": 215
+   "rank": 218
   },
   {
    "type": "question",
@@ -408,7 +408,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 215
+   "rank": 218
   },
   {
    "type": "question",
@@ -427,7 +427,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 215
+   "rank": 218
   },
   {
    "type": "question",
@@ -445,7 +445,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 215
+   "rank": 218
   },
   {
    "type": "question",
@@ -463,7 +463,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 215
+   "rank": 218
   },
   {
    "type": "question",
@@ -481,7 +481,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 215
+   "rank": 218
   },
   {
    "type": "question",
@@ -499,7 +499,7 @@
    "since": "2026-12-10",
    "from": "Tim's comments on the home page, 10 Dec",
    "why": "open since 2026-12-10 (Tim's comments on the home page, 10 Dec)",
-   "rank": 201
+   "rank": 204
   },
   {
    "type": "rule",
@@ -509,45 +509,13 @@
    "title": "Edges line up",
    "kind": "tolerance",
    "why": "85 places",
-   "fresh": 65,
+   "fresh": 0,
    "sample": [
     "a.footer__soc: left edge +1px off the line at 16 (43 blocks on it) (320x568)",
     "a.footer__soc: right edge -1px off the line at 304 (18 blocks on it) (320x568)",
     "div.footer__group a: right edge -3px off the line at 144 (4 blocks on it) (320x568)"
    ],
-   "rank": 190
-  },
-  {
-   "type": "rule",
-   "id": "images.sharp",
-   "severity": "warn",
-   "area": "Images",
-   "title": "Pictures are sharp",
-   "kind": "tolerance",
-   "why": "17 places",
-   "fresh": 1,
-   "sample": [
-    "catalog/ picture.card__photo img: life-box-1200-CMKT4Nbr.avif: 1200px wide for 1062 device px (×3) (390x844 844x390 1440x900)",
-    "catalog/ picture.card__photo img: life-jacket-1200-DS7mzr4o.avif: 1200px wide for 1062 device px (×3) (390x844 844x390 768x1024 1440x900)",
-    "catalog/ picture.card__photo img: life-sweater-1200-C0cEvpL4.avif: 1200px wide for 1062 device px (×3) (390x844 844x390)"
-   ],
-   "rank": 167
-  },
-  {
-   "type": "rule",
-   "id": "fallback.fonts",
-   "severity": "warn",
-   "area": "Fallbacks",
-   "title": "The fallback font keeps the layout",
-   "kind": "tolerance",
-   "why": "16 places",
-   "fresh": 2,
-   "sample": [
-    "a.btn: «В каталог» 1 → 1 lines, 132 → 146px wide with the fallback font (390x844 1440x900)",
-    "p.featured__about: «Кения Найваша PB — регио» 16 → 17 lines, 303 → 303px wide with the fallback font (390x844 1440x900)",
-    "p.featured__about: «Куа Мон в переводе с вье» 14 → 16 lines, 303 → 303px wide with the fallback font (390x844)"
-   ],
-   "rank": 166
+   "rank": 140
   },
   {
    "type": "rule",
@@ -564,6 +532,38 @@
     "svg.taste__plot: 72×98"
    ],
    "rank": 117
+  },
+  {
+   "type": "rule",
+   "id": "images.sharp",
+   "severity": "warn",
+   "area": "Images",
+   "title": "Pictures are sharp",
+   "kind": "tolerance",
+   "why": "17 places",
+   "fresh": 0,
+   "sample": [
+    "catalog/ picture.card__photo img: life-box-1200-CMKT4Nbr.avif: 1200px wide for 1062 device px (×3) (390x844 844x390 1440x900)",
+    "catalog/ picture.card__photo img: life-jacket-1200-DS7mzr4o.avif: 1200px wide for 1062 device px (×3) (390x844 844x390 768x1024 1440x900)",
+    "catalog/ picture.card__photo img: life-sweater-1200-C0cEvpL4.avif: 1200px wide for 1062 device px (×3) (390x844 844x390)"
+   ],
+   "rank": 117
+  },
+  {
+   "type": "rule",
+   "id": "fallback.fonts",
+   "severity": "warn",
+   "area": "Fallbacks",
+   "title": "The fallback font keeps the layout",
+   "kind": "tolerance",
+   "why": "16 places",
+   "fresh": 0,
+   "sample": [
+    "a.btn: «В каталог» 1 → 1 lines, 132 → 146px wide with the fallback font (390x844 1440x900)",
+    "p.featured__about: «Кения Найваша PB — регио» 16 → 17 lines, 303 → 303px wide with the fallback font (390x844 1440x900)",
+    "p.featured__about: «Куа Мон в переводе с вье» 14 → 16 lines, 303 → 303px wide with the fallback font (390x844)"
+   ],
+   "rank": 116
   },
   {
    "type": "rule",
@@ -1692,7 +1692,7 @@
    "accepted": 0,
    "was": {
     "status": "warn",
-    "value": 20
+    "value": 85
    }
   },
   {
@@ -1797,7 +1797,7 @@
    "accepted": 0,
    "was": {
     "status": "warn",
-    "value": 16
+    "value": 12
    }
   },
   {
@@ -2304,7 +2304,7 @@
    "accepted": 0,
    "was": {
     "status": "warn",
-    "value": 16
+    "value": 17
    }
   },
   {
@@ -3001,7 +3001,7 @@
    "accepted": 0,
    "was": {
     "status": "warn",
-    "value": 14
+    "value": 16
    }
   },
   {
@@ -3801,15 +3801,15 @@
    "value": 627,
    "unit": "KB",
    "was": {
-    "status": "warn",
-    "value": 749
+    "status": "pass",
+    "value": 627
    },
    "status": "pass",
    "items": [
     {
      "key": "html",
      "where": "html",
-     "what": "1 files, 19 KB sent (was 18 KB)",
+     "what": "1 files, 19 KB sent (was 19 KB)",
      "value": 19
     },
     {
@@ -3819,16 +3819,16 @@
      "value": 52
     },
     {
-     "key": "images",
-     "where": "images",
-     "what": "14 files, 474 KB sent (was 597 KB)",
-     "value": 474
-    },
-    {
      "key": "css",
      "where": "css",
      "what": "1 files, 19 KB sent (was 19 KB)",
      "value": 19
+    },
+    {
+     "key": "images",
+     "where": "images",
+     "what": "14 files, 474 KB sent (was 474 KB)",
+     "value": 474
     },
     {
      "key": "fonts",
@@ -4522,7 +4522,7 @@
    "where": "a.footer__soc",
    "what": "left edge +1px off the line at 16 (43 blocks on it)",
    "at": "320x568",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::a.footer__soc|right|304",
@@ -4531,7 +4531,7 @@
    "where": "a.footer__soc",
    "what": "right edge -1px off the line at 304 (18 blocks on it)",
    "at": "320x568",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::div.footer__group a|right|144",
@@ -4549,7 +4549,7 @@
    "where": "catalog/ a.footer__soc",
    "what": "left edge +1px off the line at 16 (72 blocks on it)",
    "at": "320x568",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::catalog/ div.footer__legal p|right|256",
@@ -4567,7 +4567,7 @@
    "where": "catalog/ a.footer__soc",
    "what": "right edge -1px off the line at 304 (50 blocks on it)",
    "at": "320x568",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|left|16",
@@ -4576,7 +4576,7 @@
    "where": "coffee/keniya-kisii/ a.footer__soc",
    "what": "left edge +1px off the line at 16 (47 blocks on it)",
    "at": "320x568",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/keniya-kisii/ div.footer__legal p|right|256",
@@ -4594,7 +4594,7 @@
    "where": "coffee/keniya-kisii/ a.footer__soc",
    "what": "right edge -1px off the line at 304 (24 blocks on it)",
    "at": "320x568",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/q-optimistic/ a.footer__soc|left|16",
@@ -4603,7 +4603,7 @@
    "where": "coffee/q-optimistic/ a.footer__soc",
    "what": "left edge +1px off the line at 16 (44 blocks on it)",
    "at": "320x568",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/q-optimistic/ a.footer__soc|left|88",
@@ -4612,7 +4612,7 @@
    "where": "coffee/q-optimistic/ a.footer__soc",
    "what": "left edge +0.75px off the line at 88 (24 blocks on it)",
    "at": "320x568",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/q-optimistic/ div.footer__legal p|right|256",
@@ -4630,7 +4630,7 @@
    "where": "coffee/q-optimistic/ a.footer__soc",
    "what": "right edge -1px off the line at 304 (45 blocks on it)",
    "at": "320x568",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::a.footer__soc|left|18",
@@ -4639,7 +4639,7 @@
    "where": "a.footer__soc",
    "what": "left edge +1px off the line at 18 (33 blocks on it)",
    "at": "390x844",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::a.btn|right|177",
@@ -4648,7 +4648,7 @@
    "where": "a.btn",
    "what": "right edge -1.61px off the line at 177 (4 blocks on it)",
    "at": "390x844",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::a.footer__soc|right|372",
@@ -4657,7 +4657,7 @@
    "where": "a.footer__soc",
    "what": "right edge -1px off the line at 372 (18 blocks on it)",
    "at": "390x844",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::catalog/ a.footer__soc|left|18",
@@ -4666,7 +4666,7 @@
    "where": "catalog/ a.footer__soc",
    "what": "left edge +1px off the line at 18 (62 blocks on it)",
    "at": "390x844",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::catalog/ a.footer__soc|right|372",
@@ -4675,7 +4675,7 @@
    "where": "catalog/ a.footer__soc",
    "what": "right edge -1px off the line at 372 (50 blocks on it)",
    "at": "390x844",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::catalog/ div.footer__group a|right|323",
@@ -4693,7 +4693,7 @@
    "where": "coffee/keniya-kisii/ a.footer__soc",
    "what": "left edge +1px off the line at 18 (37 blocks on it)",
    "at": "390x844",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|right|372",
@@ -4702,7 +4702,7 @@
    "where": "coffee/keniya-kisii/ a.footer__soc",
    "what": "right edge -1px off the line at 372 (24 blocks on it)",
    "at": "390x844",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/keniya-kisii/ div.footer__group a|right|323",
@@ -4720,7 +4720,7 @@
    "where": "coffee/q-optimistic/ a.footer__soc",
    "what": "left edge +1px off the line at 18 (34 blocks on it)",
    "at": "390x844",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/q-optimistic/ a.footer__soc|right|372",
@@ -4729,7 +4729,7 @@
    "where": "coffee/q-optimistic/ a.footer__soc",
    "what": "right edge -1px off the line at 372 (45 blocks on it)",
    "at": "390x844",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/q-optimistic/ div.footer__group a|right|323",
@@ -4756,7 +4756,7 @@
    "where": "a.footer__soc",
    "what": "left edge +1px off the line at 438.84 (10 blocks on it)",
    "at": "844x390",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::a.btn|right|416",
@@ -4765,7 +4765,7 @@
    "where": "a.btn",
    "what": "right edge +1.91px off the line at 415.67 (4 blocks on it)",
    "at": "844x390",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::a.footer__soc|right|826",
@@ -4774,7 +4774,7 @@
    "where": "a.footer__soc",
    "what": "right edge -1px off the line at 826.28 (9 blocks on it)",
    "at": "844x390",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::catalog/ a.footer__soc|left|441",
@@ -4783,7 +4783,7 @@
    "where": "catalog/ a.footer__soc",
    "what": "left edge -0.89px off the line at 440.73 (12 blocks on it)",
    "at": "844x390",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::catalog/ a.footer__soc|right|826",
@@ -4792,7 +4792,7 @@
    "where": "catalog/ a.footer__soc",
    "what": "right edge -1px off the line at 826.28 (24 blocks on it)",
    "at": "844x390",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|left|439",
@@ -4801,7 +4801,7 @@
    "where": "coffee/keniya-kisii/ a.footer__soc",
    "what": "left edge +1px off the line at 438.84 (10 blocks on it)",
    "at": "844x390",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|right|826",
@@ -4810,7 +4810,7 @@
    "where": "coffee/keniya-kisii/ a.footer__soc",
    "what": "right edge -1px off the line at 826.28 (17 blocks on it)",
    "at": "844x390",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/q-optimistic/ a.footer__soc|left|439",
@@ -4819,7 +4819,7 @@
    "where": "coffee/q-optimistic/ a.footer__soc",
    "what": "left edge +1px off the line at 438.84 (10 blocks on it)",
    "at": "844x390",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/q-optimistic/ a.footer__soc|right|826",
@@ -4828,7 +4828,7 @@
    "where": "coffee/q-optimistic/ a.footer__soc",
    "what": "right edge -1px off the line at 826.28 (28 blocks on it)",
    "at": "844x390",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::h3.card__title|left|406",
@@ -4846,7 +4846,7 @@
    "where": "a.footer__soc",
    "what": "left edge +1px off the line at 406.38 (10 blocks on it)",
    "at": "768x1024",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::a.footer__soc|right|739",
@@ -4855,7 +4855,7 @@
    "where": "a.footer__soc",
    "what": "right edge -0.99px off the line at 739.18 (9 blocks on it)",
    "at": "768x1024",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::catalog/ a.footer__soc|right|739",
@@ -4864,7 +4864,7 @@
    "where": "catalog/ a.footer__soc",
    "what": "right edge -1px off the line at 739.19 (24 blocks on it)",
    "at": "768x1024",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|right|739",
@@ -4873,7 +4873,7 @@
    "where": "coffee/keniya-kisii/ a.footer__soc",
    "what": "right edge -1px off the line at 739.19 (18 blocks on it)",
    "at": "768x1024",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/q-optimistic/ a.footer__soc|right|739",
@@ -4882,7 +4882,7 @@
    "where": "coffee/q-optimistic/ a.footer__soc",
    "what": "right edge -1px off the line at 739.19 (29 blocks on it)",
    "at": "768x1024",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::a.footer__soc|left|776",
@@ -4891,7 +4891,7 @@
    "where": "a.footer__soc",
    "what": "left edge +1px off the line at 775.97 (10 blocks on it)",
    "at": "1024x768",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::a.footer__soc|right|988",
@@ -4900,7 +4900,7 @@
    "where": "a.footer__soc",
    "what": "right edge -0.99px off the line at 987.87 (9 blocks on it)",
    "at": "1024x768",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::catalog/ h2.card__title|left|538",
@@ -4918,7 +4918,7 @@
    "where": "catalog/ a.footer__soc",
    "what": "left edge +1px off the line at 775.97 (10 blocks on it)",
    "at": "1024x768",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::catalog/ a.footer__soc|right|935",
@@ -4927,7 +4927,7 @@
    "where": "catalog/ a.footer__soc",
    "what": "right edge -0.72px off the line at 934.86 (9 blocks on it)",
    "at": "1024x768",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::catalog/ a.footer__soc|right|988",
@@ -4936,7 +4936,7 @@
    "where": "catalog/ a.footer__soc",
    "what": "right edge -1px off the line at 987.88 (18 blocks on it)",
    "at": "1024x768",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::catalog/ div.footer__group a|right|611",
@@ -4954,7 +4954,7 @@
    "where": "coffee/keniya-kisii/ a.footer__soc",
    "what": "left edge +1px off the line at 775.97 (10 blocks on it)",
    "at": "1024x768",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|right|988",
@@ -4963,7 +4963,7 @@
    "where": "coffee/keniya-kisii/ a.footer__soc",
    "what": "right edge -1px off the line at 987.88 (14 blocks on it)",
    "at": "1024x768",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/keniya-kisii/ div.footer__group a|right|611",
@@ -4981,7 +4981,7 @@
    "where": "coffee/q-optimistic/ a.footer__soc",
    "what": "left edge +1px off the line at 775.97 (10 blocks on it)",
    "at": "1024x768",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/q-optimistic/ a.footer__soc|right|988",
@@ -4990,7 +4990,7 @@
    "where": "coffee/q-optimistic/ a.footer__soc",
    "what": "right edge -1px off the line at 987.88 (25 blocks on it)",
    "at": "1024x768",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/q-optimistic/ div.footer__group a|right|611",
@@ -5008,7 +5008,7 @@
    "where": "a.footer__soc",
    "what": "left edge +1px off the line at 1032.48 (10 blocks on it)",
    "at": "1366x650",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::a.footer__soc|right|1333",
@@ -5017,7 +5017,7 @@
    "where": "a.footer__soc",
    "what": "right edge -0.99px off the line at 1333.41 (9 blocks on it)",
    "at": "1366x650",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::catalog/ h2.card__title|left|707",
@@ -5035,7 +5035,7 @@
    "where": "catalog/ a.footer__soc",
    "what": "left edge +1px off the line at 1032.48 (10 blocks on it)",
    "at": "1366x650",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::catalog/ a.footer__soc|right|1333",
@@ -5044,7 +5044,7 @@
    "where": "catalog/ a.footer__soc",
    "what": "right edge -0.99px off the line at 1333.41 (18 blocks on it)",
    "at": "1366x650",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|left|1032",
@@ -5053,7 +5053,7 @@
    "where": "coffee/keniya-kisii/ a.footer__soc",
    "what": "left edge +1px off the line at 1032.48 (10 blocks on it)",
    "at": "1366x650",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|right|1333",
@@ -5062,7 +5062,7 @@
    "where": "coffee/keniya-kisii/ a.footer__soc",
    "what": "right edge -1px off the line at 1333.42 (12 blocks on it)",
    "at": "1366x650",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/q-optimistic/ a.footer__soc|left|1032",
@@ -5071,7 +5071,7 @@
    "where": "coffee/q-optimistic/ a.footer__soc",
    "what": "left edge +1px off the line at 1032.48 (10 blocks on it)",
    "at": "1366x650",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/q-optimistic/ a.footer__soc|right|1333",
@@ -5080,7 +5080,7 @@
    "where": "coffee/q-optimistic/ a.footer__soc",
    "what": "right edge -1px off the line at 1333.42 (23 blocks on it)",
    "at": "1366x650",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::a.footer__soc|left|1088",
@@ -5089,7 +5089,7 @@
    "where": "a.footer__soc",
    "what": "left edge +1px off the line at 1087.98 (10 blocks on it)",
    "at": "1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::a.footer__soc|right|1393",
@@ -5098,7 +5098,7 @@
    "where": "a.footer__soc",
    "what": "right edge -0.99px off the line at 1393.13 (9 blocks on it)",
    "at": "1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::catalog/ a.footer__soc|left|1088",
@@ -5107,7 +5107,7 @@
    "where": "catalog/ a.footer__soc",
    "what": "left edge +1px off the line at 1087.98 (10 blocks on it)",
    "at": "1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::catalog/ a.footer__soc|right|1393",
@@ -5116,7 +5116,7 @@
    "where": "catalog/ a.footer__soc",
    "what": "right edge -1px off the line at 1393.14 (18 blocks on it)",
    "at": "1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|left|1088",
@@ -5125,7 +5125,7 @@
    "where": "coffee/keniya-kisii/ a.footer__soc",
    "what": "left edge +1px off the line at 1087.98 (10 blocks on it)",
    "at": "1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|right|1393",
@@ -5134,7 +5134,7 @@
    "where": "coffee/keniya-kisii/ a.footer__soc",
    "what": "right edge -1px off the line at 1393.14 (12 blocks on it)",
    "at": "1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/q-optimistic/ a.footer__soc|left|1088",
@@ -5143,7 +5143,7 @@
    "where": "coffee/q-optimistic/ a.footer__soc",
    "what": "left edge +1px off the line at 1087.98 (10 blocks on it)",
    "at": "1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/q-optimistic/ a.footer__soc|right|1393",
@@ -5152,7 +5152,7 @@
    "where": "coffee/q-optimistic/ a.footer__soc",
    "what": "right edge -1px off the line at 1393.14 (23 blocks on it)",
    "at": "1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::li.fact|left|200",
@@ -5170,7 +5170,7 @@
    "where": "a.footer__soc",
    "what": "left edge +1px off the line at 1371.5 (10 blocks on it)",
    "at": "1920x1080",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::li.fact|right|1720",
@@ -5188,7 +5188,7 @@
    "where": "catalog/ a.footer__soc",
    "what": "left edge +1px off the line at 1371.5 (10 blocks on it)",
    "at": "1920x1080",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|left|1372",
@@ -5197,7 +5197,7 @@
    "where": "coffee/keniya-kisii/ a.footer__soc",
    "what": "left edge +1px off the line at 1371.5 (10 blocks on it)",
    "at": "1920x1080",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/keniya-kisii/ p.pstage__people|right|1314",
@@ -5215,7 +5215,7 @@
    "where": "coffee/q-optimistic/ a.footer__soc",
    "what": "left edge +1px off the line at 1371.5 (10 blocks on it)",
    "at": "1920x1080",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::li.fact|left|520",
@@ -5233,7 +5233,7 @@
    "where": "a.footer__soc",
    "what": "left edge +1px off the line at 1691.5 (10 blocks on it)",
    "at": "2560x1440",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::li.fact|right|2040",
@@ -5251,7 +5251,7 @@
    "where": "catalog/ a.footer__soc",
    "what": "left edge +1px off the line at 1691.5 (10 blocks on it)",
    "at": "2560x1440",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/keniya-kisii/ a.footer__soc|left|1692",
@@ -5260,7 +5260,7 @@
    "where": "coffee/keniya-kisii/ a.footer__soc",
    "what": "left edge +1px off the line at 1691.5 (10 blocks on it)",
    "at": "2560x1440",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::coffee/keniya-kisii/ p.pstage__people|right|1634",
@@ -5278,7 +5278,7 @@
    "where": "coffee/q-optimistic/ a.footer__soc",
    "what": "left edge +1px off the line at 1691.5 (10 blocks on it)",
    "at": "2560x1440",
-   "new": true
+   "new": false
   },
   {
    "key": "align.icons::a.nav__tool",
@@ -5584,7 +5584,7 @@
    "where": "picture.promo__image img",
    "what": "promo-packs-1600-qFo8lE5i.avif: 1600px wide for 2426 device px (×3)",
    "at": "844x390",
-   "new": true
+   "new": false
   },
   {
    "key": "images.sharp::approach-bean-1208.avif",
@@ -5719,7 +5719,7 @@
    "where": "picture.promo__image img",
    "what": "promo-packs-1280-B07NtzbU.avif is on the first screen but waits (loading=lazy)",
    "at": "1024x768 2560x1440",
-   "new": true
+   "new": false
   },
   {
    "key": "images.first::life-box-1200.avif",
@@ -5773,7 +5773,7 @@
    "where": "a.btn",
    "what": "«В каталог» 1 → 1 lines, 132 → 146px wide with the fallback font",
    "at": "390x844 1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "fallback.fonts::p.featured__aboutКения Найваша PB — регио",
@@ -5827,7 +5827,7 @@
    "where": "span.btn",
    "what": "«Подобрать» 1 → 1 lines, 138 → 155px wide with the fallback font",
    "at": "390x844 1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "fallback.fonts::p.card__textКофе с классическим и чи",
@@ -6095,7 +6095,7 @@
    "rule": "weight.total",
    "status": "pass",
    "where": "html",
-   "what": "1 files, 19 KB sent (was 18 KB)",
+   "what": "1 files, 19 KB sent (was 19 KB)",
    "at": "",
    "new": false
   },
@@ -6109,20 +6109,20 @@
    "new": false
   },
   {
-   "key": "weight.total::images",
-   "rule": "weight.total",
-   "status": "pass",
-   "where": "images",
-   "what": "14 files, 474 KB sent (was 597 KB)",
-   "at": "",
-   "new": false
-  },
-  {
    "key": "weight.total::css",
    "rule": "weight.total",
    "status": "pass",
    "where": "css",
    "what": "1 files, 19 KB sent (was 19 KB)",
+   "at": "",
+   "new": false
+  },
+  {
+   "key": "weight.total::images",
+   "rule": "weight.total",
+   "status": "pass",
+   "where": "images",
+   "what": "14 files, 474 KB sent (was 474 KB)",
    "at": "",
    "new": false
   },
@@ -6172,38 +6172,7 @@
    "new": false
   }
  ],
- "fixed": [
-  {
-   "key": "align.icons::button.about__info",
-   "rule": "align.icons",
-   "where": "button.about__info",
-   "what": "higher than its text's line by 8.5px"
-  },
-  {
-   "key": "align.icons::catalog/ button.about__info",
-   "rule": "align.icons",
-   "where": "catalog/ button.about__info",
-   "what": "higher than its text's line by 8.5px"
-  },
-  {
-   "key": "align.icons::coffee/keniya-kisii/ button.about__info",
-   "rule": "align.icons",
-   "where": "coffee/keniya-kisii/ button.about__info",
-   "what": "higher than its text's line by 8.5px"
-  },
-  {
-   "key": "align.icons::coffee/q-optimistic/ button.about__info",
-   "rule": "align.icons",
-   "where": "coffee/q-optimistic/ button.about__info",
-   "what": "higher than its text's line by 8.5px"
-  },
-  {
-   "key": "images.first::life-jacket-1200.avif",
-   "rule": "images.first",
-   "where": "div.featured__media img",
-   "what": "life-jacket-1200-DS7mzr4o.avif is on the first screen but waits (loading=lazy)"
-  }
- ],
+ "fixed": [],
  "decisions": [
   {
    "id": "font-headings",
@@ -7171,7 +7140,7 @@
    "changed": []
   }
  ],
- "from": "the last deploy of main",
- "whose": "measured on main at 1efc36f, before this change (claude/epic-bardeen-kscyz5 at ee14b45)",
- "own": false
+ "from": "this build",
+ "whose": "measured on this commit (ee14b45)",
+ "own": true
 }
