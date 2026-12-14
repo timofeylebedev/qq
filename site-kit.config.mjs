@@ -84,6 +84,15 @@ export default {
   },
   css: { tokens: ["src/styles/base/tokens.gen.css"], media: "src/styles/base/media.css" },
 
+  // the studio (site-kit studio: `npm run studio`, development only): the tokens build it runs after every edit of
+  // design/scale.json or design/colors.json, where the markup is written, the boards and the requests for Claude
+  studio: {
+    tokens: ["node", "build/tokens.mjs"],
+    templates: ["src/templates"],
+    boards: "design/boards",
+    requests: "design/requests",
+  },
+
   checks: {
     // lighter checks: a pull request runs them only when one of these changed (or it has the label `checks`)
     designPaths: ["design/**", "src/**", "public/**", "build/**", "data/**", "vite.config.js", "package.json", "package-lock.json", "site-kit.config.mjs"],
