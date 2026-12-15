@@ -1,30 +1,30 @@
 {
  "schema": 1,
  "site": "QQ Coffee",
- "generated": "2026-12-14T07:27:56.962Z",
- "commit": "f0c1bb44bd0be0460670cad9a87e617308900978",
+ "generated": "2026-12-15T00:36:07.997Z",
+ "commit": "3ae12840328b0ba1ddc5ce62739720aa5290cabd",
  "ref": "main",
  "pr": null,
  "errors": [],
  "engines": {
   "chromium": {
    "version": "141.0.7390.37",
-   "when": "2026-12-14T07:13:44.192Z",
+   "when": "2026-12-15T00:21:47.738Z",
    "quick": false,
-   "seconds": 484,
+   "seconds": 485,
    "errors": []
   },
   "webkit": {
    "version": "26.0",
-   "when": "2026-12-14T07:21:46.775Z",
+   "when": "2026-12-15T00:29:51.330Z",
    "quick": true,
-   "seconds": 370,
+   "seconds": 376,
    "errors": []
   }
  },
  "base": {
-  "commit": "1efc36fad864d8f7c83ab9b4b97c9108d9f35492",
-  "generated": "2026-12-10T14:19:57.408Z"
+  "commit": "f0c1bb44bd0be0460670cad9a87e617308900978",
+  "generated": "2026-12-14T07:27:56.962Z"
  },
  "kinds": {
   "hard": "any item is a failure",
@@ -158,7 +158,7 @@
    "since": "2026-12-10",
    "from": "Tim's comments on the home page, 10 Dec",
    "why": "changed since your answer (src/templates/components.mjs, src/styles/components/card.css)",
-   "rank": 234
+   "rank": 235
   },
   {
    "type": "question",
@@ -196,7 +196,7 @@
    "since": "2026-11-23",
    "from": "PR #17 (site-kit), PR #18 (the guard)",
    "why": "open since 2026-11-23 (PR #17 (site-kit), PR #18 (the guard))",
-   "rank": 221
+   "rank": 222
   },
   {
    "type": "question",
@@ -215,7 +215,7 @@
    "since": "2026-11-23",
    "from": "PR #17 (site-kit: the checks found no 404.html)",
    "why": "open since 2026-11-23 (PR #17 (site-kit: the checks found no 404.html))",
-   "rank": 221
+   "rank": 222
   },
   {
    "type": "question",
@@ -234,7 +234,7 @@
    "since": "2026-11-23",
    "from": "PR #18",
    "why": "open since 2026-11-23 (PR #18)",
-   "rank": 221
+   "rank": 222
   },
   {
    "type": "question",
@@ -253,7 +253,7 @@
    "since": "2026-11-23",
    "from": "PR #17 (the kit's audit in Firefox and WebKit at 280 × 653)",
    "why": "open since 2026-11-23 (PR #17 (the kit's audit in Firefox and WebKit at 280 × 653))",
-   "rank": 221
+   "rank": 222
   },
   {
    "type": "question",
@@ -273,7 +273,7 @@
    "since": "2026-11-24",
    "from": "session 3 of choosing coffee (data/choose.json asks; docs/choose-check/survey.md)",
    "why": "open since 2026-11-24 (session 3 of choosing coffee (data/choose.json asks; docs/choose-check/survey.md))",
-   "rank": 220
+   "rank": 221
   },
   {
    "type": "question",
@@ -292,7 +292,7 @@
    "since": "2026-11-24",
    "from": "session 5 of choosing coffee (PR #23)",
    "why": "open since 2026-11-24 (session 5 of choosing coffee (PR #23))",
-   "rank": 220
+   "rank": 221
   },
   {
    "type": "question",
@@ -311,7 +311,7 @@
    "since": "2026-11-24",
    "from": "session 5 of choosing coffee (docs/people-backend.md, decision 10)",
    "why": "open since 2026-11-24 (session 5 of choosing coffee (docs/people-backend.md, decision 10))",
-   "rank": 220
+   "rank": 221
   },
   {
    "type": "question",
@@ -330,7 +330,7 @@
    "since": "2026-11-26",
    "from": "session 4 of choosing coffee (docs/quiz.md; bench design/quiz-bench/)",
    "why": "open since 2026-11-26 (session 4 of choosing coffee (docs/quiz.md; bench design/quiz-bench/))",
-   "rank": 218
+   "rank": 219
   },
   {
    "type": "question",
@@ -351,7 +351,7 @@
    "since": "2026-11-26",
    "from": "session 4 of choosing coffee (docs/quiz-research.md)",
    "why": "open since 2026-11-26 (session 4 of choosing coffee (docs/quiz-research.md))",
-   "rank": 218
+   "rank": 219
   },
   {
    "type": "question",
@@ -371,7 +371,7 @@
    "since": "2026-11-26",
    "from": "session 4 of choosing coffee (marketing row 4)",
    "why": "open since 2026-11-26 (session 4 of choosing coffee (marketing row 4))",
-   "rank": 218
+   "rank": 219
   },
   {
    "type": "question",
@@ -390,7 +390,7 @@
    "since": "2026-11-26",
    "from": "session 4 of choosing coffee (session 0: «не знаю» → a tasting set)",
    "why": "open since 2026-11-26 (session 4 of choosing coffee (session 0: «не знаю» → a tasting set))",
-   "rank": 218
+   "rank": 219
   },
   {
    "type": "question",
@@ -408,7 +408,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 218
+   "rank": 219
   },
   {
    "type": "question",
@@ -427,7 +427,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 218
+   "rank": 219
   },
   {
    "type": "question",
@@ -445,7 +445,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 218
+   "rank": 219
   },
   {
    "type": "question",
@@ -463,7 +463,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 218
+   "rank": 219
   },
   {
    "type": "question",
@@ -481,7 +481,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 218
+   "rank": 219
   },
   {
    "type": "question",
@@ -499,7 +499,7 @@
    "since": "2026-12-10",
    "from": "Tim's comments on the home page, 10 Dec",
    "why": "open since 2026-12-10 (Tim's comments on the home page, 10 Dec)",
-   "rank": 204
+   "rank": 205
   },
   {
    "type": "rule",
@@ -3819,16 +3819,16 @@
      "value": 52
     },
     {
-     "key": "css",
-     "where": "css",
-     "what": "1 files, 19 KB sent (was 19 KB)",
-     "value": 19
-    },
-    {
      "key": "images",
      "where": "images",
      "what": "14 files, 474 KB sent (was 474 KB)",
      "value": 474
+    },
+    {
+     "key": "css",
+     "where": "css",
+     "what": "1 files, 19 KB sent (was 19 KB)",
+     "value": 19
     },
     {
      "key": "fonts",
@@ -6109,20 +6109,20 @@
    "new": false
   },
   {
-   "key": "weight.total::css",
-   "rule": "weight.total",
-   "status": "pass",
-   "where": "css",
-   "what": "1 files, 19 KB sent (was 19 KB)",
-   "at": "",
-   "new": false
-  },
-  {
    "key": "weight.total::images",
    "rule": "weight.total",
    "status": "pass",
    "where": "images",
    "what": "14 files, 474 KB sent (was 474 KB)",
+   "at": "",
+   "new": false
+  },
+  {
+   "key": "weight.total::css",
+   "rule": "weight.total",
+   "status": "pass",
+   "where": "css",
+   "what": "1 files, 19 KB sent (was 19 KB)",
    "at": "",
    "new": false
   },
