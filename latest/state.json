@@ -1,30 +1,30 @@
 {
  "schema": 1,
  "site": "QQ Coffee",
- "generated": "2026-12-15T00:36:07.997Z",
- "commit": "3ae12840328b0ba1ddc5ce62739720aa5290cabd",
+ "generated": "2026-12-15T08:32:41.874Z",
+ "commit": "349afba2ead377d438510a242b81dbb78617dfe2",
  "ref": "main",
  "pr": null,
  "errors": [],
  "engines": {
   "chromium": {
-   "version": "141.0.7390.37",
-   "when": "2026-12-15T00:21:47.738Z",
+   "version": "159.0.8154.6",
+   "when": "2026-12-15T08:17:44.485Z",
    "quick": false,
-   "seconds": 485,
+   "seconds": 564,
    "errors": []
   },
   "webkit": {
-   "version": "26.0",
-   "when": "2026-12-15T00:29:51.330Z",
+   "version": "27.2",
+   "when": "2026-12-15T08:27:06.198Z",
    "quick": true,
-   "seconds": 376,
+   "seconds": 336,
    "errors": []
   }
  },
  "base": {
-  "commit": "f0c1bb44bd0be0460670cad9a87e617308900978",
-  "generated": "2026-12-14T07:27:56.962Z"
+  "commit": "3ae12840328b0ba1ddc5ce62739720aa5290cabd",
+  "generated": "2026-12-15T00:36:07.997Z"
  },
  "kinds": {
   "hard": "any item is a failure",
@@ -38,8 +38,8 @@
  "summary": {
   "rules": 75,
   "errors": 0,
-  "pass": 55,
-  "warn": 8,
+  "pass": 54,
+  "warn": 9,
   "fail": 6,
   "info": 6,
   "findings": 198,
@@ -596,6 +596,22 @@
     "button.hero__info-btn: z-index 2"
    ],
    "rank": 108
+  },
+  {
+   "type": "rule",
+   "id": "weight.total",
+   "severity": "warn",
+   "area": "Weight",
+   "title": "A first visit does not get heavier",
+   "kind": "trend",
+   "why": "5 places · 720 KB",
+   "fresh": 0,
+   "sample": [
+    "html: 1 files, 19 KB sent (was 19 KB)",
+    "js: 8 files, 52 KB sent (was 52 KB)",
+    "css: 1 files, 19 KB sent (was 19 KB)"
+   ],
+   "rank": 105
   },
   {
    "type": "rule",
@@ -3798,13 +3814,13 @@
    "kind": "trend",
    "title": "A first visit does not get heavier",
    "how": "The bytes of a first visit scrolled top to bottom at 1440×900 (×2), as sent (Brotli for text), against the last deploy of main: more than 10% more warns (scripts alone: 5%).",
-   "value": 627,
+   "value": 720,
    "unit": "KB",
    "was": {
     "status": "pass",
     "value": 627
    },
-   "status": "pass",
+   "status": "warn",
    "items": [
     {
      "key": "html",
@@ -3819,16 +3835,16 @@
      "value": 52
     },
     {
-     "key": "images",
-     "where": "images",
-     "what": "14 files, 474 KB sent (was 474 KB)",
-     "value": 474
-    },
-    {
      "key": "css",
      "where": "css",
      "what": "1 files, 19 KB sent (was 19 KB)",
      "value": 19
+    },
+    {
+     "key": "images",
+     "where": "images",
+     "what": "17 files, 566 KB sent (was 474 KB)",
+     "value": 566
     },
     {
      "key": "fonts",
@@ -6093,7 +6109,7 @@
   {
    "key": "weight.total::html",
    "rule": "weight.total",
-   "status": "pass",
+   "status": "warn",
    "where": "html",
    "what": "1 files, 19 KB sent (was 19 KB)",
    "at": "",
@@ -6102,34 +6118,34 @@
   {
    "key": "weight.total::js",
    "rule": "weight.total",
-   "status": "pass",
+   "status": "warn",
    "where": "js",
    "what": "8 files, 52 KB sent (was 52 KB)",
    "at": "",
    "new": false
   },
   {
-   "key": "weight.total::images",
-   "rule": "weight.total",
-   "status": "pass",
-   "where": "images",
-   "what": "14 files, 474 KB sent (was 474 KB)",
-   "at": "",
-   "new": false
-  },
-  {
    "key": "weight.total::css",
    "rule": "weight.total",
-   "status": "pass",
+   "status": "warn",
    "where": "css",
    "what": "1 files, 19 KB sent (was 19 KB)",
    "at": "",
    "new": false
   },
   {
+   "key": "weight.total::images",
+   "rule": "weight.total",
+   "status": "warn",
+   "where": "images",
+   "what": "17 files, 566 KB sent (was 474 KB)",
+   "at": "",
+   "new": false
+  },
+  {
    "key": "weight.total::fonts",
    "rule": "weight.total",
-   "status": "pass",
+   "status": "warn",
    "where": "fonts",
    "what": "4 files, 63 KB sent (was 63 KB)",
    "at": "",
