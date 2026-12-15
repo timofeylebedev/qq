@@ -49,7 +49,7 @@ jobs:
     permissions:
       contents: write       # push to the gh-pages branch
       pull-requests: write  # the preview link comment
-    uses: timofeylebedev/site-kit/.github/workflows/site.yml@d805aeb602f6de48704afa5b1ca16e97d2e1fef3
+    uses: timofeylebedev/site-kit/.github/workflows/site.yml@d038f2d798221d39f81518835ffad0680dd5c176
     with:
       build: npm run build
       check: npm run rules && npm run check   # QQ's own rules (build/rules.mjs) still fail a pull request
@@ -60,7 +60,7 @@ jobs:
     permissions:
       contents: write       # the report-data branch, the review page on gh-pages
       pull-requests: write  # the preview
-    uses: timofeylebedev/site-kit/.github/workflows/checks.yml@d805aeb602f6de48704afa5b1ca16e97d2e1fef3
+    uses: timofeylebedev/site-kit/.github/workflows/checks.yml@d038f2d798221d39f81518835ffad0680dd5c176
     with:
       build: npm run build
       engines: chromium webkit:quick
