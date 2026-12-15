@@ -83,7 +83,8 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
 - **Colours** from `design/colors.json` only (`--c-*`). Secondary text is `--c-ink-70` (`--g-soft` of the ground); ink-60 only for large
   text; ink-30 only for the catalog's inactive tabs (decision `tabs-30`).
 - **Layout steps**: container queries on the column `col` at S 22rem, M 43rem, L 58rem (and `max` 1520px: the column at
-  its most, for a frame). Blocks that run full width (hero, image blocks, facts, footer, buy bar) put their content in a `.col` so they change with everything else. A
+  its most, for a frame), written by name: `@container col (--M)`, below it `col not (--M)` (design/scale.json `steps`;
+  the CSS build writes the widths in, `containerSteps()` of build/plugins.js; never a width by hand). Blocks that run full width (hero, image blocks, facts, footer, buy bar) put their content in a `.col` so they change with everything else. A
   container query cannot style its own container: wrap (`<div class="col"><div class="block">`). Page steps only
   through `media.css` (the navbar's `--links-full` 70em and `--links` 48em, the tab bar's `--phone` under 40em, `--short`
   32em tall for the product's buy bar, `--framed` 1616px: every rule of the container step max is repeated under it,

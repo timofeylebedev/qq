@@ -126,6 +126,12 @@ export function generate() {
   for (const [k, v] of colors.descriptors.families) lines.push(`  --c-taste-${k}: ${v};`);
   lines.push(`  --c-taste-other: ${cssColor(colors.descriptors.default)};`);
   lines.push("}", "");
+  // the column's layout steps (scale.json steps), by name: `@container col (--M)` (the CSS build writes the width:
+  // containerSteps() of build/plugins.js); declared as custom media too, so a tool that resolves the site's custom media
+  // reads them (never used in @media: build/rules.mjs)
+  lines.push("/* the column's layout steps (scale.json steps), named in container queries: col (--M) from M, col not (--M) below it */");
+  for (const [k, v] of Object.entries(sc.steps)) if (!k.startsWith("$")) lines.push(`@custom-media --${k} (width >= ${v});`);
+  lines.push("");
   writeFileSync(OUT, lines.join("\n"));
   return { roles: roles(sc).length, colors: Object.keys(colors.colors).length };
 }

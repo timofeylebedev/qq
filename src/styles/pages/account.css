@@ -23,7 +23,7 @@
 .orow .status { margin-top: auto; padding-top: var(--text-gap); }
 .orow::before { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; transition: background-color var(--t-out) var(--ease-out); }
 @media (--mouse) { .orow:has(.orow__link:hover)::before { background-color: var(--tint); transition-duration: var(--t-in); } }
-@container col (width >= 43rem) {
+@container col (--M) {
   .orow { grid-template-columns: minmax(8rem, 1fr) minmax(0, 6fr); }
 }
 
@@ -46,8 +46,8 @@
 /* ── the activity tiles ───────────────────────────────────────────────────────────────────────────────────── */
 .activity .tile { padding: var(--tile-pad); min-height: 21rem; }
 /* the drawings need room: one tile a row on a phone, two from M, four from L */
-@container col (width >= 43rem) { .activity { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@container col (width >= 58rem) { .activity { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container col (--M) { .activity { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container col (--L) { .activity { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .activity .tile > :last-child { margin-block: auto; }
 .dial { position: relative; display: grid; place-items: center; width: min(100%, 12.5rem); margin-inline: auto; }
 .dial--big { width: min(100%, 15rem); }
@@ -85,7 +85,7 @@
 .refer__copy { min-width: 0; max-width: 100%; min-height: 48px; padding-inline: 12px; justify-content: flex-start; font: 500 var(--type-body) / 1.2 var(--sans); text-transform: none; letter-spacing: 0; min-width: 0; }
 .refer__copy span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .refer__copy svg { width: 24px; height: 24px; flex: none; }
-@container col (width >= 22rem) { .refer { grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); } }
+@container col (--S) { .refer { grid-template-columns: minmax(0, 1fr) minmax(0, 15rem); } }
 .beans__tabs { padding: var(--tile-pad) var(--tile-pad) 0; }
 .beans__tabs .subtabs { margin-bottom: 0; }
 .beans__panel { display: grid; gap: var(--text-gap); padding: var(--tile-pad) var(--tile-pad) var(--section-gap); }
@@ -104,7 +104,7 @@
 /* the months stand upright until the column is wide enough (M) to set them side by side */
 .bars__label { padding-top: 0.5em; line-height: 1; white-space: nowrap; writing-mode: vertical-rl; transform: rotate(180deg); }
 .bars__cols li { min-width: 0; }
-@container col (width >= 43rem) {
+@container col (--M) {
   .bars__label { writing-mode: horizontal-tb; transform: none; }
 }
 .history__month { margin-top: var(--text-gap); font: 400 var(--type-body-l) / 1.2 var(--sans); text-transform: none; letter-spacing: 0; }
@@ -148,7 +148,7 @@
 .fb__ask { display: grid; gap: var(--text-gap); }
 .fb__ask[hidden], .fb__reply[hidden] { display: none; }
 .fb__how { display: grid; gap: 8px var(--gap); align-items: end; }
-@container col (width >= 43rem) { .fb__how { grid-template-columns: minmax(0, 22rem) auto; } }
+@container col (--M) { .fb__how { grid-template-columns: minmax(0, 22rem) auto; } }
 .fb__method { display: grid; gap: 6px; }
 .fb__select { position: relative; display: block; }
 .fb__select select { appearance: none; width: 100%; min-height: 44px; padding: 0 40px 0 12px; border: var(--hair) solid var(--line); background: transparent; font-size: max(16px, var(--type-body)); }
@@ -181,7 +181,7 @@
 .fbprompt__close:focus-visible { outline: 2px solid var(--c-ink); outline-offset: -2px; }
 @media (--mouse) { .fbprompt__close:hover { color: var(--c-ink); transition-duration: var(--t-in); } }
 /* from M: the words, «Ответить» and × in one row, × centred on the button (Tim, 26 Nov) */
-@container col (width >= 43rem) {
+@container col (--M) {
   .fbprompt__box { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: var(--gap); padding-right: calc(var(--tile-pad) - 8px); }
   .fbprompt__close { position: static; margin-left: calc(16px - var(--gap)); }
 }

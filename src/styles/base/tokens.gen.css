@@ -102,3 +102,9 @@
   --c-taste-spice: #7a7a3a;
   --c-taste-other: rgb(45 47 51 / 0.4);
 }
+
+/* the column's layout steps (scale.json steps), named in container queries: col (--M) from M, col not (--M) below it */
+@custom-media --S (width >= 22rem);
+@custom-media --M (width >= 43rem);
+@custom-media --L (width >= 58rem);
+@custom-media --max (width >= 1520px);

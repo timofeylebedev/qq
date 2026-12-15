@@ -92,6 +92,10 @@ changes its layout when the column reaches one of three shared widths:
 | M | 43rem (688px) | 768 (with room for a classic scrollbar) | two columns of cards; image blocks side by side; three info blocks; the hero's countdown and links side by side in two rows |
 | L | 58rem (928px) | 1024 | three columns of cards (the catalog: halves, then thirds); the featured coffee as two squares; the hero in a row of three; the product's fact tiles scattered; the buy bar in one row; the footer in two halves |
 
+A block names the step, never its width: `@container col (--M) { … }`, and `col not (--M)` below it. The widths are
+`steps` of `design/scale.json`; the CSS build writes them in (`containerSteps()` of `build/plugins.js`: a container
+query cannot read `var()`), and `tokens.gen.css` declares the names as custom media for the tools that read them.
+
 Full-width blocks (hero, image blocks, info blocks, footer, buy bar) put their content on the column too, so they
 change together with everything else and every block's text starts at the same edge. The only page-level steps:
 the navbar's four steps (`media.css`): every section from 70em (1120px: its eight link cells need the room), four short ones from 48em (the screen

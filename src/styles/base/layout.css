@@ -36,7 +36,7 @@
 .head--middle .head__middle { grid-area: aside; justify-self: center; z-index: 1; }
 .head--middle .arrows { flex: 1; justify-content: space-between; }
 .head--middle .arrows__btn:first-child { border-right: var(--hair) solid var(--line); }
-@container col (width >= 43rem) {
+@container col (--M) {
   .head--middle { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "title middle aside"; }
   .head--middle .head__middle { grid-area: middle; }
   .head--middle .head__aside { margin-left: auto; }
@@ -47,10 +47,10 @@
 /* product grids: one column; two from M; on the catalog six tracks from L, so the first cards take half a row and
    the rest a third (Figma: two big, two big, then threes). grid--wide stays at two (similar coffees). */
 .grid { display: grid; gap: var(--row-gap) var(--gap); grid-template-columns: minmax(0, 1fr); }
-@container col (width >= 43rem) {
+@container col (--M) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@container col (width >= 58rem) {
+@container col (--L) {
   .grid--catalog { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .grid--catalog > .card--half { grid-column: span 3; }
   .grid--catalog > .card--third { grid-column: span 2; }
@@ -89,5 +89,5 @@
   html[data-enter] .grid[data-rise]:not([data-dealing]) > [data-wait] { animation: rise-wait var(--t-in) var(--ease-out) var(--t-wait) forwards; }
 }
 @keyframes rise-wait { to { opacity: 1; transform: none; } }
-@container col (width >= 43rem) { .reel { --per: 2; } }
-@container col (width >= 58rem) { .reel { --per: 3; } }
+@container col (--M) { .reel { --per: 2; } }
+@container col (--L) { .reel { --per: 3; } }

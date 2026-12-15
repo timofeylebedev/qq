@@ -20,7 +20,7 @@
   display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 }
 .card__media > * { grid-area: 1 / 1; }
-@container col (width >= 43rem) { .card--half .card__media { aspect-ratio: 1; } }   /* a half-row card is square only where there are halves: below M every card is 4:5 (Tim, round 7) */
+@container col (--M) { .card--half .card__media { aspect-ratio: 1; } }   /* a half-row card is square only where there are halves: below M every card is 4:5 (Tim, round 7) */
 
 .card__photo { z-index: 0; }
 .card__photo img { width: 100%; height: 100%; object-fit: cover; transition: scale var(--t-move) var(--ease-out); }
@@ -79,7 +79,7 @@
 .buy__select option { color: var(--c-ink); background: var(--c-paper); }
 .buy__select:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 .buy__radios { visibility: hidden; }
-@container col (width >= 43rem) { .buy__select, .buy__chevron { display: none; } .buy__radios { visibility: visible; } }
+@container col (--M) { .buy__select, .buy__chevron { display: none; } .buy__radios { visibility: visible; } }
 .weight { position: relative; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
 .weight input { position: absolute; opacity: 0; inset: -8px; margin: 0; cursor: pointer; }
 .weight span { display: inline-flex; align-items: center; gap: 6px; opacity: 0.7; transition: opacity var(--t-out) var(--ease-out); }
@@ -103,7 +103,7 @@
 .pack { position: absolute; inset: 14% 8% 22%; display: grid; place-items: center; pointer-events: none; }
 /* in a card the pack is a layer of the picture's grid: the same box, as margins (a share of the width: 4:5 and 1:1) */
 .card .pack { position: relative; inset: auto; margin: 17.5% 8% 27.5%; }
-@container col (width >= 43rem) { .card--half .pack { margin: 14% 8% 22%; } }
+@container col (--M) { .card--half .pack { margin: 14% 8% 22%; } }
 .pack__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: scale var(--t-move) var(--ease-out); }   /* the slot's box, the square picture contained */
 @media (--mouse) { .card:hover .pack__img { scale: 1.04; } }   /* the pack comes a little closer, as a photo does (decision "hover-zoom") */
 .pack--hero .pack__img { scale: calc(0.82 / 0.9); }
@@ -117,7 +117,7 @@
 /* the taste scale's rows: a coffee's «Свойства» tile (components.mjs tasteRows; the card's panel is gone, Tim, 10 Dec) */
 .scale__rows { display: grid; grid-template-columns: max-content minmax(24px, 1fr) max-content; align-items: center; gap: 4px 12px; font-size: var(--type-small); line-height: var(--lh-compact); color: var(--c-ink-70); }
 .card--dark .scale__rows { color: var(--c-white-80); }
-@container col (width < 22rem) { .scale__rows { column-gap: 8px; } }   /* 320 with 24px text: «классический» and «необычный» leave the line 24px or more */
+@container col not (--S) { .scale__rows { column-gap: 8px; } }   /* 320 with 24px text: «классический» and «необычный» leave the line 24px or more */
 /* the words left-aligned; each column as wide as the longest word of all (an unseen copy of it under each word) */
 .scale__end { display: grid; text-align: left; }
 .scale__end::after { content: attr(data-w); height: 0; overflow: hidden; visibility: hidden; }

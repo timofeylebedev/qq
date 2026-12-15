@@ -101,13 +101,13 @@
 
 /* more grids of cards: the bag (two from M), thirds (three from L), quarters (two from S, four from L) */
 .grid--bag { padding-top: var(--section-gap); }
-@container col (width >= 58rem) {
+@container col (--L) {
   .grid--thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@container col (width >= 22rem) {
+@container col (--S) {
   .grid--quarters { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--section-gap); }
 }
-@container col (width >= 58rem) {
+@container col (--L) {
   .grid--quarters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .grid > [data-out] { display: none; }
@@ -127,15 +127,15 @@
 .tile__more svg { width: 24px; height: 24px; }
 @media (--mouse) { .tile__more:hover { color: var(--c-ink); transition-duration: var(--t-in); } }
 /* five short cells (the legal details) pair up from S; four text tiles (the business reasons) need M */
-@container col (width >= 22rem) {
+@container col (--S) {
   .tiles--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@container col (width >= 43rem) {
+@container col (--M) {
   .tiles--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tiles--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tiles--5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@container col (width >= 58rem) {
+@container col (--L) {
   .tiles--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .tiles--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
@@ -211,10 +211,10 @@
 .place__card a { text-decoration: underline; text-decoration-thickness: var(--hair); text-underline-offset: 0.2em; }
 @media (--mouse) { .place__card a:hover { text-decoration-color: transparent; } }
 .place__title { margin-bottom: 8px; font-size: var(--type-card-title); }
-@container col (width >= 22rem) {
+@container col (--S) {
   .place__card { position: absolute; left: var(--tile-pad); top: var(--tile-pad); width: min(100% - 2 * var(--tile-pad), 20rem); }
 }
-@container col (width >= 43rem) { .places { grid-template-columns: 1fr 1fr; } }
+@container col (--M) { .places { grid-template-columns: 1fr 1fr; } }
 .legal__title { margin: var(--section-y-s) 0 var(--text-gap); font-size: var(--type-card-title); }
 .legal .tile { gap: 4px; padding: var(--tile-pad); font-size: var(--type-body); }
 .legal__key { font-weight: 500; }

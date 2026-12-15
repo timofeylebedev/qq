@@ -4,7 +4,8 @@
 //  1. colours only from tokens: no #hex, rgb() or hsl() in the styles (tokens.gen.css is generated from colors.json)
 //  2. sizes only from the scale: no font-size in px or rem but a short list (the 16px floor of fields, the 12px of
 //     the bag counter), and no screen units (vw, vh, svh, cqi…) outside the rules a decision lists (decisions.json css)
-//  3. layout steps only at S 22rem, M 43rem, L 58rem, max 1520px (container queries) and the page steps of media.css
+//  3. layout steps only at S 22rem, M 43rem, L 58rem, max 1520px (container queries name them: col (--M), from
+//     scale.json steps) and the page steps of media.css
 //  4. no rounded corners but pills and dots (radius 999px or 50%; 0 takes a browser's own rounding off)
 //  5. motion only from motion.css: transitions and animations use var(--t-…) and var(--ease-…)
 //  6. faces only through var(--sans), var(--mono), var(--digits)
@@ -66,24 +67,32 @@ const where = (b) => `${b.file}:${b.line} ${b.selector.slice(0, 60)}`;
 }
 // 3
 {
-  const steps = Object.entries(scale.steps).filter(([k]) => !k.startsWith("$")).map(([, v]) => v);
+  // a container query names its steps (`col (--M)`, `col not (--S)`, `col (--S) and (not (--L))`): the widths are
+  // scale.json's, written in by the CSS build (containerSteps() of build/plugins.js), never by hand
+  const named = Object.keys(scale.steps).filter((k) => !k.startsWith("$"));
+  const steps = Object.entries(scale.steps).filter(([k]) => !k.startsWith("$")).map(([k, v]) => `${k} ${v}`);
   const fails = [];
+  let queries = 0;
   for (const f of styles) {
     const src = read(f).replace(/\/\*[\s\S]*?\*\//g, "");
     for (const m of src.matchAll(/@container\s+([^{]+)\{/g)) {
-      const q = m[1].trim(), name = /^([\w-]+)\s*\(/.exec(q)?.[1];
+      queries++;
+      const q = m[1].trim(), name = /^([\w-]+)\s/.exec(q)?.[1], cond = q.slice((name || "").length).trim();
       if (name !== "col") fails.push(`${relative(root, f)}: @container ${q} — layout steps query the column by name (col)`);
-      const lens = [...q.matchAll(/(\d+(?:\.\d+)?)([a-z%]+)/g)].map((x) => x[1] + x[2]);
-      if (!lens.length || lens.some((v) => !steps.includes(v))) fails.push(`${relative(root, f)}: @container ${q} is not at S, M, L or max`);
+      const refs = [...cond.matchAll(/\(--([\w-]+)\)/g)].map((x) => x[1]);
+      const rest = cond.replace(/\(\s*not\s+\(--[\w-]+\)\s*\)|(not\s+)?\(--[\w-]+\)|\band\b/g, "").trim();
+      if (!refs.length || rest || refs.some((n) => !named.includes(n))) fails.push(`${relative(root, f)}: @container ${q} — name the step: (--S), (--M), (--L), (--max), not (--M)`);
     }
-    for (const m of src.matchAll(/@media\s+([^{]+)\{/g)) if (!/^\(--[\w-]+\)\s*$|^not \(--[\w-]+\)\s*$/.test(m[1].trim()) && !f.endsWith("media.css")) fails.push(`${relative(root, f)}: @media ${m[1].trim()} — use a condition of media.css`);
+    for (const m of src.matchAll(/@media\s+([^{]+)\{/g)) if (!/^(not )?\((--[\w-]+)\)\s*$/.test(m[1].trim()) && !f.endsWith("media.css")) fails.push(`${relative(root, f)}: @media ${m[1].trim()} — use a condition of media.css`);
+    // a layout step is the column's, never the screen's: @media (--M) would read it as a width of the window
+    for (const m of src.matchAll(/@media\s+(?:not\s+)?\((--[\w-]+)\)/g)) if (named.includes(m[1].slice(2))) fails.push(`${relative(root, f)}: @media (${m[1]}) — ${m[1].slice(2)} is a step of the column: @container col (${m[1]})`);
   }
   for (const f of scripts) for (const m of read(f).matchAll(/matchMedia\(\s*(["'`])(.+?)\1\s*\)/g)) if (!/^\(prefers-reduced-motion: reduce\)$|^\(width >= 48em\)$|^\(width < 40em\)$/.test(m[2])) fails.push(`${relative(root, f)}: matchMedia(${m[2]})`);
   // the page conditions themselves: only these, each written down in media.css (a new one is a decision of the system)
   const PAGE = { "--links-full": "(width >= 70em)", "--links": "(width >= 48em)", "--phone": "(width < 40em)", "--short": "(height < 32em)", "--framed": "(width >= 1616px)", "--mouse": "(hover: hover) and (pointer: fine)", "--calm": "(prefers-reduced-motion: reduce)", "--motion": "(prefers-reduced-motion: no-preference)" };
   const media = read("src/styles/base/media.css").replace(/\/\*[\s\S]*?\*\//g, "");
   for (const m of media.matchAll(/@custom-media\s+(--[\w-]+)\s+([^;]+);/g)) if (PAGE[m[1]] !== m[2].trim()) fails.push(`media.css: ${m[1]} ${m[2].trim()} — not one of the page conditions of build/rules.mjs`);
-  rule("Layout steps only at S, M, L", `container queries at ${steps.join(", ")} on the column; media only through media.css (--links-full 70em, --links 48em, --phone 40em, --short 32em tall, --framed 1616px, input, motion)`, fails);
+  rule("Layout steps only at S, M, L", `${queries} container queries on the column, by the steps' names (${steps.join(", ")}: scale.json); media only through media.css (--links-full 70em, --links 48em, --phone 40em, --short 32em tall, --framed 1616px, input, motion)`, fails);
 }
 // 4
 {

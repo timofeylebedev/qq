@@ -54,7 +54,7 @@ a.footer__soc:active { background-color: var(--c-paper); color: var(--c-ink); }
 /* hovered, a link is underlined in the ground's line colour (ink 20%), a little below its letters */
 @media (--mouse) { .footer__group a:hover { text-decoration: underline var(--hair) var(--line); text-underline-offset: 0.4em; } }   /* the line colour of the ground, as every hairline (Tim, round 7) */
 
-@container col (width >= 22rem) {
+@container col (--S) {
   .footer__links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer__news, .footer__follow { grid-column: 1 / -1; }
   .footer__group:nth-of-type(odd) { border-right: var(--hair) solid var(--line); padding-right: var(--tile-pad); --out-r: 0px; }
@@ -62,12 +62,12 @@ a.footer__soc:active { background-color: var(--c-paper); color: var(--c-ink); }
 }
 /* from M the two cells of the top row stand side by side, on the groups' divider (narrower, the field would cut its
    placeholder) */
-@container col (width >= 43rem) {
+@container col (--M) {
   .footer__news, .footer__follow { grid-column: auto; align-content: space-between; }
   .footer__news { border-right: var(--hair) solid var(--line); padding-right: var(--tile-pad); --out-r: 0px; }
   .footer__follow { padding-left: var(--tile-pad); --out-l: 0px; }
 }
-@container col (width >= 58rem) {
+@container col (--L) {
   .footer__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer__brand { order: 0; aspect-ratio: 1; place-self: stretch; justify-content: flex-end; border-right: var(--hair) solid var(--line); padding-right: var(--tile-pad); }
   /* the flame's mass centre (measured over its whole animation: 50.5% across, 62.9% down its box) on the square's middle */
@@ -77,7 +77,7 @@ a.footer__soc:active { background-color: var(--c-paper); color: var(--c-ink); }
   .footer__group:nth-of-type(odd) { padding-left: var(--tile-pad); --out-l: 0px; }
   .footer__group:nth-last-of-type(-n + 2)::after { content: none; }
 }
-@container col (width >= 1520px) {
+@container col (--max) {
   .footer__inner { border-inline: var(--hair) solid var(--line); }
   .footer__news, .footer__follow, .footer__group { --out-l: 0px; --out-r: 0px; }
   .footer__brand { padding-left: var(--tile-pad); --legal-pad: var(--tile-pad); }

@@ -44,13 +44,13 @@
    layout fills its rows (an odd last cell takes the whole row), so no line colour shows in an empty place. */
 .qopts { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--hair); background: var(--line) padding-box; border: var(--hair) solid var(--line); }   /* padding-box: the line colour under the frame would darken it (Tim, 26 Nov: the frame darker than the lines between) */
 .qopts > li { display: grid; }
-@container col (width >= 22rem) { .qopts--many, .qopts--some { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@container col (width >= 43rem) { .qopts--few { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@container col (width >= 58rem) { .qopts--many, .qopts--some { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container col (--S) { .qopts--many, .qopts--some { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container col (--M) { .qopts--few { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container col (--L) { .qopts--many, .qopts--some { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* five answers stand in one row from L */
-@container col (width >= 58rem) { .qopts--some:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@container col (--L) { .qopts--some:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 /* two a row: an odd last cell («Пока не знаю», «Почти не пью», «Не знаю») takes the whole row, never an orphan beside a gap */
-@container col (width >= 22rem) and (width < 58rem) { .qopts--many > :last-child:nth-child(odd), .qopts--some > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@container col (--S) and (not (--L)) { .qopts--many > :last-child:nth-child(odd), .qopts--some > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .qopt {
   position: relative; display: grid; align-content: start; gap: 4px; min-height: 72px; padding: var(--tile-pad);
   background: var(--c-paper); cursor: pointer; touch-action: manipulation;
@@ -81,7 +81,7 @@
 .quiz__result :focus { outline: none; }
 .qres__answers { display: grid; border-top: var(--hair) solid var(--line); }
 .qres__row { display: grid; gap: 4px; padding-block: 16px; border-bottom: var(--hair) solid var(--line); }
-@container col (width >= 43rem) { .qres__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); } }
+@container col (--M) { .qres__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); } }
 .qres__row dt { font-size: var(--type-body); line-height: var(--lh-text); color: var(--c-ink-70); }
 .qres__row dd { margin: 0; font-size: var(--type-body-l); font-weight: 500; line-height: var(--lh-compact); }
 .qres__actions { display: flex; flex-wrap: wrap; gap: 12px 16px; }

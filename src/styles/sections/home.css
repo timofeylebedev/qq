@@ -115,7 +115,7 @@
 .hero__links { grid-template-columns: minmax(0, 1fr); }
 .hero__link svg { flex: none; width: 32px; height: 32px; }
 /* the narrowest columns (below S: a 280–380 screen): a smaller arrow closer to the text, so «Контакты» and its arrow fit */
-@container col (width < 22rem) {
+@container col not (--S) {
   .hero__link { gap: 4px; } .hero__link svg { width: 24px; height: 24px; }
   .hero__roast > .hero__caption { letter-spacing: 0; }   /* its 12 letters' tracking is the 4% it lacks in a 108px cell (GitHub's Ubuntu renders it wider) */
 }
@@ -132,7 +132,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 .hero__title > .hero__line:last-child { text-box: trim-end cap alphabetic; }
 
 /* M → L: the dock in two rows, the countdown's parts side by side over the three links */
-@container col (width >= 43rem) {
+@container col (--M) {
   .hero__dock { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; }
   .hero__roast, .hero__links { grid-row: auto; grid-column: 1 / -1; grid-template-rows: none; grid-template-columns: subgrid; }
   .hero__roast { grid-row: 1; padding-inline: 0; }
@@ -147,7 +147,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
   .hero__note { grid-area: 1 / 2 / 2 / 3; width: min(var(--dial), 100% - 2 * var(--gutter)); padding-block: var(--hero-cell-y); }   /* side by side: in the digits' cell, as wide as they are */
 }
 /* from L: one row of three cells; the title fills its cell, and the cells share three rows */
-@container col (width >= 58rem) {
+@container col (--L) {
   /* the row stands at the photo's foot, at least --hero-photo under the navbar, over the eased fade into black
      (fades.hero) with its lead-in above the hairline; the fade and the hairline run the screen's whole width, past
      the frame too (the hero clips them) */
@@ -181,7 +181,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
    at its most at any height): Safari zoomed out measures the column's container query in its own units, and the
    frame vanished (Tim, round 6). The frame is drawn by the dock (half a cell further left is the title's edge), above
    the row's fade: the grid's own border lay under its fade and was lost in it (Tim, round 7) */
-@container col (width >= 1520px) {
+@container col (--max) {
   .hero__grid { --bleed: 0px; --cell: calc(100cqi / 3); }
   .hero__dock::before { content: ""; top: 0; bottom: 0; left: -50%; right: 0; border: 0; border-inline: var(--hair) solid var(--line); }
 }
@@ -220,7 +220,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 .promo__box { position: relative; }
 .promo__image { position: relative; z-index: 1; display: block; aspect-ratio: 8 / 7; margin: -6% calc(-0.5 * var(--gutter)) -16%; pointer-events: none; }
 .promo__image img { display: block; width: 100%; height: 100%; object-fit: contain; }
-@container col (width >= 58rem) {
+@container col (--L) {
   .promo__box { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .promo__image { position: absolute; top: -16%; bottom: -16%; left: 50%; right: calc(-0.5 * var(--gutter)); aspect-ratio: auto; margin: 0; }
 }
@@ -238,7 +238,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 .pick__box:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 4px; }
 .pick__title { font-size: var(--type-h3); text-box: trim-both cap alphabetic; }
 .pick__go { flex: 1 1 100%; pointer-events: none; }
-@container col (width >= 22rem) { .pick__go { flex: none; } }
+@container col (--S) { .pick__go { flex: none; } }
 
 /* ── new arrivals ───────────────────────────────────────────────────────────────────────────────────────────────
    One coffee at a time, turned like the pages of a magazine (scripts/curl.js, «Изгиб» from Tim's artifact, round 7):
@@ -280,7 +280,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 .featured__facts > .taste { padding-inline: calc(12px + (1.75em - 1cap) / 2); align-content: center; }   /* in the middle when the pills make the box taller */
 .featured__facts > * + * { border-top: var(--hair) solid var(--line); }
 /* two even halves from M; narrower a half could not hold the scales' names and the plot, so they stack */
-@container col (width >= 43rem) {
+@container col (--M) {
   .featured__facts { grid-template-columns: minmax(min-content, 1fr) minmax(0, 1fr); }   /* even; on L's narrowest screens (1000–1030) the chart keeps its size and its half is a little wider */
   .featured__facts > * + * { border-top: 0; border-left: var(--hair) solid var(--line); }
 }
@@ -292,7 +292,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
   font-size: var(--type-lead); line-height: var(--lh-compact);
   background: linear-gradient(to bottom, var(--fade-caption));
 }
-@container col (width >= 58rem) {
+@container col (--L) {
   .featured__slide { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
   .featured__track { aspect-ratio: 2; }
   .featured__text { aspect-ratio: 1; overflow: hidden; }
@@ -310,7 +310,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 .story__title { font-size: var(--type-h3); max-width: 15em; }
 .story__image { margin-inline: calc(-1 * var(--gutter)); }
 .story__image img { width: 100%; height: auto; }
-@container col (width >= 43rem) {
+@container col (--M) {
   .story__col { min-height: var(--story-h); align-content: start; }
   .story__text { width: 50%; padding-right: var(--block-pad); }
   .story__image { position: absolute; inset: 0 0 0 50%; margin: 0; }
@@ -347,21 +347,21 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 }
 .wall__cap b { display: block; font: 700 var(--type-small) / var(--lh-compact) var(--mono); letter-spacing: var(--track-mono); text-transform: uppercase; }
 .wall__cap span { display: none; }
-@container col (width >= 43rem) {
+@container col (--M) {
   .wall__long { display: inline; } .wall__short { display: none; }
   .wall__fact { padding: var(--tile-pad); }
   .wall__cap { padding: var(--lead-caption) 14px 12px; }
   .wall__cap b { font-size: var(--type-body); }
   .wall__cap span { display: block; }
 }
-@container col (width >= 58rem) {
+@container col (--L) {
   .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wall__head { padding-right: var(--block-pad); }
   .wall__grid { margin: 0 calc(-1 * var(--gutter)) 0 0; border-top: 0; border-left: var(--hair) solid var(--line); }
   .wall__fact { padding: var(--gap); }
   .wall__text { font-size: var(--type-small); }   /* half the screen in three: the cells are 170 px at the step's start */
 }
-@container col (width >= 1520px) {
+@container col (--max) {
   .wall__grid { margin-right: 0; border-right: var(--hair) solid var(--line); }
   .wall__fact { padding: var(--tile-pad); }
   .wall__text { font-size: var(--type-body); }
@@ -382,7 +382,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 .business .head { margin-bottom: var(--section-y); }
 .business .head__lead { color: var(--c-white-80); }
 .business__cards { display: grid; gap: var(--gap); }
-@container col (width >= 43rem) { .business__cards { grid-template-columns: 1fr 1fr; } }
+@container col (--M) { .business__cards { grid-template-columns: 1fr 1fr; } }
 .bcard { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 1; overflow: hidden; background: var(--c-black); }
 .bcard__image { position: absolute; inset: 0; z-index: -1; }
 .bcard__image img { width: 100%; height: 100%; object-fit: cover; transition: scale var(--t-move) var(--ease-out); }
@@ -395,7 +395,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 .bcard__title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .bcard__go svg { width: 24px; height: 24px; }
 .bcard__text { font-size: var(--type-body); line-height: var(--lh-text); color: var(--c-white-80); }
-@container col (width >= 58rem) {
+@container col (--L) {
   .bcard__info { grid-template-columns: minmax(9rem, 0.4fr) 1fr; }
   .bcard__head { flex-direction: column; justify-content: space-between; gap: 40px; }
   .bcard__text { border-left: var(--hair) solid var(--line); }
@@ -425,14 +425,14 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
   .fact__open:hover { background-color: var(--tint); transition-duration: var(--t-in); }
   .fact__open:hover .fact__more { color: var(--c-ink); transition-duration: var(--t-in); }
 }
-@container col (width >= 43rem) {
+@container col (--M) {
   .facts__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fact + .fact { border-left: var(--hair) solid var(--line); }
   .fact + .fact::before { content: none; }
   .fact__open { padding-inline: var(--block-pad); }
   .fact:first-child .fact__open { padding-left: 0; }
 }
-@container col (width >= 1520px) { .fact:first-child .fact__open { padding-left: var(--block-pad); } .facts__list { border-inline: var(--hair) solid var(--line); } .fact + .fact::before { left: 0; right: 0; } }
+@container col (--max) { .fact:first-child .fact__open { padding-left: var(--block-pad); } .facts__list { border-inline: var(--hair) solid var(--line); } .fact + .fact::before { left: 0; right: 0; } }
 @media (--framed) { .fact:first-child .fact__open { padding-left: var(--block-pad); } .facts__list { border-inline: var(--hair) solid var(--line); } .fact + .fact::before { left: 0; right: 0; } }   /* the same, for Safari zoomed out (media.css --framed) */
 
 /* the modal: the screen dimmed, a white box in its middle (from 40em; on a phone a sheet at the foot of the screen,
