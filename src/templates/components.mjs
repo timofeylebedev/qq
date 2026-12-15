@@ -75,9 +75,9 @@ export function tasteDots(p) {
 }
 
 // ── the pack ─────────────────────────────────────────────────────────────────────────────────────────────────────
-// A coffee's packshot (assets-src/img/shot-<slug>.jpg: its own pack, its lot printed on it, standing on the grey
-// seamless #F6F6F6 — the cards' cloud; Tim, 10 Dec, in place of the concrete sculptures of rounds 32–33; rendered in
-// the 3D project, sketch/site/) fills its slot edge to edge, cropped to the slot's shape (Tim, 26 Nov: «the image
+// A coffee's packshot (assets-src/img/shot-<slug>.jpg: its own 200 g pack lying, seen from above, with its own clear
+// sticker (Q score, the four scores, the process) on the grey seamless #F6F6F6 — the cards' cloud; Tim, 15 Dec, in
+// place of the standing packs of 10 Dec; rendered in the 3D project, renders/v2/lots/) fills its slot edge to edge, cropped to the slot's shape (Tim, 26 Nov: «the image
 // should always fit the card, no space around it»). A coffee without one keeps the static pack picture
 // (src/assets/pack/: a square on a transparent ground, the pack at 0.9 of it; a coffee's own <slug>-512/-1024.webp is
 // picked up). No 3D in the page (Tim, 26 Nov).
