@@ -40,7 +40,7 @@
     "parse5": "^8.1.1",
     "playwright": "^1.65.2",
     "sharp": "^0.35.5",
-    "site-kit": "github:timofeylebedev/site-kit#50ea8506c801728088574e109bcab6ea77c55b6d",
+    "site-kit": "github:timofeylebedev/site-kit#2494be85e74a189bac72b505b212e3f8a5cd82b2",
     "svgo": "^4.1.0",
     "terser": "^5.51.2",
     "vite": "^8.3.4"
