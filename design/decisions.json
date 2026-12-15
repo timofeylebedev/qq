@@ -140,7 +140,7 @@
       "decided": "Tim, 2026-10-20 (round 6)",
       "fix": "" },
     { "id": "hero-entrance", "kind": "decision",
-      "what": "When the home page opens, the hero's dock rises into place over 1.4s (--t-intro; from L the whole row of cells), and inside it each cell part by part, a third of a part's 0.9s apart: the title line by line (GSAP SplitText, the lines as set at that width), the countdown row by row, the links one by one. A click, a key or a scroll ends it at once. GSAP (with SplitText and CustomEase, about 34 KB gzipped) loads only on the home page, after the page; an inline script in <head> hides the parts from the first frame, and if the script never runs they show after 3s. Nothing of it with «reduce motion»",
+      "what": "When the home page opens, the hero's dock rises into place over 1.4s (design/intro.json block; from L the whole row of cells), and inside it each cell part by part, a third of a part's 0.9s apart: the title line by line (GSAP SplitText, the lines as set at that width), the countdown row by row, the links one by one. A click, a key or a scroll ends it at once. GSAP (with SplitText and CustomEase, about 34 KB gzipped) loads only on the home page, after the page; an inline script in <head> hides the parts from the first frame, and if the script never runs they show after 3s. Nothing of it with «reduce motion»",
       "why": "Tim, round 6: «the bottom block should move in its place slower; each cell element by element: line by line for the title (use gsap), row by row for the clock, link by link»",
       "decided": "Tim, 2026-10-20 (round 6)",
       "fix": "" },

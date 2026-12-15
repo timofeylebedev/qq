@@ -4,10 +4,12 @@
 //  1. colours only from tokens: no #hex, rgb() or hsl() in the styles (tokens.gen.css is generated from colors.json)
 //  2. sizes only from the scale: no font-size in px or rem but a short list (the 16px floor of fields, the 12px of
 //     the bag counter), and no screen units (vw, vh, svh, cqi…) outside the rules a decision lists (decisions.json css)
-//  3. layout steps only at S 22rem, M 43rem, L 58rem, max 1520px (container queries) and the page steps of media.css
-//  4. no rounded corners but pills and dots (radius 999px or 50%; 0 takes a browser's own rounding off)
-//  5. motion only from motion.css: transitions and animations use var(--t-…) and var(--ease-…)
-//  6. faces only through var(--sans), var(--mono), var(--digits)
+//  3. layout steps only at S 22rem, M 43rem, L 58rem, max 1520px (container queries name them: col (--M), from
+//     scale.json steps) and the page steps of media.css
+//  4. no rounded corners but pills and dots (var(--radius-pill) 999px or var(--radius-dot) 50%; 0 takes a browser's
+//     own rounding off)
+//  5. motion only from motion.json: transitions and animations use var(--t-…) and var(--ease-…)
+//  6. faces only through var(--sans), var(--mono), var(--digits) (system.json faces)
 //  7. every var() is defined somewhere, and every token of the scale is used
 //  8. the scale holds its own rules (ladder, type relations, contrast: build/tokens.mjs)
 //  9. every decision is complete (id, kind, what, why, decided)
@@ -15,6 +17,8 @@
 //     ground); only a state (the current dot, a field focused from the keyboard) may draw its border in ink
 // 11. every fade eased: gradients are colors.json fades, one over a whole block, or solid bands for lines
 // 12. hovers never move anything (Tim, round 5): a :hover rule tints a ground or fades a colour, never transforms
+// 13. the system's values only from tokens: z-index a layer, font-weight a weight, aspect-ratio a ratio, stroke-width
+//     a stroke, border-radius a radius (design/system.json, written into tokens.gen.css by build/tokens.mjs)
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { resolve, join, relative } from "node:path";
 import { check, roles } from "./tokens.mjs";
@@ -66,29 +70,39 @@ const where = (b) => `${b.file}:${b.line} ${b.selector.slice(0, 60)}`;
 }
 // 3
 {
-  const steps = Object.entries(scale.steps).filter(([k]) => !k.startsWith("$")).map(([, v]) => v);
+  // a container query names its steps (`col (--M)`, `col not (--S)`, `col (--S) and (not (--L))`): the widths are
+  // scale.json's, written in by the CSS build (containerSteps() of build/plugins.js), never by hand
+  const named = Object.keys(scale.steps).filter((k) => !k.startsWith("$"));
+  const steps = Object.entries(scale.steps).filter(([k]) => !k.startsWith("$")).map(([k, v]) => `${k} ${v}`);
   const fails = [];
+  let queries = 0;
   for (const f of styles) {
     const src = read(f).replace(/\/\*[\s\S]*?\*\//g, "");
     for (const m of src.matchAll(/@container\s+([^{]+)\{/g)) {
-      const q = m[1].trim(), name = /^([\w-]+)\s*\(/.exec(q)?.[1];
+      queries++;
+      const q = m[1].trim(), name = /^([\w-]+)\s/.exec(q)?.[1], cond = q.slice((name || "").length).trim();
       if (name !== "col") fails.push(`${relative(root, f)}: @container ${q} — layout steps query the column by name (col)`);
-      const lens = [...q.matchAll(/(\d+(?:\.\d+)?)([a-z%]+)/g)].map((x) => x[1] + x[2]);
-      if (!lens.length || lens.some((v) => !steps.includes(v))) fails.push(`${relative(root, f)}: @container ${q} is not at S, M, L or max`);
+      const refs = [...cond.matchAll(/\(--([\w-]+)\)/g)].map((x) => x[1]);
+      const rest = cond.replace(/\(\s*not\s+\(--[\w-]+\)\s*\)|(not\s+)?\(--[\w-]+\)|\band\b/g, "").trim();
+      if (!refs.length || rest || refs.some((n) => !named.includes(n))) fails.push(`${relative(root, f)}: @container ${q} — name the step: (--S), (--M), (--L), (--max), not (--M)`);
     }
-    for (const m of src.matchAll(/@media\s+([^{]+)\{/g)) if (!/^\(--[\w-]+\)\s*$|^not \(--[\w-]+\)\s*$/.test(m[1].trim()) && !f.endsWith("media.css")) fails.push(`${relative(root, f)}: @media ${m[1].trim()} — use a condition of media.css`);
+    for (const m of src.matchAll(/@media\s+([^{]+)\{/g)) if (!/^(not )?\((--[\w-]+)\)\s*$/.test(m[1].trim()) && !f.endsWith("media.css")) fails.push(`${relative(root, f)}: @media ${m[1].trim()} — use a condition of media.css`);
+    // a layout step is the column's, never the screen's: @media (--M) would read it as a width of the window
+    for (const m of src.matchAll(/@media\s+(?:not\s+)?\((--[\w-]+)\)/g)) if (named.includes(m[1].slice(2))) fails.push(`${relative(root, f)}: @media (${m[1]}) — ${m[1].slice(2)} is a step of the column: @container col (${m[1]})`);
   }
   for (const f of scripts) for (const m of read(f).matchAll(/matchMedia\(\s*(["'`])(.+?)\1\s*\)/g)) if (!/^\(prefers-reduced-motion: reduce\)$|^\(width >= 48em\)$|^\(width < 40em\)$/.test(m[2])) fails.push(`${relative(root, f)}: matchMedia(${m[2]})`);
   // the page conditions themselves: only these, each written down in media.css (a new one is a decision of the system)
   const PAGE = { "--links-full": "(width >= 70em)", "--links": "(width >= 48em)", "--phone": "(width < 40em)", "--short": "(height < 32em)", "--framed": "(width >= 1616px)", "--mouse": "(hover: hover) and (pointer: fine)", "--calm": "(prefers-reduced-motion: reduce)", "--motion": "(prefers-reduced-motion: no-preference)" };
   const media = read("src/styles/base/media.css").replace(/\/\*[\s\S]*?\*\//g, "");
   for (const m of media.matchAll(/@custom-media\s+(--[\w-]+)\s+([^;]+);/g)) if (PAGE[m[1]] !== m[2].trim()) fails.push(`media.css: ${m[1]} ${m[2].trim()} — not one of the page conditions of build/rules.mjs`);
-  rule("Layout steps only at S, M, L", `container queries at ${steps.join(", ")} on the column; media only through media.css (--links-full 70em, --links 48em, --phone 40em, --short 32em tall, --framed 1616px, input, motion)`, fails);
+  rule("Layout steps only at S, M, L", `${queries} container queries on the column, by the steps' names (${steps.join(", ")}: scale.json); media only through media.css (--links-full 70em, --links 48em, --phone 40em, --short 32em tall, --framed 1616px, input, motion)`, fails);
 }
 // 4
 {
-  const fails = blocks.filter((b) => [...b.body.matchAll(/border(-(top|bottom|start|end)-(left|right|start|end))?-radius\s*:\s*([^;]+)/g)].some((m) => !/^(999px|50%|0)$/.test(m[4].trim())) || /clip-path\s*:[^;]*\bround\b/.test(b.body)).map(where);
-  rule("No rounded corners", "border-radius only 999px (pills) or 50% (dots), or 0 (the browsers' own rounding taken off)", fails);
+  const radii = JSON.parse(read("design/system.json")).radii;
+  const ok = new Set(Object.keys(radii).filter((k) => !k.startsWith("$")).map((k) => `var(--radius-${k})`));
+  const fails = blocks.filter((b) => [...b.body.matchAll(/border(-(top|bottom|start|end)-(left|right|start|end))?-radius\s*:\s*([^;]+)/g)].some((m) => !ok.has(m[4].trim()) && m[4].trim() !== "0") || /clip-path\s*:[^;]*\bround\b/.test(b.body)).map(where);
+  rule("No rounded corners", "border-radius only var(--radius-pill) 999px or var(--radius-dot) 50% (system.json), or 0 (the browsers' own rounding taken off)", fails);
 }
 // 5
 {
@@ -99,12 +113,12 @@ const where = (b) => `${b.file}:${b.line} ${b.selector.slice(0, 60)}`;
       if (!(/^\s*animation\s*$/.test(prop) && /\d+s\b/.test(val) && /hero-drift/.test(val)) && !/opacity 0\.3s var\(--ease-out\)/.test(val)) fails.push(where(b) + `: ${prop.trim()}: ${val.trim().slice(0, 50)}`);
     }
   }
-  rule("Motion only from motion.css", "transitions use var(--t-in/out/move) and var(--ease-out/move/leave); the hero's slow drift is the one loop", fails);
+  rule("Motion only from motion.json", "transitions use var(--t-in/out/move) and var(--ease-out/move/leave); the hero's slow drift is the one loop", fails);
 }
 // 6
 {
   const fails = blocks.filter((b) => /font-family\s*:(?!\s*(var\(--(sans|mono|digits)\)|"(Apercu|PT Mono|Technology)"))/.test(b.body) || b.body.split(";").some((d) => /^\s*font\s*:/.test(d) && !/var\(--(sans|mono|digits)\)\s*$|:\s*inherit\s*$/.test(d.trim()))).filter((b) => !b.file.endsWith("base.css") && !b.file.endsWith("fonts.css")).map(where);
-  rule("Faces only through tokens", "font-family is var(--sans) or var(--mono)", fails);
+  rule("Faces only through tokens", "font-family is var(--sans) or var(--mono) (system.json faces)", fails);
 }
 // 7
 {
@@ -170,6 +184,28 @@ const where = (b) => `${b.file}:${b.line} ${b.selector.slice(0, 60)}`;
   const zoom = new Set(decisions.flatMap((d) => d.hover || []));
   const fails = blocks.filter((b) => /:hover/.test(b.selector) && /(^|;)\s*(transform|translate|scale|rotate)\s*:/.test(b.body) && !zoom.has(b.selector)).map(where);
   rule("Hovers never move", `no :hover rule transforms, translates, scales or rotates anything: a hover tints its own ground (but the ${zoom.size} picture zooms of decision hover-zoom)`, fails);
+}
+// 13
+{
+  // a layer, a weight, a ratio, a stroke: a name of design/system.json, never a number (the number is the token's)
+  const system = JSON.parse(read("design/system.json"));
+  const names = (g) => Object.keys(system[g]).filter((k) => !k.startsWith("$"));
+  const token = { "z-index": ["z", names("layers")], "font-weight": ["weight", names("weights")], "aspect-ratio": ["ratio", names("ratios")], "--aspect": ["ratio", names("ratios")], "stroke-width": ["stroke", names("strokes")] };
+  const keep = /^(auto|inherit|initial|unset|normal)$/;
+  const fails = [];
+  // @font-face names the weight of a file (a descriptor takes no var()); --aspect is the map's own ratio, itself checked
+  for (const b of blocks.filter((b) => b.selector !== "@font-face")) for (const d of b.body.split(";")) {
+    const i = d.indexOf(":"); if (i < 0) continue;
+    const prop = d.slice(0, i).trim(), val = d.slice(i + 1).trim().replace(/\s*!important$/, "");
+    if (token[prop]) {
+      const [pre, ok] = token[prop], m = /^var\(--([\w-]+)\)$/.exec(val);
+      if (!keep.test(val) && !(prop === "aspect-ratio" && val === "var(--aspect)") && !(m && m[1].startsWith(pre + "-") && ok.includes(m[1].slice(pre.length + 1)))) fails.push(where(b) + `: ${prop}: ${val}`);
+    }
+    // the shorthand: font: <weight> <size>/<height> <face>, its weight a token
+    if (prop === "font" && !/^inherit$/.test(val) && !/^var\(--weight-[\w-]+\)\s/.test(val)) fails.push(where(b) + `: font: ${val.slice(0, 40)}`);
+  }
+  const n = ["layers", "weights", "ratios", "strokes", "radii"].map((g) => `${names(g).length} ${g}`).join(", ");
+  rule("System values only from tokens", `z-index, font-weight (and font's weight), aspect-ratio, stroke-width and border-radius name a token of system.json (${n})`, fails);
 }
 
 let bad = 0;

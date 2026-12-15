@@ -1,24 +1,13 @@
-/* The motion of the site: three curves and two hover times, nothing else (build/rules.mjs checks).
+/* The motion of the site: three curves and the times, nothing else (build/rules.mjs checks). Their values are
+   design/motion.json's, written into tokens.gen.css (--ease-out, --ease-move, --ease-leave, --ease-glass; --t-in,
+   --t-out, --t-move, --t-step, --t-rise, --t-wait):
      out    things arriving, settling (hover in, a panel opening)
      move   things travelling from one place to another (a slider, a card rising)
      leave  things going away
    Hovers come in at --t-in and go out slower at --t-out, so a pointer passing over a list leaves a soft trail.
    With «reduce motion» transitions are instant. */
-:root {
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-leave: cubic-bezier(0.7, 0, 0.84, 0);
-  --ease-glass: linear;   /* a segment of the countdown's digits turning on or off, as on LCD glass (--t-seg-on/off: digits.json) */
-  --t-in: 0.2s;
-  --t-out: 0.45s;
-  --t-move: 0.6s;
-  --t-step: 0.12s;        /* parts leaving or arriving one after another: the next starts this much later (the roast note) */
-  --t-rise: 0.9s;         /* a block rising into place (a card of a row coming into view) */
-  --t-intro: 1.4s;        /* the hero's dock rising into place when the page opens; its parts follow one by one (scripts/hero.js) */
-  --t-wait: 3s;           /* how long the hero waits hidden for its entrance's script before it shows anyway */
-}
 @media (--calm) {
-  :root { --t-in: 0s; --t-out: 0s; --t-move: 0s; --t-step: 0s; --t-rise: 0s; --t-intro: 0s; --t-seg-on: 0s; --t-seg-off: 0s; }
+  :root { --t-in: 0s; --t-out: 0s; --t-move: 0s; --t-step: 0s; --t-rise: 0s; --t-seg-on: 0s; --t-seg-off: 0s; }
   html { scroll-behavior: auto !important; }
 }
 

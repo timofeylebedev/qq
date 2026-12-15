@@ -6,7 +6,7 @@
   display: inline-flex; align-items: center; justify-content: center; gap: 12px;
   min-height: var(--control-h); padding: 0 calc(var(--control-x) + 8px);
   background: var(--c-ink); color: var(--c-paper);
-  font: 700 var(--type-control) / 1 var(--sans); text-transform: uppercase; letter-spacing: var(--track-control);
+  font: var(--weight-bold) var(--type-control) / 1 var(--sans); text-transform: uppercase; letter-spacing: var(--track-control);
   transition: background var(--t-out) var(--ease-out);
 }
 /* the focus ring of a filled button is drawn in its ground colour (its text colour would vanish on a light ground) */
@@ -26,7 +26,7 @@
 .btn-arrow {
   display: inline-flex; align-items: center; gap: 16px; align-self: start;
   min-height: var(--control-h); padding: 0 16px 0 20px; border: var(--hair) solid var(--line); color: inherit;
-  font: 700 var(--type-body) / 1.2 var(--sans); text-transform: uppercase; letter-spacing: var(--track-control); white-space: nowrap;
+  font: var(--weight-bold) var(--type-body) / 1.2 var(--sans); text-transform: uppercase; letter-spacing: var(--track-control); white-space: nowrap;
   transition: background-color var(--t-out) var(--ease-out);
 }
 .btn-arrow__label { text-box: trim-both cap alphabetic; }
@@ -45,7 +45,7 @@
    current one) gets the tint behind it and darkens to ink (Tim, round 7) */
 .pager { display: flex; gap: 4px; }
 .pager__dot {
-  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-dot);
   font-size: var(--type-small); font-feature-settings: "lnum" 1, "tnum" 1; color: var(--c-ink-70);
   border: var(--hair) solid transparent; transition: border-color var(--t-out) var(--ease-out), color var(--t-out) var(--ease-out);
 }
@@ -65,10 +65,10 @@ html[data-keyed] .field:focus-within { border-color: var(--c-ink); }   /* the ke
 .pills { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; }
 .pill {
   display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 8px;
-  border: var(--hair) solid var(--line); border-radius: 999px;
+  border: var(--hair) solid var(--line); border-radius: var(--radius-pill);
   font-size: var(--type-small); line-height: var(--lh-compact); white-space: nowrap;
 }
-.pill::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); flex: none; }
+.pill::before { content: ""; width: 10px; height: 10px; border-radius: var(--radius-dot); background: var(--dot); flex: none; }
 
 /* the taste chart: four rows, five dots each, the chosen dots joined. The plot is drawn in units of one row (28) and
    sized in em, so it scales with the text without stretching. */
@@ -76,7 +76,7 @@ html[data-keyed] .field:focus-within { border-color: var(--c-ink); }   /* the ke
 .taste__list > div { height: 1.75em; display: flex; align-items: center; }
 .taste__plot { width: calc(1.75em * 82 / 28); height: calc(1.75em * var(--rows)); overflow: visible; }
 .taste__grid { fill: var(--c-ink-60); }   /* 3.8 : 1 on paper: a graphic's parts need 3 : 1 (WCAG 1.4.11; ink-40 was 2.3) */
-.taste__line { fill: none; stroke: var(--c-ink); stroke-width: 1; }
+.taste__line { fill: none; stroke: var(--c-ink); stroke-width: var(--stroke-line); }
 .taste__dot { fill: var(--c-ink); }
 
 /* the heart */

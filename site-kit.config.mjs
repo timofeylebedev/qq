@@ -1,6 +1,7 @@
 // The adapter of QQ Coffee for site-kit (https://github.com/timofeylebedev/site-kit, SPEC.md there): everything the
 // kit's checks, review page, rules and tools need to know about this site. The kit's code never names a site.
 import { execFileSync } from "node:child_process";
+import { studioSystem } from "./build/studio-system.mjs";
 
 // the pages of the site (paths in dist/, served as on GitHub Pages: a folder's index.html). Written by build/pages.mjs
 // from src/templates/ and data/; `measure: true` pages are measured at every full size too (the system lives on the
@@ -97,6 +98,9 @@ export default {
     dir: "design/studio",
     // the components page: the blocks' rules and the functions that write them
     components: ["src/styles/components", "src/templates/components.mjs"],
+    // round 3: the rest of the system on the Tokens page (faces … layers, motion, steps, conditions, the entrance, the
+    // digits, fades, rings): where each value lives, read by build/studio-system.mjs
+    system: studioSystem,
     // generated data → where it is really written (the source map names the true source of a data-made element)
     sources: {
       "src/data/products.json": "data/products.csv (build/data.mjs)",
@@ -254,7 +258,7 @@ export default {
 
   rules: {
     // QQ's own rules (build/rules.mjs, which still fails a pull request in the site job) shown on the review page too:
-    // the same twelve rules with the same fails, read from its --json output
+    // the same thirteen rules with the same fails, read from its --json output
     code: (ctx) => {
       let out;
       try { out = execFileSync("node", ["build/rules.mjs", "--json"], { cwd: ctx.io.root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }); }

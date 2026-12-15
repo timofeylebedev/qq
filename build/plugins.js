@@ -1,5 +1,5 @@
 // The small build steps of the site, as Vite plugins.
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { resolve, dirname } from "node:path";
 import { createRequire } from "node:module";
@@ -32,6 +32,42 @@ export function icons(dir) {
         return html.replace(/<body([^>]*)>/, `<body$1><svg class="sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">${symbols}</svg>`);
       }
     }
+  };
+}
+
+// The column's layout steps by name: a container query is written `@container col (--M)` (the names and widths are
+// design/scale.json `steps`: S, M, L, max), and the CSS build writes the width itself: `(--M)` becomes
+// `(width >= 43rem)`, `not (--M)` becomes `(width < 43rem)`. A container query cannot read var(), and lightningcss's
+// custom media reach only @media, so the names are put in here, on the stylesheet lightningcss has bundled (the
+// order of Vite's plugins puts a plain one after vite:css, which compiles, and before vite:css-post, which minifies
+// and names the file): the built CSS is the same as with the widths written by hand. tokens.gen.css declares the
+// same names as custom media, so a tool that resolves a site's custom media (the studio) reads them too; build/rules.mjs
+// keeps @media off them. design/scale.json is read again when it changes (the dev server then sends the sheet anew).
+export function containerSteps(root) {
+  const file = resolve(root, "design/scale.json");
+  let stamp = null, steps = {};
+  const load = () => {
+    const t = statSync(file).mtimeMs;
+    if (t !== stamp) { stamp = t; steps = Object.fromEntries(Object.entries(JSON.parse(readFileSync(file, "utf8")).steps).filter(([k]) => !k.startsWith("$"))); }
+    return steps;
+  };
+  const width = (name, op) => {
+    const v = load()[name];
+    if (!v) throw new Error(`@container col (--${name}): design/scale.json has no step ${name}`);
+    return `(width ${op} ${v})`;
+  };
+  // the condition of one @container rule: below a step first (in an «and», then alone), then from a step
+  const resolveOf = (cond) => cond
+    .replace(/\(\s*not\s+\(--([\w-]+)\)\s*\)/g, (m, n) => width(n, "<"))
+    .replace(/\bnot\s+\(--([\w-]+)\)/g, (m, n) => width(n, "<"))
+    .replace(/\(--([\w-]+)\)/g, (m, n) => width(n, ">="));
+  return {
+    name: "qq-container-steps",
+    configureServer(server) { server.watcher.add(file); },
+    transform(code, id) {
+      if (!/\.css($|\?)/.test(id) || !code.includes("@container")) return null;
+      return { code: code.replace(/(@container\s+[\w-]+\s+)([^{]*?)(\s*\{)/g, (m, head, cond, brace) => head + resolveOf(cond) + brace), map: null };
+    },
   };
 }
 

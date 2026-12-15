@@ -5,7 +5,7 @@
    screen's edge (as the dark image block of the home page); below M the photo comes under the text ───────────── */
 .bhero { position: relative; overflow: hidden; background: var(--c-ink); color: var(--c-paper); padding-top: var(--nav-h); }
 .bhero__col { display: grid; }
-.bhero__copy { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; gap: var(--section-gap); padding-block: var(--block-pad); }
+.bhero__copy { position: relative; z-index: var(--z-raised); display: flex; flex-direction: column; justify-content: space-between; gap: var(--section-gap); padding-block: var(--block-pad); }
 .bhero__text { display: grid; gap: var(--text-gap); min-width: 0; }
 .bhero__title { font-size: var(--type-display); line-height: var(--lh-display); max-width: 12em; overflow-wrap: anywhere; }
 .bhero__lead { font-size: var(--type-body-l); line-height: var(--lh-text); max-width: 30em; color: var(--c-white-80); }
@@ -24,13 +24,13 @@
 }
 .bhero__image { margin-inline: calc(-1 * var(--gutter)); }
 .bhero__image img { width: 100%; height: auto; }
-@container col (width >= 22rem) {
+@container col (--S) {
   .bhero__actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bhero__actions li + li { border-top: 0; border-left: var(--hair) solid var(--line); }
   .bhero__action { flex-direction: column-reverse; align-items: flex-start; justify-content: flex-end; gap: var(--text-gap); min-height: 6.5rem; padding: var(--tile-pad); }
 }
 /* from M as the dark image block: the text in the left half, the photo filling the right half to the screen's edge */
-@container col (width >= 43rem) {
+@container col (--M) {
   .bhero__col { min-height: var(--story-h); }
   .bhero__copy { width: 50%; padding-right: var(--block-pad); }
   .bhero__image { position: absolute; inset: var(--nav-h) 0 0 50%; margin: 0; }
@@ -39,7 +39,7 @@
 
 /* the two free services: big photos with their text and button at the foot; the price list as a row under them */
 .offers { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); margin-bottom: var(--gap); }
-.offer { position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 1; }
+.offer { position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: var(--ratio-square); }
 .offer__image { position: absolute; inset: 0; overflow: hidden; }
 .offer__image img { width: 100%; height: 100%; object-fit: cover; }
 .offer__info {
@@ -51,18 +51,18 @@
 .offer__text { font-size: var(--type-body); line-height: var(--lh-text); color: var(--c-white-80); max-width: 34em; }
 .offer .btn-arrow { margin-top: calc(var(--action-gap) - var(--text-gap)); }
 .offer .btn-arrow:focus-visible { outline-color: var(--c-paper); }
-@container col (width >= 43rem) { .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container col (--M) { .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* what clients say: a photo (the coffee shop with its logo), the words on ink under it */
 .reviews { display: grid; gap: var(--gap); }
 .review { display: flex; flex-direction: column; }
-.review__image { aspect-ratio: 3 / 2; overflow: hidden; background: var(--c-black); }
+.review__image { aspect-ratio: var(--ratio-photo); overflow: hidden; background: var(--c-black); }
 .review__image img { width: 100%; height: 100%; object-fit: cover; }
 .review__body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: var(--section-gap); margin: 0; padding: var(--tile-pad); }
-.review__text { margin: 0; font: 500 var(--type-body-l) / var(--lh-text) var(--sans); }
+.review__text { margin: 0; font: var(--weight-medium) var(--type-body-l) / var(--lh-text) var(--sans); }
 .review__who { font-size: var(--type-body); color: var(--c-white-80); }
-@container col (width >= 43rem) { .reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@container col (width >= 58rem) { .reviews { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container col (--M) { .reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container col (--L) { .reviews { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* the reasons: icons in lavender over each tile */
 .tiles--icons .tile { padding: var(--tile-pad); }
@@ -75,7 +75,7 @@
 .qa + .qa { border-top: var(--hair) solid var(--line); }
 .qa__q {
   position: relative; display: block; padding: var(--card-pad) calc(var(--control-x) + 32px) var(--card-pad) var(--control-x); cursor: pointer; list-style: none;
-  font: 700 var(--type-body-l) / var(--lh-compact) var(--sans); transition: background-color var(--t-out) var(--ease-out);
+  font: var(--weight-bold) var(--type-body-l) / var(--lh-compact) var(--sans); transition: background-color var(--t-out) var(--ease-out);
 }
 .qa__q::-webkit-details-marker { display: none; }
 .qa__q::after {
@@ -107,7 +107,7 @@
 .ahero__bg { position: absolute; inset: 0; }
 .ahero__bg video { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
 .ahero__title { position: relative; font-size: var(--type-display); line-height: var(--lh-display); text-align: center; }
-.letter-wrap { position: relative; z-index: 1; }
+.letter-wrap { position: relative; z-index: var(--z-raised); }
 .letter {
   display: grid; gap: 1em; width: min(100%, 40rem); margin: calc(-1 * var(--section-y)) auto 0; padding: var(--block-pad);
   font-size: var(--type-lead); line-height: var(--lh-text);
@@ -117,13 +117,13 @@
 
 .team { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--row-gap) var(--gap); }
 .person { display: flex; flex-direction: column; gap: 6px; }
-.person__photo { aspect-ratio: 1; overflow: hidden; margin-bottom: 10px; background: var(--c-cloud); }
+.person__photo { aspect-ratio: var(--ratio-square); overflow: hidden; margin-bottom: 10px; background: var(--c-cloud); }
 .person__photo img { width: 100%; height: 100%; object-fit: cover; }
 .person__name { font-size: var(--type-card-title); }
 .person__role { font-size: var(--type-body); color: var(--c-ink-70); max-width: 20em; }
-@container col (width >= 22rem) { .team { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@container col (width >= 43rem) { .team { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@container col (width >= 58rem) { .team { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container col (--S) { .team { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container col (--M) { .team { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container col (--L) { .team { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* the Instagram strip: a row of posts (3 : 4) that scrolls sideways where they do not all fit */
 .strip {
@@ -133,24 +133,24 @@
   overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
 }
 .strip::-webkit-scrollbar { display: none; }
-.strip__item { scroll-snap-align: start; aspect-ratio: 3 / 4; overflow: hidden; background: var(--c-cloud); }
+.strip__item { scroll-snap-align: start; aspect-ratio: var(--ratio-portrait); overflow: hidden; background: var(--c-cloud); }
 .strip__photo img { width: 100%; height: 100%; object-fit: cover; }
-@container col (width >= 43rem) { .strip { --per: 3; } }
-@container col (width >= 58rem) { .strip { --per: 5; } }
+@container col (--M) { .strip { --per: 3; } }
+@container col (--L) { .strip { --per: 5; } }
 
 /* ── QQ's social pages on the contacts page (info.mjs socialBlock, between the places and the legal details; Tim, 10 Dec;
    decision contacts-social): cells divided by hairlines (the grid's own lines, as the quiz's options), two a row, four
    from M. Each: the mark in semi-transparent ink-60 (as the footer's) and the name; the whole cell is the link (a new tab), hovered its own
    ground tinted. No arrow (Tim). */
 .social { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--hair); background: var(--line) padding-box; border: var(--hair) solid var(--line); }
-@container col (width >= 43rem) { .social { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container col (--M) { .social { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .social > li { display: grid; }
 .social__cell { position: relative; isolation: isolate; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; min-height: var(--control-h); padding: var(--tile-pad); background: var(--g-bg); color: var(--g-fg); font-size: var(--type-body); text-decoration: none; }
 .social__icon { display: grid; color: var(--c-ink-60); }   /* semi-transparent ink, as the footer's (Tim, 10 Dec) */
 .social__icon svg { width: 24px; height: 24px; }
 .social__name { overflow-wrap: anywhere; }
 .social__cell[data-net="youtube"] .social__icon svg { width: 28px; height: 28px; margin-inline: -2px; }   /* the wide, low mark reads as large as the others (as in the footer) */
-a.social__cell::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tint); opacity: 0; transition: opacity var(--t-out) var(--ease-out); }
+a.social__cell::before { content: ""; position: absolute; inset: 0; z-index: var(--z-under); background: var(--tint); opacity: 0; transition: opacity var(--t-out) var(--ease-out); }
 a.social__cell:active::before { opacity: 1; }
 @media (--mouse) { a.social__cell:hover::before { opacity: 1; transition-duration: var(--t-in); } }
 a.social__cell:focus-visible { outline: 2px solid var(--g-fg); outline-offset: -4px; }

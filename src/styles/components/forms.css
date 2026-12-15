@@ -12,7 +12,7 @@
 .fcell { display: grid; gap: 6px; min-width: 0; padding: var(--card-pad) var(--control-x); border: 0; margin: 0; }
 /* cells divided by hairlines (after the cell's own reset, so it wins) */
 .form > * + * { border-top: var(--hair) solid var(--line); }
-.fcell__label, legend.fcell__label { padding: 0; font: 500 var(--type-small) / 1.2 var(--sans); text-transform: uppercase; letter-spacing: var(--track-control); }
+.fcell__label, legend.fcell__label { padding: 0; font: var(--weight-medium) var(--type-small) / 1.2 var(--sans); text-transform: uppercase; letter-spacing: var(--track-control); }
 legend.fcell__label { float: left; width: 100%; margin-bottom: 6px; }
 .fcell__input {
   width: 100%; min-height: 24px; padding: 0; border: 0; background: none;
@@ -42,8 +42,8 @@ html[data-keyed] .fcell:focus-within:has(.fcell__input) { box-shadow: inset 0 0 
 .box:checked, .box:indeterminate { background: currentColor; }
 .box:indeterminate::after { width: 12px; height: 2px; clip-path: none; background: var(--g-bg); }
 .box:checked::after { background: var(--g-bg); }
-.box--round { border-radius: 50%; }
-.box--round::after { width: 10px; height: 10px; clip-path: none; border-radius: 50%; }
+.box--round { border-radius: var(--radius-dot); }
+.box--round::after { width: 10px; height: 10px; clip-path: none; border-radius: var(--radius-dot); }
 .box--round:checked { background: transparent; }
 .box--round:checked::after { background: currentColor; }
 .box:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

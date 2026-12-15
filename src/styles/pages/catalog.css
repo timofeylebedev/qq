@@ -6,7 +6,7 @@
 .catalog__info { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 8px var(--gap); margin-bottom: 80px; color: var(--c-ink-70); font-size: var(--type-body); line-height: var(--lh-compact); }
 .catalog__info li { display: grid; justify-items: start; gap: 8px; }
 .catalog__info svg { width: 24px; height: 24px; flex: none; color: var(--c-ink); }
-@container col (width >= 43rem) {
+@container col (--M) {
   .catalog__info { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 32px; }
   .catalog__info li { display: flex; align-items: center; }
 }
@@ -16,7 +16,7 @@
    letters. On a narrow column the row scrolls sideways. A hover lights a tab to ink-60 (Tim, round 8). */
 .tabs { position: relative; margin-bottom: var(--text-gap); overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
 .tabs::-webkit-scrollbar { display: none; }
-.tabs ul { display: flex; gap: 0.6em; font: 700 var(--type-h2) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); }
+.tabs ul { display: flex; gap: 0.6em; font: var(--weight-bold) var(--type-h2) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); }
 .tab { display: block; padding-block: 6px; text-box: trim-both cap alphabetic; color: var(--c-ink-30); white-space: nowrap; transition: color var(--t-out) var(--ease-out); }
 .tab[aria-current="page"] { color: var(--c-ink); }
 @media (--mouse) { .tab:not([aria-current]):hover { color: var(--c-ink-60); transition-duration: var(--t-in); } }
@@ -26,19 +26,19 @@
    Особенности (below L the last runs across two cells, so no row has a hole). Under it a row of checkboxes without
    counts (Для вас with a saved quiz, Под молоко, На каждый день, Необычные, Без кофеина), and «Сбросить всё» once
    anything is chosen. */
-.filters { position: relative; z-index: 20; display: grid; gap: 16px; margin-bottom: var(--section-gap); }
+.filters { position: relative; z-index: var(--z-bar); display: grid; gap: 16px; margin-bottom: var(--section-gap); }
 /* «Подобрать кофе» (the quiz's dialog: pages/quiz.css) at the left of the cells, apart from them by the gap; below L
    on its own line above them */
 .filters__bar { display: grid; gap: 12px; }
 .filters__quiz { justify-self: start; }
-@container col (width >= 58rem) { .filters__bar { grid-template-columns: auto minmax(0, 1fr); gap: 16px; }   /* 16px after «Подобрать кофе» (Tim, 26 Nov) */ .filters__quiz { align-self: stretch; height: auto; } }
+@container col (--L) { .filters__bar { grid-template-columns: auto minmax(0, 1fr); gap: 16px; }   /* 16px after «Подобрать кофе» (Tim, 26 Nov) */ .filters__quiz { align-self: stretch; height: auto; } }
 .filters__row { --cell-min: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .filters__row > .filter { --menu-min: 12rem; }
 .filters__row > .filter:last-child { grid-column: span 2; }
-@container col (width >= 43rem) { .filters__row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@container col (width >= 58rem) { .filters__row { grid-template-columns: repeat(7, minmax(0, 1fr)); } .filters__row > .filter:last-child { grid-column: auto; } }
+@container col (--M) { .filters__row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container col (--L) { .filters__row { grid-template-columns: repeat(7, minmax(0, 1fr)); } .filters__row > .filter:last-child { grid-column: auto; } }
 /* an open menu lies over everything below it */
-.filters .filter[open] { z-index: 8; }
+.filters .filter[open] { z-index: var(--z-pop); }
 
 /* a count beside an option of a menu (how many it would find with the rest of the choice) */
 .option__n { margin-left: auto; padding-left: 12px; color: var(--g-soft); font-variant-numeric: tabular-nums; }
@@ -50,10 +50,10 @@
 /* «Приготовление»: every method on one line, the list as wide as its longest (below M as wide as the row: only on a
    280px screen does «Автоматическая кофемашина» not fit, and wraps) */
 .filters__row > [data-filter="method"] .filter__options { width: max-content; max-height: 28rem; }
-@container col (width < 22rem) { .filters__row > [data-filter="method"] .option { gap: 10px; padding-inline: 12px; } }
+@container col not (--S) { .filters__row > [data-filter="method"] .option { gap: 10px; padding-inline: 12px; } }
 /* below M the column may be narrower than these menus: they open under their cell across the whole row of cells */
 .filters__row { position: relative; }
-@container col (width < 43rem) {
+@container col not (--M) {
   .filters__row > :is(.filter--taste, [data-filter="method"]) { position: static; }
   .filters__row > :is(.filter--taste, [data-filter="method"])[open] { position: static; }
   .filters__row > :is(.filter--taste, [data-filter="method"]) .filter__options { left: 0; top: auto; width: 100%; min-width: 0; border-top: var(--hair) solid var(--line); }
@@ -64,7 +64,7 @@
 .switch .seg { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .switch .seg label { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 44px; padding: 6px 4px; font-size: var(--type-body); white-space: nowrap; }
 /* below S a little less room around the words, so «классичнее» fits its third on a 280px screen */
-@container col (width < 22rem) { .switch { padding-inline: 8px; } .switch .seg label { padding-inline: 2px; } }
+@container col not (--S) { .switch { padding-inline: 8px; } .switch .seg label { padding-inline: 2px; } }
 .filter__group { display: grid; margin: 0; padding: 8px 0 0; border: 0; border-top: var(--hair) solid var(--line); min-width: 0; }
 
 /* the checkboxes under the row: the site's box and its name (no count; one that would find nothing is greyed) */
@@ -83,6 +83,6 @@
 .grid__head[hidden] { display: none; }
 
 /* a card's line above its text in the catalogue: the roast and grind of the chosen method, what a near miss misses */
-.card__tag { padding-top: 16px; color: var(--c-lavender-ink); font: 700 var(--type-small) / var(--lh-compact) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); }
+.card__tag { padding-top: 16px; color: var(--c-lavender-ink); font: var(--weight-bold) var(--type-small) / var(--lh-compact) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); }
 .card__tag[hidden] { display: none; }
 .card__tag:not([hidden]) + .card__text { padding-top: 8px; }
