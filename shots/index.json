@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-15T08:32:42.314Z",
- "commit": "349afba2ead377d438510a242b81dbb78617dfe2",
+ "generated": "2026-12-15T12:43:24.197Z",
+ "commit": "db405c226d4d7e569bca80169af4b429454de501",
  "mode": "changed",
  "sizes": [
   "390x844",
@@ -46,16 +46,16 @@
    "page": "",
    "selector": ".hero",
    "files": {
-    "src/styles/sections/home.css": "cb4faedfaa729e1c731478e32fd54454b842adf8",
+    "src/styles/sections/home.css": "5531ae560c229654d3e6158876732eb2288e0071",
     "src/scripts/hero.js": "a5a5d82b0599e9d831b712f368283974fef858df",
     "src/scripts/digits.js": "4c038d78be29bee6ea50a68bd80648512e522bc0",
     "src/scripts/video.js": "204f2987ab3a1b765c0ff473ab51441c5c85540b",
-    "src/templates/home.mjs": "f5a85e97e7fe290c4717f4515b1ec11e4fe9f166",
+    "src/templates/home.mjs": "90556ccd4c780260d4c67adef6d3b4780ee356d0",
     "design/intro.json": "1628583911de615243f392bb4c1408f812ee9b1b",
     "design/digits.json": "a3abd7629034ac24b76129e94cdec254c61fbec3"
    },
-   "taken": "2026-12-10T14:20:19.251Z",
-   "commit": "1efc36fad864d8f7c83ab9b4b97c9108d9f35492",
+   "taken": "2026-12-15T12:43:40.925Z",
+   "commit": "db405c226d4d7e569bca80169af4b429454de501",
    "sizes": [
     {
      "w": 390,
@@ -65,7 +65,7 @@
       "w": 390,
       "h": 764
      },
-     "bytes": 101737
+     "bytes": 101739
     },
     {
      "w": 1440,
@@ -75,7 +75,7 @@
       "w": 1440,
       "h": 876
      },
-     "bytes": 72288
+     "bytes": 71686
     }
    ]
   },
@@ -84,13 +84,13 @@
    "page": "",
    "selector": ".featured",
    "files": {
-    "src/styles/sections/home.css": "cb4faedfaa729e1c731478e32fd54454b842adf8",
+    "src/styles/sections/home.css": "5531ae560c229654d3e6158876732eb2288e0071",
     "src/scripts/curl.js": "dc8f7e174f65540850a9ab088930374014c03027",
     "src/scripts/slider.js": "6ce6c59b5553a2c621224b8d4e1007a18af1d912",
-    "src/templates/home.mjs": "f5a85e97e7fe290c4717f4515b1ec11e4fe9f166"
+    "src/templates/home.mjs": "90556ccd4c780260d4c67adef6d3b4780ee356d0"
    },
-   "taken": "2026-12-10T14:20:19.251Z",
-   "commit": "1efc36fad864d8f7c83ab9b4b97c9108d9f35492",
+   "taken": "2026-12-15T12:43:40.925Z",
+   "commit": "db405c226d4d7e569bca80169af4b429454de501",
    "sizes": [
     {
      "w": 390,
@@ -121,10 +121,10 @@
    "files": {
     "src/styles/components/card.css": "6757423d346ae2c22e1536990ea9eead4c2f7f13",
     "src/scripts/slider.js": "6ce6c59b5553a2c621224b8d4e1007a18af1d912",
-    "src/templates/components.mjs": "25fbbdd5dbf5c00a4210214413cc3f13b405b9f8"
+    "src/templates/components.mjs": "adf0a0cd7833d216b5a8af0ab020c55ea732901d"
    },
-   "taken": "2026-12-10T14:20:19.251Z",
-   "commit": "1efc36fad864d8f7c83ab9b4b97c9108d9f35492",
+   "taken": "2026-12-15T12:43:40.925Z",
+   "commit": "db405c226d4d7e569bca80169af4b429454de501",
    "sizes": [
     {
      "w": 390,
@@ -153,11 +153,11 @@
    "page": "",
    "selector": "#approach",
    "files": {
-    "src/styles/sections/home.css": "cb4faedfaa729e1c731478e32fd54454b842adf8",
-    "src/templates/home.mjs": "f5a85e97e7fe290c4717f4515b1ec11e4fe9f166"
+    "src/styles/sections/home.css": "5531ae560c229654d3e6158876732eb2288e0071",
+    "src/templates/home.mjs": "90556ccd4c780260d4c67adef6d3b4780ee356d0"
    },
-   "taken": "2026-12-10T14:20:19.251Z",
-   "commit": "1efc36fad864d8f7c83ab9b4b97c9108d9f35492",
+   "taken": "2026-12-15T12:43:40.925Z",
+   "commit": "db405c226d4d7e569bca80169af4b429454de501",
    "sizes": [
     {
      "w": 390,
@@ -186,11 +186,11 @@
    "page": "",
    "selector": "#about",
    "files": {
-    "src/styles/sections/home.css": "cb4faedfaa729e1c731478e32fd54454b842adf8",
-    "src/templates/home.mjs": "f5a85e97e7fe290c4717f4515b1ec11e4fe9f166"
+    "src/styles/sections/home.css": "5531ae560c229654d3e6158876732eb2288e0071",
+    "src/templates/home.mjs": "90556ccd4c780260d4c67adef6d3b4780ee356d0"
    },
-   "taken": "2026-12-10T14:20:19.251Z",
-   "commit": "1efc36fad864d8f7c83ab9b4b97c9108d9f35492",
+   "taken": "2026-12-15T12:43:40.925Z",
+   "commit": "db405c226d4d7e569bca80169af4b429454de501",
    "sizes": [
     {
      "w": 390,
@@ -198,9 +198,9 @@
      "file": "about/390x844.jpg",
      "css": {
       "w": 390,
-      "h": 391
+      "h": 615
      },
-     "bytes": 46040
+     "bytes": 103270
     },
     {
      "w": 1440,
@@ -208,9 +208,9 @@
      "file": "about/1440x900.jpg",
      "css": {
       "w": 1440,
-      "h": 670
+      "h": 719
      },
-     "bytes": 40309
+     "bytes": 59876
     }
    ]
   },
@@ -219,12 +219,12 @@
    "page": "",
    "selector": "#business",
    "files": {
-    "src/styles/sections/home.css": "cb4faedfaa729e1c731478e32fd54454b842adf8",
+    "src/styles/sections/home.css": "5531ae560c229654d3e6158876732eb2288e0071",
     "src/styles/components/blocks.css": "371b43ebd4f444be2f98c7aff6352e9feea92f9e",
-    "src/templates/home.mjs": "f5a85e97e7fe290c4717f4515b1ec11e4fe9f166"
+    "src/templates/home.mjs": "90556ccd4c780260d4c67adef6d3b4780ee356d0"
    },
-   "taken": "2026-12-10T14:20:19.251Z",
-   "commit": "1efc36fad864d8f7c83ab9b4b97c9108d9f35492",
+   "taken": "2026-12-15T12:43:40.925Z",
+   "commit": "db405c226d4d7e569bca80169af4b429454de501",
    "sizes": [
     {
      "w": 390,
@@ -234,7 +234,7 @@
       "w": 390,
       "h": 1128
      },
-     "bytes": 185276
+     "bytes": 184339
     },
     {
      "w": 1440,
@@ -244,7 +244,7 @@
       "w": 1440,
       "h": 1178
      },
-     "bytes": 83937
+     "bytes": 83406
     }
    ]
   },
@@ -253,12 +253,12 @@
    "page": "",
    "selector": ".facts",
    "files": {
-    "src/styles/sections/home.css": "cb4faedfaa729e1c731478e32fd54454b842adf8",
+    "src/styles/sections/home.css": "5531ae560c229654d3e6158876732eb2288e0071",
     "src/scripts/facts.js": "4378462418fa7898f191a823fbd993be72168fd0",
-    "src/templates/home.mjs": "f5a85e97e7fe290c4717f4515b1ec11e4fe9f166"
+    "src/templates/home.mjs": "90556ccd4c780260d4c67adef6d3b4780ee356d0"
    },
-   "taken": "2026-12-10T14:20:19.251Z",
-   "commit": "1efc36fad864d8f7c83ab9b4b97c9108d9f35492",
+   "taken": "2026-12-15T12:43:40.925Z",
+   "commit": "db405c226d4d7e569bca80169af4b429454de501",
    "sizes": [
     {
      "w": 390,
@@ -268,7 +268,7 @@
       "w": 390,
       "h": 540
      },
-     "bytes": 44821
+     "bytes": 44812
     },
     {
      "w": 1440,
@@ -278,7 +278,7 @@
       "w": 1440,
       "h": 303
      },
-     "bytes": 15810
+     "bytes": 15333
     }
    ]
   },
