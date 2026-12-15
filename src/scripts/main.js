@@ -35,6 +35,7 @@ initMenus();
 
 if (document.documentElement.hasAttribute("data-intro")) import("./hero.js").then((m) => m.initHero());
 if (document.querySelector("[data-hero-video]")) import("./video.js").then((m) => m.initVideo());
+if (document.querySelector("[data-offers]")) import("./offers.js").then((m) => m.initOffers());
 if (document.querySelector("[data-curl]")) import("./curl.js").then((m) => m.initCurl());
 if (document.querySelector("[data-wall]")) import("./wall.js").then((m) => m.initWall());
 if (document.querySelector("[data-stage]")) import("./product.js").then((m) => m.initStage());

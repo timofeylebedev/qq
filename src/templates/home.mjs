@@ -1,4 +1,4 @@
-// The home page: hero with the roast countdown, the special offer, new arrivals, «Подобрать кофе», recommended, two
+// The home page: hero with the roast countdown, the special offers, new arrivals, «Подобрать кофе», recommended, two
 // image blocks, business, facts.
 import { page, head, arrows } from "./layout.mjs";
 import { card, pills, tasteChart, cardText, photoOf } from "./components.mjs";
@@ -51,28 +51,49 @@ function hero(ctx) {
 </section>`;
 }
 
-// The special offer (Tim, 10 Dec: Black Friday), right after the hero: a box in the titles' ink on the column (not the
-// full width), first in the white run of the offer, the new arrivals, «Кофе по вашему вкусу» and «Рекомендуем». Its
-// words on the left, no grid (Tim): the eyebrow, the offer, until when under it, then on one row the promo code (one
-// line: «Промокод BLACKQQ» and the copy mark; a press copies it: ui.js [data-copy]) and «В каталог» as the page's
-// other buttons; on the right the floating packs (a render, promo-packs: 3D project sketch/site/float.py), under
-// the words below L. data/site.json promo (PLACEHOLDER terms); with promo.show false the block is not written.
+// The special offers (Tim, 15 Dec: option E «Истории» of the offers canvas), right after the hero, first in the white
+// run of the offers, the new arrivals, «Кофе по вашему вкусу» and «Рекомендуем»: a box on the column (not the full
+// width) in which each offer in turn fills the whole box, as in stories. A photo fills it, the words at its foot over
+// the offer's eased fade (from L the fade runs from the right, the words on the left); a render on transparency (the
+// floating packs) stands on the ink, on the right from L, above the words below it. Each offer's words are the earlier
+// block's: the eyebrow in lavender, the offer, until when, then the code (a press copies it: ui.js [data-copy]) and the
+// light button. Across the top a segment per offer fills as its time runs, and the pause; from L, for a mouse, the
+// arrows in the foot's corner. The offers lie in one cell; only the current one is shown (the others are data-off and
+// inert); scripts/offers.js turns them. data/site.json promo (PLACEHOLDER offers); with promo.show false the block is
+// not written, and one offer stands still with no segments.
 function promo(ctx) {
   const o = ctx.site.promo;
-  if (!o?.show) return "";
-  return `<section class="section section--first promo" data-ground="paper" aria-labelledby="promo-title">
-  <div class="col"><div class="promo__box" data-tone="ink">
-    <div class="promo__main">
-      <p class="promo__eyebrow">${esc(o.eyebrow)}</p>
-      <h2 class="promo__title" id="promo-title">${esc(o.title)}</h2>
-      <p class="promo__until">${esc(o.until)}</p>
-      <div class="promo__actions">
-        <button class="promo__code" type="button" data-copy="${esc(o.code)}" aria-label="Скопировать промокод ${esc(o.code)}"><span class="promo__label">Промокод</span><span class="promo__value">${esc(o.code)}</span>${icon("copy")}</button>
-        <a class="btn btn--light" href="${href(ctx, o.action[1])}">${esc(o.action[0])}</a>
+  if (!o?.show || !o.offers?.length) return "";
+  const many = o.offers.length > 1;
+  const slide = (f, i) => `<article class="deal${f.render ? " deal--render" : ""}" data-tone="${f.render ? "ink" : "black"}" data-offer aria-roledescription="слайд" aria-label="${i + 1} из ${o.offers.length}"${i ? " data-off inert" : ""}>
+      ${picture(f.pic, "", { sizes: f.render ? "(min-width: 64em) 50vw, 100vw" : "(min-width: 95em) 1520px, 100vw", cls: "deal__pic", decorative: true })}
+      <div class="deal__words">
+        <p class="deal__eyebrow">${esc(f.eyebrow)}</p>
+        <h3 class="deal__title">${esc(f.title)}</h3>
+        <p class="deal__until">${esc(f.until)}</p>
+        <div class="deal__actions">
+          ${f.code ? `<button class="deal__code" type="button" data-copy="${esc(f.code)}" aria-label="Скопировать промокод ${esc(f.code)}"><span class="deal__label">Промокод</span><span class="deal__value">${esc(f.code)}</span>${icon("copy")}</button>` : ""}
+          <a class="btn btn--light" href="${href(ctx, f.action[1])}">${esc(f.action[0])}</a>
+        </div>
       </div>
+    </article>`;
+  const top = many ? `<div class="deals__top">
+      <div class="deals__segs" role="group" aria-label="Предложения">${o.offers.map((f, i) => `<button class="deals__seg" type="button" data-offer-go="${i}" aria-label="${i + 1}: ${esc(f.short)}"${i ? "" : ' aria-current="true"'}><span></span></button>`).join("")}</div>
+      <button class="deals__hold" type="button" data-offers-hold aria-pressed="false" aria-label="Остановить смену предложений">${icon("pause", 'class="deals__on"')}${icon("play", 'class="deals__off"')}</button>
+    </div>` : "";
+  const side = many ? `<div class="deals__side" data-tone="black"><div class="arrows" role="group" aria-label="Предложения">
+      <button class="arrows__btn" type="button" data-offer-step="-1" aria-label="Назад">${icon("arrow-left")}</button>
+      <button class="arrows__btn" type="button" data-offer-step="1" aria-label="Вперёд">${icon("arrow-right")}</button>
+    </div></div>` : "";
+  return `<section class="section section--first promo" data-ground="paper"${many ? ' aria-roledescription="карусель"' : ""} aria-labelledby="promo-title">
+  <div class="col">
+    <h2 class="sr" id="promo-title">Специальные предложения</h2>
+    <div class="deals"${many ? " data-offers" : ""}>
+    ${top}
+    ${o.offers.map(slide).join("\n    ")}
+    ${side}
     </div>
-    ${picture("promo-packs", "", { sizes: "(min-width: 64em) 50vw, 100vw", cls: "promo__image", decorative: true })}
-  </div></div>
+  </div>
 </section>`;
 }
 

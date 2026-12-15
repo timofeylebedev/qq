@@ -27,14 +27,15 @@
   },
 
   "promo": {
-    "$about": "The special offer after the hero (Tim, 10 Dec: «a block after the hero with a special offer for Black Friday»). PLACEHOLDER: the discount, what it covers, the code and the last day are stand-ins until QQ sets the offer; nothing in the bag applies the code yet (no shop behind the site). The whole block goes when `show` is false.",
+    "$about": "The special offers after the hero, as stories (Tim, 15 Dec: option E «Истории» of the offers canvas, https://claude.ai/artifact/SMQtDsksRKw6S79RWzqMZA): each offer fills the box in turn, its words at the foot. PLACEHOLDER: every offer's terms, code and picture are stand-ins until QQ sets its offers (three of the four photos are the moodboard's, other roasters' packs); nothing in the bag applies a code yet (no shop behind the site). `pic` is a picture of src/data/images.json; `render: true` for one on transparency (it floats on the ink), else a photo fills the box. `short` names the offer on its segment (for screen readers). The whole block goes when `show` is false; with one offer it stands still.",
     "placeholder": true,
     "show": true,
-    "eyebrow": "Чёрная пятница",
-    "title": "−10% на весь кофе",
-    "until": "До 30 ноября включительно",
-    "code": "BLACKQQ",
-    "action": ["В каталог", "catalog/"]
+    "offers": [
+      { "eyebrow": "Новый год", "title": "3 кофе за 2 490 ₽", "until": "До 28 декабря", "action": ["Собрать набор", "catalog/"], "pic": "promo-packs", "render": true, "short": "Набор из трёх кофе" },
+      { "eyebrow": "Первый заказ", "title": "−15% на первый заказ", "until": "Один раз на покупателя", "code": "HELLOQQ", "action": ["В каталог", "catalog/"], "pic": "life-box", "short": "Скидка на первый заказ" },
+      { "eyebrow": "Доставка", "title": "Бесплатно от 1 799 ₽", "until": "По Москве и России", "action": ["Условия доставки", "delivery/"], "pic": "life-jacket", "short": "Бесплатная доставка" },
+      { "eyebrow": "Кофейням", "title": "Школа бариста — 0 ₽", "until": "Для кофеен-партнёров QQ", "action": ["Бизнесу", "business/"], "pic": "business-cafe", "short": "Бесплатная школа бариста" }
+    ]
   },
 
   "pick": {

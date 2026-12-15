@@ -9,6 +9,7 @@
   --lead-caption: 64px;   /* a new arrival's caption over its photo */
   --lead-panel: 40px;     /* the text of a business card */
   --lead-card: 56px;      /* the buy row of a product card, of a line in the bag */
+  --lead-offer: 120px;    /* the words of a special offer below L (home): the fade's clear part above them; from L its right */
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
