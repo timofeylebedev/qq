@@ -39,7 +39,7 @@
     "html-validate": "^11.16.2",
     "lightningcss": "^1.33.0",
     "parse5": "^8.1.1",
-    "playwright": "^1.56.0",
+    "playwright": "^1.65.2",
     "sharp": "^0.35.5",
     "site-kit": "github:timofeylebedev/site-kit#v0.2.0",
     "svgo": "^4.1.0",
