@@ -41,10 +41,11 @@ npm run fonts        # assets-src/fonts → src/assets/fonts (pip install fontto
 ## The studio
 
 `npm run studio` starts the dev server and opens http://localhost:5173/__studio/ (it is also there under `npm run dev`).
-After pulling a branch that changes `package.json` (a new site-kit, say), run `npm install` first. Once per computer,
-also run `npx playwright install chromium`: the studio takes its pictures (the sleeping frames,
-«Send to Claude», `site-kit studio shoot`) with it. Without it the live frames and every edit still work, and the
-studio says what is missing.
+It gets past what a computer leaves behind and says what it did, one line each: after a pull that moved site-kit it
+installs the kit the lock names; it stops a dev server of this site still running on its ports (another site's is left
+alone, and the studio takes the next free port); it removes a lock a stopped Playwright install left, stops one that
+hangs, and installs the browser for the studio's pictures (the sleeping frames, «Send to Claude», `site-kit studio
+shoot`) in the background while the live frames already work.
 
 It shows the home page, the catalog and a coffee page at all nine screens as live frames on a board that zooms and pans
 (⌘-scroll or pinch; Space-drag; ⇧1 fits). Select anything (click, ⇧-click, a box) and change it: its look in the
@@ -55,7 +56,8 @@ switches between editing and using the site (hold it to peek). C leaves a commen
 ⇧C, «Send to Claude», writes a request with pictures from every frame. Boards are `design/boards/*.json` (B to switch
 or save one). How it works, and what an agent does: site-kit's `studio/README.md` and `studio/guide/`.
 
-**Everything there is a prototype.** It is kept in `design/prototype/` (and comments in `design/comments/`), shown on
+**Everything there is a prototype.** It is kept in `design/studio/` (comments, drafts and the canvas too), a folder git
+never tracks, so the studio's work never blocks a `git pull` (its history: `npx site-kit studio history`). It is shown on
 every page of the dev server and never in the built site: the templates, styles, data and `design/scale.json` /
 `design/colors.json` do not change. The pill «Prototype · N» at the top lists the changes; **Make it real…** shows what
 would change where, writes the token changes through `build/tokens.mjs` itself and sends the rest to Claude as a request.

@@ -92,9 +92,10 @@ export default {
     templates: ["src/templates"],
     boards: "design/boards",
     requests: "design/requests",
-    // round 2: the prototype (what the studio and Claude change before it is made real) and the comments on the canvas
-    prototype: "design/prototype",
-    comments: "design/comments",
+    // round 3: everything the studio writes while Tim works (the prototype, drafts, comments, the canvas) is in
+    // design/studio/, which git never tracks (.gitignore), so it never blocks a pull or a checkout; its history is the
+    // private ref refs/studio/work (npx site-kit studio history)
+    dir: "design/studio",
     // the components page: the blocks' rules and the functions that write them
     components: ["src/styles/components", "src/templates/components.mjs"],
     // round 3: the rest of the system on the Tokens page (faces … layers, motion, steps, conditions, the entrance, the
