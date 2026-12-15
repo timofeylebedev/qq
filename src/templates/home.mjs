@@ -14,7 +14,7 @@ export function render(ctx) {
     .slice(0, site.featured.count);
   const recommended = site.recommended.slugs.map((s) => bySlug.get(s)).filter(Boolean);
 
-  const body = [hero(ctx), promo(ctx), featured(ctx, fresh), pick(ctx), recs(ctx, recommended), ...site.approach.map((b) => imageBlock(ctx, b)), business(ctx), facts(ctx)].join("\n");
+  const body = [hero(ctx), promo(ctx), featured(ctx, fresh), pick(ctx), recs(ctx, recommended), ...site.approach.map((b) => (b.wall ? wallBlock(ctx, b) : imageBlock(ctx, b))), business(ctx), facts(ctx)].join("\n");
   return page(ctx, {
     title: "QQ Coffee — кофе свежей обжарки",
     description: "QQ Coffee — обжарщик спешелти-кофе: свежая обжарка каждый будний день, доставка по Москве и России.",
@@ -145,6 +145,34 @@ export function imageBlock(ctx, b) {
       <a class="btn-arrow" href="${href(ctx, b.action[1])}"><span class="btn-arrow__label">${esc(b.action[0])}</span>${icon("arrow-right")}</a>
     </div>
     ${picture(b.image[0], b.image[1], { sizes: "(min-width: 48em) 55vw, 100vw", cls: "story__image" })}
+  </div></div>
+</section>`;
+}
+
+// «Кто мы»: the title on the left half and a wall of square cells on the right (option C of the «Кто мы» canvas,
+// Tim, 15 Dec): photos of the team, of the people who drink the coffee and of the work, and the facts as numbers.
+// The photos not on the wall wait in a <template> (their pictures load only when scripts/wall.js turns one in).
+function wallBlock(ctx, b) {
+  const w = b.wall;
+  const photo = ([name, alt, who, role]) => `<div class="wall__layer">${picture(name, alt, { sizes: "(min-width: 64em) 17vw, 34vw", cls: "wall__pic" })}` +
+    (who || role ? `<p class="wall__cap">${who ? `<b>${esc(who)}</b>` : ""}${who && role ? `<span>${esc(role)}</span>` : role ? `<b>${esc(role)}</b>` : ""}</p>` : "") + `</div>`;
+  let next = 0;
+  const cells = w.plan.map((c) => {
+    if (c === "p") return `<figure class="wall__cell" data-wall-cell>${photo(w.photos[next++])}</figure>`;
+    const [n, unit, short, long] = w.facts[c];
+    return `<div class="wall__fact"><p class="wall__num">${esc(n)}${unit ? `<small>${esc(unit)}</small>` : ""}</p>` +
+      `<p class="wall__text"><span class="wall__short">${esc(short)}</span><span class="wall__long">${esc(long)}</span></p></div>`;
+  });
+  return `<section class="${cls("story", "story--wall")}" data-ground="paper" id="${b.id}" aria-labelledby="${b.id}-title">
+  <div class="col"><div class="wall">
+    <div class="wall__head">
+      <h2 class="story__title" id="${b.id}-title" data-typeset="off">${esc(b.title)}</h2>
+      <a class="btn-arrow" href="${href(ctx, b.action[1])}"><span class="btn-arrow__label">${esc(b.action[0])}</span>${icon("arrow-right")}</a>
+    </div>
+    <div class="wall__grid" data-wall>
+      ${cells.join("\n      ")}
+    </div>
+    <template data-wall-pool>${w.photos.slice(next).map(photo).join("")}</template>
   </div></div>
 </section>`;
 }

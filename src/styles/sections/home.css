@@ -319,6 +319,60 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
   .story--light .story__image img { object-position: right center; }
 }
 
+/* ── «Кто мы»: the wall (option C of the «Кто мы» canvas, Tim, 15 Dec) ──────────────────────────────────────────
+   The title and its button where the image blocks have them; beside them a wall of 3 × 3 square cells: photos (the
+   team with name and role, the people who drink the coffee, the work) and the facts as numbers. Below L: the text,
+   then the wall across the screen. From L: the text on the column's left half, the wall on the right half running
+   over the gutter to the screen's edge and filling the block from top to foot (its height is the block's); at the
+   column's max it stays on the column (framed). One cell at a time turns over to another photo, rising from the
+   cell's foot (scripts/wall.js; still with «reduce motion»). Photos in black and white, as the image blocks. */
+.wall { display: grid; }
+.wall__head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--action-gap); padding-block: var(--block-pad); }
+.wall__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--hair); margin-inline: calc(-1 * var(--gutter)); background: var(--line); border-top: var(--hair) solid var(--line); }
+.wall__grid > * { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--g-bg); }
+.wall__fact { display: flex; flex-direction: column; justify-content: space-between; padding: var(--gap); }   /* --tile-pad where the cells are large (M, max) */
+.wall__num { font: 700 var(--type-display) / 1 var(--mono); letter-spacing: var(--track-mono); white-space: nowrap; }
+.wall__num small { margin-left: 0.18em; font-size: var(--type-card-title); }
+.wall__text { max-width: 12em; font-size: var(--type-body); color: var(--g-soft); }
+.wall__long { display: none; }
+.wall__layer { position: absolute; inset: 0; }
+.wall__layer[data-in] { clip-path: inset(100% 0 0 0); transition: clip-path var(--t-rise) var(--ease-out); }
+.wall__layer[data-in="on"] { clip-path: inset(0); }
+.wall__pic img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+.wall__layer[data-in] .wall__pic img { transform: scale(1.1); transition: transform calc(var(--t-rise) * 1.6) var(--ease-out); }
+.wall__layer[data-in="on"] .wall__pic img { transform: none; }
+.wall__cap {
+  position: absolute; inset: auto 0 0; padding: var(--lead-caption) 10px 8px; color: var(--c-paper); font-size: var(--type-small); line-height: var(--lh-compact);
+  background: linear-gradient(to bottom, var(--fade-caption));
+}
+.wall__cap b { display: block; font: 700 var(--type-small) / var(--lh-compact) var(--mono); letter-spacing: var(--track-mono); text-transform: uppercase; }
+.wall__cap span { display: none; }
+@container col (width >= 43rem) {
+  .wall__long { display: inline; } .wall__short { display: none; }
+  .wall__fact { padding: var(--tile-pad); }
+  .wall__cap { padding: var(--lead-caption) 14px 12px; }
+  .wall__cap b { font-size: var(--type-body); }
+  .wall__cap span { display: block; }
+}
+@container col (width >= 58rem) {
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wall__head { padding-right: var(--block-pad); }
+  .wall__grid { margin: 0 calc(-1 * var(--gutter)) 0 0; border-top: 0; border-left: var(--hair) solid var(--line); }
+  .wall__fact { padding: var(--gap); }
+  .wall__text { font-size: var(--type-small); }   /* half the screen in three: the cells are 170 px at the step's start */
+}
+@container col (width >= 1520px) {
+  .wall__grid { margin-right: 0; border-right: var(--hair) solid var(--line); }
+  .wall__fact { padding: var(--tile-pad); }
+  .wall__text { font-size: var(--type-body); }
+}
+/* the same as a page condition, for Safari zoomed out (media.css --framed) */
+@media (--framed) {
+  .wall__grid { margin-right: 0; border-right: var(--hair) solid var(--line); }
+  .wall__fact { padding: var(--tile-pad); }
+  .wall__text { font-size: var(--type-body); }
+}
+
 /* ── business ───────────────────────────────────────────────────────────────────────────────────────────────────
    The one block on cool grey: a centred heading and its lead, two cards (photo, then a dark band with the title
    and an arrow on the left, the text on the right). From the lead to the cards as much air as above the heading
