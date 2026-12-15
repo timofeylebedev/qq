@@ -33,7 +33,7 @@
 .head--middle { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "aside"; align-items: center; }
 .head--middle .head__title { grid-area: title; }
 .head--middle .head__aside { grid-area: aside; margin-left: 0; }
-.head--middle .head__middle { grid-area: aside; justify-self: center; z-index: 1; }
+.head--middle .head__middle { grid-area: aside; justify-self: center; z-index: var(--z-raised); }
 .head--middle .arrows { flex: 1; justify-content: space-between; }
 .head--middle .arrows__btn:first-child { border-right: var(--hair) solid var(--line); }
 @container col (--M) {

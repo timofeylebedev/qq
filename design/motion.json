@@ -1,0 +1,51 @@
+{
+  "$about": [
+    "The motion of the site: three curves and the times, nothing else (build/rules.mjs checks: transitions and animations use these). build/tokens.mjs writes each as a custom property into src/styles/base/tokens.gen.css; motion.css keeps what uses them (reduced motion, the page transitions).",
+    "Curves: out for things arriving and settling (a hover coming in, a panel opening), move for things travelling from one place to another (a slider, a card rising), leave for things going away. Hovers come in at --t-in and go out slower at --t-out, so a pointer passing over a list leaves a soft trail. With «reduce motion» every time is 0 (motion.css).",
+    "The hero's entrance has its own numbers (design/intro.json, played by scripts/hero.js) and the countdown's segments their fade (design/digits.json: --t-seg-on, --t-seg-off)."
+  ],
+  "easings": {
+    "out": {
+      "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "use": "things arriving, settling: a hover coming in, a panel opening"
+    },
+    "move": {
+      "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+      "use": "things travelling from one place to another: a slider, a card rising"
+    },
+    "leave": {
+      "value": "cubic-bezier(0.7, 0, 0.84, 0)",
+      "use": "things going away"
+    },
+    "glass": {
+      "value": "linear",
+      "use": "a segment of the countdown's digits turning on or off, as on LCD glass (--t-seg-on/off: digits.json)"
+    }
+  },
+  "durations": {
+    "in": {
+      "value": "0.2s",
+      "use": "a hover coming in"
+    },
+    "out": {
+      "value": "0.45s",
+      "use": "a hover going out (slower: a soft trail)"
+    },
+    "move": {
+      "value": "0.6s",
+      "use": "a thing travelling, a page changing"
+    },
+    "step": {
+      "value": "0.12s",
+      "use": "parts leaving or arriving one after another: the next starts this much later (the roast note)"
+    },
+    "rise": {
+      "value": "0.9s",
+      "use": "a block rising into place (a card of a row coming into view)"
+    },
+    "wait": {
+      "value": "3s",
+      "use": "how long the hero waits hidden for its entrance's script before it shows anyway"
+    }
+  }
+}

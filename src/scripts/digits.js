@@ -1,6 +1,6 @@
 // QQ Digits, the program: lights the segments of a countdown drawn by build/digits.mjs. Each digit cell has its seven
 // segments (data-s a…g); data-lit on the <svg> lists the segments each digit 0–9 lights. A segment that changes fades
-// on or off (motion.css --t-seg-on / --t-seg-off, digits.json); the colons are lit once the clock runs.
+// on or off (--t-seg-on / --t-seg-off of tokens.gen.css, from digits.json); the colons are lit once the clock runs.
 export function setDigits(svg, text) {
   const lit = svg.dataset.lit.split(" ");
   const cells = svg.querySelectorAll("[data-cell]");

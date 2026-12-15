@@ -33,7 +33,7 @@
 .quiz:not([data-js]) .qstep + .qstep { padding-top: var(--section-gap); }
 .qstep__ask { display: grid; gap: 8px; padding: 0; margin-bottom: 4px; }
 .qstep__ask:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 4px; }
-.qstep__q { font: 700 var(--type-title) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); overflow-wrap: anywhere; }
+.qstep__q { font: var(--weight-bold) var(--type-title) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); overflow-wrap: anywhere; }
 .qstep__hint { font-size: var(--type-body); color: var(--c-ink-70); margin-bottom: 8px; }
 /* a question without a hint: the same 16px above its options as under a hint (the fieldset's gap skips its legend; Tim, 26 Nov) */
 .qstep__ask + .qopts { margin-top: 12px; }
@@ -57,10 +57,10 @@
   transition: background-color var(--t-out) var(--ease-out), color var(--t-out) var(--ease-out);
 }
 .qopt__input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.qopt__name { font-size: var(--type-body-l); font-weight: 500; line-height: var(--lh-compact); }
+.qopt__name { font-size: var(--type-body-l); font-weight: var(--weight-medium); line-height: var(--lh-compact); }
 .qopt__hint { font-size: var(--type-body); line-height: var(--lh-compact); color: var(--c-ink-70); }
 .qopt__dots { display: flex; gap: 4px; margin-top: 4px; }
-.qopt__dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
+.qopt__dots i { width: 10px; height: 10px; border-radius: var(--radius-dot); background: var(--dot); }
 .qopt:has(:checked) { background: var(--c-ink); color: var(--c-paper); }
 .qopt:has(:checked) .qopt__hint { color: var(--c-white-80); }
 .qopt:has(:focus-visible), a.qopt:focus-visible { outline: 2px solid var(--c-ink); outline-offset: -4px; }
@@ -68,7 +68,7 @@
 /* the tint lies over the cell's own paper (a layer under its words), not in place of it: the grid's line colour behind
    the cells must not show through */
 .qopt { isolation: isolate; }
-.qopt::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tint); opacity: 0; transition: opacity var(--t-out) var(--ease-out); }
+.qopt::before { content: ""; position: absolute; inset: 0; z-index: var(--z-under); background: var(--tint); opacity: 0; transition: opacity var(--t-out) var(--ease-out); }
 @media (--mouse) { .qopt:not(:has(:checked)):hover::before { opacity: 1; transition-duration: var(--t-in); } }
 
 .quiz__b2b { padding-top: 8px; }
@@ -83,10 +83,10 @@
 .qres__row { display: grid; gap: 4px; padding-block: 16px; border-bottom: var(--hair) solid var(--line); }
 @container col (--M) { .qres__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gap); } }
 .qres__row dt { font-size: var(--type-body); line-height: var(--lh-text); color: var(--c-ink-70); }
-.qres__row dd { margin: 0; font-size: var(--type-body-l); font-weight: 500; line-height: var(--lh-compact); }
+.qres__row dd { margin: 0; font-size: var(--type-body-l); font-weight: var(--weight-medium); line-height: var(--lh-compact); }
 .qres__actions { display: flex; flex-wrap: wrap; gap: 12px 16px; }
 
 /* ── the profile's part, a coffee's page ──────────────────────────────────────────────────────────────────── */
 /* the profile's «Ваш подбор»: the three as cards, each under its move (the «Что взять еще» grid: product.css) */
-.pstage__fit { justify-self: start; position: relative; z-index: 6; max-width: 32rem; font-size: var(--type-body); line-height: var(--lh-compact); }
+.pstage__fit { justify-self: start; position: relative; z-index: var(--z-link); max-width: 32rem; font-size: var(--type-body); line-height: var(--lh-compact); }
 .pstage__fit[hidden] { display: none; }

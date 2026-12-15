@@ -25,9 +25,9 @@
    into the order, the heart and the cross on top, the quantity and the price at its foot; the name and three
    choices under it ─────────────────────────────────────────────────────────────────────────────────────────────── */
 .bitem { display: flex; flex-direction: column; min-width: 0; }
-.bitem__media { position: relative; aspect-ratio: 1; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; background: var(--c-cloud); }
-.bitem__media > .media { z-index: 0; }
-.bitem__top { position: relative; z-index: 7; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: var(--card-pad); color: var(--g-fg, var(--c-ink)); }
+.bitem__media { position: relative; aspect-ratio: var(--ratio-square); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; background: var(--c-cloud); }
+.bitem__media > .media { z-index: var(--z-base); }
+.bitem__top { position: relative; z-index: var(--z-over-link); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: var(--card-pad); color: var(--g-fg, var(--c-ink)); }
 .bitem__media:has(.media--photo) .bitem__top, .bitem__media:has(.media--photo) .bitem__row { --g-bg: var(--c-black); --g-fg: var(--c-paper); --line: var(--c-white-30); --tint: var(--c-white-20); color: var(--c-paper); }
 .bitem__media:has(.media--photo) .bitem__row { --fade: var(--fade-card-black); --ground: var(--c-black); }
 .bitem__pick { display: grid; place-items: center; width: 40px; height: 40px; margin: -8px; cursor: pointer; }
@@ -38,10 +38,10 @@
 .bitem__remove svg { width: 24px; height: 24px; }
 @media (--mouse) { .bitem__remove:hover { background-color: var(--tint); transition-duration: var(--t-in); } }
 .bitem__row {
-  position: relative; z-index: 7; display: grid; grid-template-columns: 1fr 1fr;
+  position: relative; z-index: var(--z-over-link); display: grid; grid-template-columns: 1fr 1fr;
   --fade: var(--fade-card-cloud); --ground: var(--c-cloud);
   padding-top: var(--lead-card); background: linear-gradient(to bottom, var(--fade));
-  font: 500 var(--type-price) / 1.1 var(--sans); text-transform: uppercase; letter-spacing: 0.05em;
+  font: var(--weight-medium) var(--type-price) / 1.1 var(--sans); text-transform: uppercase; letter-spacing: 0.05em;
 }
 .bitem__row > * { min-height: var(--control-h); border-top: var(--hair) solid var(--line); }
 .bitem__price { display: grid; place-items: center; border-left: var(--hair) solid var(--line); font-feature-settings: "tnum" 1; }
@@ -68,11 +68,11 @@
 /* a coffee no longer on sale: a small picture, its name, the way to similar coffees */
 .gones { display: grid; gap: var(--gap); padding-top: 0; }
 .gone { display: grid; grid-template-columns: minmax(6rem, 1fr) minmax(0, 2fr); background: var(--c-cloud); }
-.gone__media { position: relative; aspect-ratio: 1; opacity: 0.5; }
+.gone__media { position: relative; aspect-ratio: var(--ratio-square); opacity: 0.5; }
 .gone__info { display: flex; flex-direction: column; justify-content: space-between; gap: var(--text-gap); padding: var(--tile-pad); border-left: var(--hair) solid var(--line); }
 .gone__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .gone__name { font-size: var(--type-card-title); }
-.gone__similar { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 40px; font-weight: 700; }
+.gone__similar { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; min-height: 40px; font-weight: var(--weight-bold); }
 .gone__similar svg { width: 24px; height: 24px; }
 
 /* the summary panel: the way to free delivery */

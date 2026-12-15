@@ -42,7 +42,7 @@
   position: relative; isolation: isolate; padding: calc(var(--gutter) + 0.05em) var(--gutter) var(--gutter); width: fit-content; max-width: calc(11em + 2 * var(--gutter));
   font-size: var(--type-hero); line-height: var(--lh-display); text-wrap: wrap;
 }
-.hero__title::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--nav-h)) calc(100% - 100vw) calc(-1 * var(--hero-fade)) 0; background: linear-gradient(to top, var(--fade-top)); pointer-events: none; }   /* to the screen's right edge (the title starts at its left one; the hero clips the rest) */
+.hero__title::before { content: ""; position: absolute; z-index: var(--z-under); inset: calc(-1 * var(--nav-h)) calc(100% - 100vw) calc(-1 * var(--hero-fade)) 0; background: linear-gradient(to top, var(--fade-top)); pointer-events: none; }   /* to the screen's right edge (the title starts at its left one; the hero clips the rest) */
 
 /* the dock: the countdown and the links, over the eased fade into black (colors.json fades.hero) with its lead-in
    (--hero-fade) above the hairline */
@@ -60,7 +60,7 @@
 .hero__roast {
   --dial: calc(13.9 * var(--type-control)); --hero-step: 16px;   /* the note and the parts it replaces: how far they move as they swap */
   grid-column: 1; grid-template-columns: minmax(0, 1fr); justify-items: center; align-items: center; text-align: center; padding-inline: var(--gutter);
-  font: 700 var(--type-control) / 1.2 var(--sans); text-transform: uppercase; letter-spacing: var(--track-control);
+  font: var(--weight-bold) var(--type-control) / 1.2 var(--sans); text-transform: uppercase; letter-spacing: var(--track-control);
 }
 .hero__roast > :not(.hero__note) { width: var(--dial); max-width: 100%; padding-block: var(--hero-cell-y); }
 /* each part in its own row (the note, over all three, must not push them to new ones) */
@@ -80,7 +80,7 @@
    date (more than a day to wait) fills the box with its letters, 0.65em each in mono (scripts/roast.js gives --n) */
 .hero__count { display: grid; place-items: center; container-type: inline-size; }
 .hero__count > * { grid-area: 1 / 1; }
-.hero__date { font: 700 max(var(--type-small), calc(100cqi / (0.65 * var(--n, 10)))) / 1 var(--mono); letter-spacing: var(--track-mono); white-space: nowrap; }
+.hero__date { font: var(--weight-bold) max(var(--type-small), calc(100cqi / (0.65 * var(--n, 10)))) / 1 var(--mono); letter-spacing: var(--track-mono); white-space: nowrap; }
 .digits { width: 100%; height: auto; overflow: visible; fill: currentColor; }
 .digits .sg { fill-opacity: var(--trace-dark); transition: fill-opacity var(--t-seg-off) var(--ease-glass); }
 .digits .sg.on { fill-opacity: 1; transition-duration: var(--t-seg-on); }
@@ -92,8 +92,8 @@
    first and the two come back, the caption last. Where the text needs more room than the two rows have (the narrowest
    phones, a big browser text) the rows grow instead of cutting it (scripts/toggle.js marks it data-open) */
 .hero__note {
-  grid-area: 2 / 1 / 4 / 2; z-index: 1; align-self: center; padding-block: var(--hero-cell-y); justify-self: center; width: var(--dial); max-width: 100%;
-  font: 400 var(--type-body) / var(--lh-text) var(--sans); text-transform: none; letter-spacing: 0; color: var(--c-white-80);
+  grid-area: 2 / 1 / 4 / 2; z-index: var(--z-raised); align-self: center; padding-block: var(--hero-cell-y); justify-self: center; width: var(--dial); max-width: 100%;
+  font: var(--weight-regular) var(--type-body) / var(--lh-text) var(--sans); text-transform: none; letter-spacing: 0; color: var(--c-white-80);
   visibility: hidden; opacity: 0; transform: translateY(var(--hero-step));
   transition: opacity var(--t-out) var(--ease-leave), transform var(--t-out) var(--ease-leave), visibility 0s var(--t-out);
 }
@@ -103,13 +103,13 @@
 .hero__roast:has(.hero__note[data-open]) > :is(.hero__count, .hero__caption) { opacity: 0; transform: translateY(calc(-1 * var(--hero-step))); transition-timing-function: var(--ease-leave); transition-duration: var(--t-out); transition-delay: 0s; }
 .hero__roast:has(.hero__note[data-open]) > .hero__caption { transition-delay: var(--t-step); }
 .hero__note[data-open] { visibility: visible; opacity: 1; transform: none; transition: opacity var(--t-move) var(--ease-out), transform var(--t-move) var(--ease-out), visibility 0s; transition-delay: calc(var(--t-step) * 2); }
-.hero__info-btn { position: relative; z-index: 2; }
+.hero__info-btn { position: relative; z-index: var(--z-above); }
 .hero[data-entering] .hero__roast > * { transition: none; }   /* while the entrance moves them (scripts/hero.js) */
 
 .hero__link {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   min-height: 56px; height: 100%; padding: var(--hero-cell-y) var(--gutter);
-  font: 700 var(--type-control) / 1.2 var(--sans); text-transform: uppercase; letter-spacing: var(--track-control);
+  font: var(--weight-bold) var(--type-control) / 1.2 var(--sans); text-transform: uppercase; letter-spacing: var(--track-control);
   transition: background-color var(--t-out) var(--ease-out);
 }
 .hero__links { grid-template-columns: minmax(0, 1fr); }
@@ -157,7 +157,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
     flex: 1; align-self: flex-end; margin-top: calc(var(--hero-photo) + var(--hero-fade));
   }
   .hero__grid::before, .hero__grid::after { content: ""; position: absolute; left: calc(50% - 50vw); right: calc(50% - 50vw); pointer-events: none; }
-  .hero__grid::before { z-index: -1; top: calc(-1 * var(--hero-fade)); bottom: 0; background: linear-gradient(to bottom, var(--fade-hero)); }
+  .hero__grid::before { z-index: var(--z-under); top: calc(-1 * var(--hero-fade)); bottom: 0; background: linear-gradient(to bottom, var(--fade-hero)); }
   .hero__grid::after { top: 0; border-top: var(--hair) solid var(--line); }
   .hero__title {
     grid-row: 1 / 4; align-self: center; width: auto; max-width: none;
@@ -199,18 +199,18 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
    five floating packs (a render on transparency), reaching out of the card; below L under the words. The words stand at the top of the box (Tim, 10 Dec). */
 .promo__box { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--g-bg); color: var(--g-fg); }
 .promo__main { display: grid; align-content: start; gap: var(--text-gap); padding: var(--block-pad); }   /* the new arrivals' grey card's padding (Tim, 10 Dec) */
-.promo__eyebrow { font: 700 var(--type-control) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); color: var(--c-lavender); }
+.promo__eyebrow { font: var(--weight-bold) var(--type-control) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); color: var(--c-lavender); }
 .promo__title { font-size: var(--type-display); overflow-wrap: anywhere; text-box: trim-both cap alphabetic; margin-top: var(--text-gap); }
-.promo__until { font: 700 var(--type-control) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); color: var(--g-soft); }
+.promo__until { font: var(--weight-bold) var(--type-control) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); color: var(--g-soft); }
 .promo__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--text-gap); }   /* as far below «до …» as the offer is below the eyebrow (Tim, 10 Dec): the grid's gap + --text-gap, as the title's margin */
 .promo__code {
   position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 12px; min-height: var(--control-h);
   padding: 0 calc(var(--control-x) + 8px); border: var(--hair) solid var(--line); color: var(--g-fg); cursor: pointer; white-space: nowrap;
 }
 .promo__label { font-size: var(--type-body); color: var(--g-soft); }
-.promo__value { font: 700 var(--type-control) / 1 var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); }
+.promo__value { font: var(--weight-bold) var(--type-control) / 1 var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); }
 .promo__code svg { width: 20px; height: 20px; flex: none; }
-.promo__code::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tint); opacity: 0; transition: opacity var(--t-out) var(--ease-out); }
+.promo__code::before { content: ""; position: absolute; inset: 0; z-index: var(--z-under); background: var(--tint); opacity: 0; transition: opacity var(--t-out) var(--ease-out); }
 .promo__code:active::before { opacity: 1; }
 @media (--mouse) { .promo__code:hover::before { opacity: 1; transition-duration: var(--t-in); } }
 .promo__code:focus-visible { outline: 2px solid var(--g-fg); outline-offset: 2px; }
@@ -218,7 +218,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
    edges onto the page's white (sideways never past half the gutter, so the page never scrolls sideways); it takes no
    clicks */
 .promo__box { position: relative; }
-.promo__image { position: relative; z-index: 1; display: block; aspect-ratio: 8 / 7; margin: -6% calc(-0.5 * var(--gutter)) -16%; pointer-events: none; }
+.promo__image { position: relative; z-index: var(--z-raised); display: block; aspect-ratio: var(--ratio-promo); margin: -6% calc(-0.5 * var(--gutter)) -16%; pointer-events: none; }
 .promo__image img { display: block; width: 100%; height: 100%; object-fit: contain; }
 @container col (--L) {
   .promo__box { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -232,7 +232,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 .promo, .featured, .pick { padding-bottom: calc(var(--nav-h) + var(--section-y-s)); }   /* one gap down the white run: its top padding (.section--first; Tim, 10 Dec) */
 .pick__box { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--text-gap) var(--gap); padding: var(--tile-pad); background: var(--g-bg); color: var(--g-fg); text-decoration: none; }
 /* the whole box is the link: hovered or pressed, its own ground takes the tint (a layer under its words); nothing moves */
-.pick__box::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tint); opacity: 0; transition: opacity var(--t-out) var(--ease-out); }
+.pick__box::before { content: ""; position: absolute; inset: 0; z-index: var(--z-under); background: var(--tint); opacity: 0; transition: opacity var(--t-out) var(--ease-out); }
 .pick__box:active::before { opacity: 1; }
 @media (--mouse) { .pick__box:hover::before { opacity: 1; transition-duration: var(--t-in); } }
 .pick__box:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 4px; }
@@ -259,7 +259,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 .featured__track[data-turning] .featured__slide { visibility: hidden; }
 .featured__track[data-turning] [data-part="show"] { visibility: visible; }
 .featured__track[data-turning] .featured__text { position: relative; }
-.curl-sheet { position: absolute; z-index: 7; max-width: none; pointer-events: none; }   /* wider than the track where the lifted sheet reaches past it (base.css caps a canvas at its box: the sheet was squeezed, Tim, round 8) */
+.curl-sheet { position: absolute; z-index: var(--z-over-link); max-width: none; pointer-events: none; }   /* wider than the track where the lifted sheet reaches past it (base.css caps a canvas at its box: the sheet was squeezed, Tim, round 8) */
 .featured__slide { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; }   /* the slides share one cell: the tallest sets it, the text of the others takes the room */
 .featured__text {
   display: flex; flex-direction: column; justify-content: space-between; gap: var(--section-gap);
@@ -267,7 +267,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 }
 .featured__intro { display: grid; gap: var(--text-gap); }
 .featured__name { font-size: var(--type-title); }
-.featured__name a::after { content: ""; position: absolute; inset: 0; z-index: 6; }
+.featured__name a::after { content: ""; position: absolute; inset: 0; z-index: var(--z-link); }
 .featured__name a:focus-visible { outline: none; }
 .featured__name a:focus-visible::after { outline: 2px solid var(--c-ink); outline-offset: -4px; box-shadow: inset 0 0 0 2px var(--c-paper); }   /* ink on the text, the white line on the photo */
 .featured__about { font-size: var(--type-body-l); line-height: var(--lh-text); max-width: 34em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--lines, 8); line-clamp: var(--lines, 8); overflow: hidden; }
@@ -284,18 +284,18 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
   .featured__facts { grid-template-columns: minmax(min-content, 1fr) minmax(0, 1fr); }   /* even; on L's narrowest screens (1000–1030) the chart keeps its size and its half is a little wider */
   .featured__facts > * + * { border-top: 0; border-left: var(--hair) solid var(--line); }
 }
-.featured__media { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 1; overflow: hidden; background: var(--c-black); color: var(--c-paper); }
+.featured__media { position: relative; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: var(--ratio-square); overflow: hidden; background: var(--c-black); color: var(--c-paper); }
 .featured__media picture { position: absolute; inset: 0; }
 .featured__media img { width: 100%; height: 100%; object-fit: cover; }
 .featured__caption {
-  position: relative; z-index: 6; pointer-events: none; padding: var(--lead-caption) calc(var(--block-pad) + 16px) var(--block-pad) var(--block-pad);
+  position: relative; z-index: var(--z-link); pointer-events: none; padding: var(--lead-caption) calc(var(--block-pad) + 16px) var(--block-pad) var(--block-pad);
   font-size: var(--type-lead); line-height: var(--lh-compact);
   background: linear-gradient(to bottom, var(--fade-caption));
 }
 @container col (--L) {
   .featured__slide { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
-  .featured__track { aspect-ratio: 2; }
-  .featured__text { aspect-ratio: 1; overflow: hidden; }
+  .featured__track { aspect-ratio: var(--ratio-wide); }
+  .featured__text { aspect-ratio: var(--ratio-square); overflow: hidden; }
 }
 
 /* ── image blocks (our approach, about us) ──────────────────────────────────────────────────────────────────────
@@ -306,7 +306,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 .story--dark { background: var(--c-black); color: var(--c-paper); }
 .story--light { background: var(--c-paper); color: var(--c-ink); }
 .story__col { display: grid; }
-.story__text { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--action-gap); padding-block: var(--block-pad); }
+.story__text { position: relative; z-index: var(--z-raised); display: flex; flex-direction: column; align-items: flex-start; gap: var(--action-gap); padding-block: var(--block-pad); }
 .story__title { font-size: var(--type-h3); max-width: 15em; }
 .story__image { margin-inline: calc(-1 * var(--gutter)); }
 .story__image img { width: 100%; height: auto; }
@@ -329,9 +329,9 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 .wall { display: grid; }
 .wall__head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--action-gap); padding-block: var(--block-pad); }
 .wall__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--hair); margin-inline: calc(-1 * var(--gutter)); background: var(--line); border-top: var(--hair) solid var(--line); }
-.wall__grid > * { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--g-bg); }
+.wall__grid > * { position: relative; aspect-ratio: var(--ratio-square); overflow: hidden; background: var(--g-bg); }
 .wall__fact { display: flex; flex-direction: column; justify-content: space-between; padding: var(--gap); }   /* --tile-pad where the cells are large (M, max) */
-.wall__num { font: 700 var(--type-display) / 1 var(--mono); letter-spacing: var(--track-mono); white-space: nowrap; }
+.wall__num { font: var(--weight-bold) var(--type-display) / 1 var(--mono); letter-spacing: var(--track-mono); white-space: nowrap; }
 .wall__num small { margin-left: 0.18em; font-size: var(--type-card-title); }
 .wall__text { max-width: 12em; font-size: var(--type-body); color: var(--g-soft); }
 .wall__long { display: none; }
@@ -345,7 +345,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
   position: absolute; inset: auto 0 0; padding: var(--lead-caption) 10px 8px; color: var(--c-paper); font-size: var(--type-small); line-height: var(--lh-compact);
   background: linear-gradient(to bottom, var(--fade-caption));
 }
-.wall__cap b { display: block; font: 700 var(--type-small) / var(--lh-compact) var(--mono); letter-spacing: var(--track-mono); text-transform: uppercase; }
+.wall__cap b { display: block; font: var(--weight-bold) var(--type-small) / var(--lh-compact) var(--mono); letter-spacing: var(--track-mono); text-transform: uppercase; }
 .wall__cap span { display: none; }
 @container col (--M) {
   .wall__long { display: inline; } .wall__short { display: none; }
@@ -383,8 +383,8 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 .business .head__lead { color: var(--c-white-80); }
 .business__cards { display: grid; gap: var(--gap); }
 @container col (--M) { .business__cards { grid-template-columns: 1fr 1fr; } }
-.bcard { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 1; overflow: hidden; background: var(--c-black); }
-.bcard__image { position: absolute; inset: 0; z-index: -1; }
+.bcard { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: var(--ratio-square); overflow: hidden; background: var(--c-black); }
+.bcard__image { position: absolute; inset: 0; z-index: var(--z-under); }
 .bcard__image img { width: 100%; height: 100%; object-fit: cover; transition: scale var(--t-move) var(--ease-out); }
 /* hovered, the photo comes a little closer, as a card's pack does (Tim, round 7; decision "hover-zoom") */
 @media (--mouse) { .bcard:hover .bcard__image img { scale: 1.04; transition-duration: var(--t-move); } }
@@ -392,7 +392,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 .bcard__info > * { border-top: var(--hair) solid var(--line); padding: var(--tile-pad); }
 .bcard__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .bcard__title { font-size: var(--type-card-title); }
-.bcard__title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.bcard__title a::after { content: ""; position: absolute; inset: 0; z-index: var(--z-raised); }
 .bcard__go svg { width: 24px; height: 24px; }
 .bcard__text { font-size: var(--type-body); line-height: var(--lh-text); color: var(--c-white-80); }
 @container col (--L) {
@@ -410,7 +410,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 .facts { border-bottom: var(--hair) solid var(--line); }
 .facts__list { display: grid; }
 .fact { position: relative; }
-.fact + .fact::before { content: ""; position: absolute; z-index: 1; top: 0; left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); border-top: var(--hair) solid var(--line); pointer-events: none; }
+.fact + .fact::before { content: ""; position: absolute; z-index: var(--z-raised); top: 0; left: calc(-1 * var(--gutter)); right: calc(-1 * var(--gutter)); border-top: var(--hair) solid var(--line); pointer-events: none; }
 .fact__open {
   position: relative; display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr; gap: 0 16px;
   width: 100%; height: 100%; padding: var(--block-pad) 0 calc(var(--block-pad) * 1.5); text-align: left;
@@ -420,7 +420,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 .fact__more { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 40px; height: 40px; color: var(--c-ink-40); transition: color var(--t-out) var(--ease-out); }
 .fact__more svg, .fmodal__close svg { width: var(--fact-plus); height: var(--fact-plus); }
 .fact__title { grid-column: 1 / -1; align-self: start; margin-top: var(--section-gap); max-width: 14em; }   /* under the icon, the three titles on one line (Tim, round 7) */
-.fact__title, .fmodal__title { font: 700 var(--type-card-title) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); text-wrap: balance; }
+.fact__title, .fmodal__title { font: var(--weight-bold) var(--type-card-title) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); text-wrap: balance; }
 @media (--mouse) {
   .fact__open:hover { background-color: var(--tint); transition-duration: var(--t-in); }
   .fact__open:hover .fact__more { color: var(--c-ink); transition-duration: var(--t-in); }
@@ -453,7 +453,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 .fmodal__body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--text-gap); padding: calc(var(--block-pad) + 16px) var(--block-pad) calc(var(--block-pad) + 40px); overflow-y: auto; }
 .fmodal__title { max-width: 14em; margin-top: calc(var(--section-gap) - var(--text-gap)); }
 .fmodal__text { display: grid; gap: 12px; font-size: var(--type-body); line-height: var(--lh-text); }
-.fmodal__close { position: absolute; z-index: 2; top: 4px; right: 4px; display: grid; place-items: center; width: 48px; height: 48px; color: var(--c-ink-40); transition: color var(--t-out) var(--ease-out); }
+.fmodal__close { position: absolute; z-index: var(--z-above); top: 4px; right: 4px; display: grid; place-items: center; width: 48px; height: 48px; color: var(--c-ink-40); transition: color var(--t-out) var(--ease-out); }
 .fmodal__close > span { display: grid; transform: rotate(45deg); }
 .fmodal__nav { position: relative; grid-area: 2 / 1; display: grid; grid-template-columns: 1fr 1fr; border-top: var(--hair) solid var(--line); }   /* one row for the three panels, under them */
 .fmodal__word { display: inline-block; }   /* a word of a line coming in (scripts/facts.js) */

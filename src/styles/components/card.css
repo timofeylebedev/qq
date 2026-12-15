@@ -15,25 +15,25 @@
 .card--dark { --ground: var(--c-black); --fade: var(--fade-card-black); --fg: var(--c-paper); --fg-soft: var(--c-white-60); --line: var(--c-white-30); --tint: var(--c-white-20); }
 
 .card__media {
-  aspect-ratio: 4 / 5; overflow: hidden;
+  aspect-ratio: var(--ratio-card); overflow: hidden;
   background: var(--ground); color: var(--fg);
   display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 }
 .card__media > * { grid-area: 1 / 1; }
-@container col (--M) { .card--half .card__media { aspect-ratio: 1; } }   /* a half-row card is square only where there are halves: below M every card is 4:5 (Tim, round 7) */
+@container col (--M) { .card--half .card__media { aspect-ratio: var(--ratio-square); } }   /* a half-row card is square only where there are halves: below M every card is 4:5 (Tim, round 7) */
 
-.card__photo { z-index: 0; }
+.card__photo { z-index: var(--z-base); }
 .card__photo img { width: 100%; height: 100%; object-fit: cover; transition: scale var(--t-move) var(--ease-out); }
 @media (--mouse) { .card:hover .card__photo img { scale: 1.04; } }   /* the photo comes a little closer, as the pack does (decision "hover-zoom") */
 
-.card__top { align-self: start; z-index: 7; pointer-events: none; display: flex; align-items: flex-start; gap: 12px; padding: var(--card-pad); }
+.card__top { align-self: start; z-index: var(--z-over-link); pointer-events: none; display: flex; align-items: flex-start; gap: 12px; padding: var(--card-pad); }
 .card__title { flex: 1; min-width: 0; font-size: var(--type-card-title); overflow-wrap: anywhere; }
 /* the name's link, stretched over the whole card (it is positioned against .card: nothing between is positioned) */
 .card__link { pointer-events: auto; }
-.card__link::after { content: ""; position: absolute; inset: 0; z-index: 6; }
+.card__link::after { content: ""; position: absolute; inset: 0; z-index: var(--z-link); }
 .card__link:focus-visible { outline: none; }
 .card__link:focus-visible::after { outline: 2px solid var(--c-ink); outline-offset: 4px; }
-.card__top .fav { position: relative; z-index: 7; pointer-events: auto; }   /* the rest of the row lets clicks through to the card's link */
+.card__top .fav { position: relative; z-index: var(--z-over-link); pointer-events: auto; }   /* the rest of the row lets clicks through to the card's link */
 @media (--mouse) {
   .card .fav { opacity: 0; transition: opacity var(--t-out) var(--ease-out); }
   .card:hover .fav, .card .fav:focus-visible, .card .fav[aria-pressed="true"] { opacity: 1; transition-duration: var(--t-in); }
@@ -53,7 +53,7 @@
 .props__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
 .props dt { white-space: nowrap; }
 .props dd { flex: 0 1 50%; min-width: 40px; }
-.props__dots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; height: 4px; border-radius: 999px; overflow: hidden; }   /* the whole bar a pill: its two ends round, the segments inside square (Tim, 10 Dec) */
+.props__dots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; height: 4px; border-radius: var(--radius-pill); overflow: hidden; }   /* the whole bar a pill: its two ends round, the segments inside square (Tim, 10 Dec) */
 .props__dots i { position: relative; background: var(--c-ink-20); overflow: hidden; }
 .props__dots i[data-on] { background: var(--c-ink); }
 .props__dots i[data-half]::before { content: ""; position: absolute; inset: 0 50% 0 0; background: var(--c-ink); }
@@ -62,9 +62,9 @@
    fade's lead-in lets clicks through to the card's link (only the two cells take them). Each cell is one control:
    a click anywhere in the weights picks the other weight (scripts/buy.js); hovered, a cell's ground is tinted. */
 .buy {
-  position: relative; z-index: 7; align-self: end; display: grid; grid-template-columns: 1fr 1fr; pointer-events: none;
+  position: relative; z-index: var(--z-over-link); align-self: end; display: grid; grid-template-columns: 1fr 1fr; pointer-events: none;
   padding-top: var(--lead-card); background: linear-gradient(to bottom, var(--fade));
-  font: 500 var(--type-price) / 1.1 var(--sans); text-transform: uppercase; letter-spacing: 0.05em;
+  font: var(--weight-medium) var(--type-price) / 1.1 var(--sans); text-transform: uppercase; letter-spacing: 0.05em;
 }
 .buy > * { border-top: var(--hair) solid var(--line); min-height: var(--control-h); pointer-events: auto; }
 .buy__weights { position: relative; display: flex; align-items: center; justify-content: center; padding: 8px 12px; cursor: pointer; transition: background-color var(--t-out) var(--ease-out); }
@@ -83,7 +83,7 @@
 .weight { position: relative; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
 .weight input { position: absolute; opacity: 0; inset: -8px; margin: 0; cursor: pointer; }
 .weight span { display: inline-flex; align-items: center; gap: 6px; opacity: 0.7; transition: opacity var(--t-out) var(--ease-out); }
-.weight span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: var(--hair) solid currentColor; }
+.weight span::before { content: ""; width: 8px; height: 8px; border-radius: var(--radius-dot); border: var(--hair) solid currentColor; }
 .weight input:checked + span { opacity: 1; }
 .weight input:checked + span::before { background: currentColor; }
 .weight input:focus-visible + span { outline: 2px solid currentColor; outline-offset: 4px; }
@@ -124,4 +124,4 @@
 .scale__line { position: relative; height: 12px; }
 .scale__line::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: var(--hair); background: var(--c-ink-60); }
 .card--dark .scale__line::before { background: var(--c-white-60); }
-.scale__dot { --t: 0.5; position: absolute; top: 50%; left: calc(var(--t) * (100% - 12px)); width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: var(--fg); }
+.scale__dot { --t: 0.5; position: absolute; top: 50%; left: calc(var(--t) * (100% - 12px)); width: 12px; height: 12px; margin-top: -6px; border-radius: var(--radius-dot); background: var(--fg); }

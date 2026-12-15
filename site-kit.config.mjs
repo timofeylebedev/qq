@@ -253,7 +253,7 @@ export default {
 
   rules: {
     // QQ's own rules (build/rules.mjs, which still fails a pull request in the site job) shown on the review page too:
-    // the same twelve rules with the same fails, read from its --json output
+    // the same thirteen rules with the same fails, read from its --json output
     code: (ctx) => {
       let out;
       try { out = execFileSync("node", ["build/rules.mjs", "--json"], { cwd: ctx.io.root, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }); }

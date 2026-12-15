@@ -5,7 +5,7 @@
    screen's edge (as the dark image block of the home page); below M the photo comes under the text ───────────── */
 .bhero { position: relative; overflow: hidden; background: var(--c-ink); color: var(--c-paper); padding-top: var(--nav-h); }
 .bhero__col { display: grid; }
-.bhero__copy { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; gap: var(--section-gap); padding-block: var(--block-pad); }
+.bhero__copy { position: relative; z-index: var(--z-raised); display: flex; flex-direction: column; justify-content: space-between; gap: var(--section-gap); padding-block: var(--block-pad); }
 .bhero__text { display: grid; gap: var(--text-gap); min-width: 0; }
 .bhero__title { font-size: var(--type-display); line-height: var(--lh-display); max-width: 12em; overflow-wrap: anywhere; }
 .bhero__lead { font-size: var(--type-body-l); line-height: var(--lh-text); max-width: 30em; color: var(--c-white-80); }
@@ -39,7 +39,7 @@
 
 /* the two free services: big photos with their text and button at the foot; the price list as a row under them */
 .offers { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); margin-bottom: var(--gap); }
-.offer { position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 1; }
+.offer { position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: var(--ratio-square); }
 .offer__image { position: absolute; inset: 0; overflow: hidden; }
 .offer__image img { width: 100%; height: 100%; object-fit: cover; }
 .offer__info {
@@ -56,10 +56,10 @@
 /* what clients say: a photo (the coffee shop with its logo), the words on ink under it */
 .reviews { display: grid; gap: var(--gap); }
 .review { display: flex; flex-direction: column; }
-.review__image { aspect-ratio: 3 / 2; overflow: hidden; background: var(--c-black); }
+.review__image { aspect-ratio: var(--ratio-photo); overflow: hidden; background: var(--c-black); }
 .review__image img { width: 100%; height: 100%; object-fit: cover; }
 .review__body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: var(--section-gap); margin: 0; padding: var(--tile-pad); }
-.review__text { margin: 0; font: 500 var(--type-body-l) / var(--lh-text) var(--sans); }
+.review__text { margin: 0; font: var(--weight-medium) var(--type-body-l) / var(--lh-text) var(--sans); }
 .review__who { font-size: var(--type-body); color: var(--c-white-80); }
 @container col (--M) { .reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container col (--L) { .reviews { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -75,7 +75,7 @@
 .qa + .qa { border-top: var(--hair) solid var(--line); }
 .qa__q {
   position: relative; display: block; padding: var(--card-pad) calc(var(--control-x) + 32px) var(--card-pad) var(--control-x); cursor: pointer; list-style: none;
-  font: 700 var(--type-body-l) / var(--lh-compact) var(--sans); transition: background-color var(--t-out) var(--ease-out);
+  font: var(--weight-bold) var(--type-body-l) / var(--lh-compact) var(--sans); transition: background-color var(--t-out) var(--ease-out);
 }
 .qa__q::-webkit-details-marker { display: none; }
 .qa__q::after {
@@ -107,7 +107,7 @@
 .ahero__bg { position: absolute; inset: 0; }
 .ahero__bg video { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
 .ahero__title { position: relative; font-size: var(--type-display); line-height: var(--lh-display); text-align: center; }
-.letter-wrap { position: relative; z-index: 1; }
+.letter-wrap { position: relative; z-index: var(--z-raised); }
 .letter {
   display: grid; gap: 1em; width: min(100%, 40rem); margin: calc(-1 * var(--section-y)) auto 0; padding: var(--block-pad);
   font-size: var(--type-lead); line-height: var(--lh-text);
@@ -117,7 +117,7 @@
 
 .team { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--row-gap) var(--gap); }
 .person { display: flex; flex-direction: column; gap: 6px; }
-.person__photo { aspect-ratio: 1; overflow: hidden; margin-bottom: 10px; background: var(--c-cloud); }
+.person__photo { aspect-ratio: var(--ratio-square); overflow: hidden; margin-bottom: 10px; background: var(--c-cloud); }
 .person__photo img { width: 100%; height: 100%; object-fit: cover; }
 .person__name { font-size: var(--type-card-title); }
 .person__role { font-size: var(--type-body); color: var(--c-ink-70); max-width: 20em; }
@@ -133,7 +133,7 @@
   overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
 }
 .strip::-webkit-scrollbar { display: none; }
-.strip__item { scroll-snap-align: start; aspect-ratio: 3 / 4; overflow: hidden; background: var(--c-cloud); }
+.strip__item { scroll-snap-align: start; aspect-ratio: var(--ratio-portrait); overflow: hidden; background: var(--c-cloud); }
 .strip__photo img { width: 100%; height: 100%; object-fit: cover; }
 @container col (--M) { .strip { --per: 3; } }
 @container col (--L) { .strip { --per: 5; } }
@@ -150,7 +150,7 @@
 .social__icon svg { width: 24px; height: 24px; }
 .social__name { overflow-wrap: anywhere; }
 .social__cell[data-net="youtube"] .social__icon svg { width: 28px; height: 28px; margin-inline: -2px; }   /* the wide, low mark reads as large as the others (as in the footer) */
-a.social__cell::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tint); opacity: 0; transition: opacity var(--t-out) var(--ease-out); }
+a.social__cell::before { content: ""; position: absolute; inset: 0; z-index: var(--z-under); background: var(--tint); opacity: 0; transition: opacity var(--t-out) var(--ease-out); }
 a.social__cell:active::before { opacity: 1; }
 @media (--mouse) { a.social__cell:hover::before { opacity: 1; transition-duration: var(--t-in); } }
 a.social__cell:focus-visible { outline: 2px solid var(--g-fg); outline-offset: -4px; }

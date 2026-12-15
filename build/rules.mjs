@@ -6,9 +6,10 @@
 //     the bag counter), and no screen units (vw, vh, svh, cqi…) outside the rules a decision lists (decisions.json css)
 //  3. layout steps only at S 22rem, M 43rem, L 58rem, max 1520px (container queries name them: col (--M), from
 //     scale.json steps) and the page steps of media.css
-//  4. no rounded corners but pills and dots (radius 999px or 50%; 0 takes a browser's own rounding off)
-//  5. motion only from motion.css: transitions and animations use var(--t-…) and var(--ease-…)
-//  6. faces only through var(--sans), var(--mono), var(--digits)
+//  4. no rounded corners but pills and dots (var(--radius-pill) 999px or var(--radius-dot) 50%; 0 takes a browser's
+//     own rounding off)
+//  5. motion only from motion.json: transitions and animations use var(--t-…) and var(--ease-…)
+//  6. faces only through var(--sans), var(--mono), var(--digits) (system.json faces)
 //  7. every var() is defined somewhere, and every token of the scale is used
 //  8. the scale holds its own rules (ladder, type relations, contrast: build/tokens.mjs)
 //  9. every decision is complete (id, kind, what, why, decided)
@@ -16,6 +17,8 @@
 //     ground); only a state (the current dot, a field focused from the keyboard) may draw its border in ink
 // 11. every fade eased: gradients are colors.json fades, one over a whole block, or solid bands for lines
 // 12. hovers never move anything (Tim, round 5): a :hover rule tints a ground or fades a colour, never transforms
+// 13. the system's values only from tokens: z-index a layer, font-weight a weight, aspect-ratio a ratio, stroke-width
+//     a stroke, border-radius a radius (design/system.json, written into tokens.gen.css by build/tokens.mjs)
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { resolve, join, relative } from "node:path";
 import { check, roles } from "./tokens.mjs";
@@ -96,8 +99,10 @@ const where = (b) => `${b.file}:${b.line} ${b.selector.slice(0, 60)}`;
 }
 // 4
 {
-  const fails = blocks.filter((b) => [...b.body.matchAll(/border(-(top|bottom|start|end)-(left|right|start|end))?-radius\s*:\s*([^;]+)/g)].some((m) => !/^(999px|50%|0)$/.test(m[4].trim())) || /clip-path\s*:[^;]*\bround\b/.test(b.body)).map(where);
-  rule("No rounded corners", "border-radius only 999px (pills) or 50% (dots), or 0 (the browsers' own rounding taken off)", fails);
+  const radii = JSON.parse(read("design/system.json")).radii;
+  const ok = new Set(Object.keys(radii).filter((k) => !k.startsWith("$")).map((k) => `var(--radius-${k})`));
+  const fails = blocks.filter((b) => [...b.body.matchAll(/border(-(top|bottom|start|end)-(left|right|start|end))?-radius\s*:\s*([^;]+)/g)].some((m) => !ok.has(m[4].trim()) && m[4].trim() !== "0") || /clip-path\s*:[^;]*\bround\b/.test(b.body)).map(where);
+  rule("No rounded corners", "border-radius only var(--radius-pill) 999px or var(--radius-dot) 50% (system.json), or 0 (the browsers' own rounding taken off)", fails);
 }
 // 5
 {
@@ -108,12 +113,12 @@ const where = (b) => `${b.file}:${b.line} ${b.selector.slice(0, 60)}`;
       if (!(/^\s*animation\s*$/.test(prop) && /\d+s\b/.test(val) && /hero-drift/.test(val)) && !/opacity 0\.3s var\(--ease-out\)/.test(val)) fails.push(where(b) + `: ${prop.trim()}: ${val.trim().slice(0, 50)}`);
     }
   }
-  rule("Motion only from motion.css", "transitions use var(--t-in/out/move) and var(--ease-out/move/leave); the hero's slow drift is the one loop", fails);
+  rule("Motion only from motion.json", "transitions use var(--t-in/out/move) and var(--ease-out/move/leave); the hero's slow drift is the one loop", fails);
 }
 // 6
 {
   const fails = blocks.filter((b) => /font-family\s*:(?!\s*(var\(--(sans|mono|digits)\)|"(Apercu|PT Mono|Technology)"))/.test(b.body) || b.body.split(";").some((d) => /^\s*font\s*:/.test(d) && !/var\(--(sans|mono|digits)\)\s*$|:\s*inherit\s*$/.test(d.trim()))).filter((b) => !b.file.endsWith("base.css") && !b.file.endsWith("fonts.css")).map(where);
-  rule("Faces only through tokens", "font-family is var(--sans) or var(--mono)", fails);
+  rule("Faces only through tokens", "font-family is var(--sans) or var(--mono) (system.json faces)", fails);
 }
 // 7
 {
@@ -179,6 +184,28 @@ const where = (b) => `${b.file}:${b.line} ${b.selector.slice(0, 60)}`;
   const zoom = new Set(decisions.flatMap((d) => d.hover || []));
   const fails = blocks.filter((b) => /:hover/.test(b.selector) && /(^|;)\s*(transform|translate|scale|rotate)\s*:/.test(b.body) && !zoom.has(b.selector)).map(where);
   rule("Hovers never move", `no :hover rule transforms, translates, scales or rotates anything: a hover tints its own ground (but the ${zoom.size} picture zooms of decision hover-zoom)`, fails);
+}
+// 13
+{
+  // a layer, a weight, a ratio, a stroke: a name of design/system.json, never a number (the number is the token's)
+  const system = JSON.parse(read("design/system.json"));
+  const names = (g) => Object.keys(system[g]).filter((k) => !k.startsWith("$"));
+  const token = { "z-index": ["z", names("layers")], "font-weight": ["weight", names("weights")], "aspect-ratio": ["ratio", names("ratios")], "--aspect": ["ratio", names("ratios")], "stroke-width": ["stroke", names("strokes")] };
+  const keep = /^(auto|inherit|initial|unset|normal)$/;
+  const fails = [];
+  // @font-face names the weight of a file (a descriptor takes no var()); --aspect is the map's own ratio, itself checked
+  for (const b of blocks.filter((b) => b.selector !== "@font-face")) for (const d of b.body.split(";")) {
+    const i = d.indexOf(":"); if (i < 0) continue;
+    const prop = d.slice(0, i).trim(), val = d.slice(i + 1).trim().replace(/\s*!important$/, "");
+    if (token[prop]) {
+      const [pre, ok] = token[prop], m = /^var\(--([\w-]+)\)$/.exec(val);
+      if (!keep.test(val) && !(prop === "aspect-ratio" && val === "var(--aspect)") && !(m && m[1].startsWith(pre + "-") && ok.includes(m[1].slice(pre.length + 1)))) fails.push(where(b) + `: ${prop}: ${val}`);
+    }
+    // the shorthand: font: <weight> <size>/<height> <face>, its weight a token
+    if (prop === "font" && !/^inherit$/.test(val) && !/^var\(--weight-[\w-]+\)\s/.test(val)) fails.push(where(b) + `: font: ${val.slice(0, 40)}`);
+  }
+  const n = ["layers", "weights", "ratios", "strokes", "radii"].map((g) => `${names(g).length} ${g}`).join(", ");
+  rule("System values only from tokens", `z-index, font-weight (and font's weight), aspect-ratio, stroke-width and border-radius name a token of system.json (${n})`, fails);
 }
 
 let bad = 0;

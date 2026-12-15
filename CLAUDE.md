@@ -73,13 +73,18 @@ project's notes for the claude.ai project "QQ" are in its doc `claude/website-sy
 
 ## Rules in the code (build/rules.mjs checks them)
 
-`npm run rules` runs build/rules.mjs (it fails on a broken rule, also in CI), then `site-kit rules`: the same twelve
+`npm run rules` runs build/rules.mjs (it fails on a broken rule, also in CI), then `site-kit rules`: the same thirteen
 rules as the review page shows them (`qq.*`, read from `build/rules.mjs --json` by the adapter's `rules.code`) and the
 kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job's `rules-strict` is on).
 
 - **Sizes** come from `design/scale.json` only: a value at 320 and at 1440, a straight line between, the screen's
   height counting through `--vp`. No `vw`/`vh`/`cqi` in the styles except in rules a decision lists (`css` field).
   Font sizes are `var(--type-*)`. Both ends of a role sit on the ladder; type levels in `relations` stay ×1.125 apart.
+- **Motion and the rest of the system** are named: the curves and times in `design/motion.json` (`--ease-*`, `--t-*`;
+  `motion.css` keeps reduced motion and the page transitions), the faces, weights, layers, radii, ratios and strokes in
+  `design/system.json` (`--sans`/`--mono`, `--weight-*`, `--z-*`, `--radius-*`, `--ratio-*`, `--stroke-*`), all written
+  into `tokens.gen.css` by `build/tokens.mjs`. A z-index, font-weight (also the `font` shorthand's), aspect-ratio,
+  stroke-width or border-radius is a `var()` of one («System values only from tokens»); `@font-face` keeps its numbers.
 - **Colours** from `design/colors.json` only (`--c-*`). Secondary text is `--c-ink-70` (`--g-soft` of the ground); ink-60 only for large
   text; ink-30 only for the catalog's inactive tabs (decision `tabs-30`).
 - **Layout steps**: container queries on the column `col` at S 22rem, M 43rem, L 58rem (and `max` 1520px: the column at
@@ -100,7 +105,7 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
   The hero's and the footer's links are not under this rule yet (a question to Tim, round 2).
 - **Grammar**: no rounded corners (pills and dots only; `border-radius: 0` on controls takes Safari's own off); cells divided by hairlines (`--hair`, `--line`); mono bold
   capitals (PT Mono Bold) for names and headings, Apercu for text; one hover timing (`--t-in` 0.2s in, `--t-out` 0.45s out) and the
-  curves of `motion.css`; a hover tints only its own item (`--tint`: white on dark grounds, ink on light) and never
+  curves of `design/motion.json`; a hover tints only its own item (`--tint`: white on dark grounds, ink on light) and never
   moves anything (no transform in a `:hover` rule: «Hovers never move»; the one exception, the photo of a card coming a
   little closer, is decision `hover-zoom`, its selectors in its `hover` field). Titles of the h2 role are trimmed
   (`text-box: trim-both cap alphabetic`). A pointer's focus changes nothing; scripts
@@ -272,8 +277,8 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
   link (a card, the navbar) opens without the box. So a view transition from a boxed page to a boxed page is seen only
   in Safari 26+ on a Mac (the box on by itself); elsewhere open each page with `?qqbox=1` and test them one by one.
   The catalog's filters keep the address's other parameters, so `?qqbox` / `?qqgl` stay there while filtering.
-- `npm run rules` runs QQ's `build/rules.mjs` (the twelve rules of the system; it fails) and then `site-kit rules`
-  (the same twelve as `qq.*` and the kit's lessons, `learn.*`); `npx site-kit rules` alone runs only the second part.
+- `npm run rules` runs QQ's `build/rules.mjs` (the thirteen rules of the system; it fails) and then `site-kit rules`
+  (the same thirteen as `qq.*` and the kit's lessons, `learn.*`); `npx site-kit rules` alone runs only the second part.
 - Headless Chromium with WebGL (the curl): `--use-gl=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist`.
 - A reload keeps the scroll place (`scripts/scroll.js`, sessionStorage): to test from the top, open the page anew.
 - Bigger browser text: DevTools `Page.setFontSizes` (the audit does 24px).

@@ -42,7 +42,7 @@ a.footer__soc:active { background-color: var(--c-paper); color: var(--c-ink); }
 /* the top row, two cells divided by a hairline as the groups under it (Tim, 10 Dec): the newsletter (its line above
    the field) and «Мы в соцсетях» (its title above the marks); one under the other below M */
 .footer__news, .footer__follow { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 16px; padding-block: var(--tile-pad); }
-.footer__label { font: 700 var(--type-body-l) / var(--lh-compact) var(--sans); text-transform: none; letter-spacing: 0; }
+.footer__label { font: var(--weight-bold) var(--type-body-l) / var(--lh-compact) var(--sans); text-transform: none; letter-spacing: 0; }
 .footer__group { padding-block: var(--tile-pad); }
 /* the hairline under each cell runs out to the screen's edge on the sides where the column ends (--out-l, --out-r),
    until the column stops and the footer is framed */
@@ -69,7 +69,7 @@ a.footer__soc:active { background-color: var(--c-paper); color: var(--c-ink); }
 }
 @container col (--L) {
   .footer__inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .footer__brand { order: 0; aspect-ratio: 1; place-self: stretch; justify-content: flex-end; border-right: var(--hair) solid var(--line); padding-right: var(--tile-pad); }
+  .footer__brand { order: 0; aspect-ratio: var(--ratio-square); place-self: stretch; justify-content: flex-end; border-right: var(--hair) solid var(--line); padding-right: var(--tile-pad); }
   /* the flame's mass centre (measured over its whole animation: 50.5% across, 62.9% down its box) on the square's middle */
   .footer__mark { position: absolute; left: 50%; top: 50%; transform: translate(-50.5%, -62.9%); }
   .footer__links { order: 0; grid-template-rows: auto auto 1fr; }

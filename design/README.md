@@ -132,16 +132,24 @@ ink-60 and ink-50 fail for small text: decision `secondary-text`).
 - **Fades are eased and whole.** Every fade (`design/colors.json` fades: hero, top, caption, panel, card) is one curve,
   cubic-bezier(0.5, 0, 0.5, 1) (Tim's pick in the fade tuner, round 6), in 16 stops laid over the whole block it
   stands under, never a fade over a solid band; tuned in the fade tuner (`design/fade-tuner/`).
-- **No rounded corners.** Only pills and dots are round.
+- **No rounded corners.** Only pills and dots are round (`--radius-pill`, `--radius-dot`; 0 takes a browser's own
+  rounding off).
 - **A card is one step off its ground**: cloud cards on white, black photo cards, black business cards on cool grey.
 - **Names are mono capitals**, everything you read is Apercu.
 - **Motion:** things arrive on `--ease-out`, travel on `--ease-move`, leave on `--ease-leave`; hovers come in at 0.2s and
   go out at 0.45s. The packs are static pictures: they move only with their card
   (a card rising into place brings its pack with it). Cards of
   a sideways row show only inside the column: they rise in and sink away. When the home page opens the hero's dock
-  rises (`--t-intro`) and its cells arrive part by part: the title line by line, the countdown row by row, the links
+  rises (1.4s: `design/intro.json`) and its cells arrive part by part: the title line by line, the countdown row by row, the links
   one by one (GSAP, `scripts/hero.js`). The countdown's segments fade on and off like LCD glass (`--ease-glass`).
   The burger's menu slides down from under the bar. With «reduce motion» nothing moves.
+  The curves and the times are `design/motion.json` (`--ease-*`, `--t-*`); `motion.css` keeps what uses them.
+- **The rest of the system is named too** (`design/system.json`, written into `tokens.gen.css` by `build/tokens.mjs`):
+  the faces (`--sans`, `--mono`), the weights (`--weight-regular` 400, `-medium` 500, `-bold` 700: no others), the
+  layers (`--z-*`: what stands over what, by name, from `under` -1 to `skip` 100), the radii (above), the ratios of
+  pictures (`--ratio-*`: square, map, wide, photo 3/2, portrait 3/4, card 4/5, promo 8/7) and the strokes of the
+  drawn lines (`--stroke-*`, 0.45 to 1.2). `build/rules.mjs` («System values only from tokens») fails on a number in
+  their place.
 
 ## The pack
 
