@@ -5,8 +5,7 @@
   "scripts": {
     "predev": "node build/data.mjs && node build/taste.mjs && node build/people.mjs && node build/choose.mjs && node build/quiz.mjs && node build/feedback.mjs && node build/tokens.mjs",
     "dev": "vite",
-    "prestudio": "npm run predev",
-    "studio": "vite --open /__studio/",
+    "studio": "node build/studio.mjs",
     "prebuild": "node build/data.mjs && node build/taste.mjs && node build/people.mjs && node build/choose.mjs && node build/quiz.mjs && node build/feedback.mjs && node build/tokens.mjs",
     "build": "vite build",
     "preview": "vite preview",
@@ -41,7 +40,7 @@
     "parse5": "^8.1.1",
     "playwright": "^1.65.2",
     "sharp": "^0.35.5",
-    "site-kit": "github:timofeylebedev/site-kit#v0.2.1",
+    "site-kit": "github:timofeylebedev/site-kit#81098598887c909465f2de0ad8b8316bf878dd8c",
     "svgo": "^4.1.0",
     "terser": "^5.51.2",
     "vite": "^8.3.4"

@@ -16,8 +16,8 @@ project's notes for the claude.ai project "QQ" are in its doc `claude/website-sy
   page, the audit, the lessons learned as code rules and the CI workflows are the kit's; what is particular to QQ is in
   its adapter, `site-kit.config.mjs` (pages, sizes, palette groups, probes, scenarios, QQ's rules, audit, report blocks).
   The kit is pinned to a release tag in two places: `package.json` (`"site-kit": "github:timofeylebedev/site-kit#<tag>"`)
-  and the `uses: …@…` lines of `.github/workflows/`. Raise both together, on purpose, in a PR of its own (now `v0.2.1`,
-  with the studio's round 2). A change to the kit's code goes in a site-kit PR, never into `node_modules/`. The kit's
+  and the `uses: …@…` lines of `.github/workflows/`. Raise both together, on purpose, in a PR of its own (`v0.2.1` had
+  the studio's round 2; round 3's PR pins the kit's PR commit until its release, `v0.3.0`, then the tag again). A change to the kit's code goes in a site-kit PR, never into `node_modules/`. The kit's
   own lessons: `node_modules/site-kit/AGENTS.md`.
 - **The review page of the design system** (every colour, size, step, rule, finding, decision, question, and the review
   rounds of `design/report/data.json`): site-kit's page, built by `npm run report` into `.site-kit/report/` (open its
@@ -57,10 +57,16 @@ project's notes for the claude.ai project "QQ" are in its doc `claude/website-sy
   checks/README.md): the check then accepts it and brings it back when its value moves.
 - **The studio** (site-kit's live design tool, `npm run studio` → http://localhost:5173/__studio/; development only,
   `studio()` in vite.config.js, settings under `studio` in the adapter; how it works: site-kit's `studio/README.md`).
-  Everything Tim does there is a **prototype** first: ops in `design/prototype/prototype.json` and Claude's drafts,
-  options and new pages in `design/prototype/drafts/`, shown by the dev server on every page and never in the build;
+  `npm run studio` is `build/studio.mjs`, a copy of site-kit's `studio/bootstrap.mjs` (keep it the same): it installs
+  the kit the lock names when node_modules holds another, runs predev, then `site-kit studio start`, which stops this
+  site's leftover dev servers, clears Playwright's stale lock and installs a missing browser in the background.
+  Everything the studio writes is in **`design/studio/`, which git never tracks** (so it never blocks a pull or a
+  checkout; its history is the private ref `refs/studio/work`: `npx site-kit studio history`, `… restore <n>`).
+  Everything Tim does there is a **prototype** first: ops in `design/studio/prototype.json` and Claude's drafts,
+  options and new pages in `design/studio/drafts/`, shown by the dev server on every page and never in the build;
+  the canvas (its pages and objects) in `design/studio/canvas/`;
   the token edits (the Tokens page, the scale's chart, the inspector) are checked by `build/tokens.mjs` on a copy and
-  written to `design/scale.json` / `design/colors.json` only by «Make it real». Comments are `design/comments/*.json`;
+  written to `design/scale.json` / `design/colors.json` only by «Make it real». Comments are `design/studio/comments/*.json`;
   boards `design/boards/*.json`; a request (from «Send to Claude» or «Make it real») is a folder in `design/requests/`
   (`request.md` first, pictures in `shots/`). In development only, the pages are written with the studio's source map
   (`data-sk…` attributes: `writePages(dev)` in vite.config.js); a build with them fails. Work that comes from the
