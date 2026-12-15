@@ -1,30 +1,30 @@
 {
  "schema": 1,
  "site": "QQ Coffee",
- "generated": "2026-12-15T12:43:23.741Z",
- "commit": "db405c226d4d7e569bca80169af4b429454de501",
- "ref": "main",
- "pr": null,
+ "generated": "2026-12-15T13:00:39.433Z",
+ "commit": "a71537e2e59f1c2c1439392144f986accd9c9206",
+ "ref": "claude/offer-stories",
+ "pr": "49",
  "errors": [],
  "engines": {
   "chromium": {
    "version": "159.0.8154.6",
-   "when": "2026-12-15T12:28:26.987Z",
+   "when": "2026-12-15T12:45:25.746Z",
    "quick": false,
-   "seconds": 565,
+   "seconds": 570,
    "errors": []
   },
   "webkit": {
    "version": "27.2",
-   "when": "2026-12-15T12:37:50.738Z",
+   "when": "2026-12-15T12:54:55.959Z",
    "quick": true,
-   "seconds": 333,
+   "seconds": 343,
    "errors": []
   }
  },
  "base": {
-  "commit": "349afba2ead377d438510a242b81dbb78617dfe2",
-  "generated": "2026-12-15T08:32:41.874Z"
+  "commit": "db405c226d4d7e569bca80169af4b429454de501",
+  "generated": "2026-12-15T12:43:23.741Z"
  },
  "kinds": {
   "hard": "any item is a failure",
@@ -38,13 +38,13 @@
  "summary": {
   "rules": 75,
   "errors": 0,
-  "pass": 53,
-  "warn": 10,
+  "pass": 54,
+  "warn": 9,
   "fail": 6,
   "info": 6,
-  "findings": 208,
-  "new": 14,
-  "fixed": 4,
+  "findings": 216,
+  "new": 10,
+  "fixed": 2,
   "accepted": 91,
   "questions": 19
  },
@@ -76,8 +76,8 @@
    "fresh": 0,
    "sample": [
     "catalog/ picture.card__photo img: life-box-800-DpMwwL7W.avif is on the first screen but waits (loading=lazy) (768x1024 1366x650)",
-    "picture.promo__image img: promo-packs-1280-B07NtzbU.avif is on the first screen but waits (loading=lazy) (1024x768 2560x1440)",
-    "catalog/ picture.card__photo img: life-box-1200-CMKT4Nbr.avif is on the first screen but waits (loading=lazy) (1024x768 1440x900 1920x1080 2560x1440)"
+    "catalog/ picture.card__photo img: life-box-1200-CMKT4Nbr.avif is on the first screen but waits (loading=lazy) (1024x768 1440x900 1920x1080 2560x1440)",
+    "picture.deal__pic img: promo-packs-1280-B07NtzbU.avif is on the first screen but waits (loading=lazy) (2560x1440)"
    ],
    "rank": 303
   },
@@ -91,8 +91,8 @@
    "why": "2 places",
    "fresh": 0,
    "sample": [
-    "390x844: 45.4% of the text shown, 8 of 11 headings, h1 shown (390x844)",
-    "1440x900: 48.3% of the text shown, 8 of 11 headings, h1 shown (1440x900)"
+    "390x844: 43.9% of the text shown, 8 of 11 headings, h1 shown (390x844)",
+    "1440x900: 46.7% of the text shown, 8 of 11 headings, h1 shown (1440x900)"
    ],
    "rank": 302
   },
@@ -488,18 +488,50 @@
    "id": "promo-terms",
    "severity": "ask",
    "area": "Questions",
-   "title": "The Black Friday block carries stand-ins: −10% on all coffee (Tim, 10 Dec; was −20%), code BLACKQQ, until 30 November. Black Friday 2026 was 27 November, so the date has passed. What are the real offer, code and last day — or is this for next year (then promo.show stays false until then)?",
+   "title": "The offers block now turns through four stand-in offers: a New Year set (3 кофе за 2 490 ₽, until 28 December), −15% on the first order (code HELLOQQ), free delivery from 1 799 ₽, and the free barista school for partner cafés; three of the four photos are the moodboard's (other roasters' packs). Which offers does QQ run, with what terms, codes, last days and pictures?",
    "needs": [
     "choice"
    ],
    "options": [
-    "I'll send the terms",
-    "Hide it until next year"
+    "I'll send the offers",
+    "Keep the stand-ins for now"
    ],
-   "since": "2026-12-10",
-   "from": "Tim's comments on the home page, 10 Dec",
-   "why": "open since 2026-12-10 (Tim's comments on the home page, 10 Dec)",
-   "rank": 206
+   "since": "2026-12-15",
+   "from": "The offers as stories, 15 Dec",
+   "why": "open since 2026-12-15 (The offers as stories, 15 Dec)",
+   "rank": 201
+  },
+  {
+   "type": "rule",
+   "id": "fallback.fonts",
+   "severity": "warn",
+   "area": "Fallbacks",
+   "title": "The fallback font keeps the layout",
+   "kind": "tolerance",
+   "why": "20 places",
+   "fresh": 3,
+   "sample": [
+    "a.btn: «Собрать набор» 1 → 1 lines, 171 → 192px wide with the fallback font (390x844 1440x900)",
+    "a.btn: «В каталог» 1 → 1 lines, 132 → 146px wide with the fallback font (390x844 1440x900)",
+    "a.btn: «Условия доставки» 1 → 1 lines, 204 → 232px wide with the fallback font (390x844 1440x900)"
+   ],
+   "rank": 170
+  },
+  {
+   "type": "rule",
+   "id": "layers.z",
+   "severity": "warn",
+   "area": "Layers",
+   "title": "A short ladder of layers",
+   "kind": "convention",
+   "why": "9 places",
+   "fresh": 1,
+   "sample": [
+    "picture.bcard__image: z-index -1",
+    "div.story__text: z-index 1",
+    "button.hero__info-btn: z-index 2"
+   ],
+   "rank": 159
   },
   {
    "type": "rule",
@@ -508,14 +540,14 @@
    "area": "Alignment",
    "title": "Edges line up",
    "kind": "tolerance",
-   "why": "91 places",
-   "fresh": 8,
+   "why": "89 places",
+   "fresh": 0,
    "sample": [
     "a.footer__soc: left edge +1px off the line at 16 (43 blocks on it) (320x568)",
     "a.footer__soc: right edge -1px off the line at 304 (18 blocks on it) (320x568)",
     "div.footer__group a: right edge -3px off the line at 144 (4 blocks on it) (320x568)"
    ],
-   "rank": 190
+   "rank": 140
   },
   {
    "type": "rule",
@@ -525,43 +557,13 @@
    "title": "Pictures are sharp",
    "kind": "tolerance",
    "why": "19 places",
-   "fresh": 4,
+   "fresh": 0,
    "sample": [
     "picture.wall__pic img: team-yura-330-DP1ZEZUy.avif: 330px wide for 388 device px (×3) (390x844 844x390 768x1024 1440x900)",
     "picture.wall__pic img: team-katya-330-BlaJansA.avif: 330px wide for 388 device px (×3) (390x844 844x390 768x1024 1440x900)",
     "picture.wall__pic img: team-vlad-330-DCDfACi9.avif: 330px wide for 388 device px (×3) (390x844 844x390 768x1024 1440x900)"
    ],
-   "rank": 169
-  },
-  {
-   "type": "rule",
-   "id": "fallback.fonts",
-   "severity": "warn",
-   "area": "Fallbacks",
-   "title": "The fallback font keeps the layout",
-   "kind": "tolerance",
-   "why": "17 places",
-   "fresh": 1,
-   "sample": [
-    "a.btn: «В каталог» 1 → 1 lines, 132 → 146px wide with the fallback font (390x844 1440x900)",
-    "p.featured__about: «Кения Найваша PB — регио» 16 → 17 lines, 303 → 303px wide with the fallback font (390x844 1440x900)",
-    "p.featured__about: «Куа Мон в переводе с вье» 14 → 16 lines, 303 → 303px wide with the fallback font (390x844)"
-   ],
-   "rank": 167
-  },
-  {
-   "type": "rule",
-   "id": "type.widows",
-   "severity": "warn",
-   "area": "Type",
-   "title": "No paragraph ends on one short word",
-   "kind": "tolerance",
-   "why": "1 place",
-   "fresh": 1,
-   "sample": [
-    "p.wall__num: last line «лет» alone (320x568 390x844 844x390 768x1024 1024x768 1366x650 1440x900 1920x1080 2560x1440)"
-   ],
-   "rank": 151
+   "rank": 119
   },
   {
    "type": "rule",
@@ -574,7 +576,7 @@
    "fresh": 0,
    "sample": [
     "a.nav__tool, button.nav__tool, a.tabbar__item, a.hero__link, button.arrows__btn: 24×24",
-    "button.hero__info-btn, button.promo__code, svg.buy__chevron, catalog/ svg.buy__chevron, coffee/keniya-kisii/ svg.buy__chevron: 20×20",
+    "button.hero__info-btn, svg.deals__off, svg.buy__chevron, catalog/ svg.buy__chevron, coffee/keniya-kisii/ svg.buy__chevron: 20×20",
     "svg.taste__plot: 72×98"
    ],
    "rank": 117
@@ -597,38 +599,6 @@
   },
   {
    "type": "rule",
-   "id": "layers.z",
-   "severity": "warn",
-   "area": "Layers",
-   "title": "A short ladder of layers",
-   "kind": "convention",
-   "why": "8 places",
-   "fresh": 0,
-   "sample": [
-    "picture.bcard__image: z-index -1",
-    "picture.promo__image, div.story__text: z-index 1",
-    "button.hero__info-btn: z-index 2"
-   ],
-   "rank": 108
-  },
-  {
-   "type": "rule",
-   "id": "weight.total",
-   "severity": "warn",
-   "area": "Weight",
-   "title": "A first visit does not get heavier",
-   "kind": "trend",
-   "why": "5 places · 819 KB",
-   "fresh": 0,
-   "sample": [
-    "html: 1 files, 20 KB sent (was 19 KB)",
-    "js: 10 files, 53 KB sent (was 52 KB)",
-    "css: 1 files, 20 KB sent (was 19 KB)"
-   ],
-   "rank": 105
-  },
-  {
-   "type": "rule",
    "id": "shape.borders",
    "severity": "warn",
    "area": "Shape",
@@ -637,11 +607,25 @@
    "why": "3 places · 1 widths",
    "fresh": 0,
    "sample": [
-    "nav.tabbar, ul.hero__links, button.promo__code, button.pager__dot, div.arrows, button.arrows__btn: 1px",
+    "nav.tabbar, ul.hero__links, button.pager__dot, div.arrows, button.arrows__btn, div.featured__facts: 1px",
     "catalog/ input.box: 1.5px",
     "catalog/ input.box: 1.33px"
    ],
    "rank": 103
+  },
+  {
+   "type": "rule",
+   "id": "type.widows",
+   "severity": "warn",
+   "area": "Type",
+   "title": "No paragraph ends on one short word",
+   "kind": "tolerance",
+   "why": "1 place",
+   "fresh": 0,
+   "sample": [
+    "p.wall__num: last line «лет» alone (320x568 390x844 844x390 768x1024 1024x768 1366x650 1440x900 1920x1080 2560x1440)"
+   ],
+   "rank": 101
   },
   {
    "type": "rule",
@@ -665,14 +649,50 @@
    "kind": "share",
    "title": "Text is set in the roles of the scale",
    "how": "Every text holder at every measured size: its size against each role of the scale at that screen (±0.6px). Objects sized as a whole or fitted to their box (checks.typeObjects) are left out.",
-   "value": 99.9,
+   "value": 99.8,
    "unit": "% of text holders",
-   "on": 3989,
+   "on": 3983,
    "total": 3992,
    "pass": 97,
    "warn": 90,
    "status": "pass",
    "items": [
+    {
+     "key": "h2.sr|21",
+     "where": "h2.sr",
+     "what": "21px PT Mono 700",
+     "value": 21,
+     "n": 1,
+     "at": "320x568",
+     "note": "nearest role type/title = 22px"
+    },
+    {
+     "key": "h2.sr|21.19",
+     "where": "h2.sr",
+     "what": "21.19px PT Mono 700",
+     "value": 21.19,
+     "n": 1,
+     "at": "390x844",
+     "note": "nearest role type/title = 22.63px"
+    },
+    {
+     "key": "h2.sr|21.16",
+     "where": "h2.sr",
+     "what": "21.16px PT Mono 700",
+     "value": 21.16,
+     "n": 1,
+     "at": "844x390",
+     "note": "nearest role type/title = 22.54px"
+    },
+    {
+     "key": "h2.sr|22.2",
+     "where": "h2.sr",
+     "what": "22.2px PT Mono 700",
+     "value": 22.2,
+     "n": 1,
+     "at": "768x1024",
+     "note": "nearest role type/card-title = 20.4px"
+    },
     {
      "key": "catalog/ h1.sr|29.6",
      "where": "catalog/ h1.sr",
@@ -683,6 +703,15 @@
      "note": "nearest role type/h3 = 32.8px"
     },
     {
+     "key": "h2.sr|22.89",
+     "where": "h2.sr",
+     "what": "22.89px PT Mono 700",
+     "value": 22.89,
+     "n": 1,
+     "at": "1024x768",
+     "note": "nearest role type/card-title = 21.77px"
+    },
+    {
      "key": "catalog/ h1.sr|30.51",
      "where": "catalog/ h1.sr",
      "what": "30.51px PT Mono 700",
@@ -690,6 +719,15 @@
      "n": 1,
      "at": "1024x768",
      "note": "nearest role type/title = 28.29px"
+    },
+    {
+     "key": "h2.sr|22.55",
+     "where": "h2.sr",
+     "what": "22.55px PT Mono 700",
+     "value": 22.55,
+     "n": 1,
+     "at": "1366x650",
+     "note": "nearest role type/card-title = 21.11px"
     },
     {
      "key": "catalog/ h1.sr|30.07",
@@ -703,8 +741,8 @@
    ],
    "webkit": {
     "status": "pass",
-    "value": 99.9,
-    "on": 3989,
+    "value": 99.8,
+    "on": 3983,
     "total": 3992
    },
    "accepted": 0,
@@ -737,8 +775,8 @@
    },
    "accepted": 0,
    "was": {
-    "status": "pass",
-    "value": 0
+    "status": "warn",
+    "value": 1
    }
   },
   {
@@ -769,8 +807,8 @@
    "how": "Every text, background, border and icon colour the browser drew (drawings and canvases left out) against the colours of the palette (±1.5 a channel, ±1.5% alpha).",
    "value": 100,
    "unit": "% of colour uses",
-   "on": 10079,
-   "total": 10079,
+   "on": 10108,
+   "total": 10108,
    "pass": 99,
    "warn": 95,
    "status": "pass",
@@ -778,8 +816,8 @@
    "webkit": {
     "status": "pass",
     "value": 100,
-    "on": 10078,
-    "total": 10078
+    "on": 10111,
+    "total": 10111
    },
    "accepted": 0,
    "was": {
@@ -796,7 +834,7 @@
    "items": [
     {
      "key": "solid",
-     "where": "a.skip, header.nav, div.nav__bar, nav.tabbar, section.hero, div.promo__box",
+     "where": "a.skip, header.nav, div.nav__bar, nav.tabbar, section.hero, div.deals",
      "what": "solid",
      "value": 310
     },
@@ -861,7 +899,7 @@
    "items": [
     {
      "key": "1",
-     "where": "nav.tabbar, ul.hero__links, button.promo__code, button.pager__dot, div.arrows, button.arrows__btn",
+     "where": "nav.tabbar, ul.hero__links, button.pager__dot, div.arrows, button.arrows__btn, div.featured__facts",
      "what": "1px",
      "value": 65
     },
@@ -946,7 +984,7 @@
    "kind": "convention",
    "title": "A short ladder of layers",
    "how": "Distinct z-index values of positioned elements (what checks.skip leaves out excepted); more than 6 warns.",
-   "value": 8,
+   "value": 9,
    "unit": "values",
    "warn": 6,
    "status": "warn",
@@ -959,7 +997,7 @@
     },
     {
      "key": "1",
-     "where": "picture.promo__image, div.story__text",
+     "where": "div.story__text",
      "what": "z-index 1",
      "value": 1
     },
@@ -968,6 +1006,12 @@
      "where": "button.hero__info-btn",
      "what": "z-index 2",
      "value": 2
+    },
+    {
+     "key": "3",
+     "where": "div.deals__top, div.deals__side",
+     "what": "z-index 3",
+     "value": 3
     },
     {
      "key": "6",
@@ -1002,7 +1046,7 @@
    ],
    "webkit": {
     "status": "warn",
-    "value": 8
+    "value": 9
    },
    "accepted": 0,
    "was": {
@@ -1129,7 +1173,7 @@
    "kind": "tolerance",
    "title": "Edges line up",
    "how": "The left and right edges of headings, texts, buttons and cards at every measured size, grouped into lines (3+ edges within 0.5px). An edge 0.5–3px from a line is a near miss: it looks aligned and is not.",
-   "value": 91,
+   "value": 89,
    "unit": "near misses",
    "status": "warn",
    "items": [
@@ -1232,13 +1276,6 @@
      "at": "390x844"
     },
     {
-     "key": "a.btn|right|177",
-     "where": "a.btn",
-     "what": "right edge -1.61px off the line at 177 (4 blocks on it)",
-     "value": 1.61,
-     "at": "390x844"
-    },
-    {
      "key": "a.footer__soc|right|372",
      "where": "a.footer__soc",
      "what": "right edge -1px off the line at 372 (18 blocks on it)",
@@ -1334,13 +1371,6 @@
      "where": "a.footer__soc",
      "what": "left edge +1px off the line at 438.84 (10 blocks on it)",
      "value": 1,
-     "at": "844x390"
-    },
-    {
-     "key": "a.btn|right|416",
-     "where": "a.btn",
-     "what": "right edge +1.91px off the line at 415.67 (4 blocks on it)",
-     "value": 1.91,
      "at": "844x390"
     },
     {
@@ -1778,7 +1808,7 @@
    "accepted": 0,
    "was": {
     "status": "warn",
-    "value": 85
+    "value": 91
    }
   },
   {
@@ -1894,16 +1924,16 @@
    "how": "Width ÷ height of every picture, canvas and card at each size, matched to a family (1:1, 4:3, 3:2, 16:9, 4:5…) within 1.5%; a CSS aspect-ratio is shown when one is set.",
    "items": [
     {
-     "key": "picture.promo__image",
-     "where": "picture.promo__image",
-     "what": "0.75 – 1.73 · css 8 / 7 · changes with the screen",
-     "value": 5
+     "key": "picture.deal__pic",
+     "where": "picture.deal__pic",
+     "what": "0.86 – 2.42 · changes with the screen",
+     "value": 8
     },
     {
-     "key": "picture.promo__image img",
-     "where": "picture.promo__image img",
-     "what": "0.75 – 1.73 · css auto 1600 / 1401 · changes with the screen",
-     "value": 5
+     "key": "picture.deal__pic img",
+     "where": "picture.deal__pic img",
+     "what": "0.86 – 2.42 · css auto 1600 / 1401 · changes with the screen",
+     "value": 8
     },
     {
      "key": "div.featured__media picture",
@@ -2176,7 +2206,7 @@
     },
     {
      "key": "20×20",
-     "where": "button.hero__info-btn, button.promo__code, svg.buy__chevron, catalog/ svg.buy__chevron, coffee/keniya-kisii/ svg.buy__chevron",
+     "where": "button.hero__info-btn, svg.deals__off, svg.buy__chevron, catalog/ svg.buy__chevron, coffee/keniya-kisii/ svg.buy__chevron",
      "what": "20×20"
     },
     {
@@ -2319,9 +2349,9 @@
     },
     {
      "key": "promo-packs-1600.avif",
-     "where": "picture.promo__image img",
-     "what": "promo-packs-1600-qFo8lE5i.avif: 1600px wide for 2426 device px (×3)",
-     "value": 0.66,
+     "where": "picture.deal__pic img",
+     "what": "promo-packs-1600-qFo8lE5i.avif: 1600px wide for 2135 device px (×3)",
+     "value": 0.75,
      "at": "844x390"
     },
     {
@@ -2416,7 +2446,7 @@
    "accepted": 0,
    "was": {
     "status": "warn",
-    "value": 17
+    "value": 19
    }
   },
   {
@@ -2496,16 +2526,16 @@
      "at": "768x1024 1366x650"
     },
     {
-     "key": "promo-packs-1280.avif",
-     "where": "picture.promo__image img",
-     "what": "promo-packs-1280-B07NtzbU.avif is on the first screen but waits (loading=lazy)",
-     "at": "1024x768 2560x1440"
-    },
-    {
      "key": "life-box-1200.avif",
      "where": "catalog/ picture.card__photo img",
      "what": "life-box-1200-CMKT4Nbr.avif is on the first screen but waits (loading=lazy)",
      "at": "1024x768 1440x900 1920x1080 2560x1440"
+    },
+    {
+     "key": "promo-packs-1280.avif",
+     "where": "picture.deal__pic img",
+     "what": "promo-packs-1280-B07NtzbU.avif is on the first screen but waits (loading=lazy)",
+     "at": "2560x1440"
     }
    ],
    "webkit": {
@@ -2617,16 +2647,16 @@
      "value": 3
     },
     {
-     "key": "fact",
-     "where": ".fact",
+     "key": "arrows",
+     "where": ".arrows",
      "what": "3 on the page",
      "value": 3
     },
     {
-     "key": "arrows",
-     "where": ".arrows",
-     "what": "2 on the page",
-     "value": 2
+     "key": "fact",
+     "where": ".fact",
+     "what": "3 on the page",
+     "value": 3
     },
     {
      "key": "story",
@@ -2665,9 +2695,15 @@
      "value": 1
     },
     {
-     "key": "promo",
-     "where": ".promo",
+     "key": "deals",
+     "where": ".deals",
      "what": "1 on the page",
+     "value": 1
+    },
+    {
+     "key": "deal",
+     "where": ".deal",
+     "what": "1 on the page · variants: deal--render",
      "value": 1
     },
     {
@@ -2937,15 +2973,15 @@
     {
      "key": "390x844",
      "where": "390x844",
-     "what": "45.4% of the text shown, 8 of 11 headings, h1 shown",
-     "value": 45.4,
+     "what": "43.9% of the text shown, 8 of 11 headings, h1 shown",
+     "value": 43.9,
      "at": "390x844"
     },
     {
      "key": "1440x900",
      "where": "1440x900",
-     "what": "48.3% of the text shown, 8 of 11 headings, h1 shown",
-     "value": 48.3,
+     "what": "46.7% of the text shown, 8 of 11 headings, h1 shown",
+     "value": 46.7,
      "at": "1440x900"
     }
    ],
@@ -2999,15 +3035,36 @@
    "kind": "tolerance",
    "title": "The fallback font keeps the layout",
    "how": "The web fonts never arrive (blocked): every heading, text and button against the normal page; a change of line count or more than 6% of width warns (the text would jump when the font comes).",
-   "value": 17,
+   "value": 20,
    "unit": "texts that jump",
    "status": "warn",
    "items": [
+    {
+     "key": "a.btnСобрать набор",
+     "where": "a.btn",
+     "what": "«Собрать набор» 1 → 1 lines, 171 → 192px wide with the fallback font",
+     "value": 12.28,
+     "at": "390x844 1440x900"
+    },
     {
      "key": "a.btnВ каталог",
      "where": "a.btn",
      "what": "«В каталог» 1 → 1 lines, 132 → 146px wide with the fallback font",
      "value": 10.61,
+     "at": "390x844 1440x900"
+    },
+    {
+     "key": "a.btnУсловия доставки",
+     "where": "a.btn",
+     "what": "«Условия доставки» 1 → 1 lines, 204 → 232px wide with the fallback font",
+     "value": 13.73,
+     "at": "390x844 1440x900"
+    },
+    {
+     "key": "a.btnБизнесу",
+     "where": "a.btn",
+     "what": "«Бизнесу» 1 → 1 lines, 113 → 129px wide with the fallback font",
+     "value": 14.16,
      "at": "390x844 1440x900"
     },
     {
@@ -3126,7 +3183,7 @@
    "accepted": 0,
    "was": {
     "status": "warn",
-    "value": 16
+    "value": 17
    }
   },
   {
@@ -3923,36 +3980,36 @@
    "kind": "trend",
    "title": "A first visit does not get heavier",
    "how": "The bytes of a first visit scrolled top to bottom at 1440×900 (×2), as sent (Brotli for text), against the last deploy of main: more than 10% more warns (scripts alone: 5%).",
-   "value": 819,
+   "value": 821,
    "unit": "KB",
    "was": {
     "status": "warn",
-    "value": 720
+    "value": 819
    },
-   "status": "warn",
+   "status": "pass",
    "items": [
     {
      "key": "html",
      "where": "html",
-     "what": "1 files, 20 KB sent (was 19 KB)",
-     "value": 20
+     "what": "1 files, 21 KB sent (was 20 KB)",
+     "value": 21
     },
     {
      "key": "js",
      "where": "js",
-     "what": "10 files, 53 KB sent (was 52 KB)",
-     "value": 53
+     "what": "11 files, 54 KB sent (was 53 KB)",
+     "value": 54
     },
     {
      "key": "css",
      "where": "css",
-     "what": "1 files, 20 KB sent (was 19 KB)",
+     "what": "1 files, 20 KB sent (was 20 KB)",
      "value": 20
     },
     {
      "key": "images",
      "where": "images",
-     "what": "22 files, 664 KB sent (was 566 KB)",
+     "what": "22 files, 664 KB sent (was 664 KB)",
      "value": 664
     },
     {
@@ -3969,7 +4026,7 @@
    "area": "Type",
    "kind": "hard",
    "title": "Every size ends on the ladder",
-   "how": "36 roles of scale.json, both ends, against 0 2 … 24 28 … 64 72 … 128 144 … 256 (read from the code).",
+   "how": "37 roles of scale.json, both ends, against 0 2 … 24 28 … 64 72 … 128 144 … 256 (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4071,7 +4128,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "Every var() defined, every token used",
-   "how": "142 custom properties used, 85 tokens in tokens.gen.css (read from the code).",
+   "how": "146 custom properties used, 88 tokens in tokens.gen.css (read from the code).",
    "status": "fail",
    "value": 4,
    "unit": "places",
@@ -4109,7 +4166,7 @@
    "area": "Layout",
    "kind": "hard",
    "title": "Layouts change only at the shared steps or a declared own step",
-   "how": "80 width container queries against 22rem, 43rem, 58rem, 1520px and the declared own steps () (read from the code).",
+   "how": "81 width container queries against 22rem, 43rem, 58rem, 1520px and the declared own steps () (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4415,7 +4472,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "Every token defined and used",
-   "how": "131 variables used, 36 scale roles (build/rules.mjs) (read from the code).",
+   "how": "135 variables used, 37 scale roles (build/rules.mjs) (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4432,7 +4489,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "The scale holds its own rules",
-   "how": "both ends of 36 roles on the ladder, 10 type pairs ≥ ×1.125, 14 colour pairs (build/rules.mjs) (read from the code).",
+   "how": "both ends of 37 roles on the ladder, 10 type pairs ≥ ×1.125, 14 colour pairs (build/rules.mjs) (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4515,6 +4572,42 @@
  ],
  "findings": [
   {
+   "key": "type.roles::h2.sr|21",
+   "rule": "type.roles",
+   "status": "pass",
+   "where": "h2.sr",
+   "what": "21px PT Mono 700",
+   "at": "320x568",
+   "new": true
+  },
+  {
+   "key": "type.roles::h2.sr|21.19",
+   "rule": "type.roles",
+   "status": "pass",
+   "where": "h2.sr",
+   "what": "21.19px PT Mono 700",
+   "at": "390x844",
+   "new": true
+  },
+  {
+   "key": "type.roles::h2.sr|21.16",
+   "rule": "type.roles",
+   "status": "pass",
+   "where": "h2.sr",
+   "what": "21.16px PT Mono 700",
+   "at": "844x390",
+   "new": true
+  },
+  {
+   "key": "type.roles::h2.sr|22.2",
+   "rule": "type.roles",
+   "status": "pass",
+   "where": "h2.sr",
+   "what": "22.2px PT Mono 700",
+   "at": "768x1024",
+   "new": true
+  },
+  {
    "key": "type.roles::catalog/ h1.sr|29.6",
    "rule": "type.roles",
    "status": "pass",
@@ -4524,6 +4617,15 @@
    "new": false
   },
   {
+   "key": "type.roles::h2.sr|22.89",
+   "rule": "type.roles",
+   "status": "pass",
+   "where": "h2.sr",
+   "what": "22.89px PT Mono 700",
+   "at": "1024x768",
+   "new": true
+  },
+  {
    "key": "type.roles::catalog/ h1.sr|30.51",
    "rule": "type.roles",
    "status": "pass",
@@ -4531,6 +4633,15 @@
    "what": "30.51px PT Mono 700",
    "at": "1024x768",
    "new": false
+  },
+  {
+   "key": "type.roles::h2.sr|22.55",
+   "rule": "type.roles",
+   "status": "pass",
+   "where": "h2.sr",
+   "what": "22.55px PT Mono 700",
+   "at": "1366x650",
+   "new": true
   },
   {
    "key": "type.roles::catalog/ h1.sr|30.07",
@@ -4548,13 +4659,13 @@
    "where": "p.wall__num",
    "what": "last line «лет» alone",
    "at": "320x568 390x844 844x390 768x1024 1024x768 1366x650 1440x900 1920x1080 2560x1440",
-   "new": true
+   "new": false
   },
   {
    "key": "shape.borders::1",
    "rule": "shape.borders",
    "status": "warn",
-   "where": "nav.tabbar, ul.hero__links, button.promo__code, button.pager__dot, div.arrows, button.arrows__btn",
+   "where": "nav.tabbar, ul.hero__links, button.pager__dot, div.arrows, button.arrows__btn, div.featured__facts",
    "what": "1px",
    "at": "",
    "new": false
@@ -4590,7 +4701,7 @@
    "key": "layers.z::1",
    "rule": "layers.z",
    "status": "warn",
-   "where": "picture.promo__image, div.story__text",
+   "where": "div.story__text",
    "what": "z-index 1",
    "at": "",
    "new": false
@@ -4603,6 +4714,15 @@
    "what": "z-index 2",
    "at": "",
    "new": false
+  },
+  {
+   "key": "layers.z::3",
+   "rule": "layers.z",
+   "status": "warn",
+   "where": "div.deals__top, div.deals__side",
+   "what": "z-index 3",
+   "at": "",
+   "new": true
   },
   {
    "key": "layers.z::6",
@@ -4776,15 +4896,6 @@
    "new": false
   },
   {
-   "key": "align.edges::a.btn|right|177",
-   "rule": "align.edges",
-   "status": "warn",
-   "where": "a.btn",
-   "what": "right edge -1.61px off the line at 177 (4 blocks on it)",
-   "at": "390x844",
-   "new": false
-  },
-  {
    "key": "align.edges::a.footer__soc|right|372",
    "rule": "align.edges",
    "status": "warn",
@@ -4890,7 +5001,7 @@
    "where": "p.wall__num",
    "what": "left edge -0.86px off the line at 17.72 (23 blocks on it)",
    "at": "844x390",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::p.wall__text|left|18",
@@ -4899,7 +5010,7 @@
    "where": "p.wall__text",
    "what": "left edge -0.86px off the line at 17.72 (23 blocks on it)",
    "at": "844x390",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::a.footer__soc|left|439",
@@ -4911,22 +5022,13 @@
    "new": false
   },
   {
-   "key": "align.edges::a.btn|right|416",
-   "rule": "align.edges",
-   "status": "warn",
-   "where": "a.btn",
-   "what": "right edge +1.91px off the line at 415.67 (4 blocks on it)",
-   "at": "844x390",
-   "new": false
-  },
-  {
    "key": "align.edges::p.wall__num|right|826",
    "rule": "align.edges",
    "status": "warn",
    "where": "p.wall__num",
    "what": "right edge +0.86px off the line at 826.28 (9 blocks on it)",
    "at": "844x390",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::a.footer__soc|right|826",
@@ -5259,7 +5361,7 @@
    "where": "p.wall__text",
    "what": "right edge -1.44px off the line at 1393.13 (9 blocks on it)",
    "at": "1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::a.footer__soc|right|1393",
@@ -5331,7 +5433,7 @@
    "where": "p.wall__num",
    "what": "left edge +1px off the line at 992 (9 blocks on it)",
    "at": "1920x1080",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::p.wall__text|left|992",
@@ -5340,7 +5442,7 @@
    "where": "p.wall__text",
    "what": "left edge +1px off the line at 992 (9 blocks on it)",
    "at": "1920x1080",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::li.fact|left|200",
@@ -5403,7 +5505,7 @@
    "where": "p.wall__num",
    "what": "left edge +1px off the line at 1312 (9 blocks on it)",
    "at": "2560x1440",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::p.wall__text|left|1312",
@@ -5412,7 +5514,7 @@
    "where": "p.wall__text",
    "what": "left edge +1px off the line at 1312 (9 blocks on it)",
    "at": "2560x1440",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::li.fact|left|520",
@@ -5598,7 +5700,7 @@
    "key": "icons.sizes::20×20",
    "rule": "icons.sizes",
    "status": "warn",
-   "where": "button.hero__info-btn, button.promo__code, svg.buy__chevron, catalog/ svg.buy__chevron, coffee/keniya-kisii/ svg.buy__chevron",
+   "where": "button.hero__info-btn, svg.deals__off, svg.buy__chevron, catalog/ svg.buy__chevron, coffee/keniya-kisii/ svg.buy__chevron",
    "what": "20×20",
    "at": "",
    "new": false
@@ -5745,7 +5847,7 @@
    "where": "picture.wall__pic img",
    "what": "team-yura-330-DP1ZEZUy.avif: 330px wide for 388 device px (×3)",
    "at": "390x844 844x390 768x1024 1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "images.sharp::team-katya-330.avif",
@@ -5754,7 +5856,7 @@
    "where": "picture.wall__pic img",
    "what": "team-katya-330-BlaJansA.avif: 330px wide for 388 device px (×3)",
    "at": "390x844 844x390 768x1024 1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "images.sharp::team-vlad-330.avif",
@@ -5763,7 +5865,7 @@
    "where": "picture.wall__pic img",
    "what": "team-vlad-330-DCDfACi9.avif: 330px wide for 388 device px (×3)",
    "at": "390x844 844x390 768x1024 1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "images.sharp::life-box-1200.avif",
@@ -5796,8 +5898,8 @@
    "key": "images.sharp::promo-packs-1600.avif",
    "rule": "images.sharp",
    "status": "warn",
-   "where": "picture.promo__image img",
-   "what": "promo-packs-1600-qFo8lE5i.avif: 1600px wide for 2426 device px (×3)",
+   "where": "picture.deal__pic img",
+   "what": "promo-packs-1600-qFo8lE5i.avif: 1600px wide for 2135 device px (×3)",
    "at": "844x390",
    "new": false
   },
@@ -5817,7 +5919,7 @@
    "where": "picture.wall__pic img",
    "what": "business-school-668-Di7YwfHB.avif: 668px wide for 842 device px (×3)",
    "at": "844x390",
-   "new": true
+   "new": false
   },
   {
    "key": "images.sharp::farm-drying-1344.avif",
@@ -5919,21 +6021,21 @@
    "new": false
   },
   {
-   "key": "images.first::promo-packs-1280.avif",
-   "rule": "images.first",
-   "status": "fail",
-   "where": "picture.promo__image img",
-   "what": "promo-packs-1280-B07NtzbU.avif is on the first screen but waits (loading=lazy)",
-   "at": "1024x768 2560x1440",
-   "new": false
-  },
-  {
    "key": "images.first::life-box-1200.avif",
    "rule": "images.first",
    "status": "fail",
    "where": "catalog/ picture.card__photo img",
    "what": "life-box-1200-CMKT4Nbr.avif is on the first screen but waits (loading=lazy)",
    "at": "1024x768 1440x900 1920x1080 2560x1440",
+   "new": false
+  },
+  {
+   "key": "images.first::promo-packs-1280.avif",
+   "rule": "images.first",
+   "status": "fail",
+   "where": "picture.deal__pic img",
+   "what": "promo-packs-1280-B07NtzbU.avif is on the first screen but waits (loading=lazy)",
+   "at": "2560x1440",
    "new": false
   },
   {
@@ -5959,7 +6061,7 @@
    "rule": "fallback.nojs",
    "status": "fail",
    "where": "390x844",
-   "what": "45.4% of the text shown, 8 of 11 headings, h1 shown",
+   "what": "43.9% of the text shown, 8 of 11 headings, h1 shown",
    "at": "390x844",
    "new": false
   },
@@ -5968,9 +6070,18 @@
    "rule": "fallback.nojs",
    "status": "fail",
    "where": "1440x900",
-   "what": "48.3% of the text shown, 8 of 11 headings, h1 shown",
+   "what": "46.7% of the text shown, 8 of 11 headings, h1 shown",
    "at": "1440x900",
    "new": false
+  },
+  {
+   "key": "fallback.fonts::a.btnСобрать набор",
+   "rule": "fallback.fonts",
+   "status": "warn",
+   "where": "a.btn",
+   "what": "«Собрать набор» 1 → 1 lines, 171 → 192px wide with the fallback font",
+   "at": "390x844 1440x900",
+   "new": true
   },
   {
    "key": "fallback.fonts::a.btnВ каталог",
@@ -5980,6 +6091,24 @@
    "what": "«В каталог» 1 → 1 lines, 132 → 146px wide with the fallback font",
    "at": "390x844 1440x900",
    "new": false
+  },
+  {
+   "key": "fallback.fonts::a.btnУсловия доставки",
+   "rule": "fallback.fonts",
+   "status": "warn",
+   "where": "a.btn",
+   "what": "«Условия доставки» 1 → 1 lines, 204 → 232px wide with the fallback font",
+   "at": "390x844 1440x900",
+   "new": true
+  },
+  {
+   "key": "fallback.fonts::a.btnБизнесу",
+   "rule": "fallback.fonts",
+   "status": "warn",
+   "where": "a.btn",
+   "what": "«Бизнесу» 1 → 1 lines, 113 → 129px wide with the fallback font",
+   "at": "390x844 1440x900",
+   "new": true
   },
   {
    "key": "fallback.fonts::p.featured__aboutКения Найваша PB — регио",
@@ -6123,7 +6252,7 @@
    "where": "p.wall__cap",
    "what": "«КсюшаОбжарка и контроль » 2 → 3 lines, 239 → 239px wide with the fallback font",
    "at": "1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "health.head::og",
@@ -6308,43 +6437,43 @@
   {
    "key": "weight.total::html",
    "rule": "weight.total",
-   "status": "warn",
+   "status": "pass",
    "where": "html",
-   "what": "1 files, 20 KB sent (was 19 KB)",
+   "what": "1 files, 21 KB sent (was 20 KB)",
    "at": "",
    "new": false
   },
   {
    "key": "weight.total::js",
    "rule": "weight.total",
-   "status": "warn",
+   "status": "pass",
    "where": "js",
-   "what": "10 files, 53 KB sent (was 52 KB)",
+   "what": "11 files, 54 KB sent (was 53 KB)",
    "at": "",
    "new": false
   },
   {
    "key": "weight.total::css",
    "rule": "weight.total",
-   "status": "warn",
+   "status": "pass",
    "where": "css",
-   "what": "1 files, 20 KB sent (was 19 KB)",
+   "what": "1 files, 20 KB sent (was 20 KB)",
    "at": "",
    "new": false
   },
   {
    "key": "weight.total::images",
    "rule": "weight.total",
-   "status": "warn",
+   "status": "pass",
    "where": "images",
-   "what": "22 files, 664 KB sent (was 566 KB)",
+   "what": "22 files, 664 KB sent (was 664 KB)",
    "at": "",
    "new": false
   },
   {
    "key": "weight.total::fonts",
    "rule": "weight.total",
-   "status": "warn",
+   "status": "pass",
    "where": "fonts",
    "what": "4 files, 63 KB sent (was 63 KB)",
    "at": "",
@@ -6389,28 +6518,16 @@
  ],
  "fixed": [
   {
-   "key": "align.edges::li.fact|right|1720",
+   "key": "align.edges::a.btn|right|177",
    "rule": "align.edges",
-   "where": "li.fact",
-   "what": "right edge -0.99px off the line at 1719.99 (8 blocks on it)"
+   "where": "a.btn",
+   "what": "right edge -1.61px off the line at 177 (4 blocks on it)"
   },
   {
-   "key": "align.edges::li.fact|right|2040",
+   "key": "align.edges::a.btn|right|416",
    "rule": "align.edges",
-   "where": "li.fact",
-   "what": "right edge -0.99px off the line at 2039.99 (8 blocks on it)"
-  },
-  {
-   "key": "images.sharp::approach-people-1440.avif",
-   "rule": "images.sharp",
-   "where": "picture.story__image img",
-   "what": "approach-people-1440-PP9TsNeI.avif: 1440px wide for 2532 device px (×3)"
-  },
-  {
-   "key": "images.sharp::approach-people-1080.avif",
-   "rule": "images.sharp",
-   "where": "picture.story__image img",
-   "what": "approach-people-1080-D-Jdt5Zb.avif: 1080px wide for 1536 device px (×2)"
+   "where": "a.btn",
+   "what": "right edge +1.91px off the line at 415.67 (4 blocks on it)"
   }
  ],
  "decisions": [
@@ -6925,8 +7042,8 @@
    "id": "promo-block",
    "kind": "decision",
    "state": "unbound",
-   "what": "A special offer after the hero (Tim, 10 Dec: Black Friday): a box in the titles' ink on the column, first in one white run with the new arrivals, «Кофе по вашему вкусу» and «Рекомендуем». Its words on the left at the top, padded as the new arrivals' grey card (--block-pad), no grid (Tim): the eyebrow in lavender, the offer in display capitals, until when under it, then, 8px below, one row — the promo code in one line (a press copies it) and «В каталог», the page's light button; on the right the floating packs (promo-packs: four packs with their own lots, rendered on transparency in the 3D project, sketch/site/float.py), under the words below L. data/site.json promo; promo.show false takes it off. Its discount, code and last day are PLACEHOLDERS, and no bag applies the code (no shop behind the site)",
-   "decided": "Tim, 2026-12-10 (Claude's form and placeholder texts, for Tim's review in the PR)"
+   "what": "The special offers after the hero (Tim, 15 Dec: option E «Истории» of the offers canvas, https://claude.ai/artifact/SMQtDsksRKw6S79RWzqMZA; the single Black Friday box of 10 Dec before it): a box on the column, first in one white run with the new arrivals, «Кофе по вашему вкусу» and «Рекомендуем», in which each offer fills the whole box in turn, as in stories. A photo fills it (cover) with the words at its foot over the eased fade «offer» (from their top below L, from their right from L, full at 30% of their block, so the lavender eyebrow stands on black: measured 7.8–8.1 : 1 on every photo at 320–1440); the render of the packs stands on the ink. The words are the earlier block's: eyebrow in lavender, the offer in display capitals, until when, then one row — the promo code in one line (a press copies it) and the page's light button. Across the top a hairline segment per offer (a 32px-tall target) fills as its 6.5 s run (scripts/offers.js), over the fade «offer-top» on a photo, and the pause; from L, for a mouse, the arrows in the foot's corner on their own black. A tap on the right two thirds goes on, on the left third back, a held finger holds it, a swipe turns it; it holds while a mouse is over it, keyboard focus is in it, it is off the screen or the tab is hidden; with «reduce motion» it never turns by itself. The box is at least --offer-h (640) tall. data/site.json promo.offers; promo.show false takes it off; one offer stands still. Every offer's terms, code and picture are PLACEHOLDERS (three photos are the moodboard's), and no bag applies a code (no shop behind the site)",
+   "decided": "Tim, 2026-12-15 (Claude's form and placeholder offers, for Tim's review in the PR)"
   },
   {
    "id": "footer-social-purple",
@@ -7301,17 +7418,17 @@
    "state": "open"
   },
   {
-   "since": "2026-12-10",
-   "from": "Tim's comments on the home page, 10 Dec",
+   "since": "2026-12-15",
+   "from": "The offers as stories, 15 Dec",
    "status": "open",
    "id": "promo-terms",
-   "ask": "The Black Friday block carries stand-ins: −10% on all coffee (Tim, 10 Dec; was −20%), code BLACKQQ, until 30 November. Black Friday 2026 was 27 November, so the date has passed. What are the real offer, code and last day — or is this for next year (then promo.show stays false until then)?",
+   "ask": "The offers block now turns through four stand-in offers: a New Year set (3 кофе за 2 490 ₽, until 28 December), −15% on the first order (code HELLOQQ), free delivery from 1 799 ₽, and the free barista school for partner cafés; three of the four photos are the moodboard's (other roasters' packs). Which offers does QQ run, with what terms, codes, last days and pictures?",
    "needs": [
     "choice"
    ],
    "options": [
-    "I'll send the terms",
-    "Hide it until next year"
+    "I'll send the offers",
+    "Keep the stand-ins for now"
    ],
    "about": [
     "data/site.json"
@@ -7380,7 +7497,7 @@
    "changed": []
   }
  ],
- "from": "the last deploy of main",
- "whose": "measured on main at db405c2, before this change (claude/offer-stories at a71537e)",
- "own": false
+ "from": "this build",
+ "whose": "measured on this commit (a71537e)",
+ "own": true
 }
