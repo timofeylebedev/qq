@@ -39,3 +39,6 @@ design/quiz-bench/out/
 *.tmp.mjs
 # site-kit: the checks' records and the review page are built, not committed
 .site-kit/
+# the studio's own work (site-kit studio, round 3): the prototype, Claude's drafts, the comments and the canvas. Never
+# tracked, so it never blocks a pull or a checkout; the studio keeps its history in the git ref refs/studio/work
+design/studio/
