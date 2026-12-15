@@ -1,30 +1,30 @@
 {
  "schema": 1,
  "site": "QQ Coffee",
- "generated": "2026-12-15T22:04:21.794Z",
- "commit": "03ba3e0eed73a4d455be1c01a397cb377953efb1",
- "ref": "claude/laughing-cerf-okg3nr",
- "pr": "50",
+ "generated": "2026-12-15T12:43:23.741Z",
+ "commit": "db405c226d4d7e569bca80169af4b429454de501",
+ "ref": "main",
+ "pr": null,
  "errors": [],
  "engines": {
   "chromium": {
    "version": "159.0.8154.6",
-   "when": "2026-12-15T21:49:25.103Z",
+   "when": "2026-12-15T12:28:26.987Z",
    "quick": false,
-   "seconds": 563,
+   "seconds": 565,
    "errors": []
   },
   "webkit": {
    "version": "27.2",
-   "when": "2026-12-15T21:58:48.417Z",
+   "when": "2026-12-15T12:37:50.738Z",
    "quick": true,
-   "seconds": 332,
+   "seconds": 333,
    "errors": []
   }
  },
  "base": {
-  "commit": "db405c226d4d7e569bca80169af4b429454de501",
-  "generated": "2026-12-15T12:43:23.741Z"
+  "commit": "349afba2ead377d438510a242b81dbb78617dfe2",
+  "generated": "2026-12-15T08:32:41.874Z"
  },
  "kinds": {
   "hard": "any item is a failure",
@@ -38,13 +38,13 @@
  "summary": {
   "rules": 75,
   "errors": 0,
-  "pass": 54,
-  "warn": 9,
+  "pass": 53,
+  "warn": 10,
   "fail": 6,
   "info": 6,
   "findings": 208,
-  "new": 0,
-  "fixed": 0,
+  "new": 14,
+  "fixed": 4,
   "accepted": 91,
   "questions": 19
  },
@@ -509,13 +509,13 @@
    "title": "Edges line up",
    "kind": "tolerance",
    "why": "91 places",
-   "fresh": 0,
+   "fresh": 8,
    "sample": [
     "a.footer__soc: left edge +1px off the line at 16 (43 blocks on it) (320x568)",
     "a.footer__soc: right edge -1px off the line at 304 (18 blocks on it) (320x568)",
     "div.footer__group a: right edge -3px off the line at 144 (4 blocks on it) (320x568)"
    ],
-   "rank": 140
+   "rank": 190
   },
   {
    "type": "rule",
@@ -525,13 +525,43 @@
    "title": "Pictures are sharp",
    "kind": "tolerance",
    "why": "19 places",
-   "fresh": 0,
+   "fresh": 4,
    "sample": [
     "picture.wall__pic img: team-yura-330-DP1ZEZUy.avif: 330px wide for 388 device px (×3) (390x844 844x390 768x1024 1440x900)",
     "picture.wall__pic img: team-katya-330-BlaJansA.avif: 330px wide for 388 device px (×3) (390x844 844x390 768x1024 1440x900)",
     "picture.wall__pic img: team-vlad-330-DCDfACi9.avif: 330px wide for 388 device px (×3) (390x844 844x390 768x1024 1440x900)"
    ],
-   "rank": 119
+   "rank": 169
+  },
+  {
+   "type": "rule",
+   "id": "fallback.fonts",
+   "severity": "warn",
+   "area": "Fallbacks",
+   "title": "The fallback font keeps the layout",
+   "kind": "tolerance",
+   "why": "17 places",
+   "fresh": 1,
+   "sample": [
+    "a.btn: «В каталог» 1 → 1 lines, 132 → 146px wide with the fallback font (390x844 1440x900)",
+    "p.featured__about: «Кения Найваша PB — регио» 16 → 17 lines, 303 → 303px wide with the fallback font (390x844 1440x900)",
+    "p.featured__about: «Куа Мон в переводе с вье» 14 → 16 lines, 303 → 303px wide with the fallback font (390x844)"
+   ],
+   "rank": 167
+  },
+  {
+   "type": "rule",
+   "id": "type.widows",
+   "severity": "warn",
+   "area": "Type",
+   "title": "No paragraph ends on one short word",
+   "kind": "tolerance",
+   "why": "1 place",
+   "fresh": 1,
+   "sample": [
+    "p.wall__num: last line «лет» alone (320x568 390x844 844x390 768x1024 1024x768 1366x650 1440x900 1920x1080 2560x1440)"
+   ],
+   "rank": 151
   },
   {
    "type": "rule",
@@ -546,22 +576,6 @@
     "a.nav__tool, button.nav__tool, a.tabbar__item, a.hero__link, button.arrows__btn: 24×24",
     "button.hero__info-btn, button.promo__code, svg.buy__chevron, catalog/ svg.buy__chevron, coffee/keniya-kisii/ svg.buy__chevron: 20×20",
     "svg.taste__plot: 72×98"
-   ],
-   "rank": 117
-  },
-  {
-   "type": "rule",
-   "id": "fallback.fonts",
-   "severity": "warn",
-   "area": "Fallbacks",
-   "title": "The fallback font keeps the layout",
-   "kind": "tolerance",
-   "why": "17 places",
-   "fresh": 0,
-   "sample": [
-    "a.btn: «В каталог» 1 → 1 lines, 132 → 146px wide with the fallback font (390x844 1440x900)",
-    "p.featured__about: «Кения Найваша PB — регио» 16 → 17 lines, 303 → 303px wide with the fallback font (390x844 1440x900)",
-    "p.featured__about: «Куа Мон в переводе с вье» 14 → 16 lines, 303 → 303px wide with the fallback font (390x844)"
    ],
    "rank": 117
   },
@@ -599,6 +613,22 @@
   },
   {
    "type": "rule",
+   "id": "weight.total",
+   "severity": "warn",
+   "area": "Weight",
+   "title": "A first visit does not get heavier",
+   "kind": "trend",
+   "why": "5 places · 819 KB",
+   "fresh": 0,
+   "sample": [
+    "html: 1 files, 20 KB sent (was 19 KB)",
+    "js: 10 files, 53 KB sent (was 52 KB)",
+    "css: 1 files, 20 KB sent (was 19 KB)"
+   ],
+   "rank": 105
+  },
+  {
+   "type": "rule",
    "id": "shape.borders",
    "severity": "warn",
    "area": "Shape",
@@ -612,20 +642,6 @@
     "catalog/ input.box: 1.33px"
    ],
    "rank": 103
-  },
-  {
-   "type": "rule",
-   "id": "type.widows",
-   "severity": "warn",
-   "area": "Type",
-   "title": "No paragraph ends on one short word",
-   "kind": "tolerance",
-   "why": "1 place",
-   "fresh": 0,
-   "sample": [
-    "p.wall__num: last line «лет» alone (320x568 390x844 844x390 768x1024 1024x768 1366x650 1440x900 1920x1080 2560x1440)"
-   ],
-   "rank": 101
   },
   {
    "type": "rule",
@@ -721,8 +737,8 @@
    },
    "accepted": 0,
    "was": {
-    "status": "warn",
-    "value": 1
+    "status": "pass",
+    "value": 0
    }
   },
   {
@@ -762,8 +778,8 @@
    "webkit": {
     "status": "pass",
     "value": 100,
-    "on": 10082,
-    "total": 10082
+    "on": 10078,
+    "total": 10078
    },
    "accepted": 0,
    "was": {
@@ -1762,7 +1778,7 @@
    "accepted": 0,
    "was": {
     "status": "warn",
-    "value": 91
+    "value": 85
    }
   },
   {
@@ -2400,7 +2416,7 @@
    "accepted": 0,
    "was": {
     "status": "warn",
-    "value": 19
+    "value": 17
    }
   },
   {
@@ -3110,7 +3126,7 @@
    "accepted": 0,
    "was": {
     "status": "warn",
-    "value": 17
+    "value": 16
    }
   },
   {
@@ -3911,32 +3927,32 @@
    "unit": "KB",
    "was": {
     "status": "warn",
-    "value": 819
+    "value": 720
    },
-   "status": "pass",
+   "status": "warn",
    "items": [
     {
      "key": "html",
      "where": "html",
-     "what": "1 files, 20 KB sent (was 20 KB)",
+     "what": "1 files, 20 KB sent (was 19 KB)",
      "value": 20
     },
     {
      "key": "js",
      "where": "js",
-     "what": "10 files, 53 KB sent (was 53 KB)",
+     "what": "10 files, 53 KB sent (was 52 KB)",
      "value": 53
     },
     {
      "key": "css",
      "where": "css",
-     "what": "1 files, 20 KB sent (was 20 KB)",
+     "what": "1 files, 20 KB sent (was 19 KB)",
      "value": 20
     },
     {
      "key": "images",
      "where": "images",
-     "what": "22 files, 664 KB sent (was 664 KB)",
+     "what": "22 files, 664 KB sent (was 566 KB)",
      "value": 664
     },
     {
@@ -4532,7 +4548,7 @@
    "where": "p.wall__num",
    "what": "last line «лет» alone",
    "at": "320x568 390x844 844x390 768x1024 1024x768 1366x650 1440x900 1920x1080 2560x1440",
-   "new": false
+   "new": true
   },
   {
    "key": "shape.borders::1",
@@ -4874,7 +4890,7 @@
    "where": "p.wall__num",
    "what": "left edge -0.86px off the line at 17.72 (23 blocks on it)",
    "at": "844x390",
-   "new": false
+   "new": true
   },
   {
    "key": "align.edges::p.wall__text|left|18",
@@ -4883,7 +4899,7 @@
    "where": "p.wall__text",
    "what": "left edge -0.86px off the line at 17.72 (23 blocks on it)",
    "at": "844x390",
-   "new": false
+   "new": true
   },
   {
    "key": "align.edges::a.footer__soc|left|439",
@@ -4910,7 +4926,7 @@
    "where": "p.wall__num",
    "what": "right edge +0.86px off the line at 826.28 (9 blocks on it)",
    "at": "844x390",
-   "new": false
+   "new": true
   },
   {
    "key": "align.edges::a.footer__soc|right|826",
@@ -5243,7 +5259,7 @@
    "where": "p.wall__text",
    "what": "right edge -1.44px off the line at 1393.13 (9 blocks on it)",
    "at": "1440x900",
-   "new": false
+   "new": true
   },
   {
    "key": "align.edges::a.footer__soc|right|1393",
@@ -5315,7 +5331,7 @@
    "where": "p.wall__num",
    "what": "left edge +1px off the line at 992 (9 blocks on it)",
    "at": "1920x1080",
-   "new": false
+   "new": true
   },
   {
    "key": "align.edges::p.wall__text|left|992",
@@ -5324,7 +5340,7 @@
    "where": "p.wall__text",
    "what": "left edge +1px off the line at 992 (9 blocks on it)",
    "at": "1920x1080",
-   "new": false
+   "new": true
   },
   {
    "key": "align.edges::li.fact|left|200",
@@ -5387,7 +5403,7 @@
    "where": "p.wall__num",
    "what": "left edge +1px off the line at 1312 (9 blocks on it)",
    "at": "2560x1440",
-   "new": false
+   "new": true
   },
   {
    "key": "align.edges::p.wall__text|left|1312",
@@ -5396,7 +5412,7 @@
    "where": "p.wall__text",
    "what": "left edge +1px off the line at 1312 (9 blocks on it)",
    "at": "2560x1440",
-   "new": false
+   "new": true
   },
   {
    "key": "align.edges::li.fact|left|520",
@@ -5729,7 +5745,7 @@
    "where": "picture.wall__pic img",
    "what": "team-yura-330-DP1ZEZUy.avif: 330px wide for 388 device px (×3)",
    "at": "390x844 844x390 768x1024 1440x900",
-   "new": false
+   "new": true
   },
   {
    "key": "images.sharp::team-katya-330.avif",
@@ -5738,7 +5754,7 @@
    "where": "picture.wall__pic img",
    "what": "team-katya-330-BlaJansA.avif: 330px wide for 388 device px (×3)",
    "at": "390x844 844x390 768x1024 1440x900",
-   "new": false
+   "new": true
   },
   {
    "key": "images.sharp::team-vlad-330.avif",
@@ -5747,7 +5763,7 @@
    "where": "picture.wall__pic img",
    "what": "team-vlad-330-DCDfACi9.avif: 330px wide for 388 device px (×3)",
    "at": "390x844 844x390 768x1024 1440x900",
-   "new": false
+   "new": true
   },
   {
    "key": "images.sharp::life-box-1200.avif",
@@ -5801,7 +5817,7 @@
    "where": "picture.wall__pic img",
    "what": "business-school-668-Di7YwfHB.avif: 668px wide for 842 device px (×3)",
    "at": "844x390",
-   "new": false
+   "new": true
   },
   {
    "key": "images.sharp::farm-drying-1344.avif",
@@ -6107,7 +6123,7 @@
    "where": "p.wall__cap",
    "what": "«КсюшаОбжарка и контроль » 2 → 3 lines, 239 → 239px wide with the fallback font",
    "at": "1440x900",
-   "new": false
+   "new": true
   },
   {
    "key": "health.head::og",
@@ -6292,43 +6308,43 @@
   {
    "key": "weight.total::html",
    "rule": "weight.total",
-   "status": "pass",
+   "status": "warn",
    "where": "html",
-   "what": "1 files, 20 KB sent (was 20 KB)",
+   "what": "1 files, 20 KB sent (was 19 KB)",
    "at": "",
    "new": false
   },
   {
    "key": "weight.total::js",
    "rule": "weight.total",
-   "status": "pass",
+   "status": "warn",
    "where": "js",
-   "what": "10 files, 53 KB sent (was 53 KB)",
+   "what": "10 files, 53 KB sent (was 52 KB)",
    "at": "",
    "new": false
   },
   {
    "key": "weight.total::css",
    "rule": "weight.total",
-   "status": "pass",
+   "status": "warn",
    "where": "css",
-   "what": "1 files, 20 KB sent (was 20 KB)",
+   "what": "1 files, 20 KB sent (was 19 KB)",
    "at": "",
    "new": false
   },
   {
    "key": "weight.total::images",
    "rule": "weight.total",
-   "status": "pass",
+   "status": "warn",
    "where": "images",
-   "what": "22 files, 664 KB sent (was 664 KB)",
+   "what": "22 files, 664 KB sent (was 566 KB)",
    "at": "",
    "new": false
   },
   {
    "key": "weight.total::fonts",
    "rule": "weight.total",
-   "status": "pass",
+   "status": "warn",
    "where": "fonts",
    "what": "4 files, 63 KB sent (was 63 KB)",
    "at": "",
@@ -6371,7 +6387,32 @@
    "new": false
   }
  ],
- "fixed": [],
+ "fixed": [
+  {
+   "key": "align.edges::li.fact|right|1720",
+   "rule": "align.edges",
+   "where": "li.fact",
+   "what": "right edge -0.99px off the line at 1719.99 (8 blocks on it)"
+  },
+  {
+   "key": "align.edges::li.fact|right|2040",
+   "rule": "align.edges",
+   "where": "li.fact",
+   "what": "right edge -0.99px off the line at 2039.99 (8 blocks on it)"
+  },
+  {
+   "key": "images.sharp::approach-people-1440.avif",
+   "rule": "images.sharp",
+   "where": "picture.story__image img",
+   "what": "approach-people-1440-PP9TsNeI.avif: 1440px wide for 2532 device px (×3)"
+  },
+  {
+   "key": "images.sharp::approach-people-1080.avif",
+   "rule": "images.sharp",
+   "where": "picture.story__image img",
+   "what": "approach-people-1080-D-Jdt5Zb.avif: 1080px wide for 1536 device px (×2)"
+  }
+ ],
  "decisions": [
   {
    "id": "font-headings",
@@ -7339,7 +7380,7 @@
    "changed": []
   }
  ],
- "from": "this build",
- "whose": "measured on this commit (03ba3e0)",
- "own": true
+ "from": "the last deploy of main",
+ "whose": "measured on main at db405c2, before this change (claude/laughing-cerf-okg3nr at 0a65241)",
+ "own": false
 }
