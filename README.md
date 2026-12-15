@@ -47,16 +47,19 @@ also run `npx playwright install chromium`: the studio takes its pictures (the s
 studio says what is missing.
 
 It shows the home page, the catalog and a coffee page at all nine screens as live frames on a board that zooms and pans
-(⌘-scroll or pinch; Space-drag; ⇧1 fits). Under the board is the scale's chart, «Across the range»: drag a role's end
-and every frame follows; on release the value is written to `design/scale.json` and built by `build/tokens.mjs`, which
-refuses (and the studio shows why) anything that breaks the system's rules. Click any element to see the tokens that
-size and colour it, the CSS rules with file and line, and the template that writes it; change a token there. ⌘Z undoes.
-E switches between editing and using the site (hold it to peek). «Send to Claude» (C) writes a request with pictures
-from every frame into `design/requests/`. Boards are `design/boards/*.json` (B to switch or save one). How it works,
-and what an agent does with a request: site-kit's `studio/README.md`.
+(⌘-scroll or pinch; Space-drag; ⇧1 fits). Select anything (click, ⇧-click, a box) and change it: its look in the
+**Design** tab, its place in **Layers** or by dragging on the board (⌘D, ⌥-drag, ⌘C/⌘V, Delete), a component on the
+**Components** page, a size or a colour on the **Tokens** page or the scale's chart under the board. **Inspect** shows
+the tokens, the CSS rules with file and line and the template line that writes the element. ⌘Z undoes everything. E
+switches between editing and using the site (hold it to peek). C leaves a comment (mark it «for Claude» for a task);
+⇧C, «Send to Claude», writes a request with pictures from every frame. Boards are `design/boards/*.json` (B to switch
+or save one). How it works, and what an agent does: site-kit's `studio/README.md` and `studio/guide/`.
 
-The studio changes `design/scale.json` and `design/colors.json` for real, like an edit in an editor: what it changed
-shows in `git diff`, and goes to Tim in a pull request like any other change.
+**Everything there is a prototype.** It is kept in `design/prototype/` (and comments in `design/comments/`), shown on
+every page of the dev server and never in the built site: the templates, styles, data and `design/scale.json` /
+`design/colors.json` do not change. The pill «Prototype · N» at the top lists the changes; **Make it real…** shows what
+would change where, writes the token changes through `build/tokens.mjs` itself and sends the rest to Claude as a request.
+Claude's code then goes to Tim in a pull request like any other change.
 
 ## Where things are
 

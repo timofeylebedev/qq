@@ -12,8 +12,10 @@ const root = import.meta.dirname;
 const src = resolve(root, "src");
 const dist = resolve(root, "dist");
 
-// run in a fresh node, so a changed template is read again
-const writePages = () => JSON.parse(execFileSync(process.execPath, ["-e",
+// run in a fresh node, so a changed template is read again. When Vite serves (never for a build), the pages are written
+// with the studio's source map: every element says where in the templates it is written (site-kit studio/srcmap)
+const SOURCE_MAP = ["--import", "site-kit/studio/srcmap/register.mjs"];
+const writePages = (dev = false) => JSON.parse(execFileSync(process.execPath, [...(dev ? SOURCE_MAP : []), "-e",
   `import("./build/pages.mjs").then(m => process.stdout.write(JSON.stringify(m.pages())))`], { cwd: root, encoding: "utf8" }));
 
 function pages() {
@@ -25,7 +27,7 @@ function pages() {
       server.watcher.on("change", (file) => {
         if (watched.some((d) => file.startsWith(d))) {
           if (file.startsWith(resolve(root, "data"))) { execFileSync(process.execPath, ["build/data.mjs"], { cwd: root }); execFileSync(process.execPath, ["build/taste.mjs"], { cwd: root }); }
-          writePages();
+          writePages(true);
           server.ws.send({ type: "full-reload" });
         }
       });
@@ -33,8 +35,9 @@ function pages() {
   };
 }
 
-const list = writePages();
-export default defineConfig({
+export default defineConfig(({ command, isPreview }) => {
+const list = writePages(command === "serve" && !isPreview);
+return {
   root: src,
   base: "./",                                   // relative addresses: the site works at a domain's root or in a folder (GitHub Pages)
   publicDir: resolve(root, "public"),
@@ -53,4 +56,5 @@ export default defineConfig({
     modulePreload: { polyfill: false },
     rollupOptions: { input: Object.fromEntries(list.map((p) => [p.replace(/\/?index\.html$/, "") || "index", resolve(src, p)])) }
   }
+};
 });

@@ -17,7 +17,7 @@ project's notes for the claude.ai project "QQ" are in its doc `claude/website-sy
   its adapter, `site-kit.config.mjs` (pages, sizes, palette groups, probes, scenarios, QQ's rules, audit, report blocks).
   The kit is pinned to a release tag in two places: `package.json` (`"site-kit": "github:timofeylebedev/site-kit#<tag>"`)
   and the `uses: …@…` lines of `.github/workflows/`. Raise both together, on purpose, in a PR of its own. (The studio's
-  PR pins a site-kit commit, `70dd405`, until the kit's studio PR is merged and tagged; then both go to that tag.) A change to
+  round 2 pins a site-kit commit, `bc86242`, until the kit's studio PR is merged and tagged; then both go to that tag.) A change to
   the kit's code goes in a site-kit PR, never into `node_modules/`. The kit's own lessons: `node_modules/site-kit/AGENTS.md`.
 - **The review page of the design system** (every colour, size, step, rule, finding, decision, question, and the review
   rounds of `design/report/data.json`): site-kit's page, built by `npm run report` into `.site-kit/report/` (open its
@@ -56,12 +56,18 @@ project's notes for the claude.ai project "QQ" are in its doc `claude/website-sy
   finds, bind it: `"checks": [{ "rule": "<id>", "match": "<regex>", "band": [least, greatest] }]` (site-kit's
   checks/README.md): the check then accepts it and brings it back when its value moves.
 - **The studio** (site-kit's live design tool, `npm run studio` → http://localhost:5173/__studio/; development only,
-  `studio()` in vite.config.js, settings under `studio` in the adapter): the board of live frames, the scale's chart
-  and the inspector write `design/scale.json` and `design/colors.json` through `build/tokens.mjs`. Boards are
-  `design/boards/*.json`. A request Tim sends from it is a folder in `design/requests/` (`request.md` first, pictures
-  in `shots/`); picking one up: site-kit's `studio/README.md` «For an agent». Make the change in a branch and a PR,
-  check it with the request's `npx site-kit studio shoot … --selector '…'` (before and after: font sizes and boxes per
-  frame, `sheet.png`), say in the PR what moved that was not asked for, and set the request's `status`.
+  `studio()` in vite.config.js, settings under `studio` in the adapter; how it works: site-kit's `studio/README.md`).
+  Everything Tim does there is a **prototype** first: ops in `design/prototype/prototype.json` and Claude's drafts,
+  options and new pages in `design/prototype/drafts/`, shown by the dev server on every page and never in the build;
+  the token edits (the Tokens page, the scale's chart, the inspector) are checked by `build/tokens.mjs` on a copy and
+  written to `design/scale.json` / `design/colors.json` only by «Make it real». Comments are `design/comments/*.json`;
+  boards `design/boards/*.json`; a request (from «Send to Claude» or «Make it real») is a folder in `design/requests/`
+  (`request.md` first, pictures in `shots/`). In development only, the pages are written with the studio's source map
+  (`data-sk…` attributes: `writePages(dev)` in vite.config.js); a build with them fails. Work that comes from the
+  studio: site-kit's `studio/guide/README.md` (comments for Claude, drafts and options, making it real). Make code
+  changes in a branch and a PR, check them with the request's `npx site-kit studio shoot … --selector '…'` (before and
+  after) or `npx site-kit studio real check <id>`, say in the PR what moved that was not asked for, and close the
+  comment (`studio done <id>`) or set the request's `status`.
 - A question for Tim that a check cannot answer (a look on his iPhone, a choice) goes into `design/questions.json` (with
   the files it is about): the review page shows it with answer buttons.
 
