@@ -66,32 +66,28 @@
   "approach": [
     { "id": "approach", "title": "Как мы раскрываем потенциал в кофе и людях, которые его пьют", "action": ["Наш подход", "#"], "image": ["approach-bean", "Пинцет держит обжаренное кофейное зерно"], "theme": "dark" },
     { "id": "about", "title": "Кто мы и на чем строится наша компания", "action": ["О компании", "about/"], "theme": "light",
-      "$wall": "Option C of the «Кто мы» canvas (Tim, 15 Dec; https://claude.ai/artifact/7Ngb3YJWBuKUMGQ8m23mvM): the title on the left half, a wall of 3 × 3 square cells on the right, to the screen's edge. plan: each cell in reading order, \"p\" a photo or the index of a fact. facts: [number, unit (set smaller), short caption (cells under M), caption]; the three Tim chose: the team (about.json), the Q-graders (business.json), the years in green coffee (11, Tim). photos: [image, alt, name, role]; the first ones fill the photo cells, then one cell at a time turns over to the next photo not on the wall (scripts/wall.js). The team's names and roles are about.json's, the portraits its seven stock placeholders; the people who drink the coffee have no caption, the work a caption only.",
+      "$wall": "Option D2 «Колонки» of the «Кто мы» reference-grid canvas (Tim, 16 Dec; https://claude.ai/artifact/Pv9gJSw2YTqFSr1MTECBYh): the title is the wall's first cell, two cells wide; the rest are columns of square cards, each column a belt that moves up one cell at a time, one column after another (scripts/wall.js). cards: a fact [eyebrow, number, unit (set smaller), short text (cells under M), text], or a photo [image, alt] with a name and role (the team: about.json's names and roles, its stock placeholder portraits) or a text (the work). columns: the cards of each column from the top, the first ones in view; wide from L (four columns: two under the title, two beside it), narrow below L (two).",
       "wall": {
-        "plan": ["p", "p", 0, 1, "p", "p", "p", 2, "p"],
-        "facts": [
-          ["14", "", "человек в команде", "человек в команде, от обжарщиков до логиста"],
-          ["2", "", "Q-грейдера в команде", "Q-грейдера CQI в команде пробуют каждый наш кофе"],
-          ["11", "лет", "в зелёном кофе", "мы покупаем зелёный кофе: компания выросла из импортёра"]
-        ],
-        "photos": [
-          ["team-yura", "Юра", "Юра", "Развитие компании, сорсинг"],
-          ["life-jacket", "Пакет кофе в кармане куртки", "", ""],
-          ["business-school", "Ученики школы бариста на каппинге", "", "Школа бариста"],
-          ["team-katya", "Ксюша", "Ксюша", "Обжарка и контроль качества"],
-          ["life-sniff", "Человек вдыхает аромат кофе из пакета", "", ""],
-          ["team-vlad", "Влад", "Влад", "Руководитель производства"],
-          ["insta-cupping", "Каппинг", "", "Каппинг"],
-          ["team-lena", "Лена", "Лена", "Операционный директор"],
-          ["life-sweater", "Пакеты кофе в руках", "", ""],
-          ["hero-roast", "Обжаренные зёрна", "", "Обжарка"],
-          ["team-lina", "Лина", "Лина", "События и клиенты"],
-          ["farm-drying", "Сушка кофе на ферме", "", "Сушка на ферме"],
-          ["team-antonina", "Антонина", "Антонина", "Взаимодействие с клиентами"],
-          ["life-box", "Пакет кофе в руках", "", ""],
-          ["business-consulting", "Бариста-тренер заваривает кофе", "", "Выездной консалтинг"],
-          ["team-ilya", "Артём", "Артём", "Взаимодействие с клиентами"]
-        ]
+        "cards": {
+          "team": { "fact": ["Команда", "14", "", "человек в команде", "человек в команде, от обжарщиков до логиста"] },
+          "graders": { "fact": ["Вкус", "2", "", "Q-грейдера CQI", "Q-грейдера CQI в команде пробуют каждый наш кофе"] },
+          "years": { "fact": ["Зелёный кофе", "11", "лет", "в зелёном кофе", "мы покупаем зелёный кофе: компания выросла из импортёра"] },
+          "cupping": { "photo": ["business-cafe", "Каппинг: Q-грейдеры пробуют кофе"], "text": "Каждый лот пробуют два Q-грейдера, прежде чем он попадёт в каталог" },
+          "roast": { "photo": ["hero-roast", "Обжаренные зёрна"], "text": "Обжариваем по будням; дата обжарки на каждой пачке" },
+          "farm": { "photo": ["farm-drying", "Сушка кофе на ферме"], "text": "Мы покупаем зелёный кофе сами" },
+          "school": { "photo": ["business-school", "Ученики школы бариста на каппинге"], "text": "Учим бариста кофеен, с которыми работаем, бесплатно" },
+          "consulting": { "photo": ["business-consulting", "Бариста-тренер заваривает кофе"], "text": "Первый выезд в кофейню бесплатно" },
+          "lina": { "photo": ["team-lina", "Лина"], "name": "Лина", "role": "События и клиенты" },
+          "yura": { "photo": ["team-yura", "Юра"], "name": "Юра", "role": "Развитие компании, сорсинг" },
+          "katya": { "photo": ["team-katya", "Ксюша"], "name": "Ксюша", "role": "Обжарка и контроль качества" },
+          "vlad": { "photo": ["team-vlad", "Влад"], "name": "Влад", "role": "Руководитель производства" },
+          "lena": { "photo": ["team-lena", "Лена"], "name": "Лена", "role": "Операционный директор" },
+          "antonina": { "photo": ["team-antonina", "Антонина"], "name": "Антонина", "role": "Взаимодействие с клиентами" }
+        },
+        "columns": {
+          "wide": [["graders", "school", "consulting"], ["cupping", "roast", "farm"], ["lina", "years", "yura", "katya"], ["team", "vlad", "lena", "antonina"]],
+          "narrow": [["lina", "graders", "cupping", "yura", "years", "school"], ["team", "vlad", "farm", "katya", "roast", "lena"]]
+        }
       }
     }
   ],
