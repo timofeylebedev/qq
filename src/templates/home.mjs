@@ -1,5 +1,5 @@
-// The home page: hero with the roast countdown, the special offers, new arrivals, «Подобрать кофе», recommended, two
-// image blocks, business, facts.
+// The home page: hero with the roast countdown, the special offers, new arrivals, «Подобрать кофе», recommended,
+// business («QQ Coffee для бизнеса», after «Рекомендуем»: Tim, 16 Dec), the two image blocks, facts.
 import { page, head, arrows } from "./layout.mjs";
 import { card, pills, tasteChart, cardText, photoOf } from "./components.mjs";
 import { esc, icon, href, picture, cls, heroVideo } from "./util.mjs";
@@ -14,7 +14,7 @@ export function render(ctx) {
     .slice(0, site.featured.count);
   const recommended = site.recommended.slugs.map((s) => bySlug.get(s)).filter(Boolean);
 
-  const body = [hero(ctx), promo(ctx), featured(ctx, fresh), pick(ctx), recs(ctx, recommended), ...site.approach.map((b) => (b.wall ? wallBlock(ctx, b) : imageBlock(ctx, b))), business(ctx), facts(ctx)].join("\n");
+  const body = [hero(ctx), promo(ctx), featured(ctx, fresh), pick(ctx), recs(ctx, recommended), business(ctx), ...site.approach.map((b) => (b.wall ? wallBlock(ctx, b) : imageBlock(ctx, b))), facts(ctx)].join("\n");
   return page(ctx, {
     title: "QQ Coffee — кофе свежей обжарки",
     description: "QQ Coffee — обжарщик спешелти-кофе: свежая обжарка каждый будний день, доставка по Москве и России.",
