@@ -1,8 +1,9 @@
 // The special offers as stories (Tim, 15 Dec: option E «Истории» of the offers canvas; home.mjs promo): each offer
 // fills the box in turn, and the segment of the current one fills as its time runs. A tap on the right two thirds of
-// the box goes on, on the left third back; a finger held down holds it; a swipe turns it. A mouse over the box holds
-// it, and from L the arrows in its corner turn it. It also holds while keyboard focus is inside it, while it is off
-// the screen and while the tab is hidden; the pause stops it for good, and with «reduce motion» it never turns by
+// the box goes on, on the left third back; a finger (or the mouse's button) held down holds it; a swipe turns it.
+// From L the arrows in its corner turn it. A mouse resting over the box no longer holds it (Tim, 16 Dec: the line
+// «sometimes stops»; as the business hero's quotes, PR #54). It holds while keyboard focus is inside it, while it is
+// off the screen and while the tab is hidden; the pause stops it for good, and with «reduce motion» it never turns by
 // itself (WCAG 2.2.2). The segments are buttons: one opens its offer, ← → move between them.
 import { ioRoot } from "./scroller.js";
 import { focusFrom } from "./focus.js";
@@ -19,9 +20,9 @@ function offers(box) {
   const n = slides.length; if (n < 2) return;
   const fills = segs.map((s) => s.firstElementChild);
   const hold = box.querySelector("[data-offers-hold]");
-  const state = { stopped: matchMedia("(prefers-reduced-motion: reduce)").matches, mouse: false, focus: false, press: false, away: true, hidden: document.hidden };
+  const state = { stopped: matchMedia("(prefers-reduced-motion: reduce)").matches, focus: false, press: false, away: true, hidden: document.hidden };
   let cur = 0, t = 0, last = 0, raf = 0;
-  const running = () => !(state.stopped || state.mouse || state.focus || state.press || state.away || state.hidden);
+  const running = () => !(state.stopped || state.focus || state.press || state.away || state.hidden);
 
   function paint() {
     fills.forEach((f, k) => { f.style.transform = `scaleX(${k < cur ? 1 : k > cur ? 0 : state.stopped ? 1 : Math.min(1, t / PERIOD)})`; });
@@ -63,8 +64,6 @@ function offers(box) {
   for (const b of box.querySelectorAll("[data-offer-step]")) b.addEventListener("click", () => show(cur + Number(b.dataset.offerStep)));
 
   // what holds it
-  box.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { state.mouse = true; wake(); } });
-  box.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { state.mouse = false; wake(); } });
   box.addEventListener("focusin", (e) => { state.focus = e.target.matches(":focus-visible"); wake(); });
   box.addEventListener("focusout", (e) => { if (!box.contains(e.relatedTarget)) { state.focus = false; wake(); } });
   new IntersectionObserver(([e]) => { state.away = !e.isIntersecting; wake(); }, { root: ioRoot, threshold: 0.5 }).observe(box);
@@ -88,8 +87,10 @@ function offers(box) {
     const r = box.getBoundingClientRect();
     show(cur + (e.clientX - r.left < r.width / 3 ? -1 : 1));
   }
-  box.addEventListener("pointerup", (e) => release(e, true));
-  box.addEventListener("pointercancel", (e) => release(e, false));
+  // a press let go anywhere ends here, also off the box (let go outside it, a held press used to hold it for good)
+  addEventListener("pointerup", (e) => release(e, box.contains(e.target)));
+  addEventListener("pointercancel", (e) => release(e, false));
+  addEventListener("blur", () => release(null, false));
   box.addEventListener("contextmenu", (e) => { if (lastType !== "mouse") e.preventDefault(); });   // a long press is a hold, not the image menu
 
   box.setAttribute("data-ready", "");

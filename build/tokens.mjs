@@ -82,12 +82,13 @@ const cssColor = (hex) => { const [r, g, b, a] = rgba(hex); return a === 255 ? h
 // ── write ────────────────────────────────────────────────────────────────────────────────────────────────────────
 // an eased fade: transparent → colour along a cubic-bezier curve (the opacity at x is the curve's y where its x is
 // x), `stops` points of the curve from clear (0) to the colour (1), spread over 0 … reach × 100% of the
-// block (the last one holds to its foot when reach < 1)
-export function fade(hex, { curve: [x1, y1, x2, y2], stops, reach = 1 }) {
+// block (the last one holds to its foot when reach < 1); `depth` is the colour's opacity where the fade is full (1:
+// the colour itself; less, the picture still shows through at the full end)
+export function fade(hex, { curve: [x1, y1, x2, y2], stops, reach = 1, depth = 1 }) {
   const bz = (t, a, b) => 3 * (1 - t) ** 2 * t * a + 3 * (1 - t) * t ** 2 * b + t ** 3;
   const yAt = (x) => { let lo = 0, hi = 1; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; bz(m, x1, x2) < x ? (lo = m) : (hi = m); } return bz((lo + hi) / 2, y1, y2); };
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  return Array.from({ length: stops }, (_, i) => { const x = i / (stops - 1); return `rgb(${r} ${g} ${b} / ${+Math.min(1, Math.max(0, yAt(x))).toFixed(3)}) ${+(x * reach * 100).toFixed(2)}%`; }).join(", ");
+  return Array.from({ length: stops }, (_, i) => { const x = i / (stops - 1); return `rgb(${r} ${g} ${b} / ${+(depth * Math.min(1, Math.max(0, yAt(x)))).toFixed(3)}) ${+(x * reach * 100).toFixed(2)}%`; }).join(", ");
 }
 
 export function generate() {

@@ -90,7 +90,7 @@ export const heroCls = (ctx, ...c) => cls("hero", ...c, AUD(ctx).place === "cell
 // the offer's eased fade (from L the fade runs from the right, the words on the left); a render on transparency (the
 // floating packs) stands on the ink, on the right from L, above the words below it. Each offer's words are the earlier
 // block's: the eyebrow in lavender, the offer, until when, then the code (a press copies it: ui.js [data-copy]) and the
-// light button. Across the top a segment per offer fills as its time runs, and the pause; from L, for a mouse, the
+// arrow button, as the blocks' below («Наш подход →»; Tim, 16 Dec). Across the top a segment per offer fills as its time runs, and the pause; from L, for a mouse, the
 // arrows in the foot's corner. The offers lie in one cell; only the current one is shown (the others are data-off and
 // inert); scripts/offers.js turns them. data/site.json promo (PLACEHOLDER offers); with promo.show false the block is
 // not written, and one offer stands still with no segments.
@@ -106,7 +106,7 @@ function promo(ctx) {
         <p class="deal__until">${esc(f.until)}</p>
         <div class="deal__actions">
           ${f.code ? `<button class="deal__code" type="button" data-copy="${esc(f.code)}" aria-label="Скопировать промокод ${esc(f.code)}"><span class="deal__label">Промокод</span><span class="deal__value">${esc(f.code)}</span>${icon("copy")}</button>` : ""}
-          <a class="btn btn--light" href="${href(ctx, f.action[1])}">${esc(f.action[0])}</a>
+          <a class="btn-arrow" href="${href(ctx, f.action[1])}"><span class="btn-arrow__label">${esc(f.action[0])}</span>${icon("arrow-right")}</a>
         </div>
       </div>
     </article>`;
