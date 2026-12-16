@@ -12,7 +12,7 @@ const opener = (topic, inner, c) => `<button class="${c}" type="button" data-dia
 
 // the business hero's middle cell as review fragments (option heroQuotes, Tim 16 Dec): a column that rises slowly
 // and endlessly (the list twice, CSS), each fragment under a quote mark and the café's name, clearing in at the top of
-// the cell and out at its foot (a mask of the eased fade «quotes»). It holds under a pointer or keyboard focus; with
+// the cell and out at its foot (a mask of the eased fade «quotes»). It holds with keyboard focus (not under a pointer: Tim); with
 // «reduce motion» it stands still and scrolls by hand. Fragments are cut from the reviews below (data: fragment, company).
 function quotes(items) {
   const one = (r) => `<li class="quote"><p class="quote__head">${icon("quote")}<span class="quote__who">${esc(r.company)}</span></p><p class="quote__text">${esc(r.fragment)}</p></li>`;

@@ -641,14 +641,14 @@ html[data-modal] .nav, html[data-modal] .tabbar { border-right: var(--sbw, 0px) 
    on a column that rises slowly and endlessly; the fragments clear in at the top and out at the foot, never cut by
    the lines: two nested windows over the whole cell, each masked by the eased fade «quotes» (full by 30% of the
    height), the outer from the top, the inner from the foot (one gradient each: no solid layer, so no seam where
-   pieces meet). The windows add no height: the row is set by the title and the actions. It holds under a pointer or
-   focus; with «reduce motion» it stands and scrolls by hand */
+   pieces meet). The windows add no height: the row is set by the title and the actions. It holds with keyboard
+   focus (a pointer passing over it does not stop it: Tim, 16 Dec); with «reduce motion» it stands and scrolls by hand */
 .hero__quotes { position: relative; grid-row: 1 / 4; grid-column: 1; min-height: 0; outline-offset: -2px; }
 .quotes__window, .quotes__clip { position: absolute; inset: 0; overflow: hidden; }   /* the masks are the windows', so the cell's line stays whole */
 .quotes__window { -webkit-mask: linear-gradient(to bottom, var(--fade-quotes)); mask: linear-gradient(to bottom, var(--fade-quotes)); }
 .quotes__clip { -webkit-mask: linear-gradient(to top, var(--fade-quotes)); mask: linear-gradient(to top, var(--fade-quotes)); }
 .quotes { position: absolute; inset: 0 0 auto; padding-inline: var(--gutter); animation: quotes-rise var(--t-quotes) var(--ease-steady) infinite; }
-.hero__quotes:is(:hover, :focus-within) .quotes { animation-play-state: paused; }
+.hero__quotes:focus-visible .quotes { animation-play-state: paused; }   /* keyboard focus holds it; a pointer, over it or clicking it, does not (Tim, 16 Dec) */
 @keyframes quotes-rise { to { transform: translateY(-50%); } }
 .quotes__list { margin: 0; padding: 0; list-style: none; }
 .quote { padding-block: calc(var(--gutter) / 2); }   /* a gutter between two fragments (Tim, 16 Dec: less space) */
