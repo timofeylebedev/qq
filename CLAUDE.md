@@ -204,8 +204,9 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
 - **The special offers** (home, after the hero; `promo()` in home.mjs, `scripts/offers.js`; decision `promo-block`;
   Tim, 15 Dec): stories. Each offer of `data/site.json` `promo.offers` fills the box in turn (a photo, or the packs'
   render on the ink), its words at the foot, a photo darkened by one eased fade over the whole box (`offer-foot` below
-  L, `offer` from L, from the right and never quite black: Tim, 16 Dec, «less heavy and more smooth»), its action an
-  arrow button (`.btn-arrow`, as the blocks below); a segment per offer fills across the top; from L, for a mouse, the
+  L, `offer` from L, from the right and never quite black: Tim, 16 Dec, «less heavy and more smooth»), its action the
+  arrow button of the blocks below filled white (`.btn-arrow--light`), its title at most 14 letters a line (sums as
+  «2490 ₽», the space before ₽ half wide: `.deal__half`); a segment per offer fills across the top; from L, for a mouse, the
   arrows as glass (black 50%, blurred); a tap on the right two thirds goes on, the left third back, a held finger or
   mouse button holds it (until let go anywhere), a swipe turns it; a resting mouse does not hold it (Tim, 16 Dec); it
   holds with keyboard focus inside, off screen and in a hidden tab, and never turns by itself with «reduce motion»

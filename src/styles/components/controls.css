@@ -32,6 +32,10 @@
 .btn-arrow__label { text-box: trim-both cap alphabetic; }
 .btn-arrow svg { width: 24px; height: 24px; flex: none; }
 @media (--mouse) { .btn-arrow:hover { background-color: var(--tint); transition-duration: var(--t-in); } }
+/* the same, filled white (the special offers' actions on a photo: Tim, 16 Dec): paper with ink, no line to see (it
+   keeps its hairline's place, so it stands as tall as the outlined promo code beside it); hovered, cloud */
+.btn-arrow--light { background-color: var(--c-paper); color: var(--c-ink); border-color: transparent; }
+@media (--mouse) { .btn-arrow--light:hover { background-color: var(--c-cloud); } }
 
 /* prev / next: two cells of 48 × 40, one hairline between them (Tim, round 7). Below M, where a pager goes with them
    (new arrivals), the group runs the column's whole width: the arrows at its ends, the numbers between (layout.css) */
