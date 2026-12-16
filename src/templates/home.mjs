@@ -31,12 +31,14 @@ export function render(ctx) {
 function hero(ctx) {
   const { hero, roast } = ctx.site;
   const data = esc(JSON.stringify({ days: roast.days, hour: roast.hour, tz: roast.timezoneOffset }));
-  return `<section class="hero" data-hero data-ground="black" aria-labelledby="hero-title">
+  return `<section class="${heroCls(ctx)}" data-hero data-ground="black" aria-labelledby="hero-title">
   ${heroVideo("hero__bg")}
+  ${audience(ctx, "")}
   <div class="hero__info">
     <div class="col"><div class="hero__grid">
-      <h1 class="hero__title" id="hero-title" data-hero-title>${esc(hero.title)}</h1>
+      ${heroHead(ctx, "", `<h1 class="hero__title" id="hero-title" data-hero-title>${esc(hero.title)}</h1>`)}
       <div class="hero__dock">
+        ${heroAbove(ctx, "")}
         <div class="hero__roast" data-roast="${data}">
           <p class="hero__now" data-hero-part><span data-roast-day>&nbsp;</span><span class="hero__clock" data-roast-clock>&nbsp;</span>
             <button class="hero__info-btn" type="button" aria-expanded="false" aria-controls="roast-note" aria-label="Как мы обжариваем" data-toggle>${icon("info")}</button></p>
@@ -44,12 +46,43 @@ function hero(ctx) {
           <p class="hero__caption" aria-hidden="true" data-hero-part>До ближайшей обжарки</p>
           <p class="hero__note" id="roast-note" data-reveal><span>Обжариваем по будням в ${roast.hour}:00 по Москве. Заказ, оформленный до обжарки, уходит в неё.</span></p>
         </div>
-        <ul class="hero__links">${hero.links.map(([t, to, ic]) => `<li data-hero-part><a class="hero__link" href="${href(ctx, to)}"><span>${esc(t)}</span>${icon(ic)}</a></li>`).join("")}</ul>
+        <ul class="hero__links">${hero.links.map(([t, to, ic]) => `<li data-hero-part><a class="hero__link"${to ? ` href="${href(ctx, to)}"` : ""}><span>${esc(t)}</span>${icon(ic)}</a></li>`).join("")}</ul>
       </div>
     </div></div>
   </div>
 </section>`;
 }
+
+// Who the page is for: a switch of two cells, «Покупателям» (the home page) and «Бизнесу» (the business page), the
+// current one filled (the site's .seg, as links). Both heroes share it, so either page is one press from the other.
+// data/site.json audience: look "button" (only the other page, a lavender button with ↗: the site's), "glass" (our
+// black at half, blurred, the current cell lavender) or plain (black and white); place "above" (a gutter over the
+// bottom block's line, at its left: the site's), "top" (the hero's top left) or "cell" (from L at the top of the
+// row's first cell, above the title; below L above the title).
+const AUD = (ctx) => ctx.site.audience || {};
+function audNav(ctx, here) {
+  const items = [["Покупателям", ""], ["Бизнесу", "business/"]];
+  // look "button": only the other page, one lavender button with ↗ (Tim, 16 Dec)
+  if (AUD(ctx).look === "button") {
+    const [t, to] = items.find(([, to]) => to !== here);
+    return `<a class="aud-go" href="${href(ctx, to)}"><span>${esc(t)}</span>${icon("arrow-out")}</a>`;
+  }
+  return `<nav class="${cls("aud", AUD(ctx).look === "glass" && "aud--glass")}" aria-label="Для кого">${items.map(([t, to]) =>
+    `<a class="aud__item" href="${to === here ? "#main" : href(ctx, to)}"${to === here ? ' aria-current="page"' : ""}>${esc(t)}</a>`).join("")}</nav>`;
+}
+// the switch at the hero's top (place "top"; nothing for the others)
+export function audience(ctx, here) {
+  return (AUD(ctx).place || "top") !== "top" ? "" : `<div class="hero__top"><div class="col">${audNav(ctx, here)}</div></div>`;
+}
+// the title, with the switch above it in one block for place "cell"
+export function heroHead(ctx, here, title) {
+  return AUD(ctx).place === "cell" ? `<div class="hero__head"><div class="hero__aud">${audNav(ctx, here)}</div>${title}</div>` : title;
+}
+// the switch just over the bottom block (place "above"): the dock's first child, placed by CSS
+export function heroAbove(ctx, here) {
+  return AUD(ctx).place === "above" ? `<div class="hero__above">${audNav(ctx, here)}</div>` : "";
+}
+export const heroCls = (ctx, ...c) => cls("hero", ...c, AUD(ctx).place === "cell" && "hero--cell", AUD(ctx).place === "above" && "hero--above");
 
 // The special offers (Tim, 15 Dec: option E «Истории» of the offers canvas), right after the hero, first in the white
 // run of the offers, the new arrivals, «Кофе по вашему вкусу» and «Рекомендуем»: a box on the column (not the full

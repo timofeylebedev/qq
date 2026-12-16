@@ -21,9 +21,11 @@
     "tools": [["Поиск", null, "search"], ["Избранное", "favourites/", "heart"], ["Корзина", "cart/", "bag"], ["Профиль", "account/", "profile"]]
   },
 
+  "audience": { "$about": "Who the page is for, on both heroes (home.mjs audNav; Tim, 16 Dec): look button (only the other page, a lavender button with ↗), glass (the switch of both, the current one lavender) or plain (black and white); place above (a gutter over the bottom block's line), top (the hero's top left) or cell (from L at the top of the row's first cell).", "look": "button", "place": "above" },
+
   "hero": {
     "title": "Кофе свежей обжарки",
-    "links": [["Каталог", "catalog/", "arrow-right"], ["Бизнесу", "business/", "arrow-steps"], ["Контакты", "contacts/", "arrow-to-line"]]
+    "links": [["Каталог", "catalog/", "arrow-right"], ["Журнал", "", "arrow-steps"], ["Контакты", "contacts/", "arrow-to-line"]]
   },
 
   "promo": {

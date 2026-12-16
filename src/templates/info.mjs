@@ -2,7 +2,7 @@
 // privacy policy, about the company. Texts from data/*.json; blocks from blocks.mjs.
 import { existsSync } from "node:fs";
 import { page, head } from "./layout.mjs";
-import { imageBlock } from "./home.mjs";
+import { imageBlock, audience, heroHead, heroAbove, heroCls } from "./home.mjs";
 import { pageHead, tiles, field, check, dialog, contacts, linked } from "./blocks.mjs";
 import { esc, icon, href, cls, picture, rub, read, heroVideo } from "./util.mjs";
 
@@ -10,22 +10,40 @@ const TITLES = { "Заявка": "Заявка на сотрудничество
 // a button that opens the request form with its topic (the form's title follows it)
 const opener = (topic, inner, c) => `<button class="${c}" type="button" data-dialog="request" data-topic="${esc(topic)}" data-title="${esc(TITLES[topic] || TITLES["Заявка"])}">${inner}</button>`;
 
+// the business hero's middle cell as review fragments (option heroQuotes, Tim 16 Dec): a column that rises slowly
+// and endlessly (the list twice, CSS), each fragment under a quote mark and the café's name, clearing in at the top of
+// the cell and out at its foot (a mask of the eased fade «quotes»). It holds under a pointer or keyboard focus; with
+// «reduce motion» it stands still and scrolls by hand. Fragments are cut from the reviews below (data: fragment, company).
+function quotes(items) {
+  const one = (r) => `<li class="quote"><p class="quote__head">${icon("quote")}<span class="quote__who">${esc(r.company)}</span></p><p class="quote__text">${esc(r.fragment)}</p></li>`;
+  const list = items.filter((r) => r.fragment);
+  return `<section class="hero__quotes" data-hero-part aria-label="Отзывы кофеен" tabindex="0"><div class="quotes__window"><div class="quotes__clip"><div class="quotes">
+    <ul class="quotes__list">${list.map(one).join("")}</ul>
+    <ul class="quotes__list" aria-hidden="true">${list.map(one).join("")}</ul>
+  </div></div></div></section>`;
+}
+
 // ── business ─────────────────────────────────────────────────────────────────────────────────────────────────────
 export function business(ctx) {
   const b = read("data/business.json");
-  const hero = `<section class="bhero" data-ground="ink" aria-labelledby="bhero-title">
-  <div class="col"><div class="bhero__col">
-    <div class="bhero__copy">
-      <div class="bhero__text">
-        <h1 class="bhero__title" id="bhero-title">${esc(b.title)}</h1>
-        <p class="bhero__lead">${esc(b.lead)}</p>
+  // the hero as the home page's (Tim, 16 Dec; data heroColumns 2: the two-column option, home.css .hero--two): the photo over the whole screen, and at its foot one row of three cells
+  // (from L): the title, the lead, the three actions; the same steps, fades, hairlines and entrance (home.css .hero)
+  const link = (a) => `<span>${esc(a.text)}</span>${icon(a.icon)}`;
+  const hero = `<section class="${heroCls(ctx, "hero--biz", b.heroColumns === 2 && "hero--two")}"${b.titleFill ? ` style="--fill: ${+b.titleFill}"` : ""} data-hero data-ground="black" aria-labelledby="bhero-title">
+  ${picture(b.image[0], b.image[1], { sizes: "100vw", cls: "hero__bg hero__photo", eager: true })}
+  ${audience(ctx, "business/")}
+  <div class="hero__info">
+    <div class="col"><div class="hero__grid">
+      ${heroHead(ctx, "business/", `<h1 class="${cls("hero__title", b.titleTight && "hero__title--tight")}" id="bhero-title" data-hero-title>${esc(b.title)}</h1>`)}
+      <div class="hero__dock">
+        ${heroAbove(ctx, "business/")}
+        ${b.heroQuotes ? quotes(b.reviews.items) : `<div class="hero__lead"><p data-hero-part>${esc(b.lead)}</p></div>`}
+        <ul class="hero__links">${b.actions.map((a) => `<li data-hero-part>${a.dialog
+          ? opener(a.topic, link(a), "hero__link")
+          : `<a class="hero__link" href="${a.href.startsWith("#") ? a.href : href(ctx, a.href)}">${link(a)}</a>`}</li>`).join("")}</ul>
       </div>
-      <ul class="bhero__actions">${b.actions.map((a, i) => `<li>${a.dialog
-        ? opener(a.topic, `<span>${esc(a.text)}</span>${icon(a.icon)}`, cls("bhero__action", i === 0 && "bhero__action--main"))
-        : `<a class="bhero__action" href="${a.href.startsWith("#") ? a.href : href(ctx, a.href)}"><span>${esc(a.text)}</span>${icon(a.icon)}</a>`}</li>`).join("")}</ul>
-    </div>
-    ${picture(b.image[0], b.image[1], { sizes: "(min-width: 48em) 50vw, 100vw", cls: "bhero__image", eager: true })}
-  </div></div>
+    </div></div>
+  </div>
 </section>`;
 
   // the title's one hold, «выбирают⍽нас», is wider than the screen at 390 with 24px text: typeset off
@@ -75,7 +93,7 @@ export function business(ctx) {
   return page(ctx, {
     title: "QQ Coffee для кофеен",
     description: b.lead,
-    ground: "ink", main: "business-page",
+    ground: "black", main: "business-page",
     body: [hero, reasons, start, reviews, contactsSection(ctx, "section--after-tight"), form].join("\n")
   });
 }
