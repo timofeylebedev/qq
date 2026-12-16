@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-16T09:59:36.777Z",
- "commit": "c9b46e67b31d803dc32585906aa4a73c7d0bcd79",
+ "generated": "2026-12-16T12:45:07.300Z",
+ "commit": "2af6f3acf70c12281fa20bd6f8106de42d44cea9",
  "mode": "changed",
  "sizes": [
   "390x844",
@@ -46,16 +46,16 @@
    "page": "",
    "selector": ".hero",
    "files": {
-    "src/styles/sections/home.css": "d5e6d3a6fed4b42cd6a7379617f940f09b4d1d17",
-    "src/scripts/hero.js": "4455d0b1428ec83251f08d1aad64a5e612cc2e62",
+    "src/styles/sections/home.css": "7b193e56db91540adae2c5b45e8d4eea2836e205",
+    "src/scripts/hero.js": "f9314c1a336d8c6d63c2b29c636672c5138c5c67",
     "src/scripts/digits.js": "4c038d78be29bee6ea50a68bd80648512e522bc0",
     "src/scripts/video.js": "204f2987ab3a1b765c0ff473ab51441c5c85540b",
     "src/templates/home.mjs": "9b6e800bbe0e9bb241998ffd6bfbf18fa4b444e2",
     "design/intro.json": "1628583911de615243f392bb4c1408f812ee9b1b",
     "design/digits.json": "a3abd7629034ac24b76129e94cdec254c61fbec3"
    },
-   "taken": "2026-12-16T09:59:55.657Z",
-   "commit": "c9b46e67b31d803dc32585906aa4a73c7d0bcd79",
+   "taken": "2026-12-16T12:45:22.883Z",
+   "commit": "2af6f3acf70c12281fa20bd6f8106de42d44cea9",
    "sizes": [
     {
      "w": 390,
@@ -65,7 +65,7 @@
       "w": 390,
       "h": 764
      },
-     "bytes": 101648
+     "bytes": 101403
     },
     {
      "w": 1440,
@@ -75,7 +75,7 @@
       "w": 1440,
       "h": 876
      },
-     "bytes": 72681
+     "bytes": 72088
     }
    ]
   },
@@ -84,13 +84,13 @@
    "page": "",
    "selector": ".featured",
    "files": {
-    "src/styles/sections/home.css": "d5e6d3a6fed4b42cd6a7379617f940f09b4d1d17",
+    "src/styles/sections/home.css": "7b193e56db91540adae2c5b45e8d4eea2836e205",
     "src/scripts/curl.js": "dc8f7e174f65540850a9ab088930374014c03027",
     "src/scripts/slider.js": "6ce6c59b5553a2c621224b8d4e1007a18af1d912",
     "src/templates/home.mjs": "9b6e800bbe0e9bb241998ffd6bfbf18fa4b444e2"
    },
-   "taken": "2026-12-16T09:59:55.657Z",
-   "commit": "c9b46e67b31d803dc32585906aa4a73c7d0bcd79",
+   "taken": "2026-12-16T12:45:22.883Z",
+   "commit": "2af6f3acf70c12281fa20bd6f8106de42d44cea9",
    "sizes": [
     {
      "w": 390,
@@ -153,11 +153,11 @@
    "page": "",
    "selector": "#approach",
    "files": {
-    "src/styles/sections/home.css": "d5e6d3a6fed4b42cd6a7379617f940f09b4d1d17",
+    "src/styles/sections/home.css": "7b193e56db91540adae2c5b45e8d4eea2836e205",
     "src/templates/home.mjs": "9b6e800bbe0e9bb241998ffd6bfbf18fa4b444e2"
    },
-   "taken": "2026-12-16T09:59:55.657Z",
-   "commit": "c9b46e67b31d803dc32585906aa4a73c7d0bcd79",
+   "taken": "2026-12-16T12:45:22.883Z",
+   "commit": "2af6f3acf70c12281fa20bd6f8106de42d44cea9",
    "sizes": [
     {
      "w": 390,
@@ -186,11 +186,11 @@
    "page": "",
    "selector": "#about",
    "files": {
-    "src/styles/sections/home.css": "d5e6d3a6fed4b42cd6a7379617f940f09b4d1d17",
+    "src/styles/sections/home.css": "7b193e56db91540adae2c5b45e8d4eea2836e205",
     "src/templates/home.mjs": "9b6e800bbe0e9bb241998ffd6bfbf18fa4b444e2"
    },
-   "taken": "2026-12-16T09:59:55.657Z",
-   "commit": "c9b46e67b31d803dc32585906aa4a73c7d0bcd79",
+   "taken": "2026-12-16T12:45:22.883Z",
+   "commit": "2af6f3acf70c12281fa20bd6f8106de42d44cea9",
    "sizes": [
     {
      "w": 390,
@@ -219,12 +219,12 @@
    "page": "",
    "selector": "#business",
    "files": {
-    "src/styles/sections/home.css": "d5e6d3a6fed4b42cd6a7379617f940f09b4d1d17",
+    "src/styles/sections/home.css": "7b193e56db91540adae2c5b45e8d4eea2836e205",
     "src/styles/components/blocks.css": "371b43ebd4f444be2f98c7aff6352e9feea92f9e",
     "src/templates/home.mjs": "9b6e800bbe0e9bb241998ffd6bfbf18fa4b444e2"
    },
-   "taken": "2026-12-16T09:59:55.657Z",
-   "commit": "c9b46e67b31d803dc32585906aa4a73c7d0bcd79",
+   "taken": "2026-12-16T12:45:22.883Z",
+   "commit": "2af6f3acf70c12281fa20bd6f8106de42d44cea9",
    "sizes": [
     {
      "w": 390,
@@ -253,12 +253,12 @@
    "page": "",
    "selector": ".facts",
    "files": {
-    "src/styles/sections/home.css": "d5e6d3a6fed4b42cd6a7379617f940f09b4d1d17",
+    "src/styles/sections/home.css": "7b193e56db91540adae2c5b45e8d4eea2836e205",
     "src/scripts/facts.js": "4378462418fa7898f191a823fbd993be72168fd0",
     "src/templates/home.mjs": "9b6e800bbe0e9bb241998ffd6bfbf18fa4b444e2"
    },
-   "taken": "2026-12-16T09:59:55.657Z",
-   "commit": "c9b46e67b31d803dc32585906aa4a73c7d0bcd79",
+   "taken": "2026-12-16T12:45:22.883Z",
+   "commit": "2af6f3acf70c12281fa20bd6f8106de42d44cea9",
    "sizes": [
     {
      "w": 390,
