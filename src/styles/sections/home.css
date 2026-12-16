@@ -252,8 +252,8 @@ button.hero__link { width: 100%; text-align: left; }
    eased fade; the render of the packs stands on the ink (on the right from L, above the words below it). The words
    are the earlier block's: the eyebrow in lavender (the brand's one colour: eyebrows and the active state), the offer
    at the display size, until when, then one row — the promo code in one line, framed by a hairline (a press copies
-   it; hovered, its ground tinted) and the page's light button. Across the top a hairline segment per offer fills as
-   its time runs, and the pause; from L, for a mouse, the arrows in the foot's corner on their own black. */
+   it; hovered, its ground tinted) and the arrow button of the blocks below, filled white («Наш подход →», Tim, 16 Dec). Across the top a hairline segment per offer fills as
+   its time runs, and the pause; from L, for a mouse, the arrows in the foot's corner as glass (black 50%, the photo blurred). */
 .deals { position: relative; display: grid; overflow: hidden; background: var(--c-ink); touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .deal { grid-area: 1 / 1; position: relative; display: grid; align-content: end; min-height: var(--offer-h); transition: opacity var(--t-move) var(--ease-out), visibility 0s; }
 .deal[data-off] { opacity: 0; visibility: hidden; transition: opacity var(--t-move) var(--ease-out), visibility 0s var(--t-move); }
@@ -262,15 +262,19 @@ button.hero__link { width: 100%; text-align: left; }
 .deal--render .deal__pic { inset: 6% 6% auto; height: 46%; }
 .deal--render .deal__pic img { object-fit: contain; }
 .deal__words {
-  position: relative; display: grid; align-content: end; gap: var(--text-gap);
+  position: relative; z-index: 2; display: grid; align-content: end; gap: var(--text-gap);
   padding: var(--lead-offer) var(--block-pad) var(--block-pad);
-  background: linear-gradient(to bottom, var(--fade-offer));
 }
-.deal--render .deal__words { background: none; }
-/* the segments and the pause stand on the top of a photo through a fade of their own (on the ink, none) */
-.deal:not(.deal--render)::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 96px; background: linear-gradient(to top, var(--fade-offer-top)); pointer-events: none; }
+/* a photo darkens under the words through one eased fade over the whole box (Tim, 16 Dec: «less heavy and more
+   smooth»): below L from the top, full at 80% of the height; from L from the right, never quite black (depth 0.85).
+   The segments and the pause stand on its top through a fade of their own, 160px, at most 60% (on the ink, none). */
+.deal:not(.deal--render)::after { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(to bottom, var(--fade-offer-foot)); pointer-events: none; }
+.deal:not(.deal--render)::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 160px; background: linear-gradient(to top, var(--fade-offer-top)); pointer-events: none; }
 .deal__eyebrow { font: 700 var(--type-control) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); color: var(--c-lavender); }
-.deal__title { font-size: var(--type-display); overflow-wrap: anywhere; text-box: trim-both cap alphabetic; margin-top: var(--text-gap); }
+/* the offer at most 14 letters a line (as «−15% на первый» at 1440), its lines balanced, so a short offer on a wide box
+   does not stretch across it (Tim, 16 Dec) */
+.deal__title { font-size: var(--type-display); overflow-wrap: anywhere; text-box: trim-both cap alphabetic; margin-top: var(--text-gap); max-inline-size: calc(14 * (1ch + var(--track-mono))); text-wrap: balance; }
+.deal__half { word-spacing: calc(-0.3em - var(--track-mono) / 2); }   /* the space before ₽ at half its width, as .hero__title--tight */
 .deal__until { font: 700 var(--type-control) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); color: var(--g-soft); }
 .deal__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--text-gap); }   /* as far below «до …» as the offer is below the eyebrow (Tim, 10 Dec) */
 .deal__code {
@@ -284,7 +288,7 @@ button.hero__link { width: 100%; text-align: left; }
 .deal__code:active::before { opacity: 1; }
 @media (--mouse) { .deal__code:hover::before { opacity: 1; transition-duration: var(--t-in); } }
 .deal__code:focus-visible { outline: 2px solid var(--g-fg); outline-offset: 2px; }
-.deal .btn--light:focus-visible { outline-color: var(--c-paper); }
+.deal .btn-arrow:focus-visible { outline: 2px solid var(--c-paper); outline-offset: 2px; }
 /* arriving, the words rise into place one after another (leaving, they fade with their offer) */
 @media (--motion) {
   .deals[data-ready] .deal__words > * { transition: opacity var(--t-move) var(--ease-out), transform var(--t-move) var(--ease-out); }
@@ -313,9 +317,13 @@ button.hero__link { width: 100%; text-align: left; }
 @container col (width >= 58rem) {
   /* from L the words stand on the left, the fade running into them from the right; the render on the right half */
   .deal { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-content: stretch; }
-  .deal__words { padding: var(--block-pad) var(--lead-offer) var(--block-pad) var(--block-pad); background: linear-gradient(to left, var(--fade-offer)); }
+  .deal__words { padding: var(--block-pad) var(--lead-offer) var(--block-pad) var(--block-pad); }
+  .deal:not(.deal--render)::after { background: linear-gradient(to left, var(--fade-offer)); }
   .deal--render .deal__pic { inset: 8% 4% 14% 48%; height: auto; }
   .deals__side { position: absolute; z-index: 3; right: var(--block-pad); bottom: var(--block-pad); }
+  /* the arrows stand on the photo as glass: our black at 50%, the picture behind them blurred (Tim, 16 Dec; as the
+     hero's «стекло» switch) */
+  .deals__side[data-tone] { background: var(--c-black-50); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
   .deals__top { padding-right: 8px; }
 }
 @container col (width >= 58rem) { @media (--mouse) { .deals__side { display: block; } } }
