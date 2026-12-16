@@ -1,41 +1,7 @@
 /* The information pages: business (for coffee shops), questions and answers, delivery and payment, contacts, the
    privacy policy, about the company. */
 
-/* ── business: the hero on cool grey, the title and its actions on the left, the photo filling the right half to the
-   screen's edge (as the dark image block of the home page); below M the photo comes under the text ───────────── */
-.bhero { position: relative; overflow: hidden; background: var(--c-ink); color: var(--c-paper); padding-top: var(--nav-h); }
-.bhero__col { display: grid; }
-.bhero__copy { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: space-between; gap: var(--section-gap); padding-block: var(--block-pad); }
-.bhero__text { display: grid; gap: var(--text-gap); min-width: 0; }
-.bhero__title { font-size: var(--type-display); line-height: var(--lh-display); max-width: 12em; overflow-wrap: anywhere; }
-.bhero__lead { font-size: var(--type-body-l); line-height: var(--lh-text); max-width: 30em; color: var(--c-white-80); }
-.bhero__actions { display: grid; grid-template-columns: minmax(0, 1fr); border: var(--hair) solid var(--line); }
-.bhero__actions li + li { border-top: var(--hair) solid var(--line); }
-.bhero__action {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; height: 100%; min-height: var(--control-h); padding: 12px var(--control-x);
-  font-size: var(--type-body-l); text-align: left; transition: background-color var(--t-out) var(--ease-out);
-}
-.bhero__action svg { width: 24px; height: 24px; flex: none; }
-.bhero__action--main { background: var(--c-paper); color: var(--c-ink); }
-.bhero__action--main:focus-visible { outline-color: var(--c-paper); }
-@media (--mouse) {
-  .bhero__action:hover { background-color: var(--tint); transition-duration: var(--t-in); }
-  .bhero__action--main:hover { background-color: var(--c-cloud); }
-}
-.bhero__image { margin-inline: calc(-1 * var(--gutter)); }
-.bhero__image img { width: 100%; height: auto; }
-@container col (width >= 22rem) {
-  .bhero__actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .bhero__actions li + li { border-top: 0; border-left: var(--hair) solid var(--line); }
-  .bhero__action { flex-direction: column-reverse; align-items: flex-start; justify-content: flex-end; gap: var(--text-gap); min-height: 6.5rem; padding: var(--tile-pad); }
-}
-/* from M as the dark image block: the text in the left half, the photo filling the right half to the screen's edge */
-@container col (width >= 43rem) {
-  .bhero__col { min-height: var(--story-h); }
-  .bhero__copy { width: 50%; padding-right: var(--block-pad); }
-  .bhero__image { position: absolute; inset: var(--nav-h) 0 0 50%; margin: 0; }
-  .bhero__image img { height: 100%; object-fit: cover; }
-}
+/* ── business: the hero is the home page's (home.css .hero--biz); below it the reasons, the services, the reviews */
 
 /* the two free services: big photos with their text and button at the foot; the price list as a row under them */
 .offers { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); margin-bottom: var(--gap); }

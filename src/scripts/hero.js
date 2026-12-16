@@ -33,7 +33,7 @@ export async function initHero() {
   const hero = document.querySelector("[data-hero]");
   if (!hero || !root.hasAttribute("data-intro")) return;
   const info = hero.querySelector(".hero__info"), title = hero.querySelector("[data-hero-title]");
-  const roastParts = [...hero.querySelectorAll(".hero__roast > [data-hero-part]")];
+  const roastParts = [...hero.querySelectorAll(":is(.hero__roast, .hero__lead) > [data-hero-part], .hero__dock > .hero__quotes")];
   const linkParts = [...hero.querySelectorAll(".hero__links > [data-hero-part]")];
   const dock = hero.querySelector(".hero__dock");
 

@@ -161,9 +161,17 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
   scripts (`main.js`).
 - **The countdown's digits** are QQ Digits drawn as SVG (`build/digits.mjs` from `design/digits.json`, Tim's settings
   from the artifact «QQ Digits»); `scripts/digits.js` lights the segments. Change the drawing in the JSON, not the SVG.
-- **The hero's entrance** is GSAP (`scripts/hero.js`, loaded only on the home page): `html[data-intro]`, set by the
+- **The hero's entrance** is GSAP (`scripts/hero.js`, loaded only on the home and business pages): `html[data-intro]`, set by the
   inline script in `<head>`, hides its parts from the first frame. Its numbers are `design/intro.json` (tuned in the
   artifact «QQ Intro Tuner», `design/intro-tuner/`); `window.qqHero` is the timeline, `qqIntro.play(settings)` plays it.
+- **The business hero is the home hero** (Tim, 16 Dec; `business()` in info.mjs, `.hero--biz` in home.css): the cupping
+  photo over the whole screen and the same row of three cells, «QQ Coffee кофейням» (its space halved: `titleTight`;
+  sized by its first line: `titleFill`, measured in em) · the reviews' fragments rising slowly in the middle cell
+  (`heroQuotes`: `quotes()`, each review's `company` and `fragment`, cut word for word; a mask of the eased fade `quotes`
+  on an inner window, so the cell's lines stay whole; still with «reduce motion») · «Заявка», «Прайс-лист», «Контакты»;
+  from L the row is as tall as the home one. Both heroes link to each other by one lavender button over the bottom
+  block's line, «Бизнесу ↗» / «Покупателям ↗» (`audience` in data/site.json: look `button`, place `above`; the other
+  looks and places stay as options). The home hero's links are «Каталог», «Журнал» (no page yet: no href), «Контакты».
 - **The heroes' video** (home, about): `heroVideo()` in `src/templates/util.mjs`, files from `npm run video` (`build/video.mjs`; the original in `source/`, outside the repo); `scripts/video.js` plays it only on screen, never with «reduce motion» (decision `hero-video`).
 - **Icons**: `<svg data-icon="name">` → a sprite per page (`build/plugins.js`). Parts of an icon cannot be styled
   inside `<use>`: two states are two icons (`heart` / `heart-fill`).

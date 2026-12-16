@@ -18,6 +18,7 @@
     "cloud-70":   "#f6f6f6b3",
     "graphite":   "#424447",
     "black":      "#000000",
+    "black-50":   "#00000080",
     "white-80":   "#ffffffcc",
     "white-60":   "#ffffff99",
     "white-40":   "#ffffff66",
@@ -34,6 +35,7 @@
     "panel": { "color": "black", "curve": [0.5, 0, 0.5, 1], "stops": 16, "reach": 1, "use": "the text of a business card (lead-in 40px) and of the business page's offers (2 × --block-pad)" },
     "offer": { "color": "black", "curve": [0.5, 0, 0.5, 1], "stops": 16, "reach": 0.3, "use": "the words of a special offer over its photo (home, stories): from their top below L (lead-in --lead-offer), from their right from L (linear-gradient(to left, …)); full at 30% of their block, so the lavender eyebrow and the offer stand on black wherever the photo is light" },
     "offer-top": { "color": "black", "curve": [0.5, 0, 0.5, 1], "stops": 16, "reach": 1, "use": "the top of a special offer's photo, under the segments and the pause (laid upside down: linear-gradient(to top, …), 96px)" },
+    "quotes": { "color": "black", "curve": [0.5, 0, 0.5, 1], "stops": 16, "reach": 0.3, "use": "the business hero's review fragments (option heroQuotes): as masks of two nested windows over the whole cell, one from the top (to bottom), one from the foot (to top), so the fragments clear in at the top and out at the foot, full by 30% of the height" },
     "card": { "color": ["cloud", "black"], "curve": [0.5, 0, 0.5, 1], "stops": 16, "reach": 1, "use": "the buy row of a product card and of a line in the bag, over the pack or the photo (lead-in 56px)" }
   },
   "contrast": {

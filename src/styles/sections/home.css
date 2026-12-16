@@ -25,6 +25,7 @@
   position: relative; display: flex; flex-direction: column; justify-content: flex-end;
   min-height: min(100vh - 24px - var(--tabbar-h), var(--hero-max)); min-height: min(100svh - 24px - var(--tabbar-h), var(--hero-max));
   padding-top: var(--nav-h); background: var(--c-black); color: var(--c-paper); overflow: hidden;
+  --aud-h: calc(40px + var(--gutter));   /* the audience switch above the title, and the gutter over it */
 }
 .hero__bg { position: absolute; inset: 0; }
 .hero__bg video { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
@@ -42,7 +43,7 @@
   position: relative; isolation: isolate; padding: calc(var(--gutter) + 0.05em) var(--gutter) var(--gutter); width: fit-content; max-width: calc(11em + 2 * var(--gutter));
   font-size: var(--type-hero); line-height: var(--lh-display); text-wrap: wrap;
 }
-.hero__title::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--nav-h)) calc(100% - 100vw) calc(-1 * var(--hero-fade)) 0; background: linear-gradient(to top, var(--fade-top)); pointer-events: none; }   /* to the screen's right edge (the title starts at its left one; the hero clips the rest) */
+.hero__title::before { content: ""; position: absolute; z-index: -1; inset: calc(-1 * (var(--nav-h) + var(--aud-h))) calc(100% - 100vw) calc(-1 * var(--hero-fade)) 0; background: linear-gradient(to top, var(--fade-top)); pointer-events: none; }   /* to the screen's right edge (the title starts at its left one; the hero clips the rest) */
 
 /* the dock: the countdown and the links, over the eased fade into black (colors.json fades.hero) with its lead-in
    (--hero-fade) above the hairline */
@@ -153,6 +154,9 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
      the frame too (the hero clips them) */
   .hero__grid {
     --cell: calc((100cqi + 2 * var(--bleed)) / 3);
+    /* the title's size, and the home title's (by «обжарки», 4.55em): the business row is as tall as the home one */
+    --title-fs: max(48px, min(var(--type-hero), (var(--cell) - 2 * var(--gutter)) / var(--fill, 4.55) * var(--shrink, 1)));
+    --home-fs: max(48px, min(var(--type-hero), (var(--cell) - 2 * var(--gutter)) / 4.55 * var(--shrink, 1)));
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, 1fr); gap: 0;
     flex: 1; align-self: flex-end; margin-top: calc(var(--hero-photo) + var(--hero-fade));
   }
@@ -161,7 +165,7 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
   .hero__grid::after { top: 0; border-top: var(--hair) solid var(--line); }
   .hero__title {
     grid-row: 1 / 4; align-self: center; width: auto; max-width: none;
-    font-size: max(48px, min(var(--type-hero), (var(--cell) - 2 * var(--gutter)) / 4.55));
+    font-size: max(48px, min(var(--type-hero), (var(--cell) - 2 * var(--gutter)) / var(--fill, 4.55) * var(--shrink, 1)));   /* = --title-fs */
   }
   .hero__title::before { content: none; }
   .hero__dock { grid-column: 2 / 4; grid-row: 1 / 4; grid-template-columns: subgrid; grid-template-rows: subgrid; padding-top: 0; background: none; }
@@ -176,6 +180,57 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
   .hero__links li + li::before { content: ""; }
   .hero__note { grid-area: 2 / 1 / 4 / 2; width: var(--dial); }
 }
+/* ── who the page is for (both heroes): «Покупателям» · «Бизнесу» at the hero's top left ─────────────────────────────
+   The site's switch of two cells (.seg) as two links: the current page's cell filled in the ground's colour, the other
+   on the ground, a hairline round both and between them; it stands on its own black, so it reads over any photo. Below
+   L the title's fade from the navbar starts above it (--aud-h). */
+.hero__top { position: relative; z-index: 1; }
+.hero__top > .col { padding-top: var(--gutter); }
+.aud { display: inline-grid; grid-template-columns: 1fr 1fr; vertical-align: top; border: var(--hair) solid var(--line); background: var(--g-bg); }
+.aud__item {
+  display: grid; place-items: center; min-height: 40px; padding: 0 16px;
+  font: 700 var(--type-small) / 1.2 var(--sans); text-transform: uppercase; letter-spacing: var(--track-control); white-space: nowrap;
+  transition: background-color var(--t-out) var(--ease-out);
+}
+.aud__item + .aud__item { border-left: var(--hair) solid var(--line); }
+.aud__item[aria-current] { background: var(--g-fg); color: var(--g-bg); }
+@media (--mouse) { .aud__item:not([aria-current]):hover { background-color: var(--tint); transition-duration: var(--t-in); } }
+
+/* the switch, look «glass» (Tim, 16 Dec): our black at half over the photo, blurred behind, no lines and no padding
+   round the cells; the current page's cell lavender (the bag badge's) with white text, the other white at 80%, white
+   on hover */
+.aud--glass { border: 0; background: var(--c-black-50); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.aud--glass .aud__item { color: var(--c-white-80); transition: color var(--t-out) var(--ease-out); }
+.aud--glass .aud__item + .aud__item { border-left: 0; }
+.aud--glass .aud__item[aria-current] { background: var(--c-lavender); color: var(--c-paper); }
+@media (--mouse) { .aud--glass .aud__item:not([aria-current]):hover { background: none; color: var(--c-paper); transition-duration: var(--t-in); } }
+
+/* ── the business page's hero: the home hero's frame with a photo, the lead in the countdown's cell and the page's three
+   actions in the links' (Заявка and Прайс-лист open the request form, Контакты goes down to them) ──────────────────────
+   The title is two lines, «QQ Coffee» and «для кофеен» (the typesetter holds «для» to its word): from L the wider,
+   «для кофеен» (--fill: 6.5em, measured with its tracking; data/business.json titleFill, set on the h1, for another
+   title: «QQ Coffee кофейням» 5.85, its first line the wider), fills its cell as «обжарки» does the home's; below L it
+   is --type-hero, or less where the column is narrower than 6.5em of it (a 320 screen: 44px). The lead keeps the
+   cell's three rows and is centred in them. */
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; opacity: 0.85; }
+.hero--biz { --fill: 6.5; }   /* data/business.json titleFill, set on the section, overrides it */
+@container col (width < 58rem) {
+  .hero--biz .hero__title { --fit: calc(100cqi / var(--fill)); font-size: min(var(--type-hero), var(--fit)); max-width: calc(var(--fill) * 1em + 2 * var(--gutter) + 0.1em); }   /* --fit: the column over the first line's width in em */
+}
+.hero__lead {
+  position: relative; display: grid; grid-row: 1 / 4; grid-column: 1; align-items: center; padding: var(--hero-cell-y) var(--gutter);
+  font: 400 var(--type-body) / var(--lh-text) var(--sans); color: var(--c-white-80);
+}
+.hero__lead > p { text-box: trim-both cap alphabetic; text-wrap: pretty; }
+button.hero__link { width: 100%; text-align: left; }
+@container col (width >= 43rem) {
+  .hero__lead { grid-row: 1; grid-column: 1 / -1; font-size: var(--type-body-l); }
+  .hero__lead > p { max-width: 36em; }
+}
+@container col (width >= 58rem) {
+  .hero__lead { grid-row: 1 / 4; grid-column: auto; border-left: var(--hair) solid var(--line); }
+}
+
 /* the column at its most (the step max, 1520px): the margins grow beside it, so the cells stay on the column,
    framed by a hairline on each side. Also as a page condition (--framed: a screen of 1616px, where the column is
    at its most at any height): Safari zoomed out measures the column's container query in its own units, and the
@@ -511,3 +566,125 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
 .fmodal[data-morphing] .fmodal__body { overflow: visible; }   /* the travelling icon and title are cut only by the card */
 html[data-modal] { overflow: hidden; padding-right: var(--sbw, 0px); }
 html[data-modal] .nav, html[data-modal] .tabbar { border-right: var(--sbw, 0px) solid transparent; }
+
+/* the business hero in two columns (option, data/business.json heroColumns 2): from L two thirds hold the title and
+   the lead under it as one cell, centred in the row; the last third the three actions (Tim, 16 Dec: «1/3, not 1/2»).
+   Below L the dock is the home's phone dock in two equal halves: the lead on the left, its text at the top of the cell
+   (on the first action's line), the three actions in rows on the right (Tim, 16 Dec). At the column's max the
+   frame is drawn by the actions (two of their widths further left is the title's edge) */
+@container col (width < 58rem) {
+  .hero--biz .hero__lead { align-items: start; padding-block: var(--gutter); }   /* above and below the text as much as beside it (Tim, 16 Dec) */
+}
+/* between M and L every business hero takes the two-column dock (Tim, 16 Dec) */
+@container col (width >= 43rem) and (width < 58rem) {
+  .hero--biz .hero__dock { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, 1fr); }
+  .hero--biz .hero__lead { grid-row: 1 / 4; grid-column: 1; }
+  .hero--biz .hero__links { grid-row: 1 / 4; grid-column: 2; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; border-left: var(--hair) solid var(--line); }
+  .hero--biz .hero__links::before { content: none; }
+  .hero--biz .hero__links li + li { border-left: 0; }
+  .hero--biz .hero__links li + li::before { content: ""; }
+}
+@container col (width >= 58rem) {
+  .hero--two .hero__grid { --cell: calc((100cqi + 2 * var(--bleed)) * 2 / 3); grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; }
+  .hero--two .hero__title { grid-row: 2; grid-column: 1; align-self: end; }
+  .hero--two .hero__dock { display: contents; }
+  .hero--two .hero__dock::before { content: none; }
+  .hero--two .hero__lead { grid-row: 3; grid-column: 1; align-items: start; border-left: 0; padding: 0 var(--gutter) var(--gutter); }
+  .hero--two .hero__lead > p { max-width: 34em; }
+  .hero--two .hero__links { grid-row: 1 / 5; grid-column: 2; grid-template-rows: repeat(3, 1fr); }
+}
+@container col (width >= 1520px) {
+  .hero--two .hero__grid { --cell: calc(100cqi * 2 / 3); }
+  .hero--two .hero__dock::before { content: none; }
+  .hero--two .hero__links::before { content: ""; top: 0; bottom: 0; left: -200%; right: 0; border: 0; border-inline: var(--hair) solid var(--line); }
+}
+@media (--framed) {
+  .hero--two .hero__grid { --cell: calc(100cqi * 2 / 3); }
+  .hero--two .hero__dock::before { content: none; }
+  .hero--two .hero__links::before { content: ""; top: 0; bottom: 0; left: -200%; right: 0; border: 0; border-inline: var(--hair) solid var(--line); }
+}
+
+/* place «cell» (data/site.json audience.place): the switch and the title are one block, .hero__head. Below L it stands
+   where the title did, the switch over it as at the hero's top; from L the block is the row's first cell, the switch at
+   its top (padded as the cell is) and the title at its foot, so the cell grows by the switch */
+.hero__aud { position: relative; z-index: 1; padding: var(--gutter) var(--gutter) 0; }
+.hero--cell { --shrink: 0.8; }   /* from L the title at 80% of the size that fills its cell, under the switch (Tim, 16 Dec) */
+@container col (width >= 58rem) {
+  .hero__head { grid-row: 1 / 4; grid-column: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+  .hero .hero__head > .hero__title { align-self: stretch; }
+  .hero--two.hero--cell .hero__grid { grid-template-rows: 1fr auto; }
+  .hero--two .hero__head { grid-row: 1; grid-column: 1; }
+  .hero--two.hero--cell .hero__lead { grid-row: 2; }
+  .hero--two.hero--cell .hero__links { grid-row: 1 / 3; }
+}
+/* the business hero's lead at the top of its cell, a gutter under the line as beside it, at every width (Tim, 16 Dec);
+   with the switch in the cell, level with the switch */
+.hero--biz:not(.hero--two) .hero__lead { align-items: start; padding-top: var(--gutter); }   /* two columns: its own rules above */
+/* the title's spaces at half their width (data/business.json titleTight; Tim, 16 Dec: «QQ Coffee» with half a space):
+   PT Mono's space is 0.6em and the tracking, so half of it is taken back */
+.hero__title--tight { word-spacing: calc(-0.3em - var(--track-mono) / 2); }
+
+/* the business hero in three columns with the switch at the hero's top (Tim, 16 Dec): from L the row is as tall as the
+   home one (its title box: two line heights and a cap height of the home title's size, and its padding; or, where they
+   are taller, the countdown's three rows), the title
+   and the lead at the top of their cells, the lead's first line level with the title's capitals */
+@container col (width >= 58rem) {
+  .hero--biz:not(.hero--two):not(.hero--cell) .hero__title {
+    align-self: stretch;
+    min-height: max(calc(2 * var(--gutter) + (0.05 + 2 * var(--lh-display) + 0.7) * var(--home-fs)),
+                    3 * (min(13.9 * var(--type-control), var(--cell) - 2 * var(--gutter)) * 0.2333 + 2 * var(--hero-cell-y)));   /* or the countdown's three rows, the digits' (700/3000 of their width) the tallest, where they set the home row (a 1024 screen) */
+  }
+  .hero--biz:not(.hero--two):not(.hero--cell) .hero__lead { padding-top: calc(var(--gutter) + 0.05 * var(--title-fs)); }
+}
+
+/* the business hero's review fragments (option heroQuotes): the middle cell (below L the dock's left one) is a window
+   on a column that rises slowly and endlessly; the fragments clear in at the top and out at the foot, never cut by
+   the lines: two nested windows over the whole cell, each masked by the eased fade «quotes» (full by 30% of the
+   height), the outer from the top, the inner from the foot (one gradient each: no solid layer, so no seam where
+   pieces meet). The windows add no height: the row is set by the title and the actions. It holds under a pointer or
+   focus; with «reduce motion» it stands and scrolls by hand */
+.hero__quotes { position: relative; grid-row: 1 / 4; grid-column: 1; min-height: 0; outline-offset: -2px; }
+.quotes__window, .quotes__clip { position: absolute; inset: 0; overflow: hidden; }   /* the masks are the windows', so the cell's line stays whole */
+.quotes__window { -webkit-mask: linear-gradient(to bottom, var(--fade-quotes)); mask: linear-gradient(to bottom, var(--fade-quotes)); }
+.quotes__clip { -webkit-mask: linear-gradient(to top, var(--fade-quotes)); mask: linear-gradient(to top, var(--fade-quotes)); }
+.quotes { position: absolute; inset: 0 0 auto; padding-inline: var(--gutter); animation: quotes-rise var(--t-quotes) var(--ease-steady) infinite; }
+.hero__quotes:is(:hover, :focus-within) .quotes { animation-play-state: paused; }
+@keyframes quotes-rise { to { transform: translateY(-50%); } }
+.quotes__list { margin: 0; padding: 0; list-style: none; }
+.quote { padding-block: calc(var(--gutter) / 2); }   /* a gutter between two fragments (Tim, 16 Dec: less space) */
+.quote__head { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; color: var(--c-paper); font: 700 var(--type-small) / 1.2 var(--sans); text-transform: uppercase; letter-spacing: var(--track-control); }
+.quote__head svg { flex: none; width: 24px; height: 24px; margin: -4px 0 -4px -4px; color: var(--c-paper); }
+.quote__text { margin: 0; color: var(--c-paper); font: 400 var(--type-body-l) / var(--lh-text) var(--sans); text-wrap: pretty; }
+@media (--calm) {
+  .quotes { position: static; animation: none; }
+  .quotes__list[aria-hidden] { display: none; }
+  .quotes__clip { overflow-y: auto; }
+}
+@container col (width >= 43rem) and (width < 58rem) { .hero--biz .hero__quotes { grid-row: 1 / 4; grid-column: 1; } }
+@container col (width >= 58rem) { .hero__quotes { grid-row: 1 / 4; grid-column: auto; border-left: var(--hair) solid var(--line); } }
+
+/* place «above» (data/site.json audience.place): the switch just over the bottom block, a gutter above its line, at the
+   left of the column, over the photo (its own glass reads there). It is the dock's first child, out of the grid's flow:
+   below L the dock's line is --hero-fade under its top; from L the dock starts a cell to the right of the title, so the
+   switch steps back by a cell (two columns: the dock is «contents», so it is placed on the row itself) */
+.hero--above { --aud-h: 0px; }   /* nothing above the title: its fade starts at the navbar as before the switch */
+.hero__above { position: absolute; z-index: 1; left: var(--gutter); bottom: calc(100% - var(--hero-fade) + var(--gutter)); }   /* placed by its foot, whatever its height */
+@container col (width >= 58rem) {
+  .hero__above { bottom: calc(100% + var(--gutter)); left: calc(var(--gutter) - var(--cell)); }
+  .hero--two .hero__above { left: var(--gutter); }
+}
+
+/* the switch, look «button» (Tim, 16 Dec): only the other page, one lavender button (the bag badge's) with white
+   capitals and ↗, at the size of the arrow buttons («Наш подход →», .btn-arrow: the control's height, body-size
+   capitals trimmed to them, 20px before the label, 16 between and after, a 24px arrow); its hover darkens it to
+   lavender-ink and moves nothing */
+.aud-go {
+  display: inline-flex; align-items: center; gap: 16px; min-height: var(--control-h); padding: 0 16px 0 20px; vertical-align: top;
+  background: var(--c-lavender); color: var(--c-paper);
+  font: 700 var(--type-body) / 1.2 var(--sans); text-transform: uppercase; letter-spacing: var(--track-control); white-space: nowrap;
+  transition: background-color var(--t-out) var(--ease-out);
+}
+.aud-go > span { text-box: trim-both cap alphabetic; }
+.aud-go svg { flex: none; width: 24px; height: 24px; }
+@media (--mouse) { .aud-go:hover { background-color: var(--c-lavender-ink); transition-duration: var(--t-in); } }
+.hero:has(.hero__top .aud-go) { --aud-h: calc(var(--control-h) + var(--gutter)); }   /* the title's fade below L starts above it */
