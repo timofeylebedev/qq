@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-16T12:45:07.300Z",
- "commit": "2af6f3acf70c12281fa20bd6f8106de42d44cea9",
+ "generated": "2026-12-16T13:44:10.336Z",
+ "commit": "4de28a5796bca5ef7a2fd5e7f849216117d6f810",
  "mode": "changed",
  "sizes": [
   "390x844",
@@ -46,16 +46,16 @@
    "page": "",
    "selector": ".hero",
    "files": {
-    "src/styles/sections/home.css": "7b193e56db91540adae2c5b45e8d4eea2836e205",
+    "src/styles/sections/home.css": "c4d0d499efa973decd749a8805fbca12d08a104d",
     "src/scripts/hero.js": "f9314c1a336d8c6d63c2b29c636672c5138c5c67",
     "src/scripts/digits.js": "4c038d78be29bee6ea50a68bd80648512e522bc0",
     "src/scripts/video.js": "204f2987ab3a1b765c0ff473ab51441c5c85540b",
-    "src/templates/home.mjs": "9b6e800bbe0e9bb241998ffd6bfbf18fa4b444e2",
+    "src/templates/home.mjs": "13cceebdb18c79f3f2d071e24313d441dd20d87c",
     "design/intro.json": "1628583911de615243f392bb4c1408f812ee9b1b",
     "design/digits.json": "a3abd7629034ac24b76129e94cdec254c61fbec3"
    },
-   "taken": "2026-12-16T12:45:22.883Z",
-   "commit": "2af6f3acf70c12281fa20bd6f8106de42d44cea9",
+   "taken": "2026-12-16T13:44:26.355Z",
+   "commit": "4de28a5796bca5ef7a2fd5e7f849216117d6f810",
    "sizes": [
     {
      "w": 390,
@@ -65,7 +65,7 @@
       "w": 390,
       "h": 764
      },
-     "bytes": 101403
+     "bytes": 101048
     },
     {
      "w": 1440,
@@ -75,7 +75,7 @@
       "w": 1440,
       "h": 876
      },
-     "bytes": 72088
+     "bytes": 72261
     }
    ]
   },
@@ -84,13 +84,13 @@
    "page": "",
    "selector": ".featured",
    "files": {
-    "src/styles/sections/home.css": "7b193e56db91540adae2c5b45e8d4eea2836e205",
+    "src/styles/sections/home.css": "c4d0d499efa973decd749a8805fbca12d08a104d",
     "src/scripts/curl.js": "dc8f7e174f65540850a9ab088930374014c03027",
     "src/scripts/slider.js": "6ce6c59b5553a2c621224b8d4e1007a18af1d912",
-    "src/templates/home.mjs": "9b6e800bbe0e9bb241998ffd6bfbf18fa4b444e2"
+    "src/templates/home.mjs": "13cceebdb18c79f3f2d071e24313d441dd20d87c"
    },
-   "taken": "2026-12-16T12:45:22.883Z",
-   "commit": "2af6f3acf70c12281fa20bd6f8106de42d44cea9",
+   "taken": "2026-12-16T13:44:26.355Z",
+   "commit": "4de28a5796bca5ef7a2fd5e7f849216117d6f810",
    "sizes": [
     {
      "w": 390,
@@ -153,11 +153,11 @@
    "page": "",
    "selector": "#approach",
    "files": {
-    "src/styles/sections/home.css": "7b193e56db91540adae2c5b45e8d4eea2836e205",
-    "src/templates/home.mjs": "9b6e800bbe0e9bb241998ffd6bfbf18fa4b444e2"
+    "src/styles/sections/home.css": "c4d0d499efa973decd749a8805fbca12d08a104d",
+    "src/templates/home.mjs": "13cceebdb18c79f3f2d071e24313d441dd20d87c"
    },
-   "taken": "2026-12-16T12:45:22.883Z",
-   "commit": "2af6f3acf70c12281fa20bd6f8106de42d44cea9",
+   "taken": "2026-12-16T13:44:26.355Z",
+   "commit": "4de28a5796bca5ef7a2fd5e7f849216117d6f810",
    "sizes": [
     {
      "w": 390,
@@ -167,7 +167,7 @@
       "w": 390,
       "h": 456
      },
-     "bytes": 55332
+     "bytes": 56269
     },
     {
      "w": 1440,
@@ -177,7 +177,7 @@
       "w": 1440,
       "h": 670
      },
-     "bytes": 31591
+     "bytes": 31632
     }
    ]
   },
@@ -186,11 +186,11 @@
    "page": "",
    "selector": "#about",
    "files": {
-    "src/styles/sections/home.css": "7b193e56db91540adae2c5b45e8d4eea2836e205",
-    "src/templates/home.mjs": "9b6e800bbe0e9bb241998ffd6bfbf18fa4b444e2"
+    "src/styles/sections/home.css": "c4d0d499efa973decd749a8805fbca12d08a104d",
+    "src/templates/home.mjs": "13cceebdb18c79f3f2d071e24313d441dd20d87c"
    },
-   "taken": "2026-12-16T12:45:22.883Z",
-   "commit": "2af6f3acf70c12281fa20bd6f8106de42d44cea9",
+   "taken": "2026-12-16T13:44:26.355Z",
+   "commit": "4de28a5796bca5ef7a2fd5e7f849216117d6f810",
    "sizes": [
     {
      "w": 390,
@@ -198,9 +198,9 @@
      "file": "about/390x844.jpg",
      "css": {
       "w": 390,
-      "h": 615
+      "h": 562
      },
-     "bytes": 103152
+     "bytes": 76427
     },
     {
      "w": 1440,
@@ -208,9 +208,9 @@
      "file": "about/1440x900.jpg",
      "css": {
       "w": 1440,
-      "h": 719
+      "h": 672
      },
-     "bytes": 60305
+     "bytes": 56441
     }
    ]
   },
@@ -219,12 +219,12 @@
    "page": "",
    "selector": "#business",
    "files": {
-    "src/styles/sections/home.css": "7b193e56db91540adae2c5b45e8d4eea2836e205",
+    "src/styles/sections/home.css": "c4d0d499efa973decd749a8805fbca12d08a104d",
     "src/styles/components/blocks.css": "371b43ebd4f444be2f98c7aff6352e9feea92f9e",
-    "src/templates/home.mjs": "9b6e800bbe0e9bb241998ffd6bfbf18fa4b444e2"
+    "src/templates/home.mjs": "13cceebdb18c79f3f2d071e24313d441dd20d87c"
    },
-   "taken": "2026-12-16T12:45:22.883Z",
-   "commit": "2af6f3acf70c12281fa20bd6f8106de42d44cea9",
+   "taken": "2026-12-16T13:44:26.355Z",
+   "commit": "4de28a5796bca5ef7a2fd5e7f849216117d6f810",
    "sizes": [
     {
      "w": 390,
@@ -234,7 +234,7 @@
       "w": 390,
       "h": 1128
      },
-     "bytes": 185356
+     "bytes": 186472
     },
     {
      "w": 1440,
@@ -244,7 +244,7 @@
       "w": 1440,
       "h": 1178
      },
-     "bytes": 59144
+     "bytes": 58611
     }
    ]
   },
@@ -253,12 +253,12 @@
    "page": "",
    "selector": ".facts",
    "files": {
-    "src/styles/sections/home.css": "7b193e56db91540adae2c5b45e8d4eea2836e205",
+    "src/styles/sections/home.css": "c4d0d499efa973decd749a8805fbca12d08a104d",
     "src/scripts/facts.js": "4378462418fa7898f191a823fbd993be72168fd0",
-    "src/templates/home.mjs": "9b6e800bbe0e9bb241998ffd6bfbf18fa4b444e2"
+    "src/templates/home.mjs": "13cceebdb18c79f3f2d071e24313d441dd20d87c"
    },
-   "taken": "2026-12-16T12:45:22.883Z",
-   "commit": "2af6f3acf70c12281fa20bd6f8106de42d44cea9",
+   "taken": "2026-12-16T13:44:26.355Z",
+   "commit": "4de28a5796bca5ef7a2fd5e7f849216117d6f810",
    "sizes": [
     {
      "w": 390,
@@ -266,9 +266,9 @@
      "file": "facts/390x844.jpg",
      "css": {
       "w": 390,
-      "h": 540
+      "h": 541
      },
-     "bytes": 43763
+     "bytes": 44292
     },
     {
      "w": 1440,
@@ -276,9 +276,9 @@
      "file": "facts/1440x900.jpg",
      "css": {
       "w": 1440,
-      "h": 303
+      "h": 304
      },
-     "bytes": 14983
+     "bytes": 16224
     }
    ]
   },
