@@ -1,9 +1,9 @@
 {
   "$about": "The business page (Figma «Бизнесу», frame [1440 — 1920]): the hero, eight reasons, two free services, the wholesale price list, six reviews, the contacts. Texts as in Figma; the bracketed parts ([N], [название], [чемпионат, год]) are the copywriter's blanks, kept visible until Tim fills them (decision business-blanks). The request form (Figma «Заявка на прайс-лист») opens over the page; there is no server behind it yet.",
-  "$hero": "The hero (Tim, 16 Dec): the home hero's frame over the cupping photo (image); heroColumns 3 (title · middle · actions) or 2 (title with the lead · actions); heroQuotes: the middle cell is the reviews' fragments (reviews.items company and fragment) rising slowly, else the lead; title set on its first line, titleFill its width in em (measured), titleTight halves its spaces.",
+  "$hero": "The hero (Tim, 16 Dec): the home hero's frame over the cupping photo (image); heroColumns 3 (title · middle · actions) or 2 (title with the lead · actions); heroQuotes: the middle cell is the reviews' fragments (reviews.items company and fragment) rising slowly, else the lead; title set on its first line, titleFill its width in em (measured), titleTight halves its spaces; «QQ Coffee» is held by a no-break space (Tim, 16 Dec: never «QQ» alone on a line, also while the entrance splits the title into lines).",
   "heroColumns": 3,
   "heroQuotes": true,
-  "title": "QQ Coffee кофейням",
+  "title": "QQ Coffee кофейням",
   "titleTight": true,
   "titleFill": 5.525,
   "lead": "Стабильный вкус в каждой партии и команда, которая помогает вам его правильно подать — от настройки эспрессо до обучения бариста.",
