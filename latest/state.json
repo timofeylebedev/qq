@@ -1,30 +1,30 @@
 {
  "schema": 1,
  "site": "QQ Coffee",
- "generated": "2026-12-16T09:32:28.046Z",
- "commit": "8a154e18ea0e7cc2813d68d1390a2b4789a4da90",
+ "generated": "2026-12-16T09:59:36.332Z",
+ "commit": "c9b46e67b31d803dc32585906aa4a73c7d0bcd79",
  "ref": "main",
  "pr": null,
  "errors": [],
  "engines": {
   "chromium": {
    "version": "159.0.8154.6",
-   "when": "2026-12-16T09:17:04.734Z",
+   "when": "2026-12-16T09:44:35.674Z",
    "quick": false,
-   "seconds": 576,
+   "seconds": 567,
    "errors": []
   },
   "webkit": {
    "version": "27.2",
-   "when": "2026-12-16T09:26:40.553Z",
+   "when": "2026-12-16T09:54:01.005Z",
    "quick": true,
-   "seconds": 346,
+   "seconds": 335,
    "errors": []
   }
  },
  "base": {
-  "commit": "db405c226d4d7e569bca80169af4b429454de501",
-  "generated": "2026-12-15T12:43:23.741Z"
+  "commit": "8a154e18ea0e7cc2813d68d1390a2b4789a4da90",
+  "generated": "2026-12-16T09:32:28.046Z"
  },
  "kinds": {
   "hard": "any item is a failure",
@@ -42,9 +42,9 @@
   "warn": 9,
   "fail": 6,
   "info": 6,
-  "findings": 216,
-  "new": 10,
-  "fixed": 2,
+  "findings": 215,
+  "new": 0,
+  "fixed": 1,
   "accepted": 91,
   "questions": 19
  },
@@ -503,38 +503,6 @@
   },
   {
    "type": "rule",
-   "id": "fallback.fonts",
-   "severity": "warn",
-   "area": "Fallbacks",
-   "title": "The fallback font keeps the layout",
-   "kind": "tolerance",
-   "why": "20 places",
-   "fresh": 3,
-   "sample": [
-    "a.btn: «Собрать набор» 1 → 1 lines, 171 → 192px wide with the fallback font (390x844 1440x900)",
-    "a.btn: «В каталог» 1 → 1 lines, 132 → 146px wide with the fallback font (390x844 1440x900)",
-    "a.btn: «Условия доставки» 1 → 1 lines, 204 → 232px wide with the fallback font (390x844 1440x900)"
-   ],
-   "rank": 170
-  },
-  {
-   "type": "rule",
-   "id": "layers.z",
-   "severity": "warn",
-   "area": "Layers",
-   "title": "A short ladder of layers",
-   "kind": "convention",
-   "why": "9 places",
-   "fresh": 1,
-   "sample": [
-    "picture.bcard__image: z-index -1",
-    "div.story__text: z-index 1",
-    "button.hero__info-btn: z-index 2"
-   ],
-   "rank": 159
-  },
-  {
-   "type": "rule",
    "id": "align.edges",
    "severity": "warn",
    "area": "Alignment",
@@ -551,19 +519,35 @@
   },
   {
    "type": "rule",
+   "id": "fallback.fonts",
+   "severity": "warn",
+   "area": "Fallbacks",
+   "title": "The fallback font keeps the layout",
+   "kind": "tolerance",
+   "why": "20 places",
+   "fresh": 0,
+   "sample": [
+    "a.btn: «Собрать набор» 1 → 1 lines, 171 → 192px wide with the fallback font (390x844 1440x900)",
+    "a.btn: «В каталог» 1 → 1 lines, 132 → 146px wide with the fallback font (390x844 1440x900)",
+    "a.btn: «Условия доставки» 1 → 1 lines, 204 → 232px wide with the fallback font (390x844 1440x900)"
+   ],
+   "rank": 120
+  },
+  {
+   "type": "rule",
    "id": "images.sharp",
    "severity": "warn",
    "area": "Images",
    "title": "Pictures are sharp",
    "kind": "tolerance",
-   "why": "19 places",
+   "why": "18 places",
    "fresh": 0,
    "sample": [
     "picture.wall__pic img: team-yura-330-DP1ZEZUy.avif: 330px wide for 388 device px (×3) (390x844 844x390 768x1024 1440x900)",
     "picture.wall__pic img: team-katya-330-BlaJansA.avif: 330px wide for 388 device px (×3) (390x844 844x390 768x1024 1440x900)",
     "picture.wall__pic img: team-vlad-330-DCDfACi9.avif: 330px wide for 388 device px (×3) (390x844 844x390 768x1024 1440x900)"
    ],
-   "rank": 119
+   "rank": 118
   },
   {
    "type": "rule",
@@ -575,7 +559,7 @@
    "why": "17 places",
    "fresh": 0,
    "sample": [
-    "a.nav__tool, button.nav__tool, a.tabbar__item, a.hero__link, button.arrows__btn: 24×24",
+    "a.nav__tool, button.nav__tool, a.tabbar__item, a.aud-go, a.hero__link: 24×24",
     "button.hero__info-btn, svg.deals__off, svg.buy__chevron, catalog/ svg.buy__chevron, coffee/keniya-kisii/ svg.buy__chevron: 20×20",
     "svg.taste__plot: 72×98"
    ],
@@ -596,6 +580,22 @@
     "button.buy__add: higher than its text's line by 2.59px (320x568 390x844 844x390 768x1024 1024x768 1366x650 1440x900 1920x1080 2560x1440)"
    ],
    "rank": 112
+  },
+  {
+   "type": "rule",
+   "id": "layers.z",
+   "severity": "warn",
+   "area": "Layers",
+   "title": "A short ladder of layers",
+   "kind": "convention",
+   "why": "9 places",
+   "fresh": 0,
+   "sample": [
+    "picture.bcard__image: z-index -1",
+    "div.hero__above, div.story__text: z-index 1",
+    "button.hero__info-btn: z-index 2"
+   ],
+   "rank": 109
   },
   {
    "type": "rule",
@@ -651,8 +651,8 @@
    "how": "Every text holder at every measured size: its size against each role of the scale at that screen (±0.6px). Objects sized as a whole or fitted to their box (checks.typeObjects) are left out.",
    "value": 99.8,
    "unit": "% of text holders",
-   "on": 3983,
-   "total": 3992,
+   "on": 3992,
+   "total": 4001,
    "pass": 97,
    "warn": 90,
    "status": "pass",
@@ -742,13 +742,13 @@
    "webkit": {
     "status": "pass",
     "value": 99.8,
-    "on": 3983,
-    "total": 3992
+    "on": 3992,
+    "total": 4001
    },
    "accepted": 0,
    "was": {
     "status": "pass",
-    "value": 99.9
+    "value": 99.8
    }
   },
   {
@@ -807,8 +807,8 @@
    "how": "Every text, background, border and icon colour the browser drew (drawings and canvases left out) against the colours of the palette (±1.5 a channel, ±1.5% alpha).",
    "value": 100,
    "unit": "% of colour uses",
-   "on": 10108,
-   "total": 10108,
+   "on": 10130,
+   "total": 10130,
    "pass": 99,
    "warn": 95,
    "status": "pass",
@@ -816,8 +816,8 @@
    "webkit": {
     "status": "pass",
     "value": 100,
-    "on": 10107,
-    "total": 10107
+    "on": 10129,
+    "total": 10129
    },
    "accepted": 0,
    "was": {
@@ -834,7 +834,7 @@
    "items": [
     {
      "key": "solid",
-     "where": "a.skip, header.nav, div.nav__bar, nav.tabbar, section.hero, div.deals",
+     "where": "a.skip, header.nav, div.nav__bar, nav.tabbar, section.hero, a.aud-go",
      "what": "solid",
      "value": 310
     },
@@ -997,7 +997,7 @@
     },
     {
      "key": "1",
-     "where": "div.story__text",
+     "where": "div.hero__above, div.story__text",
      "what": "z-index 1",
      "value": 1
     },
@@ -1051,7 +1051,7 @@
    "accepted": 0,
    "was": {
     "status": "warn",
-    "value": 8
+    "value": 9
    }
   },
   {
@@ -1808,7 +1808,7 @@
    "accepted": 0,
    "was": {
     "status": "warn",
-    "value": 91
+    "value": 89
    }
   },
   {
@@ -1992,7 +1992,7 @@
     {
      "key": "picture.bcard__image img",
      "where": "picture.bcard__image img",
-     "what": "1 · css auto 1200 / 1200 · 1:1",
+     "what": "1 · css auto 1368 / 1368 · 1:1",
      "value": 1
     },
     {
@@ -2201,7 +2201,7 @@
    "items": [
     {
      "key": "24×24",
-     "where": "a.nav__tool, button.nav__tool, a.tabbar__item, a.hero__link, button.arrows__btn",
+     "where": "a.nav__tool, button.nav__tool, a.tabbar__item, a.aud-go, a.hero__link",
      "what": "24×24"
     },
     {
@@ -2301,7 +2301,7 @@
    "kind": "tolerance",
    "title": "Pictures are sharp",
    "how": "Every picture outside the drawings: the file's width against the device pixels it covers (its drawn width × the screen's pixel ratio: 3 on phones, 2 on tablets and the 1440 laptop). Below 0.95 it is upscaled.",
-   "value": 19,
+   "value": 18,
    "unit": "upscaled",
    "status": "warn",
    "items": [
@@ -2425,13 +2425,6 @@
      "at": "1366x650"
     },
     {
-     "key": "business-cafe-1200.avif",
-     "where": "picture.bcard__image img",
-     "what": "business-cafe-1200-DOTVU3mx.avif: 1200px wide for 1323 device px (×2)",
-     "value": 0.91,
-     "at": "1440x900"
-    },
-    {
      "key": "business-office-1200.avif",
      "where": "picture.bcard__image img",
      "what": "business-office-1200-Dtv7kpi1.avif: 1200px wide for 1323 device px (×2)",
@@ -2441,7 +2434,7 @@
    ],
    "webkit": {
     "status": "warn",
-    "value": 19
+    "value": 18
    },
    "accepted": 0,
    "was": {
@@ -2562,7 +2555,7 @@
    "items": [
     {
      "key": "0",
-     "where": "a.skip, button.nav__logo, button.nav__tool, a.tabbar__item, button.hero__info-btn, a.hero__link",
+     "where": "a.skip, button.nav__logo, button.nav__tool, a.tabbar__item, a.aud-go, button.hero__info-btn",
      "what": "no transition",
      "value": 0
     }
@@ -2691,7 +2684,7 @@
     {
      "key": "hero",
      "where": ".hero",
-     "what": "1 on the page",
+     "what": "1 on the page · variants: hero--above",
      "value": 1
     },
     {
@@ -3183,7 +3176,7 @@
    "accepted": 0,
    "was": {
     "status": "warn",
-    "value": 17
+    "value": 20
    }
   },
   {
@@ -3980,37 +3973,37 @@
    "kind": "trend",
    "title": "A first visit does not get heavier",
    "how": "The bytes of a first visit scrolled top to bottom at 1440×900 (×2), as sent (Brotli for text), against the last deploy of main: more than 10% more warns (scripts alone: 5%).",
-   "value": 821,
+   "value": 831,
    "unit": "KB",
    "was": {
-    "status": "warn",
-    "value": 819
+    "status": "pass",
+    "value": 821
    },
    "status": "pass",
    "items": [
     {
      "key": "html",
      "where": "html",
-     "what": "1 files, 21 KB sent (was 20 KB)",
+     "what": "1 files, 21 KB sent (was 21 KB)",
      "value": 21
     },
     {
      "key": "js",
      "where": "js",
-     "what": "11 files, 54 KB sent (was 53 KB)",
+     "what": "11 files, 54 KB sent (was 54 KB)",
      "value": 54
     },
     {
      "key": "css",
      "where": "css",
-     "what": "1 files, 20 KB sent (was 20 KB)",
-     "value": 20
+     "what": "1 files, 21 KB sent (was 20 KB)",
+     "value": 21
     },
     {
      "key": "images",
      "where": "images",
-     "what": "22 files, 664 KB sent (was 664 KB)",
-     "value": 664
+     "what": "22 files, 672 KB sent (was 664 KB)",
+     "value": 672
     },
     {
      "key": "fonts",
@@ -4128,7 +4121,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "Every var() defined, every token used",
-   "how": "146 custom properties used, 88 tokens in tokens.gen.css (read from the code).",
+   "how": "155 custom properties used, 90 tokens in tokens.gen.css (read from the code).",
    "status": "fail",
    "value": 4,
    "unit": "places",
@@ -4166,7 +4159,7 @@
    "area": "Layout",
    "kind": "hard",
    "title": "Layouts change only at the shared steps or a declared own step",
-   "how": "81 width container queries against 22rem, 43rem, 58rem, 1520px and the declared own steps () (read from the code).",
+   "how": "91 width container queries against 22rem, 43rem, 58rem, 1520px and the declared own steps () (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4200,7 +4193,7 @@
    "area": "Decisions",
    "kind": "hard",
    "title": "Every decision complete",
-   "how": "76 entries: id, kind, what, why, decided; ids unique (read from the code).",
+   "how": "77 entries: id, kind, what, why, decided; ids unique (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4387,7 +4380,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "Sizes only from the scale",
-   "how": "font sizes are --type-* (or the 16px floor of fields, 12px of the counter); screen units only in 9 rules listed in decisions.json (build/rules.mjs) (read from the code).",
+   "how": "font sizes are --type-* (or the 16px floor of fields, 12px of the counter); screen units only in 11 rules listed in decisions.json (build/rules.mjs) (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4472,7 +4465,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "Every token defined and used",
-   "how": "135 variables used, 37 scale roles (build/rules.mjs) (read from the code).",
+   "how": "144 variables used, 37 scale roles (build/rules.mjs) (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4506,7 +4499,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "Every decision complete",
-   "how": "76 decisions: 51 decisions, 9 exceptions, 16 placeholders (build/rules.mjs) (read from the code).",
+   "how": "77 decisions: 51 decisions, 10 exceptions, 16 placeholders (build/rules.mjs) (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4578,7 +4571,7 @@
    "where": "h2.sr",
    "what": "21px PT Mono 700",
    "at": "320x568",
-   "new": true
+   "new": false
   },
   {
    "key": "type.roles::h2.sr|21.19",
@@ -4587,7 +4580,7 @@
    "where": "h2.sr",
    "what": "21.19px PT Mono 700",
    "at": "390x844",
-   "new": true
+   "new": false
   },
   {
    "key": "type.roles::h2.sr|21.16",
@@ -4596,7 +4589,7 @@
    "where": "h2.sr",
    "what": "21.16px PT Mono 700",
    "at": "844x390",
-   "new": true
+   "new": false
   },
   {
    "key": "type.roles::h2.sr|22.2",
@@ -4605,7 +4598,7 @@
    "where": "h2.sr",
    "what": "22.2px PT Mono 700",
    "at": "768x1024",
-   "new": true
+   "new": false
   },
   {
    "key": "type.roles::catalog/ h1.sr|29.6",
@@ -4623,7 +4616,7 @@
    "where": "h2.sr",
    "what": "22.89px PT Mono 700",
    "at": "1024x768",
-   "new": true
+   "new": false
   },
   {
    "key": "type.roles::catalog/ h1.sr|30.51",
@@ -4641,7 +4634,7 @@
    "where": "h2.sr",
    "what": "22.55px PT Mono 700",
    "at": "1366x650",
-   "new": true
+   "new": false
   },
   {
    "key": "type.roles::catalog/ h1.sr|30.07",
@@ -4701,7 +4694,7 @@
    "key": "layers.z::1",
    "rule": "layers.z",
    "status": "warn",
-   "where": "div.story__text",
+   "where": "div.hero__above, div.story__text",
    "what": "z-index 1",
    "at": "",
    "new": false
@@ -4722,7 +4715,7 @@
    "where": "div.deals__top, div.deals__side",
    "what": "z-index 3",
    "at": "",
-   "new": true
+   "new": false
   },
   {
    "key": "layers.z::6",
@@ -5691,7 +5684,7 @@
    "key": "icons.sizes::24×24",
    "rule": "icons.sizes",
    "status": "warn",
-   "where": "a.nav__tool, button.nav__tool, a.tabbar__item, a.hero__link, button.arrows__btn",
+   "where": "a.nav__tool, button.nav__tool, a.tabbar__item, a.aud-go, a.hero__link",
    "what": "24×24",
    "at": "",
    "new": false
@@ -5994,15 +5987,6 @@
    "new": false
   },
   {
-   "key": "images.sharp::business-cafe-1200.avif",
-   "rule": "images.sharp",
-   "status": "warn",
-   "where": "picture.bcard__image img",
-   "what": "business-cafe-1200-DOTVU3mx.avif: 1200px wide for 1323 device px (×2)",
-   "at": "1440x900",
-   "new": false
-  },
-  {
    "key": "images.sharp::business-office-1200.avif",
    "rule": "images.sharp",
    "status": "warn",
@@ -6042,7 +6026,7 @@
    "key": "states.timing::0",
    "rule": "states.timing",
    "status": "pass",
-   "where": "a.skip, button.nav__logo, button.nav__tool, a.tabbar__item, button.hero__info-btn, a.hero__link",
+   "where": "a.skip, button.nav__logo, button.nav__tool, a.tabbar__item, a.aud-go, button.hero__info-btn",
    "what": "no transition",
    "at": "",
    "new": false
@@ -6081,7 +6065,7 @@
    "where": "a.btn",
    "what": "«Собрать набор» 1 → 1 lines, 171 → 192px wide with the fallback font",
    "at": "390x844 1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "fallback.fonts::a.btnВ каталог",
@@ -6099,7 +6083,7 @@
    "where": "a.btn",
    "what": "«Условия доставки» 1 → 1 lines, 204 → 232px wide with the fallback font",
    "at": "390x844 1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "fallback.fonts::a.btnБизнесу",
@@ -6108,7 +6092,7 @@
    "where": "a.btn",
    "what": "«Бизнесу» 1 → 1 lines, 113 → 129px wide with the fallback font",
    "at": "390x844 1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "fallback.fonts::p.featured__aboutКения Найваша PB — регио",
@@ -6439,7 +6423,7 @@
    "rule": "weight.total",
    "status": "pass",
    "where": "html",
-   "what": "1 files, 21 KB sent (was 20 KB)",
+   "what": "1 files, 21 KB sent (was 21 KB)",
    "at": "",
    "new": false
   },
@@ -6448,7 +6432,7 @@
    "rule": "weight.total",
    "status": "pass",
    "where": "js",
-   "what": "11 files, 54 KB sent (was 53 KB)",
+   "what": "11 files, 54 KB sent (was 54 KB)",
    "at": "",
    "new": false
   },
@@ -6457,7 +6441,7 @@
    "rule": "weight.total",
    "status": "pass",
    "where": "css",
-   "what": "1 files, 20 KB sent (was 20 KB)",
+   "what": "1 files, 21 KB sent (was 20 KB)",
    "at": "",
    "new": false
   },
@@ -6466,7 +6450,7 @@
    "rule": "weight.total",
    "status": "pass",
    "where": "images",
-   "what": "22 files, 664 KB sent (was 664 KB)",
+   "what": "22 files, 672 KB sent (was 664 KB)",
    "at": "",
    "new": false
   },
@@ -6518,16 +6502,10 @@
  ],
  "fixed": [
   {
-   "key": "align.edges::a.btn|right|177",
-   "rule": "align.edges",
-   "where": "a.btn",
-   "what": "right edge -1.61px off the line at 177 (4 blocks on it)"
-  },
-  {
-   "key": "align.edges::a.btn|right|416",
-   "rule": "align.edges",
-   "where": "a.btn",
-   "what": "right edge +1.91px off the line at 415.67 (4 blocks on it)"
+   "key": "images.sharp::business-cafe-1200.avif",
+   "rule": "images.sharp",
+   "where": "picture.bcard__image img",
+   "what": "business-cafe-1200-DOTVU3mx.avif: 1200px wide for 1323 device px (×2)"
   }
  ],
  "decisions": [
@@ -6698,6 +6676,13 @@
    "state": "unbound",
    "what": "From L the hero's title fills its cell: its longest word «обжарки» (4.55em) runs from padding to padding, so its size is the cell less its two gutters, ÷ 4.55 (the cell: a third of the column and its two gutters below the max, a third of the column from it), held between 48px and --type-hero (48 → 88), both ends on the ladder: 58px at 1024, 84 at 1440, 88 from about 1540. Below L the title is --type-hero itself. From about 1366 its three lines and their padding set the height of the cells and the countdown's and the links' three rows share it; on narrower L screens the countdown's digits are taller and lead",
    "decided": "Tim, 2026-10-20 (rounds 5 and 6)"
+  },
+  {
+   "id": "business-hero",
+   "kind": "exception",
+   "state": "unbound",
+   "what": "The business page's hero is the home hero (decision hero-title-fills-cell): the cupping photo over the whole screen and the row of three cells, «QQ Coffee кофейням» · the reviews' fragments · the three actions. Its title is sized by its first line, «QQ Coffee» with the space halved (5.525em, measured with its tracking: data/business.json titleFill), so from L it fills its cell as «обжарки» does the home's (70px at 1440), and below L it is --type-hero or less where the column is narrower than 5.525em of it. From L the row is as tall as the home one (the title's min-height: the home title's box, or the countdown's three rows where they lead). The two-column option (heroColumns 2) sizes its cell as two thirds of the column",
+   "decided": "Tim, 2026-12-16"
   },
   {
    "id": "product-pin",
