@@ -259,7 +259,10 @@ button.hero__link { width: 100%; text-align: left; }
 .deal[data-off] { opacity: 0; visibility: hidden; transition: opacity var(--t-move) var(--ease-out), visibility 0s var(--t-move); }
 .deal__pic { position: absolute; inset: 0; pointer-events: none; }
 .deal__pic img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
-.deal--render .deal__pic { inset: 6% 6% auto; height: 46%; }
+/* the render of the packs (on transparency, the packs filling 66% × 91% of it) larger than the box and cut by its
+   edges (Tim, 16 Dec: «larger, cropped»): below L above the words, running out on the right; from L on the right,
+   running out at the right and the foot */
+.deal--render .deal__pic { inset: -10% -40% auto 5%; height: 62%; max-width: none; }
 .deal--render .deal__pic img { object-fit: contain; }
 .deal__words {
   position: relative; z-index: 2; display: grid; align-content: end; gap: var(--text-gap);
@@ -267,9 +270,10 @@ button.hero__link { width: 100%; text-align: left; }
 }
 /* a photo darkens under the words through one eased fade over the whole box (Tim, 16 Dec: «less heavy and more
    smooth»): below L from the top, full at 80% of the height; from L from the right, never quite black (depth 0.85).
-   The segments and the pause stand on its top through a fade of their own, 160px, at most 60% (on the ink, none). */
+   The segments and the pause stand on its top through a fade of their own, 160px, at most 60% (also on the ink: the
+   render of the packs runs up under them). */
 .deal:not(.deal--render)::after { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(to bottom, var(--fade-offer-foot)); pointer-events: none; }
-.deal:not(.deal--render)::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 160px; background: linear-gradient(to top, var(--fade-offer-top)); pointer-events: none; }
+.deal::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 160px; background: linear-gradient(to top, var(--fade-offer-top)); pointer-events: none; }
 .deal__eyebrow { font: 700 var(--type-control) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); color: var(--c-lavender); }
 /* the offer at most 14 letters a line (as «−15% на первый» at 1440), its lines balanced, so a short offer on a wide box
    does not stretch across it (Tim, 16 Dec) */
@@ -319,7 +323,7 @@ button.hero__link { width: 100%; text-align: left; }
   .deal { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-content: stretch; }
   .deal__words { padding: var(--block-pad) var(--lead-offer) var(--block-pad) var(--block-pad); }
   .deal:not(.deal--render)::after { background: linear-gradient(to left, var(--fade-offer)); }
-  .deal--render .deal__pic { inset: 8% 4% 14% 48%; height: auto; }
+  .deal--render .deal__pic { inset: -10% -14% -30% 42%; height: auto; }
   .deals__side { position: absolute; z-index: 3; right: var(--block-pad); bottom: var(--block-pad); }
   /* the arrows stand on the photo as glass: our black at 50%, the picture behind them blurred (Tim, 16 Dec; as the
      hero's «стекло» switch) */
