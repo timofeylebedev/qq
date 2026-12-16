@@ -193,11 +193,18 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
   `build/people.mjs`: today PLACEHOLDERS from `data/people.json`, and «your» taste is the account's placeholder visitor, or the saved quiz's region once there is one
   (decision `people-placeholder`; unmarked on the page, Tim); what a backend must do is `docs/people-backend.md`. The bench of
   forms: `design/people-bench/` (`npm run people:bench`).
+- **The special offers** (home, after the hero; `promo()` in home.mjs, `scripts/offers.js`; decision `promo-block`;
+  Tim, 15 Dec): stories. Each offer of `data/site.json` `promo.offers` fills the box in turn (a photo, or the packs'
+  render on the ink), its words at the foot over the fade `offer`; a segment per offer fills across the top; a tap on
+  the right two thirds goes on, the left third back, a held finger holds it, a swipe turns it; it holds under a mouse,
+  with keyboard focus inside, off screen and in a hidden tab, and never turns by itself with «reduce motion» (the
+  pause is always there). The classes are `deal`/`deals` (`.offer`/`.offers` are the business page's cards). The
+  offers are PLACEHOLDERS (question `promo-terms`).
 - **The quiz «Подобрать кофе»** (a dialog of the catalogue: `src/templates/quiz.mjs` `quizDialog()`,
   `scripts/quizpage.js`; decision `quiz`; `docs/quiz.md`): one quiz, opened by the button at the left of the filters'
   row, by `catalog/?quiz` (the footer, the profile) and by the home page's «Подобрать кофе» after «Новинки» (Tim, 10 Dec:
   «Кофе по вашему вкусу», a box in the titles' ink on the column, the title at --type-h3 and «Подобрать», the whole box one
-  link to `catalog/?quiz`; with the offer above, the new
+  link to `catalog/?quiz`; with the offers above, the new
   arrivals and «Рекомендуем» one white run: decision promo-block); no page of its own; never a
   second one. ← → at the top; the options are cells whose lines are the grid's own (gap + line colour), never
   overlapping borders. The questions and their effects are `data/quiz.json`; the methods are the catalogue's (`data/choose.json`),

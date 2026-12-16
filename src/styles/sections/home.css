@@ -190,40 +190,80 @@ html[data-intro] :is(.hero__info, .hero__title, [data-hero-part]) { animation: h
   .hero__dock::before { content: ""; top: 0; bottom: 0; left: -50%; right: 0; border: 0; border-inline: var(--hair) solid var(--line); }
 }
 
-/* ── the special offer (Black Friday, Tim, 10 Dec; home.mjs promo) ────────────────────────────────────────────────
-   A box in the titles' ink on the column (data-tone ink; not the full width), first in the white run that goes on with
-   the new arrivals, «Кофе по вашему вкусу» and «Рекомендуем» (one gap between them: the run's own top padding). Its
-   words on the left, no grid of cells (Tim): the eyebrow in lavender (the brand's one colour: eyebrows and the active
-   state), the offer at the display size, until when under it, then one row — the promo code in one line, framed by a
-   hairline (a press copies it; hovered, its ground tinted) and «В каталог», the page's light button. On the right the
-   five floating packs (a render on transparency), reaching out of the card; below L under the words. The words stand at the top of the box (Tim, 10 Dec). */
-.promo__box { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--g-bg); color: var(--g-fg); }
-.promo__main { display: grid; align-content: start; gap: var(--text-gap); padding: var(--block-pad); }   /* the new arrivals' grey card's padding (Tim, 10 Dec) */
-.promo__eyebrow { font: 700 var(--type-control) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); color: var(--c-lavender); }
-.promo__title { font-size: var(--type-display); overflow-wrap: anywhere; text-box: trim-both cap alphabetic; margin-top: var(--text-gap); }
-.promo__until { font: 700 var(--type-control) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); color: var(--g-soft); }
-.promo__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--text-gap); }   /* as far below «до …» as the offer is below the eyebrow (Tim, 10 Dec): the grid's gap + --text-gap, as the title's margin */
-.promo__code {
+/* ── the special offers (Tim, 15 Dec: «Истории», option E of the offers canvas; home.mjs promo, scripts/offers.js) ──
+   A box on the column (not the full width), first in the white run that goes on with the new arrivals, «Кофе по
+   вашему вкусу» and «Рекомендуем» (one gap between them: the run's own top padding). The offers lie in one cell and
+   each fills it in turn, as in stories: a photo fills the box (cover) with the words at its foot over the offer's
+   eased fade; the render of the packs stands on the ink (on the right from L, above the words below it). The words
+   are the earlier block's: the eyebrow in lavender (the brand's one colour: eyebrows and the active state), the offer
+   at the display size, until when, then one row — the promo code in one line, framed by a hairline (a press copies
+   it; hovered, its ground tinted) and the page's light button. Across the top a hairline segment per offer fills as
+   its time runs, and the pause; from L, for a mouse, the arrows in the foot's corner on their own black. */
+.deals { position: relative; display: grid; overflow: hidden; background: var(--c-ink); touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.deal { grid-area: 1 / 1; position: relative; display: grid; align-content: end; min-height: var(--offer-h); transition: opacity var(--t-move) var(--ease-out), visibility 0s; }
+.deal[data-off] { opacity: 0; visibility: hidden; transition: opacity var(--t-move) var(--ease-out), visibility 0s var(--t-move); }
+.deal__pic { position: absolute; inset: 0; pointer-events: none; }
+.deal__pic img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+.deal--render .deal__pic { inset: 6% 6% auto; height: 46%; }
+.deal--render .deal__pic img { object-fit: contain; }
+.deal__words {
+  position: relative; display: grid; align-content: end; gap: var(--text-gap);
+  padding: var(--lead-offer) var(--block-pad) var(--block-pad);
+  background: linear-gradient(to bottom, var(--fade-offer));
+}
+.deal--render .deal__words { background: none; }
+/* the segments and the pause stand on the top of a photo through a fade of their own (on the ink, none) */
+.deal:not(.deal--render)::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 96px; background: linear-gradient(to top, var(--fade-offer-top)); pointer-events: none; }
+.deal__eyebrow { font: 700 var(--type-control) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); color: var(--c-lavender); }
+.deal__title { font-size: var(--type-display); overflow-wrap: anywhere; text-box: trim-both cap alphabetic; margin-top: var(--text-gap); }
+.deal__until { font: 700 var(--type-control) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); color: var(--g-soft); }
+.deal__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--text-gap); }   /* as far below «до …» as the offer is below the eyebrow (Tim, 10 Dec) */
+.deal__code {
   position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 12px; min-height: var(--control-h);
   padding: 0 calc(var(--control-x) + 8px); border: var(--hair) solid var(--line); color: var(--g-fg); cursor: pointer; white-space: nowrap;
 }
-.promo__label { font-size: var(--type-body); color: var(--g-soft); }
-.promo__value { font: 700 var(--type-control) / 1 var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); }
-.promo__code svg { width: 20px; height: 20px; flex: none; }
-.promo__code::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tint); opacity: 0; transition: opacity var(--t-out) var(--ease-out); }
-.promo__code:active::before { opacity: 1; }
-@media (--mouse) { .promo__code:hover::before { opacity: 1; transition-duration: var(--t-in); } }
-.promo__code:focus-visible { outline: 2px solid var(--g-fg); outline-offset: 2px; }
-/* the five packs reach out of the card (Tim, 10 Dec): the picture is larger than its place and laid over the card's
-   edges onto the page's white (sideways never past half the gutter, so the page never scrolls sideways); it takes no
-   clicks */
-.promo__box { position: relative; }
-.promo__image { position: relative; z-index: 1; display: block; aspect-ratio: 8 / 7; margin: -6% calc(-0.5 * var(--gutter)) -16%; pointer-events: none; }
-.promo__image img { display: block; width: 100%; height: 100%; object-fit: contain; }
-@container col (width >= 58rem) {
-  .promo__box { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .promo__image { position: absolute; top: -16%; bottom: -16%; left: 50%; right: calc(-0.5 * var(--gutter)); aspect-ratio: auto; margin: 0; }
+.deal__label { font-size: var(--type-body); color: var(--g-soft); }
+.deal__value { font: 700 var(--type-control) / 1 var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); }
+.deal__code svg { width: 20px; height: 20px; flex: none; }
+.deal__code::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tint); opacity: 0; transition: opacity var(--t-out) var(--ease-out); }
+.deal__code:active::before { opacity: 1; }
+@media (--mouse) { .deal__code:hover::before { opacity: 1; transition-duration: var(--t-in); } }
+.deal__code:focus-visible { outline: 2px solid var(--g-fg); outline-offset: 2px; }
+.deal .btn--light:focus-visible { outline-color: var(--c-paper); }
+/* arriving, the words rise into place one after another (leaving, they fade with their offer) */
+@media (--motion) {
+  .deals[data-ready] .deal__words > * { transition: opacity var(--t-move) var(--ease-out), transform var(--t-move) var(--ease-out); }
+  .deals[data-ready] .deal__words > :nth-child(2) { transition-delay: var(--t-step); }
+  .deals[data-ready] .deal__words > :nth-child(3) { transition-delay: calc(2 * var(--t-step)); }
+  .deals[data-ready] .deal__words > :nth-child(4) { transition-delay: calc(3 * var(--t-step)); }
+  .deals[data-ready] .deal[data-off] .deal__words > * { opacity: 0; transform: translateY(var(--text-gap)); transition-duration: 0s; transition-delay: var(--t-move); }
 }
+
+/* the top: a segment per offer (a 24px target, its hairline in the middle; the current one fills in white as its time
+   runs, those before it full) and the pause (two icons, one shown: play while stopped) */
+.deals__top { position: absolute; z-index: 3; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 12px; padding: 8px 4px 0 var(--tile-pad); color: var(--c-paper); }
+.deals__segs { flex: 1; display: flex; gap: 6px; }
+.deals__seg { position: relative; flex: 1; height: 32px; }
+.deals__seg::before, .deals__seg > span { content: ""; position: absolute; left: 0; right: 0; top: 15px; height: 2px; }
+.deals__seg::before { background: var(--c-white-30); }
+.deals__seg > span { background: var(--c-paper); transform-origin: 0 50%; transform: scaleX(0); }
+.deals__seg:focus-visible { outline-offset: -2px; }
+.deals__hold { display: grid; place-items: center; width: 44px; height: 44px; color: var(--c-paper); }
+.deals__hold svg { width: 20px; height: 20px; }
+.deals__hold .deals__off, .deals__hold[aria-pressed="true"] .deals__on { display: none; }
+.deals__hold[aria-pressed="true"] .deals__off { display: block; }
+.deals__hold:focus-visible { outline-offset: -4px; }
+.deals__side { display: none; }
+
+@container col (width >= 58rem) {
+  /* from L the words stand on the left, the fade running into them from the right; the render on the right half */
+  .deal { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-content: stretch; }
+  .deal__words { padding: var(--block-pad) var(--lead-offer) var(--block-pad) var(--block-pad); background: linear-gradient(to left, var(--fade-offer)); }
+  .deal--render .deal__pic { inset: 8% 4% 14% 48%; height: auto; }
+  .deals__side { position: absolute; z-index: 3; right: var(--block-pad); bottom: var(--block-pad); }
+  .deals__top { padding-right: 8px; }
+}
+@container col (width >= 58rem) { @media (--mouse) { .deals__side { display: block; } } }
 
 /* ── «Кофе по вашему вкусу» (Tim, 10 Dec; home.mjs pick): a box in the titles' ink, one link, on the column (the page's white around it, not the full
    width), the title (40px at 1440: --type-h3, Tim) on the left and the button on the right, on one row from S; below S
