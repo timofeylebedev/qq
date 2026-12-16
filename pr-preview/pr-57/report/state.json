@@ -1,30 +1,30 @@
 {
  "schema": 1,
  "site": "QQ Coffee",
- "generated": "2026-12-16T12:45:06.478Z",
- "commit": "2af6f3acf70c12281fa20bd6f8106de42d44cea9",
- "ref": "main",
- "pr": null,
+ "generated": "2026-12-16T13:14:21.752Z",
+ "commit": "7a8d53c2c6a6fa23851ed46cb27ddb7f4a83779e",
+ "ref": "claude/wall-wide-photos",
+ "pr": "57",
  "errors": [],
  "engines": {
   "chromium": {
    "version": "159.0.8154.6",
-   "when": "2026-12-16T12:29:56.981Z",
+   "when": "2026-12-16T12:59:17.094Z",
    "quick": false,
    "seconds": 569,
    "errors": []
   },
   "webkit": {
    "version": "27.2",
-   "when": "2026-12-16T12:39:26.399Z",
+   "when": "2026-12-16T13:08:44.024Z",
    "quick": true,
-   "seconds": 339,
+   "seconds": 337,
    "errors": []
   }
  },
  "base": {
-  "commit": "c9b46e67b31d803dc32585906aa4a73c7d0bcd79",
-  "generated": "2026-12-16T09:59:36.332Z"
+  "commit": "2af6f3acf70c12281fa20bd6f8106de42d44cea9",
+  "generated": "2026-12-16T12:45:06.478Z"
  },
  "kinds": {
   "hard": "any item is a failure",
@@ -42,9 +42,9 @@
   "warn": 9,
   "fail": 6,
   "info": 6,
-  "findings": 215,
+  "findings": 211,
   "new": 0,
-  "fixed": 0,
+  "fixed": 4,
   "accepted": 91,
   "questions": 19
  },
@@ -519,22 +519,6 @@
   },
   {
    "type": "rule",
-   "id": "fallback.fonts",
-   "severity": "warn",
-   "area": "Fallbacks",
-   "title": "The fallback font keeps the layout",
-   "kind": "tolerance",
-   "why": "20 places",
-   "fresh": 0,
-   "sample": [
-    "a.btn: «Собрать набор» 1 → 1 lines, 171 → 192px wide with the fallback font (390x844 1440x900)",
-    "a.btn: «В каталог» 1 → 1 lines, 132 → 146px wide with the fallback font (390x844 1440x900)",
-    "a.btn: «Условия доставки» 1 → 1 lines, 204 → 232px wide with the fallback font (390x844 1440x900)"
-   ],
-   "rank": 120
-  },
-  {
-   "type": "rule",
    "id": "images.sharp",
    "severity": "warn",
    "area": "Images",
@@ -567,6 +551,22 @@
   },
   {
    "type": "rule",
+   "id": "fallback.fonts",
+   "severity": "warn",
+   "area": "Fallbacks",
+   "title": "The fallback font keeps the layout",
+   "kind": "tolerance",
+   "why": "16 places",
+   "fresh": 0,
+   "sample": [
+    "p.featured__about: «Кения Найваша PB — регио» 16 → 17 lines, 303 → 303px wide with the fallback font (390x844 1440x900)",
+    "p.featured__about: «Куа Мон в переводе с вье» 14 → 16 lines, 303 → 303px wide with the fallback font (390x844)",
+    "p.featured__about: «Алехандра Муньос пришла » 18 → 20 lines, 303 → 303px wide with the fallback font (390x844 1440x900)"
+   ],
+   "rank": 116
+  },
+  {
+   "type": "rule",
    "id": "align.icons",
    "severity": "warn",
    "area": "Icons",
@@ -593,7 +593,7 @@
    "sample": [
     "picture.bcard__image: z-index -1",
     "div.hero__above, div.story__text: z-index 1",
-    "button.hero__info-btn: z-index 2"
+    "button.hero__info-btn, div.deal__words: z-index 2"
    ],
    "rank": 109
   },
@@ -607,7 +607,7 @@
    "why": "3 places · 1 widths",
    "fresh": 0,
    "sample": [
-    "nav.tabbar, ul.hero__links, button.pager__dot, div.arrows, button.arrows__btn, div.featured__facts: 1px",
+    "nav.tabbar, ul.hero__links, a.btn-arrow, button.pager__dot, div.arrows, button.arrows__btn: 1px",
     "catalog/ input.box: 1.5px",
     "catalog/ input.box: 1.33px"
    ],
@@ -807,8 +807,8 @@
    "how": "Every text, background, border and icon colour the browser drew (drawings and canvases left out) against the colours of the palette (±1.5 a channel, ±1.5% alpha).",
    "value": 100,
    "unit": "% of colour uses",
-   "on": 10130,
-   "total": 10130,
+   "on": 10134,
+   "total": 10134,
    "pass": 99,
    "warn": 95,
    "status": "pass",
@@ -816,8 +816,8 @@
    "webkit": {
     "status": "pass",
     "value": 100,
-    "on": 10129,
-    "total": 10129
+    "on": 10133,
+    "total": 10133
    },
    "accepted": 0,
    "was": {
@@ -840,7 +840,7 @@
     },
     {
      "key": "gradient",
-     "where": "div.hero__dock, p.featured__caption, form.buy, p.wall__cap, div.bcard__info, catalog/ form.buy",
+     "where": "div.hero__dock, p.featured__caption, form.buy, div.bcard__info, p.wall__cap, catalog/ form.buy",
      "what": "gradient",
      "value": 25
     },
@@ -899,7 +899,7 @@
    "items": [
     {
      "key": "1",
-     "where": "nav.tabbar, ul.hero__links, button.pager__dot, div.arrows, button.arrows__btn, div.featured__facts",
+     "where": "nav.tabbar, ul.hero__links, a.btn-arrow, button.pager__dot, div.arrows, button.arrows__btn",
      "what": "1px",
      "value": 65
     },
@@ -967,6 +967,12 @@
      "where": "picture.wall__pic img",
      "what": "filter: grayscale(1)",
      "at": "320x568 390x844 844x390 768x1024 1024x768 1366x650 1440x900 1920x1080 2560x1440"
+    },
+    {
+     "key": "backdrop-filterdiv.deals__side",
+     "where": "div.deals__side",
+     "what": "backdrop-filter: blur(16px)",
+     "at": "1366x650 1440x900 1920x1080 2560x1440"
     }
    ],
    "status": "info",
@@ -1003,7 +1009,7 @@
     },
     {
      "key": "2",
-     "where": "button.hero__info-btn",
+     "where": "button.hero__info-btn, div.deal__words",
      "what": "z-index 2",
      "value": 2
     },
@@ -1954,6 +1960,24 @@
      "value": 7
     },
     {
+     "key": "article.bcard",
+     "where": "article.bcard",
+     "what": "1 · css 1 / 1 · 1:1",
+     "value": 1
+    },
+    {
+     "key": "picture.bcard__image",
+     "where": "picture.bcard__image",
+     "what": "1 · 1:1",
+     "value": 1
+    },
+    {
+     "key": "picture.bcard__image img",
+     "where": "picture.bcard__image img",
+     "what": "1 · css auto 1368 / 1368 · 1:1",
+     "value": 1
+    },
+    {
      "key": "picture.story__image",
      "where": "picture.story__image",
      "what": "0.75 – 1.88 · changes with the screen",
@@ -1975,24 +1999,6 @@
      "key": "picture.wall__pic img",
      "where": "picture.wall__pic img",
      "what": "1 · css auto 330 / 330 · 1:1",
-     "value": 1
-    },
-    {
-     "key": "article.bcard",
-     "where": "article.bcard",
-     "what": "1 · css 1 / 1 · 1:1",
-     "value": 1
-    },
-    {
-     "key": "picture.bcard__image",
-     "where": "picture.bcard__image",
-     "what": "1 · 1:1",
-     "value": 1
-    },
-    {
-     "key": "picture.bcard__image img",
-     "where": "picture.bcard__image img",
-     "what": "1 · css auto 1368 / 1368 · 1:1",
      "value": 1
     },
     {
@@ -2634,6 +2640,12 @@
      "value": 4
     },
     {
+     "key": "btn-arrow",
+     "where": ".btn-arrow",
+     "what": "3 on the page · variants: btn-arrow--light, —",
+     "value": 3
+    },
+    {
      "key": "head",
      "where": ".head",
      "what": "3 on the page · variants: head--middle, —, head--center",
@@ -2652,21 +2664,15 @@
      "value": 3
     },
     {
-     "key": "story",
-     "where": ".story",
-     "what": "2 on the page · variants: story--dark, story--wall",
-     "value": 2
-    },
-    {
-     "key": "btn-arrow",
-     "where": ".btn-arrow",
-     "what": "2 on the page",
-     "value": 2
-    },
-    {
      "key": "bcard",
      "where": ".bcard",
      "what": "2 on the page",
+     "value": 2
+    },
+    {
+     "key": "story",
+     "where": ".story",
+     "what": "2 on the page · variants: story--dark, story--wall",
      "value": 2
     },
     {
@@ -2724,14 +2730,14 @@
      "value": 1
     },
     {
-     "key": "wall",
-     "where": ".wall",
+     "key": "business",
+     "where": ".business",
      "what": "1 on the page",
      "value": 1
     },
     {
-     "key": "business",
-     "where": ".business",
+     "key": "wall",
+     "where": ".wall",
      "what": "1 on the page",
      "value": 1
     },
@@ -3028,38 +3034,10 @@
    "kind": "tolerance",
    "title": "The fallback font keeps the layout",
    "how": "The web fonts never arrive (blocked): every heading, text and button against the normal page; a change of line count or more than 6% of width warns (the text would jump when the font comes).",
-   "value": 20,
+   "value": 16,
    "unit": "texts that jump",
    "status": "warn",
    "items": [
-    {
-     "key": "a.btnСобрать набор",
-     "where": "a.btn",
-     "what": "«Собрать набор» 1 → 1 lines, 171 → 192px wide with the fallback font",
-     "value": 12.28,
-     "at": "390x844 1440x900"
-    },
-    {
-     "key": "a.btnВ каталог",
-     "where": "a.btn",
-     "what": "«В каталог» 1 → 1 lines, 132 → 146px wide with the fallback font",
-     "value": 10.61,
-     "at": "390x844 1440x900"
-    },
-    {
-     "key": "a.btnУсловия доставки",
-     "where": "a.btn",
-     "what": "«Условия доставки» 1 → 1 lines, 204 → 232px wide with the fallback font",
-     "value": 13.73,
-     "at": "390x844 1440x900"
-    },
-    {
-     "key": "a.btnБизнесу",
-     "where": "a.btn",
-     "what": "«Бизнесу» 1 → 1 lines, 113 → 129px wide with the fallback font",
-     "value": 14.16,
-     "at": "390x844 1440x900"
-    },
     {
      "key": "p.featured__aboutКения Найваша PB — регио",
      "where": "p.featured__about",
@@ -4121,7 +4099,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "Every var() defined, every token used",
-   "how": "155 custom properties used, 90 tokens in tokens.gen.css (read from the code).",
+   "how": "156 custom properties used, 91 tokens in tokens.gen.css (read from the code).",
    "status": "fail",
    "value": 4,
    "unit": "places",
@@ -4465,7 +4443,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "Every token defined and used",
-   "how": "144 variables used, 37 scale roles (build/rules.mjs) (read from the code).",
+   "how": "145 variables used, 37 scale roles (build/rules.mjs) (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4658,7 +4636,7 @@
    "key": "shape.borders::1",
    "rule": "shape.borders",
    "status": "warn",
-   "where": "nav.tabbar, ul.hero__links, button.pager__dot, div.arrows, button.arrows__btn, div.featured__facts",
+   "where": "nav.tabbar, ul.hero__links, a.btn-arrow, button.pager__dot, div.arrows, button.arrows__btn",
    "what": "1px",
    "at": "",
    "new": false
@@ -4703,7 +4681,7 @@
    "key": "layers.z::2",
    "rule": "layers.z",
    "status": "warn",
-   "where": "button.hero__info-btn",
+   "where": "button.hero__info-btn, div.deal__words",
    "what": "z-index 2",
    "at": "",
    "new": false
@@ -6059,42 +6037,6 @@
    "new": false
   },
   {
-   "key": "fallback.fonts::a.btnСобрать набор",
-   "rule": "fallback.fonts",
-   "status": "warn",
-   "where": "a.btn",
-   "what": "«Собрать набор» 1 → 1 lines, 171 → 192px wide with the fallback font",
-   "at": "390x844 1440x900",
-   "new": false
-  },
-  {
-   "key": "fallback.fonts::a.btnВ каталог",
-   "rule": "fallback.fonts",
-   "status": "warn",
-   "where": "a.btn",
-   "what": "«В каталог» 1 → 1 lines, 132 → 146px wide with the fallback font",
-   "at": "390x844 1440x900",
-   "new": false
-  },
-  {
-   "key": "fallback.fonts::a.btnУсловия доставки",
-   "rule": "fallback.fonts",
-   "status": "warn",
-   "where": "a.btn",
-   "what": "«Условия доставки» 1 → 1 lines, 204 → 232px wide with the fallback font",
-   "at": "390x844 1440x900",
-   "new": false
-  },
-  {
-   "key": "fallback.fonts::a.btnБизнесу",
-   "rule": "fallback.fonts",
-   "status": "warn",
-   "where": "a.btn",
-   "what": "«Бизнесу» 1 → 1 lines, 113 → 129px wide with the fallback font",
-   "at": "390x844 1440x900",
-   "new": false
-  },
-  {
    "key": "fallback.fonts::p.featured__aboutКения Найваша PB — регио",
    "rule": "fallback.fonts",
    "status": "warn",
@@ -6500,7 +6442,32 @@
    "new": false
   }
  ],
- "fixed": [],
+ "fixed": [
+  {
+   "key": "fallback.fonts::a.btnСобрать набор",
+   "rule": "fallback.fonts",
+   "where": "a.btn",
+   "what": "«Собрать набор» 1 → 1 lines, 171 → 192px wide with the fallback font"
+  },
+  {
+   "key": "fallback.fonts::a.btnВ каталог",
+   "rule": "fallback.fonts",
+   "where": "a.btn",
+   "what": "«В каталог» 1 → 1 lines, 132 → 146px wide with the fallback font"
+  },
+  {
+   "key": "fallback.fonts::a.btnУсловия доставки",
+   "rule": "fallback.fonts",
+   "where": "a.btn",
+   "what": "«Условия доставки» 1 → 1 lines, 204 → 232px wide with the fallback font"
+  },
+  {
+   "key": "fallback.fonts::a.btnБизнесу",
+   "rule": "fallback.fonts",
+   "where": "a.btn",
+   "what": "«Бизнесу» 1 → 1 lines, 113 → 129px wide with the fallback font"
+  }
+ ],
  "decisions": [
   {
    "id": "font-headings",
@@ -7020,7 +6987,7 @@
    "id": "promo-block",
    "kind": "decision",
    "state": "unbound",
-   "what": "The special offers after the hero (Tim, 15 Dec: option E «Истории» of the offers canvas, https://claude.ai/artifact/SMQtDsksRKw6S79RWzqMZA; the single Black Friday box of 10 Dec before it): a box on the column, first in one white run with the new arrivals, «Кофе по вашему вкусу» and «Рекомендуем», in which each offer fills the whole box in turn, as in stories. A photo fills it (cover) with the words at its foot over the eased fade «offer» (from their top below L, from their right from L, full at 30% of their block, so the lavender eyebrow stands on black: measured 7.8–8.1 : 1 on every photo at 320–1440); the render of the packs stands on the ink. The words are the earlier block's: eyebrow in lavender, the offer in display capitals, until when, then one row — the promo code in one line (a press copies it) and the page's light button. Across the top a hairline segment per offer (a 32px-tall target) fills as its 6.5 s run (scripts/offers.js), over the fade «offer-top» on a photo, and the pause; from L, for a mouse, the arrows in the foot's corner on their own black. A tap on the right two thirds goes on, on the left third back, a held finger holds it, a swipe turns it; it holds while a mouse is over it, keyboard focus is in it, it is off the screen or the tab is hidden; with «reduce motion» it never turns by itself. The box is at least --offer-h (640) tall. data/site.json promo.offers; promo.show false takes it off; one offer stands still. Every offer's terms, code and picture are PLACEHOLDERS (three photos are the moodboard's), and no bag applies a code (no shop behind the site)",
+   "what": "The special offers after the hero (Tim, 15 Dec: option E «Истории» of the offers canvas, https://claude.ai/artifact/SMQtDsksRKw6S79RWzqMZA; the single Black Friday box of 10 Dec before it): a box on the column, first in one white run with the new arrivals, «Кофе по вашему вкусу» and «Рекомендуем», in which each offer fills the whole box in turn, as in stories. A photo fills it (cover) under one eased fade over the whole box, the words at its foot (Tim, 16 Dec: «less heavy and more smooth»; it was the words' block only, full at 30% of it): below L «offer-foot» from the top, full at 80% of the height; from L «offer» from the right, never quite black (depth 0.85). Measured over the four placeholder photos at 390–1920: the lavender eyebrow at least 5.4 : 1 (was 7.8–8.1), the title at least 5.6 : 1; the render of the packs stands on the ink. The words are the earlier block's: eyebrow in lavender, the offer in display capitals, until when, then one row — the promo code in one line (a press copies it) and the arrow button of the blocks below filled white («Наш подход →», .btn-arrow--light; Tim, 16 Dec). The offer is at most 14 letters a line, its lines balanced, so a short one doesn't stretch across a wide box; a sum is written «2490 ₽», the space before ₽ at half its width (Tim, 16 Dec). Across the top a hairline segment per offer (a 32px-tall target) fills as its 6.5 s run (scripts/offers.js), over the fade «offer-top» on a photo (160px, at most 60%: the white line at least 6 : 1), and the pause; from L, for a mouse, the arrows in the foot's corner as glass, black 50% with the photo blurred behind (Tim, 16 Dec). A tap on the right two thirds goes on, on the left third back, a held finger (or mouse button) holds it until let go anywhere, a swipe turns it; a mouse resting over it no longer holds it (Tim, 16 Dec: «sometimes the line stops»); it holds while keyboard focus is in it, it is off the screen or the tab is hidden; with «reduce motion» it never turns by itself. The box is at least --offer-h (640) tall. data/site.json promo.offers; promo.show false takes it off; one offer stands still. Every offer's terms, code and picture are PLACEHOLDERS (three photos are the moodboard's), and no bag applies a code (no shop behind the site)",
    "decided": "Tim, 2026-12-15 (Claude's form and placeholder offers, for Tim's review in the PR)"
   },
   {
@@ -7475,7 +7442,7 @@
    "changed": []
   }
  ],
- "from": "the last deploy of main",
- "whose": "measured on main at 2af6f3a, before this change (claude/wall-wide-photos at 7a8d53c)",
- "own": false
+ "from": "this build",
+ "whose": "measured on this commit (7a8d53c)",
+ "own": true
 }
