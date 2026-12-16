@@ -55,9 +55,10 @@ function hero(ctx) {
 
 // Who the page is for: a switch of two cells, «Покупателям» (the home page) and «Бизнесу» (the business page), the
 // current one filled (the site's .seg, as links). Both heroes share it, so either page is one press from the other.
-// data/site.json audience: look "glass" (our black at half, blurred, the current cell lavender), "button" (only the
-// other page, a lavender button with ↗) or the plain black and white; place "top" (the hero's top left, over the photo) or "cell" (from L at the top of the row's first cell,
-// above the title; below L above the title as before) or "above" (just over the bottom block's line, at its left).
+// data/site.json audience: look "button" (only the other page, a lavender button with ↗: the site's), "glass" (our
+// black at half, blurred, the current cell lavender) or plain (black and white); place "above" (a gutter over the
+// bottom block's line, at its left: the site's), "top" (the hero's top left) or "cell" (from L at the top of the
+// row's first cell, above the title; below L above the title).
 const AUD = (ctx) => ctx.site.audience || {};
 function audNav(ctx, here) {
   const items = [["Покупателям", ""], ["Бизнесу", "business/"]];
