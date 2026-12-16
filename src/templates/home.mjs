@@ -205,30 +205,35 @@ export function imageBlock(ctx, b) {
 </section>`;
 }
 
-// «Кто мы»: the title on the left half and a wall of square cells on the right (option C of the «Кто мы» canvas,
-// Tim, 15 Dec): photos of the team, of the people who drink the coffee and of the work, and the facts as numbers.
-// The photos not on the wall wait in a <template> (their pictures load only when scripts/wall.js turns one in).
+// «Кто мы» (option D2 «Колонки» of the reference-grid canvas, Tim, 16 Dec): the title is the wall's first cell, two
+// cells wide; the other cells are columns of square cards (the facts, the team, the work), each column a belt that
+// moves up one cell at a time, one column after another (scripts/wall.js). From L four columns (two under the title,
+// two beside it), below L two under the title: both sets are written, the container step shows one. A column lists
+// its cards once, the first ones in view; the rest wait below, inside the column's clip.
 function wallBlock(ctx, b) {
   const w = b.wall;
-  const photo = ([name, alt, who, role]) => `<div class="wall__layer">${picture(name, alt, { sizes: "(min-width: 64em) 17vw, 34vw", cls: "wall__pic" })}` +
-    (who || role ? `<p class="wall__cap">${who ? `<b>${esc(who)}</b>` : ""}${who && role ? `<span>${esc(role)}</span>` : role ? `<b>${esc(role)}</b>` : ""}</p>` : "") + `</div>`;
-  let next = 0;
-  const cells = w.plan.map((c) => {
-    if (c === "p") return `<figure class="wall__cell" data-wall-cell>${photo(w.photos[next++])}</figure>`;
-    const [n, unit, short, long] = w.facts[c];
-    return `<div class="wall__fact"><p class="wall__num">${esc(n)}${unit ? `<small>${esc(unit)}</small>` : ""}</p>` +
-      `<p class="wall__text"><span class="wall__short">${esc(short)}</span><span class="wall__long">${esc(long)}</span></p></div>`;
-  });
+  const card = (key) => {
+    const c = w.cards[key];
+    if (c.fact) {
+      const [ey, n, unit, short, long] = c.fact;
+      return `<div class="wall__card wall__fact"><p class="wall__ey">${esc(ey)}</p><div><p class="wall__num">${esc(n)}${unit ? `<small>${esc(unit)}</small>` : ""}</p>` +
+        `<p class="wall__text"><span class="wall__short">${esc(short)}</span><span class="wall__long">${esc(long)}</span></p></div></div>`;
+    }
+    const [name, alt] = c.photo;
+    const cap = c.name ? `<b>${esc(c.name)}</b><span>${esc(c.role)}</span>` : `<span>${esc(c.text)}</span>`;
+    return `<figure class="wall__card wall__photo">${picture(name, alt, { sizes: "(min-width: 64em) 25vw, 50vw", cls: "wall__pic" })}<figcaption class="wall__cap">${cap}</figcaption></figure>`;
+  };
+  const belts = (set) => w.columns[set].map((col, i) =>
+    `<div class="wall__belt" data-set="${set}" data-col="${i + 1}" data-wall-belt><div class="wall__strip">${col.map(card).join("")}</div></div>`).join("\n      ");
   return `<section class="${cls("story", "story--wall")}" data-ground="paper" id="${b.id}" aria-labelledby="${b.id}-title">
-  <div class="col"><div class="wall">
+  <div class="col"><div class="wall" data-wall>
     <div class="wall__head">
       <h2 class="story__title" id="${b.id}-title" data-typeset="off">${esc(b.title)}</h2>
       <a class="btn-arrow" href="${href(ctx, b.action[1])}"><span class="btn-arrow__label">${esc(b.action[0])}</span>${icon("arrow-right")}</a>
     </div>
-    <div class="wall__grid" data-wall>
-      ${cells.join("\n      ")}
-    </div>
-    <template data-wall-pool>${w.photos.slice(next).map(photo).join("")}</template>
+    <span class="wall__size" aria-hidden="true"></span>
+      ${belts("wide")}
+      ${belts("narrow")}
   </div></div>
 </section>`;
 }
