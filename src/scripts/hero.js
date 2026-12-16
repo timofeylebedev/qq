@@ -68,7 +68,9 @@ export async function initHero() {
     const wide = info.querySelector(".col").getBoundingClientRect().width >= 58 * parseFloat(css.fontSize);
     const block = wide ? info : dock;
     const was = tops(title), h = title.getBoundingClientRect().height;
-    split = SplitText.create(title, { type: "lines", linesClass: "hero__line" });
+    // reduceWhiteSpace off: SplitText would turn every \s (the no-break spaces of the holds too, as in «QQ Coffee») into
+    // a plain space, and the split title could then break where the whole one never does (Tim, 16 Dec, Safari)
+    split = SplitText.create(title, { type: "lines", linesClass: "hero__line", reduceWhiteSpace: false });
     pin(split.lines, was, h);
     const ease = (c) => CustomEase.create(`qq-intro-${++n}`, c.join(", "));
     const parts = [block, ...split.lines, ...roastParts, ...linkParts];

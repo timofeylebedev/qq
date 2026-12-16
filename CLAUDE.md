@@ -252,7 +252,8 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
   in site-kit.config.mjs, none so far) decides where lines may break (no-break spaces, word joiners, `<wbr>` in long
   links) by each text's `lang`, and never changes a visible letter: `npx site-kit typeset --lint src/index.html` lists
   what a proofreader would fix (`node_modules/site-kit/typeset/README.md`). The hero's title is split into lines only
-  (GSAP SplitText keeps the holds); a heading split letter by letter must be named in `typeset.spacesOnly`. Keep links
+  (GSAP SplitText keeps the holds only with `reduceWhiteSpace: false`, as scripts/hero.js has it: else it turns every
+  `\s`, the no-break spaces too, into a plain space, and the split title can break where the whole one never does); a heading split letter by letter must be named in `typeset.spacesOnly`. Keep links
   and other tags out of split headings: a hold at a tag's edge is lost in every split. The display headings where a
   held piece is wider than the column at 280–320px (or with 24px text) say so: the story titles `data-typeset="off"`
   with the holds that fit typed as no-break spaces in data/site.json (not «Как⍽мы⍽раскрываем»), the business page's
