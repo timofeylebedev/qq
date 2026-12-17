@@ -1,94 +1,53 @@
-/* Controls. The grammar: cells divided by hairlines, never rounded; a pressed or current state fills with ink.
-   Every control is at least 40px (24px for the small round ones inside a cell). */
-
-/* the dark button («В корзину»): ink ground, bold capitals */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-  min-height: var(--control-h); padding: 0 calc(var(--control-x) + 8px);
-  background: var(--c-ink); color: var(--c-paper);
-  font: 700 var(--type-control) / 1 var(--sans); text-transform: uppercase; letter-spacing: var(--track-control);
-  transition: background var(--t-out) var(--ease-out);
-}
-/* the focus ring of a filled button is drawn in its ground colour (its text colour would vanish on a light ground) */
+/* Shared controls: buttons, arrows, pager, email field, descriptor pills, taste chart, heart. */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: var(--control-h); padding: 0 calc(var(--control-x) + 8px); background: var(--c-ink); color: var(--c-paper); font: 700 var(--type-control) / 1 var(--sans); text-transform: uppercase; letter-spacing: var(--track-control); transition: background var(--t-out) var(--ease-out); }
 .btn:focus-visible { outline-color: var(--c-ink); }
 .story--dark .btn:focus-visible, .card--dark .btn:focus-visible { outline-color: var(--c-paper); }
 @media (--mouse) { .btn:hover { background: var(--c-black); transition-duration: var(--t-in); } }
-
-/* the arrow button («Наш подход →»): one cell in a hairline of the ground, its label in bold capitals trimmed to
-   them, the arrow after it (Figma 1114:35930, Tim, round 7: 20px before the label, 16 between and after, 16 above and
-   below). It takes the colours of its ground; hovered, the tint behind it. */
-/* a filled button at the home page's buttons' size («Наш подход»: body text, 20px each side, the control's height):
-   the profile's question, «Впечатления» (Tim, 26 Nov) */
 .btn--text { font-size: var(--type-body); line-height: 1.2; padding: 0 20px; }
-/* the same, outlined: a hairline of the ground, its text, the tint when hovered («Изменить ответ») */
 .btn--line { background: transparent; color: var(--g-fg, var(--c-ink)); border: var(--hair) solid var(--line); transition-property: background-color; }
 @media (--mouse) { .btn--line:hover { background: var(--tint); } }
-.btn-arrow {
-  display: inline-flex; align-items: center; gap: 16px; align-self: start;
-  min-height: var(--control-h); padding: 0 16px 0 20px; border: var(--hair) solid var(--line); color: inherit;
-  font: 700 var(--type-body) / 1.2 var(--sans); text-transform: uppercase; letter-spacing: var(--track-control); white-space: nowrap;
-  transition: background-color var(--t-out) var(--ease-out);
-}
+.btn--light { background: var(--c-paper); color: var(--c-ink); }
+@media (--mouse) { .btn--light:hover { background: var(--c-cloud); } }
+.panel .btn--light:focus-visible { outline-color: var(--c-paper); }
+
+.btn-arrow { display: inline-flex; align-items: center; gap: 16px; align-self: start; min-height: var(--control-h); padding: 0 16px 0 20px; border: var(--hair) solid var(--line); color: inherit; font: 700 var(--type-body) / 1.2 var(--sans); text-transform: uppercase; letter-spacing: var(--track-control); white-space: nowrap; transition: background-color var(--t-out) var(--ease-out); }
 .btn-arrow__label { text-box: trim-both cap alphabetic; }
 .btn-arrow svg { width: 24px; height: 24px; flex: none; }
 @media (--mouse) { .btn-arrow:hover { background-color: var(--tint); transition-duration: var(--t-in); } }
-/* the same, filled white (the special offers' actions on a photo: Tim, 16 Dec): paper with ink, no line to see (it
-   keeps its hairline's place, so it stands as tall as the outlined promo code beside it); hovered, cloud */
 .btn-arrow--light { background-color: var(--c-paper); color: var(--c-ink); border-color: transparent; }
 @media (--mouse) { .btn-arrow--light:hover { background-color: var(--c-cloud); } }
 
-/* prev / next: two cells of 48 × 40, one hairline between them (Tim, round 7). Below M, where a pager goes with them
-   (new arrivals), the group runs the column's whole width: the arrows at its ends, the numbers between (layout.css) */
 .arrows { display: flex; border: var(--hair) solid var(--line); }
 .arrows__btn { display: grid; place-items: center; width: 48px; height: 40px; transition: background-color var(--t-out) var(--ease-out); }
 .arrows__btn + .arrows__btn { border-left: var(--hair) solid var(--line); }
 .arrows__btn[aria-disabled="true"] { color: var(--c-ink-40); cursor: default; }
 @media (--mouse) { .arrows__btn:not([aria-disabled="true"]):hover { background-color: var(--tint); transition-duration: var(--t-in); } }
 
-/* a pager of numbers (new arrivals): the current one ringed in ink at 50% (Tim, round 6); a hovered number (not the
-   current one) gets the tint behind it and darkens to ink (Tim, round 7) */
 .pager { display: flex; gap: 4px; }
-.pager__dot {
-  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
-  font-size: var(--type-small); font-feature-settings: "lnum" 1, "tnum" 1; color: var(--c-ink-70);
-  border: var(--hair) solid transparent; transition: border-color var(--t-out) var(--ease-out), color var(--t-out) var(--ease-out);
-}
+.pager__dot { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font-size: var(--type-small); font-feature-settings: "lnum" 1, "tnum" 1; color: var(--c-ink-70); border: var(--hair) solid transparent; transition: border-color var(--t-out) var(--ease-out), color var(--t-out) var(--ease-out), background-color var(--t-out) var(--ease-out); }
 .pager__dot[aria-current="true"] { border-color: var(--c-ink-50); color: var(--c-ink); }
-.pager__dot { transition: border-color var(--t-out) var(--ease-out), color var(--t-out) var(--ease-out), background-color var(--t-out) var(--ease-out); }
 @media (--mouse) { .pager__dot:not([aria-current="true"]):hover { color: var(--c-ink); background-color: var(--tint); transition-duration: var(--t-in); } }
 
-/* the email field of the footer: a hairline box with the arrow cell at its end */
 .field { display: flex; border: var(--hair) solid var(--line); background: var(--c-paper); min-height: var(--control-h); }
 .field input { flex: 1; min-width: 0; border: 0; background: none; padding-inline: var(--control-x); font-size: max(16px, var(--type-body)); }
 .field input::placeholder { color: var(--c-ink-70); }
 .field input:focus-visible { outline: none; }
-html[data-keyed] .field:focus-within { border-color: var(--c-ink); }   /* the keyboard's ring (scripts/focus.js); a click shows the caret only */
+html[data-keyed] .field:focus-within { border-color: var(--c-ink); }
 .field button { display: grid; place-items: center; width: 56px; border-left: var(--hair) solid var(--line); }
 
-/* descriptor pills: the only round shapes besides dots */
 .pills { display: flex; flex-wrap: wrap; gap: 6px; align-content: start; }
-.pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 8px;
-  border: var(--hair) solid var(--line); border-radius: 999px;
-  font-size: var(--type-small); line-height: var(--lh-compact); white-space: nowrap;
-}
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 8px; border: var(--hair) solid var(--line); border-radius: 999px; font-size: var(--type-small); line-height: var(--lh-compact); white-space: nowrap; }
 .pill::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); flex: none; }
 
-/* the taste chart: four rows, five dots each, the chosen dots joined. The plot is drawn in units of one row (28) and
-   sized in em, so it scales with the text without stretching. */
 .taste { display: grid; grid-template-columns: 1fr auto; align-items: start; column-gap: 12px; font-size: var(--type-body); }
 .taste__list > div { height: 1.75em; display: flex; align-items: center; }
 .taste__plot { width: calc(1.75em * 82 / 28); height: calc(1.75em * var(--rows)); overflow: visible; }
-.taste__grid { fill: var(--c-ink-60); }   /* 3.8 : 1 on paper: a graphic's parts need 3 : 1 (WCAG 1.4.11; ink-40 was 2.3) */
+.taste__grid { fill: var(--c-ink-60); }
 .taste__line { fill: none; stroke: var(--c-ink); stroke-width: 1; }
 .taste__dot { fill: var(--c-ink); }
 
-/* the heart */
-.fav { display: grid; place-items: center; width: 40px; height: 40px; margin: -8px; color: inherit; }
+.fav { position: relative; display: grid; place-items: center; width: 40px; height: 40px; margin: -8px; color: inherit; transition: background-color var(--t-out) var(--ease-out), opacity var(--t-out) var(--ease-out); }
 .fav svg { width: 24px; height: 24px; }
-.fav { position: relative; }
 .fav .i-on { position: absolute; left: 8px; top: 8px; opacity: 0; transition: opacity var(--t-out) var(--ease-out), color var(--t-out) var(--ease-out); }
-.fav[aria-pressed="true"] .i-on { opacity: 1; transition-duration: var(--t-in); }   /* the filled heart fades in where the outline is: nothing moves (Tim, round 7) */
-/* hovered, the heart's own cell is tinted (as every control's: white on dark grounds, ink on light) */
-.fav { transition: background-color var(--t-out) var(--ease-out), opacity var(--t-out) var(--ease-out); }
+.fav[aria-pressed="true"] .i-on { opacity: 1; transition-duration: var(--t-in); }
 @media (--mouse) { .fav:hover { background-color: var(--tint); transition-duration: var(--t-in); } }

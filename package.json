@@ -22,13 +22,10 @@
     "checks:state": "site-kit checks state",
     "report": "site-kit report",
     "taste": "node build/taste.mjs",
-    "taste:bench": "node build/taste.mjs && node design/taste-bench/build.mjs",
     "people": "node build/people.mjs",
-    "people:bench": "node build/taste.mjs && node build/people.mjs && node design/people-bench/build.mjs",
     "choose": "node build/choose.mjs",
     "quiz": "node build/taste.mjs && node build/choose.mjs && node build/quiz.mjs",
-    "feedback": "node build/taste.mjs && node build/choose.mjs && node build/quiz.mjs && node build/feedback.mjs",
-    "choose:bench": "node build/taste.mjs && node build/choose.mjs && node design/catalogue-bench/build.mjs"
+    "feedback": "node build/taste.mjs && node build/choose.mjs && node build/quiz.mjs && node build/feedback.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.0"
