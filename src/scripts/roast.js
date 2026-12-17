@@ -1,25 +1,19 @@
-// The roast schedule (data/site.json "roast": weekdays and an hour, Moscow time): the hero's countdown to the next
-// roast and the catalog's line about it. The time is always Moscow's, wherever the visitor is.
-const DAYS = ["ВС", "ПН", "ВТ", "СР", "ЧТ", "ПТ", "СБ"];
-const DAYS_LONG = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
-// the texts this script writes are not seen by the typesetter (site-kit/typeset, at build time): their holds are
-// written here, as it would (a short word with the next one, a number with its month or unit)
-const NB = "\u00a0";
+// Roast schedule countdown (Moscow wall clock) and SVG seven-segment digit display.
+import { plural, MONTHS } from "./util.js";
+
+const NB = "\u00a0", pad = (n) => String(n).padStart(2, "0");
+const DAYS = ["ВС", "ПН", "ВТ", "СР", "ЧТ", "ПТ", "СБ"], DAYS_L = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
 const DAYS_SAY = ["в воскресенье", "в понедельник", "во вторник", "в среду", "в четверг", "в пятницу", "в субботу"].map((d) => d.replace(" ", NB));
-const MONTHS_SHORT = ["Янв", "Фев", "Мар", "Апр", "Мая", "Июн", "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"];
-const MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
-import { setDigits } from "./digits.js";
+const MONTHS_S = ["Янв", "Фев", "Мар", "Апр", "Мая", "Июн", "Июл", "Авг", "Сен", "Окт", "Ноя", "Дек"];
 
-const pad = (n) => String(n).padStart(2, "0");
-// 1 час, 2 часа, 5 часов
-const plural = (n, [one, few, many]) => n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? few : many;
+function setDigits(svg, text) {
+  const lit = svg.dataset.lit.split(" "), cells = svg.querySelectorAll("[data-cell]"); let i = 0;
+  for (const ch of text) if (ch !== ":" && cells[i]) { const on = lit[+ch] || ""; for (const s of cells[i++].children) s.classList.toggle("on", on.includes(s.dataset.s)); }
+  for (const c of svg.querySelectorAll("[data-colon]")) c.classList.add("on");
+}
 
-// "now" as Moscow's wall clock, in a Date whose UTC fields hold the local Moscow time
-const local = (tz) => new Date(Date.now() + tz * 3600e3);
-
-// the next roast after now, in the same shifted clock
 export function nextRoast({ days, hour, tz, from }) {
-  const now = from || local(tz);
+  const now = from || new Date(Date.now() + tz * 3600e3);
   for (let d = 0; d < 8; d++) {
     const t = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + d, hour));
     if (days.includes(t.getUTCDay()) && t > now) return { now, at: t };
@@ -29,42 +23,29 @@ export function nextRoast({ days, hour, tz, from }) {
 
 export function initRoast() {
   for (const el of document.querySelectorAll("[data-roast]")) {
-    const cfg = JSON.parse(el.dataset.roast);
-    const day = el.querySelector("[data-roast-day]"), clock = el.querySelector("[data-roast-clock]");
-    const date = el.querySelector("[data-roast-date]"), say = el.querySelector("[data-roast-say]");
-    const count = el.querySelector("[data-roast-count]"), hours = el.querySelector("[data-roast-hours]"), ship = el.querySelector("[data-ship-date]");
-    const inn = el.querySelector("[data-roast-in]"), digits = el.querySelector("svg.digits");
+    const cfg = JSON.parse(el.dataset.roast), $ = (s) => el.querySelector(s);
+    const day = $("[data-roast-day]"), clock = $("[data-roast-clock]"), date = $("[data-roast-date]"), say = $("[data-roast-say]");
+    const count = $("[data-roast-count]"), hours = $("[data-roast-hours]"), ship = $("[data-ship-date]"), inn = $("[data-roast-in]"), digits = $("svg.digits");
     const tick = () => {
-      const { now, at } = nextRoast(cfg);
-      const left = Math.max(0, Math.floor((at - now) / 1000));
+      const { now, at } = nextRoast(cfg), left = Math.max(0, Math.floor((at - now) / 1000)), far = left > 86400;
+      const text = `${pad(Math.floor(left / 3600))}:${pad(Math.floor(left / 60) % 60)}:${pad(left % 60)}`;
       if (day) day.textContent = DAYS[now.getUTCDay()];
       if (clock) clock.textContent = `${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}`;
-      // more than a day to wait (a weekend): the day of the roast instead of the digits, «Пт, 9 Окт»
-      const far = left > 24 * 3600;
-      const text = `${pad(Math.floor(left / 3600))}:${pad(Math.floor(left / 60) % 60)}:${pad(left % 60)}`;
-      // more than a day to wait: the date stands in the digits' place (an <svg> has no `hidden` property: the attribute)
       if (count) count.textContent = far && date ? "" : text;
       if (digits) { setDigits(digits, text); digits.toggleAttribute("hidden", far && !!date); }
       if (date) {
         date.hidden = !far;
-        if (far) { date.textContent = `${DAYS_LONG[at.getUTCDay()]}, ${at.getUTCDate()} ${MONTHS_SHORT[at.getUTCMonth()]}`; date.style.setProperty("--n", date.textContent.length); }
+        if (far) { date.textContent = `${DAYS_L[at.getUTCDay()]}, ${at.getUTCDate()} ${MONTHS_S[at.getUTCMonth()]}`; date.style.setProperty("--n", date.textContent.length); }
         if (say) say.textContent = far ? `Следующая обжарка ${DAYS_SAY[at.getUTCDay()]}, ${at.getUTCDate()}${NB}${MONTHS[at.getUTCMonth()]}` : "Следующая обжарка через ";
       }
-      if (hours) {
-        const h = Math.ceil(left / 3600);
-        hours.textContent = h <= 1 ? "До обжарки меньше часа" : `До обжарки менее ${h}${NB}${h % 10 === 1 && h % 100 !== 11 ? "часа" : "часов"}`;
-      }
-      // the info block's modal: «Ближайшая обжарка через 4 часа» (or «через 35 минут», or the day when it is far)
+      if (hours) { const h = Math.ceil(left / 3600); hours.textContent = h <= 1 ? "До обжарки меньше часа" : `До обжарки менее ${h}${NB}${h % 10 === 1 && h % 100 !== 11 ? "часа" : "часов"}`; }
       if (inn) {
         const h = Math.floor(left / 3600), m = Math.max(1, Math.ceil(left / 60));
-        inn.textContent = left > 24 * 3600 ? `Ближайшая обжарка ${DAYS_SAY[at.getUTCDay()]}, ${at.getUTCDate()}${NB}${MONTHS[at.getUTCMonth()]}.`
-          : h >= 1 ? `Ближайшая обжарка через ${h}${NB}${plural(h, ["час", "часа", "часов"])}.` : `Ближайшая обжарка через ${m}${NB}${plural(m, ["минуту", "минуты", "минут"])}.`;
+        inn.textContent = far ? `Ближайшая обжарка ${DAYS_SAY[at.getUTCDay()]}, ${at.getUTCDate()}${NB}${MONTHS[at.getUTCMonth()]}.`
+          : h >= 1 ? `Ближайшая обжарка через ${h}${NB}${plural(h, "час", "часа", "часов")}.` : `Ближайшая обжарка через ${m}${NB}${plural(m, "минуту", "минуты", "минут")}.`;
       }
-      // the parcel leaves on the next roast day after the roast (data/site.json facts: «на следующий рабочий день после обжарки»)
-      if (ship) { const out = nextRoast({ ...cfg, from: at }).at; ship.textContent = `Передадим в${NB}доставку в${NB}${DAYS_LONG[out.getUTCDay()]}, ${out.getUTCDate()}${NB}${MONTHS[out.getUTCMonth()]}`; }
+      if (ship) { const out = nextRoast({ ...cfg, from: at }).at; ship.textContent = `Передадим в${NB}доставку в${NB}${DAYS_L[out.getUTCDay()]}, ${out.getUTCDate()}${NB}${MONTHS[out.getUTCMonth()]}`; }
     };
-    tick();
-    // the countdown ticks every second; the catalog line once a minute
-    setInterval(tick, count ? 1000 : 60000);
+    tick(); setInterval(tick, count ? 1000 : 60000);
   }
 }

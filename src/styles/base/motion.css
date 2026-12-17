@@ -1,55 +1,31 @@
-/* The motion of the site: three curves and two hover times, nothing else (build/rules.mjs checks).
-     out    things arriving, settling (hover in, a panel opening)
-     move   things travelling from one place to another (a slider, a card rising)
-     leave  things going away
-   Hovers come in at --t-in and go out slower at --t-out, so a pointer passing over a list leaves a soft trail.
-   With «reduce motion» transitions are instant. */
+/* Motion curves, durations, reduced-motion overrides, and cross-document view transitions. */
 :root {
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-leave: cubic-bezier(0.7, 0, 0.84, 0);
-  --ease-glass: linear;   /* a segment of the countdown's digits turning on or off, as on LCD glass (--t-seg-on/off: digits.json) */
-  --t-in: 0.2s;
-  --t-out: 0.45s;
-  --t-move: 0.6s;
-  --t-step: 0.12s;        /* parts leaving or arriving one after another: the next starts this much later (the roast note) */
-  --t-rise: 0.9s;         /* a block rising into place (a card of a row coming into view) */
-  --t-intro: 1.4s;        /* the hero's dock rising into place when the page opens; its parts follow one by one (scripts/hero.js) */
-  --t-wait: 3s;           /* how long the hero waits hidden for its entrance's script before it shows anyway */
-  --t-quotes: 24s;        /* the business hero's review fragments: one round of the list (Tim, 16 Dec: 48 → 36 → 28 → 24 s; ≈ 31 px a second at 1440) */
-  --ease-steady: linear;  /* a loop that moves at one speed (the review fragments) */
+  --ease-glass: linear;
+  --ease-steady: linear;
+  --t-in: 0.2s; --t-out: 0.45s; --t-move: 0.6s; --t-step: 0.12s;
+  --t-rise: 0.9s; --t-intro: 1.4s; --t-wait: 3s; --t-quotes: 24s;
 }
 @media (--calm) {
   :root { --t-in: 0s; --t-out: 0s; --t-move: 0s; --t-step: 0s; --t-rise: 0s; --t-intro: 0s; --t-seg-on: 0s; --t-seg-off: 0s; }
   html { scroll-behavior: auto !important; }
 }
 
-/* From one page of the site to another the pages cross-fade; a card opening its coffee (and the way back) carries its
-   name and its pack to the page's title and big pack (public/vt.js names them). Not with «reduce motion». */
 @media (--motion) { @view-transition { navigation: auto; } }
 ::view-transition-group(*) { animation-duration: var(--t-move); animation-timing-function: var(--ease-out); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--t-out); }
-/* the name: the old text goes in the first part of the way, the new one comes in the rest, never both at once (two
-   texts of two sizes over each other read as a shadow, Tim, round 7); on a coffee's page the line under the name
-   travels with it (the head is the group). The pack keeps the shape of its still */
 ::view-transition-old(coffee-name), ::view-transition-new(coffee-name) { height: 100%; width: auto; object-fit: none; object-position: left top; mix-blend-mode: normal; }
-::view-transition-old(coffee-name) { animation: vt-name-out var(--t-move) var(--ease-out) both; }
-::view-transition-new(coffee-name) { animation: vt-name-in var(--t-move) var(--ease-out) both; }
+::view-transition-old(coffee-name), html[data-vt]::view-transition-old(root) { animation: vt-name-out var(--t-move) var(--ease-out) both; }
+::view-transition-new(coffee-name), html[data-vt]::view-transition-new(root) { animation: vt-name-in var(--t-move) var(--ease-out) both; }
+html[data-vt]::view-transition-old(root), html[data-vt]::view-transition-new(root) { mix-blend-mode: normal; }
 @keyframes vt-name-out { 35%, to { opacity: 0; } }
 @keyframes vt-name-in { from, 35% { opacity: 0; } }
 ::view-transition-old(coffee-pack), ::view-transition-new(coffee-pack) { height: 100%; width: auto; margin-inline: auto; mix-blend-mode: normal; }
-/* the pack: the new one shows whole from the start and the old one (the card's pack)
-   leaves it in the first part of the way: two packs half seen over each other read as a shadow (Tim, round 8) */
 ::view-transition-new(coffee-pack) { animation: none; opacity: 1; }
 ::view-transition-old(coffee-pack) { animation: vt-pack-out var(--t-move) var(--ease-out) both; }
 @keyframes vt-pack-out { 25%, to { opacity: 0; } }
-/* the page around them goes as the name does, the old one first, never both at once: a list's heading half seen
-   under the arriving name was a shadow too (Tim, round 8). The navbar and the tab bar are the same on both pages:
-   they stay, so the page under them changes while they don't blink */
 html[data-vt] .nav { view-transition-name: qq-nav; }
 html[data-vt] .tabbar { view-transition-name: qq-tabbar; }
-html[data-vt]::view-transition-old(root) { animation: vt-name-out var(--t-move) var(--ease-out) both; }
-html[data-vt]::view-transition-new(root) { animation: vt-name-in var(--t-move) var(--ease-out) both; }
-html[data-vt]::view-transition-old(root), html[data-vt]::view-transition-new(root) { mix-blend-mode: normal; }
-/* while the pages are captured a WebGL canvas (the new arrivals' turning sheet) stays out */
 html[data-vt] canvas { visibility: hidden; }

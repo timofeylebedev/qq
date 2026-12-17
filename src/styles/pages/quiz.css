@@ -1,32 +1,23 @@
-/* The quiz «Подобрать кофе» (src/templates/quiz.mjs, scripts/quizpage.js; docs/quiz.md): a dialog of the catalogue.
-   The grammar of the site: the options are cells divided by hairlines (one column below S, two from S, three from L),
-   the name in Apercu, a hint under it in ink-70; the chosen one fills with ink, the one under the pointer takes the
-   tint. One question at a time; ← and → at the top. */
-/* the dialog: wide enough for three cards in a row; its box is the quiz's own column (container queries measure it) */
+/* Coffee quiz dialog: step transitions, progress bars, option grid, and saved answers summary. */
 .dialog--quiz { width: min(100% - 2 * var(--gutter), 75rem); }
 .quizbox { container: col / inline-size; padding: var(--tile-pad); }
 .quiz { display: grid; gap: var(--section-gap); }
 .quiz__form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--text-gap); }
 .quiz__top { display: flex; align-items: center; justify-content: space-between; gap: var(--gap); min-height: 40px; }
 .quiz:not([data-js]) .quiz__top { display: none; }
-/* how far along: four short bars, the passed ones in ink */
 .quiz__progress { display: flex; gap: 4px; min-width: 0; }
-.quiz__progress i { flex: 0 1 32px; min-width: 12px; height: 3px; background: var(--c-ink-20); }   /* narrower on a 280px screen, beside ← → */
+.quiz__progress i { flex: 0 1 32px; min-width: 12px; height: 3px; background: var(--c-ink-20); }
 .quiz__progress i[data-on] { background: var(--c-ink); }
-/* ← and →: square cells side by side, a hairline between them; one that can't go is faded */
 .quiz__nav { display: flex; margin-left: auto; border: var(--hair) solid var(--line); }
 .quiz__arrow { display: grid; place-items: center; width: 48px; height: 48px; transition: background-color var(--t-out) var(--ease-out); }
 .quiz__arrow + .quiz__arrow { border-left: var(--hair) solid var(--line); }
 .quiz__arrow svg { width: 24px; height: 24px; }
 .quiz__arrow:disabled { cursor: default; }
-.quiz__arrow:disabled svg { opacity: 0.3; }   /* as the menus' chevrons: the text's colour at 30% */
+.quiz__arrow:disabled svg { opacity: 0.3; }
 .quiz__arrow:focus-visible { outline: 2px solid var(--c-ink); outline-offset: -2px; }
 @media (--mouse) { .quiz__arrow:not(:disabled):hover { background-color: var(--tint); transition-duration: var(--t-in); } }
 
 .qstep { display: grid; gap: 8px; min-width: 0; padding: 0; margin: 0; border: 0; }
-.qstep[hidden] { display: none; }
-/* the questions lie in one cell, the ones not shown hidden but keeping their place: the dialog is as tall as the
-   tallest question and never jumps between steps (Tim, 26 Nov) */
 .quiz[data-js] .quiz__steps { display: grid; }
 .quiz[data-js] .qstep { grid-area: 1 / 1; align-content: start; }
 .quiz[data-js] .qstep[data-off] { visibility: hidden; }
@@ -35,27 +26,18 @@
 .qstep__ask:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 4px; }
 .qstep__q { font: 700 var(--type-title) / var(--lh-heading) var(--mono); text-transform: uppercase; letter-spacing: var(--track-mono); overflow-wrap: anywhere; }
 .qstep__hint { font-size: var(--type-body); color: var(--c-ink-70); margin-bottom: 8px; }
-/* a question without a hint: the same 16px above its options as under a hint (the fieldset's gap skips its legend; Tim, 26 Nov) */
 .qstep__ask + .qopts { margin-top: 12px; }
 
-/* the options: cells divided by hairlines. The lines are the grid's own (its line colour between cells one hairline
-   apart, and a frame), never the cells' borders: a filled or tinted cell then never covers a neighbour's line or shows
-   one inside its own edge (Tim, 26 Nov: the overlapping borders looked doubled where a chosen cell met another). Every
-   layout fills its rows (an odd last cell takes the whole row), so no line colour shows in an empty place. */
-.qopts { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--hair); background: var(--line) padding-box; border: var(--hair) solid var(--line); }   /* padding-box: the line colour under the frame would darken it (Tim, 26 Nov: the frame darker than the lines between) */
+.qopts { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--hair); background: var(--line) padding-box; border: var(--hair) solid var(--line); }
 .qopts > li { display: grid; }
 @container col (width >= 22rem) { .qopts--many, .qopts--some { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container col (width >= 43rem) { .qopts--few { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@container col (width >= 58rem) { .qopts--many, .qopts--some { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-/* five answers stand in one row from L */
-@container col (width >= 58rem) { .qopts--some:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-/* two a row: an odd last cell («Пока не знаю», «Почти не пью», «Не знаю») takes the whole row, never an orphan beside a gap */
-@container col (width >= 22rem) and (width < 58rem) { .qopts--many > :last-child:nth-child(odd), .qopts--some > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
-.qopt {
-  position: relative; display: grid; align-content: start; gap: 4px; min-height: 72px; padding: var(--tile-pad);
-  background: var(--c-paper); cursor: pointer; touch-action: manipulation;
-  transition: background-color var(--t-out) var(--ease-out), color var(--t-out) var(--ease-out);
+@container col (width >= 58rem) {
+  .qopts--many, .qopts--some { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .qopts--some:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
+@container col (width >= 22rem) and (width < 58rem) { .qopts--many > :last-child:nth-child(odd), .qopts--some > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.qopt { position: relative; isolation: isolate; display: grid; align-content: start; gap: 4px; min-height: 72px; padding: var(--tile-pad); background: var(--c-paper); cursor: pointer; touch-action: manipulation; transition: background-color var(--t-out) var(--ease-out), color var(--t-out) var(--ease-out); }
 .qopt__input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .qopt__name { font-size: var(--type-body-l); font-weight: 500; line-height: var(--lh-compact); }
 .qopt__hint { font-size: var(--type-body); line-height: var(--lh-compact); color: var(--c-ink-70); }
@@ -65,19 +47,11 @@
 .qopt:has(:checked) .qopt__hint { color: var(--c-white-80); }
 .qopt:has(:focus-visible), a.qopt:focus-visible { outline: 2px solid var(--c-ink); outline-offset: -4px; }
 .qopt:has(:checked:focus-visible) { outline-color: var(--c-paper); }
-/* the tint lies over the cell's own paper (a layer under its words), not in place of it: the grid's line colour behind
-   the cells must not show through */
-.qopt { isolation: isolate; }
 .qopt::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tint); opacity: 0; transition: opacity var(--t-out) var(--ease-out); }
 @media (--mouse) { .qopt:not(:has(:checked)):hover::before { opacity: 1; transition-duration: var(--t-in); } }
-
 .quiz__b2b { padding-top: 8px; }
 
-/* ── the answers kept (the dialog opened again): the questions on the left, the answers beside them as text; then
-   «Показать в каталоге» and «Пройти заново» at the home page's buttons' size (Tim, 26 Nov). No coffees here: the
-   last answer closes the dialog onto the catalogue's «Для вас». ───────────────────────────────────────────────── */
 .quiz__result { display: grid; gap: var(--section-gap); }
-.quiz__result[hidden] { display: none; }
 .quiz__result :focus { outline: none; }
 .qres__answers { display: grid; border-top: var(--hair) solid var(--line); }
 .qres__row { display: grid; gap: 4px; padding-block: 16px; border-bottom: var(--hair) solid var(--line); }
@@ -85,8 +59,4 @@
 .qres__row dt { font-size: var(--type-body); line-height: var(--lh-text); color: var(--c-ink-70); }
 .qres__row dd { margin: 0; font-size: var(--type-body-l); font-weight: 500; line-height: var(--lh-compact); }
 .qres__actions { display: flex; flex-wrap: wrap; gap: 12px 16px; }
-
-/* ── the profile's part, a coffee's page ──────────────────────────────────────────────────────────────────── */
-/* the profile's «Ваш подбор»: the three as cards, each under its move (the «Что взять еще» grid: product.css) */
 .pstage__fit { justify-self: start; position: relative; z-index: 6; max-width: 32rem; font-size: var(--type-body); line-height: var(--lh-compact); }
-.pstage__fit[hidden] { display: none; }

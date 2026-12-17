@@ -1,84 +1,44 @@
-/* The product card, one markup in every list of the site (recommended, catalog, «Что взять еще» on a coffee's page).
-
-   Its picture is a 4:5 block (a half-row card in the catalog: square), in one of two looks:
-     light   the 3D pack on the cloud ground (every coffee without a photo)
-     dark    a photo, white text (a coffee that has one in data/site.json)
-   Over the picture: the name and the heart on top, the buy row at the bottom over a fade into the ground. Under the
-   picture: the four properties as bars (Tim, 10 Dec), then one paragraph, at most three lines. The whole card, its text too, is the link to the coffee (the name's
-   link stretched over the card); the heart and the buy row sit above it.
-
-   The picture's layers share one grid cell (nothing in it is positioned, so the stretched link reaches past it to
-   the card). Layers, in the page's stacking (the card makes no stacking context of its own, so the one 3D canvas of
-   the page, at z-index 5, falls between them): ground and photo 0 · pack canvas 5 · the link over the card 6 · name,
-   heart and buy row 7 */
+/* Product card, taste property bars, buy row, pack slot, and taste scale rows. */
 .card { --ground: var(--c-cloud); --fade: var(--fade-card-cloud); --fg: var(--c-ink); --fg-soft: var(--c-ink-60); --line: var(--c-ink-20); --tint: var(--c-ink-6); position: relative; display: flex; flex-direction: column; min-width: 0; }
 .card--dark { --ground: var(--c-black); --fade: var(--fade-card-black); --fg: var(--c-paper); --fg-soft: var(--c-white-60); --line: var(--c-white-30); --tint: var(--c-white-20); }
-
-.card__media {
-  aspect-ratio: 4 / 5; overflow: hidden;
-  background: var(--ground); color: var(--fg);
-  display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-}
+.card__media { aspect-ratio: 4 / 5; overflow: hidden; background: var(--ground); color: var(--fg); display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 .card__media > * { grid-area: 1 / 1; }
-@container col (width >= 43rem) { .card--half .card__media { aspect-ratio: 1; } }   /* a half-row card is square only where there are halves: below M every card is 4:5 (Tim, round 7) */
+@container col (width >= 43rem) { .card--half .card__media { aspect-ratio: 1; } }
 
 .card__photo { z-index: 0; }
 .card__photo img { width: 100%; height: 100%; object-fit: cover; transition: scale var(--t-move) var(--ease-out); }
-@media (--mouse) { .card:hover .card__photo img { scale: 1.04; } }   /* the photo comes a little closer, as the pack does (decision "hover-zoom") */
+@media (--mouse) { .card:hover .card__photo img { scale: 1.04; } }
 
 .card__top { align-self: start; z-index: 7; pointer-events: none; display: flex; align-items: flex-start; gap: 12px; padding: var(--card-pad); }
 .card__title { flex: 1; min-width: 0; font-size: var(--type-card-title); overflow-wrap: anywhere; }
-/* the name's link, stretched over the whole card (it is positioned against .card: nothing between is positioned) */
 .card__link { pointer-events: auto; }
 .card__link::after { content: ""; position: absolute; inset: 0; z-index: 6; }
 .card__link:focus-visible { outline: none; }
 .card__link:focus-visible::after { outline: 2px solid var(--c-ink); outline-offset: 4px; }
-.card__top .fav { position: relative; z-index: 7; pointer-events: auto; }   /* the rest of the row lets clicks through to the card's link */
+.card__top .fav { position: relative; z-index: 7; pointer-events: auto; }
 @media (--mouse) {
   .card .fav { opacity: 0; transition: opacity var(--t-out) var(--ease-out); }
   .card:hover .fav, .card .fav:focus-visible, .card .fav[aria-pressed="true"] { opacity: 1; transition-duration: var(--t-in); }
 }
+.card__text { padding: 16px 24px 0 0; font-size: var(--type-body); line-height: var(--lh-text); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
 
-.card__text {
-  padding: 16px 24px 0 0; font-size: var(--type-body); line-height: var(--lh-text);
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
-}
-
-/* the four properties under the picture (components.mjs tasteDots; Tim, 10 Dec; decision card-props): плотность,
-   кислотность, сладость, фермент, each its name in the description's size and colour and a bar on the right: five
-   4px segments a hairline-and-a-bit apart, the whole bar's ends rounded (a pill), as many in ink as the value and the rest ink-20; a half point fills the left
-   half of its segment. The bar takes at most half its row (Tim). Two to a row while a half holds the longest name and
-   its bar, else one a row (no container query: the card is not the column, so the grid wraps by itself). */
 .props { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 8px 24px; padding-top: 16px; font-size: var(--type-body); line-height: var(--lh-compact); }
 .props__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
 .props dt { white-space: nowrap; }
 .props dd { flex: 0 1 50%; min-width: 40px; }
-.props__dots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; height: 4px; border-radius: 999px; overflow: hidden; }   /* the whole bar a pill: its two ends round, the segments inside square (Tim, 10 Dec) */
+.props__dots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; height: 4px; border-radius: 999px; overflow: hidden; }
 .props__dots i { position: relative; background: var(--c-ink-20); overflow: hidden; }
 .props__dots i[data-on] { background: var(--c-ink); }
 .props__dots i[data-half]::before { content: ""; position: absolute; inset: 0 50% 0 0; background: var(--c-ink); }
 
-/* the buy row: weights on the left, the add-to-bag button with the price on the right, divided by hairlines. Its
-   fade's lead-in lets clicks through to the card's link (only the two cells take them). Each cell is one control:
-   a click anywhere in the weights picks the other weight (scripts/buy.js); hovered, a cell's ground is tinted. */
-.buy {
-  position: relative; z-index: 7; align-self: end; display: grid; grid-template-columns: 1fr 1fr; pointer-events: none;
-  padding-top: var(--lead-card); background: linear-gradient(to bottom, var(--fade));
-  font: 500 var(--type-price) / 1.1 var(--sans); text-transform: uppercase; letter-spacing: 0.05em;
-}
+.buy { position: relative; z-index: 7; align-self: end; display: grid; grid-template-columns: 1fr 1fr; pointer-events: none; padding-top: var(--lead-card); background: linear-gradient(to bottom, var(--fade)); font: 500 var(--type-price) / 1.1 var(--sans); text-transform: uppercase; letter-spacing: 0.05em; }
 .buy > * { border-top: var(--hair) solid var(--line); min-height: var(--control-h); pointer-events: auto; }
 .buy__weights { position: relative; display: flex; align-items: center; justify-content: center; padding: 8px 12px; cursor: pointer; transition: background-color var(--t-out) var(--ease-out); }
-.buy__radios { display: flex; align-items: center; justify-content: center; gap: 4px 16px; flex-wrap: wrap; }
-/* below M the two weights are a dropdown over the whole cell (Figma «card-product» at 320 and 390): the weight and a
-   chevron, the radios behind it; from M the radios */
-.buy__select {
-  position: absolute; inset: 0; width: 100%; appearance: none; -webkit-appearance: none; border: 0; cursor: pointer;
-  padding: 0 calc(12px + 20px) 0 12px; text-align: center; text-align-last: center; color: inherit; background: none; font: inherit; text-transform: inherit; letter-spacing: inherit;
-}
+.buy__radios { display: flex; align-items: center; justify-content: center; gap: 4px 16px; flex-wrap: wrap; visibility: hidden; }
+.buy__select { position: absolute; inset: 0; width: 100%; appearance: none; -webkit-appearance: none; border: 0; cursor: pointer; padding: 0 calc(12px + 20px) 0 12px; text-align: center; text-align-last: center; color: inherit; background: none; font: inherit; text-transform: inherit; letter-spacing: inherit; }
 .buy__chevron { position: absolute; left: calc(50% + 1.2em); top: 50%; width: 20px; height: 20px; translate: 0 -50%; pointer-events: none; }
 .buy__select option { color: var(--c-ink); background: var(--c-paper); }
 .buy__select:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
-.buy__radios { visibility: hidden; }
 @container col (width >= 43rem) { .buy__select, .buy__chevron { display: none; } .buy__radios { visibility: visible; } }
 .weight { position: relative; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; }
 .weight input { position: absolute; opacity: 0; inset: -8px; margin: 0; cursor: pointer; }
@@ -87,38 +47,29 @@
 .weight input:checked + span { opacity: 1; }
 .weight input:checked + span::before { background: currentColor; }
 .weight input:focus-visible + span { outline: 2px solid currentColor; outline-offset: 4px; }
-.buy__add {
-  display: flex; align-items: center; justify-content: center; gap: 8px; border-left: var(--hair) solid var(--line);
-  padding-inline: 12px; white-space: nowrap; transition: background-color var(--t-out) var(--ease-out);
-}
-.buy__add svg { width: 24px; height: 24px; flex: none; translate: 0 -2.5px; }   /* the bag's body (its lower 15 of 24px), not its handle, on the text's middle (Tim, round 7) */
-.buy__price { letter-spacing: 0; text-box: trim-both cap alphabetic; }   /* the price untracked, centred by its figures */
-/* a coffee QQ has run out of: the button says it will be back and takes nothing */
+.buy__add { display: flex; align-items: center; justify-content: center; gap: 8px; border-left: var(--hair) solid var(--line); padding-inline: 12px; white-space: nowrap; transition: background-color var(--t-out) var(--ease-out); }
+.buy__add svg { width: 24px; height: 24px; flex: none; translate: 0 -2.5px; }
+.buy__price { letter-spacing: 0; text-box: trim-both cap alphabetic; }
 .buy__add:disabled { cursor: default; }
 @media (--mouse) { .buy__weights:hover, .buy__add:not(:disabled):hover { background-color: var(--tint); transition-duration: var(--t-in); } }
 .buy__add[data-added] svg { animation: bag-pop var(--t-move) var(--ease-out); }
 @keyframes bag-pop { 40% { transform: scale(1.2) rotate(-6deg); } }
 
-/* the pack in its slot: between the name and the buy row, centred; a static picture (components.mjs pack) */
 .pack { position: absolute; inset: 14% 8% 22%; display: grid; place-items: center; pointer-events: none; }
-/* in a card the pack is a layer of the picture's grid: the same box, as margins (a share of the width: 4:5 and 1:1) */
 .card .pack { position: relative; inset: auto; margin: 17.5% 8% 27.5%; }
 @container col (width >= 43rem) { .card--half .pack { margin: 14% 8% 22%; } }
-.pack__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: scale var(--t-move) var(--ease-out); }   /* the slot's box, the square picture contained */
-@media (--mouse) { .card:hover .pack__img { scale: 1.04; } }   /* the pack comes a little closer, as a photo does (decision "hover-zoom") */
+.pack__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: scale var(--t-move) var(--ease-out); }
+@media (--mouse) { .card:hover .pack__img { scale: 1.04; } }
 .pack--hero .pack__img { scale: calc(0.82 / 0.9); }
-/* a lot image: the whole slot, edge to edge, cropped to its shape (components.mjs pack; Tim, 26 Nov) */
 .pack--scene { inset: 0; }
 .card .pack--scene { margin: 0; }
 .pack__scene, .pack__scene img { display: block; width: 100%; height: 100%; }
 .pack__scene img { object-fit: cover; transition: scale var(--t-move) var(--ease-out); }
-@media (--mouse) { .card:hover .pack__scene img { scale: 1.04; } }   /* the picture comes a little closer, as a photo does (decision "hover-zoom") */   /* the picture holds the pack at a card's fit (0.9 of its square); the big pack stands at 0.82 */
+@media (--mouse) { .card:hover .pack__scene img { scale: 1.04; } }
 
-/* the taste scale's rows: a coffee's «Свойства» tile (components.mjs tasteRows; the card's panel is gone, Tim, 10 Dec) */
 .scale__rows { display: grid; grid-template-columns: max-content minmax(24px, 1fr) max-content; align-items: center; gap: 4px 12px; font-size: var(--type-small); line-height: var(--lh-compact); color: var(--c-ink-70); }
 .card--dark .scale__rows { color: var(--c-white-80); }
-@container col (width < 22rem) { .scale__rows { column-gap: 8px; } }   /* 320 with 24px text: «классический» and «необычный» leave the line 24px or more */
-/* the words left-aligned; each column as wide as the longest word of all (an unseen copy of it under each word) */
+@container col (width < 22rem) { .scale__rows { column-gap: 8px; } }
 .scale__end { display: grid; text-align: left; }
 .scale__end::after { content: attr(data-w); height: 0; overflow: hidden; visibility: hidden; }
 .scale__line { position: relative; height: 12px; }

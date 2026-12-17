@@ -1,61 +1,39 @@
-/* The information pages: business (for coffee shops), questions and answers, delivery and payment, contacts, the
-   privacy policy, about the company. */
-
-/* ── business: the hero is the home page's (home.css .hero--biz); below it the reasons, the services, the reviews */
-
-/* the two free services: big photos with their text and button at the foot; the price list as a row under them */
+/* Information pages: business offers/reviews, FAQ accordions, privacy prose, about hero/letter/team/strip, contacts socials. */
 .offers { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); margin-bottom: var(--gap); }
 .offer { position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; aspect-ratio: 1; }
 .offer__image { position: absolute; inset: 0; overflow: hidden; }
-.offer__image img { width: 100%; height: 100%; object-fit: cover; }
-.offer__info {
-  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--text-gap);
-  padding: calc(var(--block-pad) * 2) var(--block-pad) var(--block-pad);
-  background: linear-gradient(to bottom, var(--fade-panel));
-}
+.offer__image img, .review__image img, .person__photo img, .strip__photo img { width: 100%; height: 100%; object-fit: cover; }
+.offer__info { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--text-gap); padding: calc(var(--block-pad) * 2) var(--block-pad) var(--block-pad); background: linear-gradient(to bottom, var(--fade-panel)); }
 .offer__title { font-size: var(--type-title); max-width: 14em; }
 .offer__text { font-size: var(--type-body); line-height: var(--lh-text); color: var(--c-white-80); max-width: 34em; }
 .offer .btn-arrow { margin-top: calc(var(--action-gap) - var(--text-gap)); }
 .offer .btn-arrow:focus-visible { outline-color: var(--c-paper); }
 @container col (width >= 43rem) { .offers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* what clients say: a photo (the coffee shop with its logo), the words on ink under it */
 .reviews { display: grid; gap: var(--gap); }
 .review { display: flex; flex-direction: column; }
 .review__image { aspect-ratio: 3 / 2; overflow: hidden; background: var(--c-black); }
-.review__image img { width: 100%; height: 100%; object-fit: cover; }
 .review__body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: var(--section-gap); margin: 0; padding: var(--tile-pad); }
 .review__text { margin: 0; font: 500 var(--type-body-l) / var(--lh-text) var(--sans); }
 .review__who { font-size: var(--type-body); color: var(--c-white-80); }
 @container col (width >= 43rem) { .reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container col (width >= 58rem) { .reviews { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
-/* the reasons: icons in lavender over each tile */
 .tiles--icons .tile { padding: var(--tile-pad); }
 .tiles--facts .tile { min-height: 20rem; padding: var(--block-pad); }
 
-/* ── questions and answers: groups of questions on cloud, each opening its answer ─────────────────────────── */
 .qa-group { margin-top: var(--section-gap); }
 .qa-group__title { margin-bottom: var(--text-gap); font-size: var(--type-card-title); }
 .qa-list { display: grid; }
 .qa + .qa { border-top: var(--hair) solid var(--line); }
-.qa__q {
-  position: relative; display: block; padding: var(--card-pad) calc(var(--control-x) + 32px) var(--card-pad) var(--control-x); cursor: pointer; list-style: none;
-  font: 700 var(--type-body-l) / var(--lh-compact) var(--sans); transition: background-color var(--t-out) var(--ease-out);
-}
+.qa__q { position: relative; display: block; padding: var(--card-pad) calc(var(--control-x) + 32px) var(--card-pad) var(--control-x); cursor: pointer; list-style: none; font: 700 var(--type-body-l) / var(--lh-compact) var(--sans); transition: background-color var(--t-out) var(--ease-out); }
 .qa__q::-webkit-details-marker { display: none; }
-.qa__q::after {
-  content: ""; position: absolute; right: var(--control-x); top: 50%; width: 9px; height: 9px; margin-top: -7px;
-  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform var(--t-out) var(--ease-out);
-}
+.qa__q::after { content: ""; position: absolute; right: var(--control-x); top: 50%; width: 9px; height: 9px; margin-top: -7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform var(--t-out) var(--ease-out); }
 .qa[open] .qa__q::after { transform: translateY(4px) rotate(-135deg); }
 .qa__q:focus-visible { outline-offset: -2px; }
 @media (--mouse) { .qa__q:hover { background-color: var(--tint); transition-duration: var(--t-in); } }
-.qa__a .link { padding-block: 5px; }
 .qa__a { display: grid; gap: 1em; padding: 0 var(--control-x) var(--card-pad); font-size: var(--type-body); line-height: var(--lh-text); max-width: 36em; }
+.qa__a .link { padding-block: 5px; }
 
-/* ── the privacy policy: a summary on cloud, then the text. Its headings are set in Apercu Bold, as in Figma: long
-   legal headings would be walls in mono capitals (decision prose-headings) ─────────────────────────────────── */
 .note { display: grid; gap: var(--text-gap); padding: var(--tile-pad); margin-bottom: var(--section-gap); font-size: var(--type-body); line-height: var(--lh-text); }
 .note__title, .prose h2, .note h3 { font-family: var(--sans); text-transform: none; letter-spacing: 0; text-wrap: pretty; }
 .note__title { font-size: var(--type-card-title); line-height: var(--lh-compact); }
@@ -68,54 +46,38 @@
 .prose h2:first-child { margin-top: 0; }
 .prose ul { display: grid; gap: 0.6em; padding-left: 1.4em; list-style: disc; }
 
-/* ── about: the title over the heroes' video, the letter rising over its foot, the team, the strip ──────────── */
 .ahero { position: relative; display: grid; align-items: center; min-height: var(--story-h); padding-block: calc(var(--nav-h) + var(--section-y)) calc(var(--section-y) * 2); background: var(--c-black); color: var(--c-paper); overflow: hidden; }
 .ahero__bg { position: absolute; inset: 0; }
 .ahero__bg video { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
 .ahero__title { position: relative; font-size: var(--type-display); line-height: var(--lh-display); text-align: center; }
 .letter-wrap { position: relative; z-index: 1; }
-.letter {
-  display: grid; gap: 1em; width: min(100%, 40rem); margin: calc(-1 * var(--section-y)) auto 0; padding: var(--block-pad);
-  font-size: var(--type-lead); line-height: var(--lh-text);
-}
+.letter { display: grid; gap: 1em; width: min(100%, 40rem); margin: calc(-1 * var(--section-y)) auto 0; padding: var(--block-pad); font-size: var(--type-lead); line-height: var(--lh-text); }
 .letter__sign { margin-top: var(--text-gap); }
 .letter__signature img { width: min(100%, 14rem); height: auto; }
 
 .team { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--row-gap) var(--gap); }
 .person { display: flex; flex-direction: column; gap: 6px; }
 .person__photo { aspect-ratio: 1; overflow: hidden; margin-bottom: 10px; background: var(--c-cloud); }
-.person__photo img { width: 100%; height: 100%; object-fit: cover; }
 .person__name { font-size: var(--type-card-title); }
 .person__role { font-size: var(--type-body); color: var(--c-ink-70); max-width: 20em; }
 @container col (width >= 22rem) { .team { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container col (width >= 43rem) { .team { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @container col (width >= 58rem) { .team { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
-/* the Instagram strip: a row of posts (3 : 4) that scrolls sideways where they do not all fit */
-.strip {
-  --per: 1.6;
-  position: relative; display: grid; grid-auto-flow: column; gap: var(--hair);
-  grid-auto-columns: calc((100% - (var(--per) - 1) * var(--hair)) / var(--per));
-  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
-}
+.strip { --per: 1.6; position: relative; display: grid; grid-auto-flow: column; gap: var(--hair); grid-auto-columns: calc((100% - (var(--per) - 1) * var(--hair)) / var(--per)); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .strip::-webkit-scrollbar { display: none; }
 .strip__item { scroll-snap-align: start; aspect-ratio: 3 / 4; overflow: hidden; background: var(--c-cloud); }
-.strip__photo img { width: 100%; height: 100%; object-fit: cover; }
 @container col (width >= 43rem) { .strip { --per: 3; } }
 @container col (width >= 58rem) { .strip { --per: 5; } }
 
-/* ── QQ's social pages on the contacts page (info.mjs socialBlock, between the places and the legal details; Tim, 10 Dec;
-   decision contacts-social): cells divided by hairlines (the grid's own lines, as the quiz's options), two a row, four
-   from M. Each: the mark in semi-transparent ink-60 (as the footer's) and the name; the whole cell is the link (a new tab), hovered its own
-   ground tinted. No arrow (Tim). */
 .social { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--hair); background: var(--line) padding-box; border: var(--hair) solid var(--line); }
 @container col (width >= 43rem) { .social { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .social > li { display: grid; }
 .social__cell { position: relative; isolation: isolate; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; min-height: var(--control-h); padding: var(--tile-pad); background: var(--g-bg); color: var(--g-fg); font-size: var(--type-body); text-decoration: none; }
-.social__icon { display: grid; color: var(--c-ink-60); }   /* semi-transparent ink, as the footer's (Tim, 10 Dec) */
+.social__icon { display: grid; color: var(--c-ink-60); }
 .social__icon svg { width: 24px; height: 24px; }
 .social__name { overflow-wrap: anywhere; }
-.social__cell[data-net="youtube"] .social__icon svg { width: 28px; height: 28px; margin-inline: -2px; }   /* the wide, low mark reads as large as the others (as in the footer) */
+.social__cell[data-net="youtube"] .social__icon svg { width: 28px; height: 28px; margin-inline: -2px; }
 a.social__cell::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tint); opacity: 0; transition: opacity var(--t-out) var(--ease-out); }
 a.social__cell:active::before { opacity: 1; }
 @media (--mouse) { a.social__cell:hover::before { opacity: 1; transition-duration: var(--t-in); } }

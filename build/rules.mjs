@@ -1,20 +1,4 @@
-// The rules of the system, checked over the styles and the design files:   npm run rules
-// (they also run in CI). Each prints what it checked; any failure exits 1.
-//
-//  1. colours only from tokens: no #hex, rgb() or hsl() in the styles (tokens.gen.css is generated from colors.json)
-//  2. sizes only from the scale: no font-size in px or rem but a short list (the 16px floor of fields, the 12px of
-//     the bag counter), and no screen units (vw, vh, svh, cqi…) outside the rules a decision lists (decisions.json css)
-//  3. layout steps only at S 22rem, M 43rem, L 58rem, max 1520px (container queries) and the page steps of media.css
-//  4. no rounded corners but pills and dots (radius 999px or 50%; 0 takes a browser's own rounding off)
-//  5. motion only from motion.css: transitions and animations use var(--t-…) and var(--ease-…)
-//  6. faces only through var(--sans), var(--mono), var(--digits)
-//  7. every var() is defined somewhere, and every token of the scale is used
-//  8. the scale holds its own rules (ladder, type relations, contrast: build/tokens.mjs)
-//  9. every decision is complete (id, kind, what, why, decided)
-// 10. one line colour: borders are var(--line) (cool grey 20% on light grounds, white 30% on dark ones, set by the
-//     ground); only a state (the current dot, a field focused from the keyboard) may draw its border in ink
-// 11. every fade eased: gradients are colors.json fades, one over a whole block, or solid bands for lines
-// 12. hovers never move anything (Tim, round 5): a :hover rule tints a ground or fades a colour, never transforms
+// Design-system code rules (npm run rules; also consumed via --json by site-kit.config.mjs).
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { resolve, join, relative } from "node:path";
 import { check, roles } from "./tokens.mjs";
@@ -27,149 +11,128 @@ const scripts = walk(resolve(root, "src/scripts")).filter((f) => f.endsWith(".js
 const decisions = JSON.parse(read("design/decisions.json")).decisions;
 const scale = JSON.parse(read("design/scale.json")), colors = JSON.parse(read("design/colors.json"));
 
-const results = [];
-const rule = (title, how, fails) => results.push({ title, how, fails });
-
-// the CSS as rules: { file, line, selector, body } (comments removed; nested at-rules flattened enough for these checks)
 const blocks = [];
 for (const f of styles) {
   const src = read(f).replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " "));
-  const re = /([^{}]+)\{([^{}]*)\}/g;
-  for (let m; (m = re.exec(src)); ) {
+  for (const m of src.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
     blocks.push({ file: relative(root, f), line: src.slice(0, m.index).split("\n").length, selector: m[1].trim().replace(/\s+/g, " "), body: m[2] });
   }
 }
 const where = (b) => `${b.file}:${b.line} ${b.selector.slice(0, 60)}`;
+const declsOf = (b) => b.body.split(";").filter((d) => d.includes(":")).map((d) => { const i = d.indexOf(":"); return [d.slice(0, i).trim(), d.slice(i + 1).trim()]; });
+const results = [], rule = (title, how, fails) => results.push({ title, how, fails });
 
-// 1
+// 1. Colours only from tokens
+const NAMED = /(?<![\w-])(white|black|red|green|blue|gray|grey|silver|yellow|orange|purple|pink|navy|teal|maroon|olive|lime|aqua|fuchsia|brown|gold|beige|ivory)(?![\w-])/i;
+rule("Colours only from tokens", `no #hex, colour functions or named colours in ${styles.length} stylesheets`,
+  blocks.filter((b) => /#[0-9a-f]{3,8}\b|\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\(/i.test(b.body) ||
+    declsOf(b).some(([p, v]) => !p.startsWith("--") && NAMED.test(v.replace(/var\([^)]*\)/g, "")))).map(where));
+
+// 2. Sizes only from the scale
 {
-  const NAMED = /(?<![\w-])(white|black|red|green|blue|gray|grey|silver|yellow|orange|purple|pink|navy|teal|maroon|olive|lime|aqua|fuchsia|brown|gold|beige|ivory)(?![\w-])/i;
-  const fails = blocks.filter((b) => /#[0-9a-f]{3,8}\b|\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\(/i.test(b.body) ||
-    b.body.split(";").some((d) => d.includes(":") && !/^\s*--/.test(d) && NAMED.test(d.split(":").slice(1).join(":").replace(/var\([^)]*\)/g, "")))).map(where);
-  rule("Colours only from tokens", `no #hex, colour functions or named colours in ${styles.length} stylesheets`, fails);
-}
-// 2
-{
-  const allowed = new Set(decisions.flatMap((d) => d.css || []));
-  const unit = /(?<![\w-])-?[\d.]*([sdl]?v(w|h|i|b|min|max)|cq(w|h|i|b|min|max))\b/;
-  const fails = [];
+  const allowed = new Set(decisions.flatMap((d) => d.css || [])), unit = /(?<![\w-])-?[\d.]*([sdl]?v(w|h|i|b|min|max)|cq(w|h|i|b|min|max))\b/, fails = [];
   for (const b of blocks) {
-    const decls = b.body.split(";").filter((d) => d.includes(":") && !/^\s*--vp\s*:/.test(d));
-    if (decls.some((d) => unit.test(d.split(":").slice(1).join(":"))) && ![...allowed].some((s) => b.selector === s || b.selector.split(",").map((x) => x.trim()).includes(s))) fails.push(where(b) + " uses screen units");
-    for (const d of decls) {
-      const [prop, ...v] = d.split(":"); const val = v.join(":").trim();
-      if (/^\s*font-size$/.test(prop) && !/var\(--type-|^inherit$|^max\(16px, var\(--type-body\)\)$|^12px$/.test(val)) fails.push(where(b) + ` font-size: ${val}`);
-      if (/^\s*font$/.test(prop) && !/var\(--type-|^inherit$/.test(val)) fails.push(where(b) + ` font: ${val} (the size of the shorthand must be a --type-*)`);
+    const ds = declsOf(b).filter(([p]) => p !== "--vp");
+    if (ds.some(([, v]) => unit.test(v)) && ![...allowed].some((s) => b.selector === s || b.selector.split(",").map((x) => x.trim()).includes(s))) fails.push(where(b) + " uses screen units");
+    for (const [p, v] of ds) {
+      if (p === "font-size" && !/var\(--type-|^inherit$|^max\(16px, var\(--type-body\)\)$|^12px$/.test(v)) fails.push(where(b) + ` font-size: ${v}`);
+      if (p === "font" && !/var\(--type-|^inherit$/.test(v)) fails.push(where(b) + ` font: ${v}`);
     }
   }
-  rule("Sizes only from the scale", `font sizes are --type-* (or the 16px floor of fields, 12px of the counter); screen units only in ${allowed.size} rules listed in decisions.json`, fails);
+  rule("Sizes only from the scale", `font sizes are --type-* (or 16px floor / 12px counter); screen units only in ${allowed.size} rules`, fails);
 }
-// 3
+
+// 3. Layout steps only at S, M, L
 {
-  const steps = Object.entries(scale.steps).filter(([k]) => !k.startsWith("$")).map(([, v]) => v);
-  const fails = [];
+  const steps = Object.entries(scale.steps).filter(([k]) => !k.startsWith("$")).map(([, v]) => v), fails = [];
   for (const f of styles) {
     const src = read(f).replace(/\/\*[\s\S]*?\*\//g, "");
     for (const m of src.matchAll(/@container\s+([^{]+)\{/g)) {
-      const q = m[1].trim(), name = /^([\w-]+)\s*\(/.exec(q)?.[1];
-      if (name !== "col") fails.push(`${relative(root, f)}: @container ${q} — layout steps query the column by name (col)`);
-      const lens = [...q.matchAll(/(\d+(?:\.\d+)?)([a-z%]+)/g)].map((x) => x[1] + x[2]);
-      if (!lens.length || lens.some((v) => !steps.includes(v))) fails.push(`${relative(root, f)}: @container ${q} is not at S, M, L or max`);
+      const q = m[1].trim(), lens = [...q.matchAll(/(\d+(?:\.\d+)?)([a-z%]+)/g)].map((x) => x[1] + x[2]);
+      if (/^([\w-]+)\s*\(/.exec(q)?.[1] !== "col") fails.push(`${relative(root, f)}: @container ${q} must query col`);
+      if (!lens.length || lens.some((v) => !steps.includes(v))) fails.push(`${relative(root, f)}: @container ${q} not at S/M/L/max`);
     }
-    for (const m of src.matchAll(/@media\s+([^{]+)\{/g)) if (!/^\(--[\w-]+\)\s*$|^not \(--[\w-]+\)\s*$/.test(m[1].trim()) && !f.endsWith("media.css")) fails.push(`${relative(root, f)}: @media ${m[1].trim()} — use a condition of media.css`);
+    for (const m of src.matchAll(/@media\s+([^{]+)\{/g)) if (!/^(not )?\(--[\w-]+\)$/.test(m[1].trim()) && !f.endsWith("media.css")) fails.push(`${relative(root, f)}: @media ${m[1].trim()}`);
   }
   for (const f of scripts) for (const m of read(f).matchAll(/matchMedia\(\s*(["'`])(.+?)\1\s*\)/g)) if (!/^\(prefers-reduced-motion: reduce\)$|^\(width >= 48em\)$|^\(width < 40em\)$/.test(m[2])) fails.push(`${relative(root, f)}: matchMedia(${m[2]})`);
-  // the page conditions themselves: only these, each written down in media.css (a new one is a decision of the system)
   const PAGE = { "--links-full": "(width >= 70em)", "--links": "(width >= 48em)", "--phone": "(width < 40em)", "--short": "(height < 32em)", "--framed": "(width >= 1616px)", "--mouse": "(hover: hover) and (pointer: fine)", "--calm": "(prefers-reduced-motion: reduce)", "--motion": "(prefers-reduced-motion: no-preference)" };
-  const media = read("src/styles/base/media.css").replace(/\/\*[\s\S]*?\*\//g, "");
-  for (const m of media.matchAll(/@custom-media\s+(--[\w-]+)\s+([^;]+);/g)) if (PAGE[m[1]] !== m[2].trim()) fails.push(`media.css: ${m[1]} ${m[2].trim()} — not one of the page conditions of build/rules.mjs`);
-  rule("Layout steps only at S, M, L", `container queries at ${steps.join(", ")} on the column; media only through media.css (--links-full 70em, --links 48em, --phone 40em, --short 32em tall, --framed 1616px, input, motion)`, fails);
+  for (const m of read("src/styles/base/media.css").replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/@custom-media\s+(--[\w-]+)\s+([^;]+);/g)) if (PAGE[m[1]] !== m[2].trim()) fails.push(`media.css: ${m[1]} ${m[2].trim()}`);
+  rule("Layout steps only at S, M, L", `container queries at ${steps.join(", ")} on col; media only through media.css`, fails);
 }
-// 4
-{
-  const fails = blocks.filter((b) => [...b.body.matchAll(/border(-(top|bottom|start|end)-(left|right|start|end))?-radius\s*:\s*([^;]+)/g)].some((m) => !/^(999px|50%|0)$/.test(m[4].trim())) || /clip-path\s*:[^;]*\bround\b/.test(b.body)).map(where);
-  rule("No rounded corners", "border-radius only 999px (pills) or 50% (dots), or 0 (the browsers' own rounding taken off)", fails);
-}
-// 5
+
+// 4. No rounded corners
+rule("No rounded corners", "border-radius only 999px, 50%, or 0",
+  blocks.filter((b) => [...b.body.matchAll(/border(-(top|bottom|start|end)-(left|right|start|end))?-radius\s*:\s*([^;]+)/g)].some((m) => !/^(999px|50%|0)$/.test(m[4].trim())) || /clip-path\s*:[^;]*\bround\b/.test(b.body)).map(where));
+
+// 5. Motion only from motion.css
 {
   const fails = [];
-  for (const b of blocks) for (const d of b.body.split(";")) {
-    const [prop, ...v] = d.split(":"); const val = v.join(":");
-    if (/^\s*(transition|animation)(-duration|-timing-function|-delay)?\s*$/.test(prop) && /\d(m?s)\b|cubic-bezier|\bease\b|linear\b/.test(val.replace(/var\([^)]*\)/g, "").replace(/\b0s\b/g, "")) && !/@keyframes/.test(b.selector)) {
-      if (!(/^\s*animation\s*$/.test(prop) && /\d+s\b/.test(val) && /hero-drift/.test(val)) && !/opacity 0\.3s var\(--ease-out\)/.test(val)) fails.push(where(b) + `: ${prop.trim()}: ${val.trim().slice(0, 50)}`);
+  for (const b of blocks) if (!/@keyframes/.test(b.selector)) for (const [p, v] of declsOf(b)) {
+    if (/^(transition|animation)(-duration|-timing-function|-delay)?$/.test(p) && /\d(m?s)\b|cubic-bezier|\bease\b|linear\b/.test(v.replace(/var\([^)]*\)/g, "").replace(/\b0s\b/g, ""))) {
+      if (!(p === "animation" && /hero-drift/.test(v)) && !/opacity 0\.3s var\(--ease-out\)/.test(v)) fails.push(`${where(b)}: ${p}: ${v.slice(0, 50)}`);
     }
   }
-  rule("Motion only from motion.css", "transitions use var(--t-in/out/move) and var(--ease-out/move/leave); the hero's slow drift is the one loop", fails);
+  rule("Motion only from motion.css", "transitions use var(--t-*) and var(--ease-*)", fails);
 }
-// 6
-{
-  const fails = blocks.filter((b) => /font-family\s*:(?!\s*(var\(--(sans|mono|digits)\)|"(Apercu|PT Mono|Technology)"))/.test(b.body) || b.body.split(";").some((d) => /^\s*font\s*:/.test(d) && !/var\(--(sans|mono|digits)\)\s*$|:\s*inherit\s*$/.test(d.trim()))).filter((b) => !b.file.endsWith("base.css") && !b.file.endsWith("fonts.css")).map(where);
-  rule("Faces only through tokens", "font-family is var(--sans) or var(--mono)", fails);
-}
-// 7
+
+// 6. Faces only through tokens
+rule("Faces only through tokens", "font-family is var(--sans) or var(--mono)",
+  blocks.filter((b) => !b.file.endsWith("base.css") && !b.file.endsWith("fonts.css") &&
+    (/font-family\s*:(?!\s*(var\(--(sans|mono|digits)\)|"(Apercu|PT Mono|Technology)"))/.test(b.body) || declsOf(b).some(([p, v]) => p === "font" && !/var\(--(sans|mono|digits)\)$|^inherit$/.test(v)))).map(where));
+
+// 7. Every token defined and used
 {
   const all = styles.map(read).join("\n") + read("src/styles/base/tokens.gen.css");
   const defined = new Set([...all.matchAll(/(--[\w-]+)\s*:/g)].map((m) => m[1]));
   const used = new Set([...(all + scripts.map(read).join("\n")).matchAll(/var\((--[\w-]+)/g)].map((m) => m[1]));
-  const fails = [...used].filter((v) => !defined.has(v) && !["--dot", "--i", "--tiles", "--cols", "--rows", "--buybar-h", "--per", "--n", "--ground", "--fg", "--rule", "--bleed-l", "--bleed-r", "--lines", "--sbw", "--v"].includes(v)).map((v) => `${v} is used but never defined`);
+  const dyn = new Set(["--dot", "--i", "--tiles", "--cols", "--rows", "--buybar-h", "--per", "--n", "--ground", "--fg", "--rule", "--bleed-l", "--bleed-r", "--lines", "--sbw", "--v"]);
+  const fails = [...used].filter((v) => !defined.has(v) && !dyn.has(v)).map((v) => `${v} is used but never defined`);
   const tokens = roles(scale).map((r) => r.css);
   for (const t of tokens) if (!used.has(t)) fails.push(`${t} (design/scale.json) is never used`);
   rule("Every token defined and used", `${used.size} variables used, ${tokens.length} scale roles`, fails);
 }
-// 8
+
+// 8. Scale rules
+{ let fails = []; try { check(scale, colors); } catch (e) { fails = e.message.split("\n").slice(1).map((s) => s.trim()); } rule("The scale holds its own rules", `${roles(scale).length} roles, ${scale.type.relations.pairs.length} type pairs, ${colors.contrast.pairs.length} colour pairs`, fails); }
+
+// 9. Decisions complete
 {
-  let fails = [];
-  try { check(scale, colors); } catch (e) { fails = e.message.split("\n").slice(1).map((s) => s.trim()); }
-  rule("The scale holds its own rules", `both ends of ${roles(scale).length} roles on the ladder, ${scale.type.relations.pairs.length} type pairs ≥ ×${scale.type.relations.min}, ${colors.contrast.pairs.length} colour pairs`, fails);
-}
-// 9
-{
-  const fails = decisions.filter((d) => !d.id || !d.kind || !d.what || !d.why || !d.decided).map((d) => `${d.id || "?"} is missing a field`);
+  const fails = decisions.filter((d) => !d.id || !d.kind || !d.what || !d.why || !d.decided).map((d) => `${d.id || "?"} missing field`);
   const ids = decisions.map((d) => d.id); ids.forEach((id, i) => ids.indexOf(id) !== i && fails.push(`${id} twice`));
-  rule("Every decision complete", `${decisions.length} decisions: ${["decision", "exception", "placeholder"].map((k) => `${decisions.filter((d) => d.kind === k).length} ${k}s`).join(", ")}`, fails);
+  rule("Every decision complete", `${decisions.length} decisions`, fails);
 }
 
-// 10
+// 10. One line colour
 {
-  const fails = [];
-  for (const b of blocks) for (const d of b.body.split(";")) {
-    const [prop, ...v] = d.split(":"); const val = v.join(":");
-    if (!/^\s*border(-(top|bottom|left|right|inline|block)(-(start|end))?)?(-color)?\s*$/.test(prop) || !/var\(--|currentColor/.test(val)) continue;
+  const fails = [], lines = [];
+  for (const b of blocks) for (const [p, v] of declsOf(b)) {
+    if (p === "--line") { lines.push(v); if (!["var(--c-ink-20)", "var(--c-white-30)"].includes(v)) fails.push(`--line set to ${v}`); }
+    if (!/^border(-(top|bottom|left|right|inline|block)(-(start|end))?)?(-color)?$/.test(p) || !/var\(--|currentColor/.test(v)) continue;
     const state = /\[aria-current|:focus|\[aria-pressed|:checked/.test(b.selector);
-    if (/var\(--line\)|currentColor|transparent/.test(val) || (state && /var\(--c-ink(-50)?\)|currentColor/.test(val))) continue;
-    fails.push(where(b) + `: ${prop.trim()}: ${val.trim().slice(0, 40)}`);
+    if (!/var\(--line\)|currentColor|transparent/.test(v) && !(state && /var\(--c-ink(-50)?\)|currentColor/.test(v))) fails.push(`${where(b)}: ${p}: ${v.slice(0, 40)}`);
   }
-  const lines = blocks.filter((b) => /(^|;)\s*--line\s*:/.test(b.body)).map((b) => b.body.match(/--line\s*:\s*([^;]+)/)[1].trim());
-  for (const l of lines) if (!["var(--c-ink-20)", "var(--c-white-30)"].includes(l)) fails.push(`--line set to ${l}: only ink-20 (light) or white-30 (dark)`);
-  rule("One line colour", `every border is var(--line), set by the ground to ink-20 or white-30 (${lines.length} places); states may use ink (or ink 50%)`, fails);
-}
-// 11
-{
-  // a gradient is either an eased fade (colors.json fades) or a solid band (two stops of one colour, a layer of a
-  // background); a fade written by hand (transparent → colour) shows a hard edge where it ends
-  const fails = [];
-  for (const b of blocks) for (const g of b.body.match(/(repeating-)?(linear|radial|conic)-gradient\((?:[^()]|\([^()]*\))*\)/g) || []) {
-    const inner = g.slice(g.indexOf("(") + 1, -1);
-    if (/var\(--fade(-[\w-]+)?\)/.test(inner)) continue;                                       // a fade, or a card's own (--fade: one of them)
-    const vars = inner.match(/var\(--[\w-]+\)/g) || [];
-    if (!/transparent/.test(inner) && vars.length === 2 && vars[0] === vars[1]) continue;     // a solid band
-    if (/\d+deg/.test(inner) && /currentColor/.test(inner)) continue;                          // a drawn shape (the select's arrow)
-    fails.push(where(b) + `: ${g.slice(0, 60)}`);
-  }
-  // a fade lies over its whole block (Tim, round 5): no solid band beside it in the same background
-  for (const b of blocks) for (const d of b.body.split(";")) {
-    const gs = d.match(/(linear|radial|conic)-gradient\(/g) || [];
-    if (/var\(--fade/.test(d) && gs.length > 1) fails.push(where(b) + `: a fade with a solid band under it (${d.trim().slice(0, 50)}…)`);
-  }
-  rule("Every fade eased", "gradients are var(--fade-*) (colors.json fades: one per place, eased, over the whole block, no solid band under it) or solid bands for lines", fails);
+  rule("One line colour", `every border is var(--line) (${lines.length} places)`, fails);
 }
 
-// 12
+// 11. Every fade eased
 {
-  // the one exception, Tim's (round 7): the picture of a card (its pack or photo) comes a little closer (decision hover-zoom)
+  const fails = [];
+  for (const b of blocks) {
+    for (const g of b.body.match(/(repeating-)?(linear|radial|conic)-gradient\((?:[^()]|\([^()]*\))*\)/g) || []) {
+      const inner = g.slice(g.indexOf("(") + 1, -1), vars = inner.match(/var\(--[\w-]+\)/g) || [];
+      if (/var\(--fade(-[\w-]+)?\)/.test(inner) || (!/transparent/.test(inner) && vars.length === 2 && vars[0] === vars[1]) || (/\d+deg/.test(inner) && /currentColor/.test(inner))) continue;
+      fails.push(`${where(b)}: ${g.slice(0, 60)}`);
+    }
+    for (const [, v] of declsOf(b)) if (/var\(--fade/.test(v) && (v.match(/(linear|radial|conic)-gradient\(/g) || []).length > 1) fails.push(`${where(b)}: fade with solid band`);
+  }
+  rule("Every fade eased", "gradients are var(--fade-*) or solid bands", fails);
+}
+
+// 12. Hovers never move
+{
   const zoom = new Set(decisions.flatMap((d) => d.hover || []));
-  const fails = blocks.filter((b) => /:hover/.test(b.selector) && /(^|;)\s*(transform|translate|scale|rotate)\s*:/.test(b.body) && !zoom.has(b.selector)).map(where);
-  rule("Hovers never move", `no :hover rule transforms, translates, scales or rotates anything: a hover tints its own ground (but the ${zoom.size} picture zooms of decision hover-zoom)`, fails);
+  rule("Hovers never move", `no :hover transforms (except ${zoom.size} hover-zoom selectors)`,
+    blocks.filter((b) => /:hover/.test(b.selector) && /(^|;)\s*(transform|translate|scale|rotate)\s*:/.test(b.body) && !zoom.has(b.selector)).map(where));
 }
 
 let bad = 0;

@@ -1,5 +1,4 @@
-/* The one stylesheet of the site, in the order of the system: the tokens (generated), the ground, the layout, the
-   components every page shares, the blocks, the pages. */
+/* Single entry stylesheet in cascade order: tokens, base, layout, components, sections, pages. */
 @import "./base/media.css";
 @import "./base/tokens.gen.css";
 @import "./base/fonts.css";
@@ -12,7 +11,6 @@
 @import "./components/blocks.css";
 @import "./components/forms.css";
 @import "./components/menu.css";
-@import "./components/map.css";
 @import "./components/nav.css";
 @import "./components/footer.css";
 @import "./sections/home.css";

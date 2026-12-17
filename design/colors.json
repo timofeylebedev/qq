@@ -11,12 +11,9 @@
     "ink-40":     "#2d2f3366",
     "ink-30":     "#2d2f334d",
     "ink-20":     "#2d2f3333",
-    "ink-10":     "#2d2f331a",
     "ink-6":      "#2d2f330f",
     "paper":      "#ffffff",
     "cloud":      "#f6f6f6",
-    "cloud-70":   "#f6f6f6b3",
-    "graphite":   "#424447",
     "black":      "#000000",
     "black-50":   "#00000080",
     "white-80":   "#ffffffcc",
@@ -44,7 +41,7 @@
     "pairs": [
       ["ink", "paper", 4.5], ["ink", "cloud", 4.5], ["ink-70", "paper", 4.5], ["ink-70", "cloud", 4.5],
       ["ink-60", "paper", 3], ["ink-60", "cloud", 3],
-      ["paper", "ink", 4.5], ["white-80", "ink", 4.5], ["white-60", "black", 4.5], ["paper", "graphite", 4.5],
+      ["paper", "ink", 4.5], ["white-80", "ink", 4.5], ["white-60", "black", 4.5],
       ["lavender", "black", 4.5], ["lavender", "ink", 4.5], ["lavender-ink", "paper", 4.5], ["lavender-ink", "cloud", 4.5]
     ]
   },
