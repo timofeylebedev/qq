@@ -1,30 +1,30 @@
 {
  "schema": 1,
  "site": "QQ Coffee",
- "generated": "2026-12-16T13:44:09.605Z",
- "commit": "4de28a5796bca5ef7a2fd5e7f849216117d6f810",
+ "generated": "2026-12-17T22:17:45.946Z",
+ "commit": "e48c4aae77fb9fde1c0bf7477680bcc37f408d30",
  "ref": "main",
  "pr": null,
  "errors": [],
  "engines": {
   "chromium": {
    "version": "159.0.8154.6",
-   "when": "2026-12-16T13:28:34.233Z",
+   "when": "2026-12-17T22:02:55.089Z",
    "quick": false,
-   "seconds": 579,
+   "seconds": 562,
    "errors": []
   },
   "webkit": {
    "version": "27.2",
-   "when": "2026-12-16T13:38:14.123Z",
+   "when": "2026-12-17T22:12:17.795Z",
    "quick": true,
-   "seconds": 355,
+   "seconds": 327,
    "errors": []
   }
  },
  "base": {
-  "commit": "2af6f3acf70c12281fa20bd6f8106de42d44cea9",
-  "generated": "2026-12-16T12:45:06.478Z"
+  "commit": "4de28a5796bca5ef7a2fd5e7f849216117d6f810",
+  "generated": "2026-12-16T13:44:09.605Z"
  },
  "kinds": {
   "hard": "any item is a failure",
@@ -38,13 +38,13 @@
  "summary": {
   "rules": 75,
   "errors": 0,
-  "pass": 53,
-  "warn": 10,
-  "fail": 6,
+  "pass": 56,
+  "warn": 9,
+  "fail": 4,
   "info": 6,
-  "findings": 220,
-  "new": 19,
-  "fixed": 14,
+  "findings": 215,
+  "new": 0,
+  "fixed": 5,
   "accepted": 91,
   "questions": 19
  },
@@ -57,27 +57,11 @@
    "title": "The first screen does not wait",
    "kind": "hard",
    "why": "4 places",
-   "fresh": 1,
+   "fresh": 0,
    "sample": [
     "picture.deal__pic img: promo-packs-640-C5Dlgk9w.avif is on the first screen but waits (loading=lazy) (320x568)",
     "picture.deal__pic img: promo-packs-1280-B07NtzbU.avif is on the first screen but waits (loading=lazy) (390x844 2560x1440)",
     "catalog/ picture.card__photo img: life-box-800-DpMwwL7W.avif is on the first screen but waits (loading=lazy) (768x1024 1366x650)"
-   ],
-   "rank": 354
-  },
-  {
-   "type": "rule",
-   "id": "code.tokens-wired",
-   "severity": "fail",
-   "area": "Code",
-   "title": "Every var() defined, every token used",
-   "kind": "hard",
-   "why": "4 places",
-   "fresh": 0,
-   "sample": [
-    "Code: defined, never used: --c-cloud-70",
-    "Code: defined, never used: --c-graphite",
-    "Code: defined, never used: --trace-light"
    ],
    "rank": 304
   },
@@ -95,20 +79,6 @@
     "1440x900: 45.5% of the text shown, 8 of 11 headings, h1 shown (1440x900)"
    ],
    "rank": 302
-  },
-  {
-   "type": "rule",
-   "id": "logic.catalog-filter",
-   "severity": "fail",
-   "area": "Logic",
-   "title": "Catalog: a country is ticked in the filter «Страна»",
-   "kind": "scenario",
-   "why": "1 place",
-   "fresh": 0,
-   "sample": [
-    "Catalog: page.evaluate: TypeError: Cannot read properties of undefined (reading 'split')"
-   ],
-   "rank": 301
   },
   {
    "type": "rule",
@@ -158,7 +128,7 @@
    "since": "2026-12-10",
    "from": "Tim's comments on the home page, 10 Dec",
    "why": "changed since your answer (src/templates/components.mjs, src/styles/components/card.css)",
-   "rank": 237
+   "rank": 238
   },
   {
    "type": "question",
@@ -196,7 +166,7 @@
    "since": "2026-11-23",
    "from": "PR #17 (site-kit), PR #18 (the guard)",
    "why": "open since 2026-11-23 (PR #17 (site-kit), PR #18 (the guard))",
-   "rank": 224
+   "rank": 225
   },
   {
    "type": "question",
@@ -215,7 +185,7 @@
    "since": "2026-11-23",
    "from": "PR #17 (site-kit: the checks found no 404.html)",
    "why": "open since 2026-11-23 (PR #17 (site-kit: the checks found no 404.html))",
-   "rank": 224
+   "rank": 225
   },
   {
    "type": "question",
@@ -234,7 +204,7 @@
    "since": "2026-11-23",
    "from": "PR #18",
    "why": "open since 2026-11-23 (PR #18)",
-   "rank": 224
+   "rank": 225
   },
   {
    "type": "question",
@@ -253,7 +223,7 @@
    "since": "2026-11-23",
    "from": "PR #17 (the kit's audit in Firefox and WebKit at 280 × 653)",
    "why": "open since 2026-11-23 (PR #17 (the kit's audit in Firefox and WebKit at 280 × 653))",
-   "rank": 224
+   "rank": 225
   },
   {
    "type": "question",
@@ -273,7 +243,7 @@
    "since": "2026-11-24",
    "from": "session 3 of choosing coffee (data/choose.json asks; docs/choose-check/survey.md)",
    "why": "open since 2026-11-24 (session 3 of choosing coffee (data/choose.json asks; docs/choose-check/survey.md))",
-   "rank": 223
+   "rank": 224
   },
   {
    "type": "question",
@@ -292,7 +262,7 @@
    "since": "2026-11-24",
    "from": "session 5 of choosing coffee (PR #23)",
    "why": "open since 2026-11-24 (session 5 of choosing coffee (PR #23))",
-   "rank": 223
+   "rank": 224
   },
   {
    "type": "question",
@@ -311,7 +281,7 @@
    "since": "2026-11-24",
    "from": "session 5 of choosing coffee (docs/people-backend.md, decision 10)",
    "why": "open since 2026-11-24 (session 5 of choosing coffee (docs/people-backend.md, decision 10))",
-   "rank": 223
+   "rank": 224
   },
   {
    "type": "question",
@@ -330,7 +300,7 @@
    "since": "2026-11-26",
    "from": "session 4 of choosing coffee (docs/quiz.md; bench design/quiz-bench/)",
    "why": "open since 2026-11-26 (session 4 of choosing coffee (docs/quiz.md; bench design/quiz-bench/))",
-   "rank": 221
+   "rank": 222
   },
   {
    "type": "question",
@@ -351,7 +321,7 @@
    "since": "2026-11-26",
    "from": "session 4 of choosing coffee (docs/quiz-research.md)",
    "why": "open since 2026-11-26 (session 4 of choosing coffee (docs/quiz-research.md))",
-   "rank": 221
+   "rank": 222
   },
   {
    "type": "question",
@@ -371,7 +341,7 @@
    "since": "2026-11-26",
    "from": "session 4 of choosing coffee (marketing row 4)",
    "why": "open since 2026-11-26 (session 4 of choosing coffee (marketing row 4))",
-   "rank": 221
+   "rank": 222
   },
   {
    "type": "question",
@@ -390,7 +360,7 @@
    "since": "2026-11-26",
    "from": "session 4 of choosing coffee (session 0: «не знаю» → a tasting set)",
    "why": "open since 2026-11-26 (session 4 of choosing coffee (session 0: «не знаю» → a tasting set))",
-   "rank": 221
+   "rank": 222
   },
   {
    "type": "question",
@@ -408,7 +378,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 221
+   "rank": 222
   },
   {
    "type": "question",
@@ -427,7 +397,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 221
+   "rank": 222
   },
   {
    "type": "question",
@@ -445,7 +415,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 221
+   "rank": 222
   },
   {
    "type": "question",
@@ -463,7 +433,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 221
+   "rank": 222
   },
   {
    "type": "question",
@@ -481,7 +451,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 221
+   "rank": 222
   },
   {
    "type": "question",
@@ -499,7 +469,7 @@
    "since": "2026-12-15",
    "from": "The offers as stories, 15 Dec",
    "why": "open since 2026-12-15 (The offers as stories, 15 Dec)",
-   "rank": 202
+   "rank": 203
   },
   {
    "type": "rule",
@@ -509,13 +479,13 @@
    "title": "Edges line up",
    "kind": "tolerance",
    "why": "86 places",
-   "fresh": 6,
+   "fresh": 0,
    "sample": [
     "a.footer__soc: left edge +1px off the line at 16 (49 blocks on it) (320x568)",
     "a.footer__soc: right edge -1px off the line at 304 (21 blocks on it) (320x568)",
     "div.footer__group a: right edge -2.7px off the line at 143.7 (10 blocks on it) (320x568)"
    ],
-   "rank": 190
+   "rank": 140
   },
   {
    "type": "rule",
@@ -525,13 +495,13 @@
    "title": "Pictures are sharp",
    "kind": "tolerance",
    "why": "30 places",
-   "fresh": 12,
+   "fresh": 0,
    "sample": [
     "picture.deal__pic img: promo-packs-640-C5Dlgk9w.avif: 640px wide for 1152 device px (×2) (320x568)",
     "picture.deal__pic img: promo-packs-1280-B07NtzbU.avif: 1280px wide for 2124 device px (×3) (390x844 1024x768)",
     "picture.wall__pic img: team-lina-330-CCNLNe0D.avif: 330px wide for 584 device px (×3) (390x844 844x390 768x1024 1024x768 1440x900 1920x1080 2560x1440)"
    ],
-   "rank": 180
+   "rank": 130
   },
   {
    "type": "rule",
@@ -596,22 +566,6 @@
     "button.hero__info-btn, div.deal__words: z-index 2"
    ],
    "rank": 109
-  },
-  {
-   "type": "rule",
-   "id": "weight.total",
-   "severity": "warn",
-   "area": "Weight",
-   "title": "A first visit does not get heavier",
-   "kind": "trend",
-   "why": "5 places · 963 KB",
-   "fresh": 0,
-   "sample": [
-    "html: 1 files, 21 KB sent (was 21 KB)",
-    "js: 11 files, 54 KB sent (was 54 KB)",
-    "css: 1 files, 21 KB sent (was 21 KB)"
-   ],
-   "rank": 105
   },
   {
    "type": "rule",
@@ -832,8 +786,8 @@
    "webkit": {
     "status": "pass",
     "value": 100,
-    "on": 10267,
-    "total": 10267
+    "on": 10263,
+    "total": 10263
    },
    "accepted": 0,
    "was": {
@@ -1809,7 +1763,7 @@
    "accepted": 0,
    "was": {
     "status": "warn",
-    "value": 89
+    "value": 86
    }
   },
   {
@@ -2524,7 +2478,7 @@
    "accepted": 0,
    "was": {
     "status": "warn",
-    "value": 18
+    "value": 30
    }
   },
   {
@@ -2629,7 +2583,7 @@
    "accepted": 0,
    "was": {
     "status": "fail",
-    "value": 3
+    "value": 4
    }
   },
   {
@@ -2956,14 +2910,8 @@
    "kind": "scenario",
    "title": "Catalog: a country is ticked in the filter «Страна»",
    "how": "Given the whole catalog; when a country is ticked in the filter «Страна»; then only that country's coffees stay, and the address keeps the choice (?country=…). At 1440×900.",
-   "status": "fail",
-   "items": [
-    {
-     "key": "fail",
-     "where": "Catalog",
-     "what": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'split')"
-    }
-   ],
+   "status": "pass",
+   "items": [],
    "scenario": {
     "given": "the whole catalog",
     "when": "a country is ticked in the filter «Страна»",
@@ -3232,7 +3180,7 @@
    "accepted": 0,
    "was": {
     "status": "warn",
-    "value": 20
+    "value": 15
    }
   },
   {
@@ -4029,13 +3977,13 @@
    "kind": "trend",
    "title": "A first visit does not get heavier",
    "how": "The bytes of a first visit scrolled top to bottom at 1440×900 (×2), as sent (Brotli for text), against the last deploy of main: more than 10% more warns (scripts alone: 5%).",
-   "value": 963,
+   "value": 961,
    "unit": "KB",
    "was": {
-    "status": "pass",
-    "value": 831
+    "status": "warn",
+    "value": 963
    },
-   "status": "warn",
+   "status": "pass",
    "items": [
     {
      "key": "html",
@@ -4046,19 +3994,19 @@
     {
      "key": "js",
      "where": "js",
-     "what": "11 files, 54 KB sent (was 54 KB)",
-     "value": 54
+     "what": "9 files, 53 KB sent (was 54 KB)",
+     "value": 53
     },
     {
      "key": "css",
      "where": "css",
-     "what": "1 files, 21 KB sent (was 21 KB)",
-     "value": 21
+     "what": "1 files, 20 KB sent (was 21 KB)",
+     "value": 20
     },
     {
      "key": "images",
      "where": "images",
-     "what": "27 files, 804 KB sent (was 672 KB)",
+     "what": "27 files, 804 KB sent (was 804 KB)",
      "value": 804
     },
     {
@@ -4109,7 +4057,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "No CSS hidden inside a comment",
-   "how": "every comment of 23 stylesheets: rules inside, unbalanced marks (read from the code).",
+   "how": "every comment of 22 stylesheets: rules inside, unbalanced marks (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4177,33 +4125,12 @@
    "area": "Code",
    "kind": "hard",
    "title": "Every var() defined, every token used",
-   "how": "156 custom properties used, 91 tokens in tokens.gen.css (read from the code).",
-   "status": "fail",
-   "value": 4,
+   "how": "142 custom properties used, 86 tokens in tokens.gen.css (read from the code).",
+   "status": "pass",
+   "value": 0,
    "unit": "places",
    "note": "",
-   "items": [
-    {
-     "key": "Code|defined, never used: --c-cloud-70#1",
-     "where": "Code",
-     "what": "defined, never used: --c-cloud-70"
-    },
-    {
-     "key": "Code|defined, never used: --c-graphite#1",
-     "where": "Code",
-     "what": "defined, never used: --c-graphite"
-    },
-    {
-     "key": "Code|defined, never used: --trace-light#1",
-     "where": "Code",
-     "what": "defined, never used: --trace-light"
-    },
-    {
-     "key": "Code|defined, never used: --c-taste-other#1",
-     "where": "Code",
-     "what": "defined, never used: --c-taste-other"
-    }
-   ],
+   "items": [],
    "accepted": 0,
    "was": {
     "status": "fail",
@@ -4215,7 +4142,7 @@
    "area": "Layout",
    "kind": "hard",
    "title": "Layouts change only at the shared steps or a declared own step",
-   "how": "91 width container queries against 22rem, 43rem, 58rem, 1520px and the declared own steps () (read from the code).",
+   "how": "68 width container queries against 22rem, 43rem, 58rem, 1520px and the declared own steps () (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4419,7 +4346,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "Colours only from tokens",
-   "how": "no #hex, colour functions or named colours in 22 stylesheets (build/rules.mjs) (read from the code).",
+   "how": "no #hex, colour functions or named colours in 21 stylesheets (build/rules.mjs) (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4436,7 +4363,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "Sizes only from the scale",
-   "how": "font sizes are --type-* (or the 16px floor of fields, 12px of the counter); screen units only in 11 rules listed in decisions.json (build/rules.mjs) (read from the code).",
+   "how": "font sizes are --type-* (or 16px floor / 12px counter); screen units only in 11 rules (build/rules.mjs) (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4453,7 +4380,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "Layout steps only at S, M, L",
-   "how": "container queries at 22rem, 43rem, 58rem, 1520px on the column; media only through media.css (--links-full 70em, --links 48em, --phone 40em, --short 32em tall, --framed 1616px, input, motion) (build/rules.mjs) (read from the code).",
+   "how": "container queries at 22rem, 43rem, 58rem, 1520px on col; media only through media.css (build/rules.mjs) (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4470,7 +4397,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "No rounded corners",
-   "how": "border-radius only 999px (pills) or 50% (dots), or 0 (the browsers' own rounding taken off) (build/rules.mjs) (read from the code).",
+   "how": "border-radius only 999px, 50%, or 0 (build/rules.mjs) (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4487,7 +4414,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "Motion only from motion.css",
-   "how": "transitions use var(--t-in/out/move) and var(--ease-out/move/leave); the hero's slow drift is the one loop (build/rules.mjs) (read from the code).",
+   "how": "transitions use var(--t-*) and var(--ease-*) (build/rules.mjs) (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4521,7 +4448,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "Every token defined and used",
-   "how": "145 variables used, 37 scale roles (build/rules.mjs) (read from the code).",
+   "how": "131 variables used, 37 scale roles (build/rules.mjs) (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4538,7 +4465,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "The scale holds its own rules",
-   "how": "both ends of 37 roles on the ladder, 10 type pairs ≥ ×1.125, 14 colour pairs (build/rules.mjs) (read from the code).",
+   "how": "37 roles, 10 type pairs, 13 colour pairs (build/rules.mjs) (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4555,7 +4482,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "Every decision complete",
-   "how": "78 decisions: 52 decisions, 10 exceptions, 16 placeholders (build/rules.mjs) (read from the code).",
+   "how": "78 decisions (build/rules.mjs) (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4572,7 +4499,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "One line colour",
-   "how": "every border is var(--line), set by the ground to ink-20 or white-30 (7 places); states may use ink (or ink 50%) (build/rules.mjs) (read from the code).",
+   "how": "every border is var(--line) (5 places) (build/rules.mjs) (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4589,7 +4516,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "Every fade eased",
-   "how": "gradients are var(--fade-*) (colors.json fades: one per place, eased, over the whole block, no solid band under it) or solid bands for lines (build/rules.mjs) (read from the code).",
+   "how": "gradients are var(--fade-*) or solid bands (build/rules.mjs) (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -4606,7 +4533,7 @@
    "area": "Code",
    "kind": "hard",
    "title": "Hovers never move",
-   "how": "no :hover rule transforms, translates, scales or rotates anything: a hover tints its own ground (but the 4 picture zooms of decision hover-zoom) (build/rules.mjs) (read from the code).",
+   "how": "no :hover transforms (except 4 hover-zoom selectors) (build/rules.mjs) (read from the code).",
    "status": "pass",
    "value": 0,
    "unit": "places",
@@ -5050,7 +4977,7 @@
    "where": "h2.pick__title",
    "what": "right edge -0.58px off the line at 403.8 (4 blocks on it)",
    "at": "844x390",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::a.footer__soc|right|826",
@@ -5131,7 +5058,7 @@
    "where": "h3.bcard__title",
    "what": "left edge +1.5px off the line at 413.28 (3 blocks on it)",
    "at": "768x1024",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::a.footer__soc|left|406",
@@ -5185,7 +5112,7 @@
    "where": "h3.bcard__title",
    "what": "left edge -0.79px off the line at 548.59 (3 blocks on it)",
    "at": "1024x768",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::a.footer__soc|left|776",
@@ -5203,7 +5130,7 @@
    "where": "h2.story__title",
    "what": "right edge +2.47px off the line at 472.91 (3 blocks on it)",
    "at": "1024x768",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::a.footer__soc|right|988",
@@ -5491,7 +5418,7 @@
    "where": "li.fact",
    "what": "right edge -0.99px off the line at 1719.99 (8 blocks on it)",
    "at": "1920x1080",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::catalog/ a.footer__soc|left|1372",
@@ -5554,7 +5481,7 @@
    "where": "li.fact",
    "what": "right edge -0.99px off the line at 2039.99 (8 blocks on it)",
    "at": "2560x1440",
-   "new": true
+   "new": false
   },
   {
    "key": "align.edges::catalog/ a.footer__soc|left|1692",
@@ -5869,7 +5796,7 @@
    "where": "picture.deal__pic img",
    "what": "promo-packs-640-C5Dlgk9w.avif: 640px wide for 1152 device px (×2)",
    "at": "320x568",
-   "new": true
+   "new": false
   },
   {
    "key": "images.sharp::promo-packs-1280.avif",
@@ -5878,7 +5805,7 @@
    "where": "picture.deal__pic img",
    "what": "promo-packs-1280-B07NtzbU.avif: 1280px wide for 2124 device px (×3)",
    "at": "390x844 1024x768",
-   "new": true
+   "new": false
   },
   {
    "key": "images.sharp::team-lina-330.avif",
@@ -5887,7 +5814,7 @@
    "where": "picture.wall__pic img",
    "what": "team-lina-330-CCNLNe0D.avif: 330px wide for 584 device px (×3)",
    "at": "390x844 844x390 768x1024 1024x768 1440x900 1920x1080 2560x1440",
-   "new": true
+   "new": false
   },
   {
    "key": "images.sharp::team-yura-330.avif",
@@ -5914,7 +5841,7 @@
    "where": "picture.wall__pic img",
    "what": "farm-drying-672-DB5x6d9s.avif: 672px wide for 584 device px (×3)",
    "at": "390x844 1024x768",
-   "new": true
+   "new": false
   },
   {
    "key": "images.sharp::team-katya-330.avif",
@@ -5932,7 +5859,7 @@
    "where": "picture.wall__pic img",
    "what": "hero-roast-640-CYNUxTD8.avif: 640px wide for 584 device px (×3)",
    "at": "390x844 1024x768 1366x650 1920x1080 2560x1440",
-   "new": true
+   "new": false
   },
   {
    "key": "images.sharp::team-lena-330.avif",
@@ -5941,7 +5868,7 @@
    "where": "picture.wall__pic img",
    "what": "team-lena-330-CCe_HU6d.avif: 330px wide for 584 device px (×3)",
    "at": "390x844 844x390 768x1024 1024x768 1366x650 1440x900 1920x1080 2560x1440",
-   "new": true
+   "new": false
   },
   {
    "key": "images.sharp::life-box-1200.avif",
@@ -6013,7 +5940,7 @@
    "where": "picture.wall__pic img",
    "what": "hero-roast-1280-DhbEhCiA.avif: 1280px wide for 1264 device px (×3)",
    "at": "844x390",
-   "new": true
+   "new": false
   },
   {
    "key": "images.sharp::approach-bean-900.avif",
@@ -6031,7 +5958,7 @@
    "where": "picture.wall__pic img",
    "what": "farm-drying-1008-B5MP8EA1.avif: 1008px wide for 767 device px (×2)",
    "at": "768x1024 1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "images.sharp::hero-roast-960.avif",
@@ -6040,7 +5967,7 @@
    "where": "picture.wall__pic img",
    "what": "hero-roast-960-Pj13tHIi.avif: 960px wide for 767 device px (×2)",
    "at": "768x1024 1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "images.sharp::life-jacket-800.avif",
@@ -6076,7 +6003,7 @@
    "where": "picture.wall__pic img",
    "what": "team-antonina-330-B5ac1ZKE.avif: 330px wide for 548 device px (×2)",
    "at": "1024x768 1366x650 1440x900 1920x1080 2560x1440",
-   "new": true
+   "new": false
   },
   {
    "key": "images.sharp::life-jacket-480.avif",
@@ -6121,7 +6048,7 @@
    "where": "picture.wall__pic img",
    "what": "business-consulting-668-P8BiJcia.avif: 668px wide for 766 device px (×2)",
    "at": "1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "images.sharp::promo-packs-960.avif",
@@ -6130,7 +6057,7 @@
    "where": "picture.deal__pic img",
    "what": "promo-packs-960-DwEFIT3G.avif: 960px wide for 1094 device px (×1)",
    "at": "1920x1080",
-   "new": true
+   "new": false
   },
   {
    "key": "images.first::promo-packs-640.avif",
@@ -6139,7 +6066,7 @@
    "where": "picture.deal__pic img",
    "what": "promo-packs-640-C5Dlgk9w.avif is on the first screen but waits (loading=lazy)",
    "at": "320x568",
-   "new": true
+   "new": false
   },
   {
    "key": "images.first::promo-packs-1280.avif",
@@ -6174,15 +6101,6 @@
    "status": "pass",
    "where": "a.skip, button.nav__logo, button.nav__tool, a.tabbar__item, a.aud-go, button.hero__info-btn",
    "what": "no transition",
-   "at": "",
-   "new": false
-  },
-  {
-   "key": "logic.catalog-filter::fail",
-   "rule": "logic.catalog-filter",
-   "status": "fail",
-   "where": "Catalog",
-   "what": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'split')",
    "at": "",
    "new": false
   },
@@ -6522,7 +6440,7 @@
   {
    "key": "weight.total::html",
    "rule": "weight.total",
-   "status": "warn",
+   "status": "pass",
    "where": "html",
    "what": "1 files, 21 KB sent (was 21 KB)",
    "at": "",
@@ -6531,160 +6449,70 @@
   {
    "key": "weight.total::js",
    "rule": "weight.total",
-   "status": "warn",
+   "status": "pass",
    "where": "js",
-   "what": "11 files, 54 KB sent (was 54 KB)",
+   "what": "9 files, 53 KB sent (was 54 KB)",
    "at": "",
    "new": false
   },
   {
    "key": "weight.total::css",
    "rule": "weight.total",
-   "status": "warn",
+   "status": "pass",
    "where": "css",
-   "what": "1 files, 21 KB sent (was 21 KB)",
+   "what": "1 files, 20 KB sent (was 21 KB)",
    "at": "",
    "new": false
   },
   {
    "key": "weight.total::images",
    "rule": "weight.total",
-   "status": "warn",
+   "status": "pass",
    "where": "images",
-   "what": "27 files, 804 KB sent (was 672 KB)",
+   "what": "27 files, 804 KB sent (was 804 KB)",
    "at": "",
    "new": false
   },
   {
    "key": "weight.total::fonts",
    "rule": "weight.total",
-   "status": "warn",
+   "status": "pass",
    "where": "fonts",
    "what": "4 files, 63 KB sent (was 63 KB)",
-   "at": "",
-   "new": false
-  },
-  {
-   "key": "code.tokens-wired::Code|defined, never used: --c-cloud-70#1",
-   "rule": "code.tokens-wired",
-   "status": "fail",
-   "where": "Code",
-   "what": "defined, never used: --c-cloud-70",
-   "at": "",
-   "new": false
-  },
-  {
-   "key": "code.tokens-wired::Code|defined, never used: --c-graphite#1",
-   "rule": "code.tokens-wired",
-   "status": "fail",
-   "where": "Code",
-   "what": "defined, never used: --c-graphite",
-   "at": "",
-   "new": false
-  },
-  {
-   "key": "code.tokens-wired::Code|defined, never used: --trace-light#1",
-   "rule": "code.tokens-wired",
-   "status": "fail",
-   "where": "Code",
-   "what": "defined, never used: --trace-light",
-   "at": "",
-   "new": false
-  },
-  {
-   "key": "code.tokens-wired::Code|defined, never used: --c-taste-other#1",
-   "rule": "code.tokens-wired",
-   "status": "fail",
-   "where": "Code",
-   "what": "defined, never used: --c-taste-other",
    "at": "",
    "new": false
   }
  ],
  "fixed": [
   {
-   "key": "align.edges::p.wall__num|left|18",
-   "rule": "align.edges",
-   "where": "p.wall__num",
-   "what": "left edge -0.86px off the line at 17.72 (23 blocks on it)"
+   "key": "logic.catalog-filter::fail",
+   "rule": "logic.catalog-filter",
+   "where": "Catalog",
+   "what": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'split')"
   },
   {
-   "key": "align.edges::p.wall__text|left|18",
-   "rule": "align.edges",
-   "where": "p.wall__text",
-   "what": "left edge -0.86px off the line at 17.72 (23 blocks on it)"
+   "key": "code.tokens-wired::Code|defined, never used: --c-cloud-70#1",
+   "rule": "code.tokens-wired",
+   "where": "Code",
+   "what": "defined, never used: --c-cloud-70"
   },
   {
-   "key": "align.edges::a.footer__soc|left|439",
-   "rule": "align.edges",
-   "where": "a.footer__soc",
-   "what": "left edge +1px off the line at 438.84 (10 blocks on it)"
+   "key": "code.tokens-wired::Code|defined, never used: --c-graphite#1",
+   "rule": "code.tokens-wired",
+   "where": "Code",
+   "what": "defined, never used: --c-graphite"
   },
   {
-   "key": "align.edges::p.wall__num|right|826",
-   "rule": "align.edges",
-   "where": "p.wall__num",
-   "what": "right edge +0.86px off the line at 826.28 (9 blocks on it)"
+   "key": "code.tokens-wired::Code|defined, never used: --trace-light#1",
+   "rule": "code.tokens-wired",
+   "where": "Code",
+   "what": "defined, never used: --trace-light"
   },
   {
-   "key": "align.edges::p.wall__text|right|1393",
-   "rule": "align.edges",
-   "where": "p.wall__text",
-   "what": "right edge -1.44px off the line at 1393.13 (9 blocks on it)"
-  },
-  {
-   "key": "align.edges::p.wall__num|left|992",
-   "rule": "align.edges",
-   "where": "p.wall__num",
-   "what": "left edge +1px off the line at 992 (9 blocks on it)"
-  },
-  {
-   "key": "align.edges::p.wall__text|left|992",
-   "rule": "align.edges",
-   "where": "p.wall__text",
-   "what": "left edge +1px off the line at 992 (9 blocks on it)"
-  },
-  {
-   "key": "align.edges::p.wall__num|left|1312",
-   "rule": "align.edges",
-   "where": "p.wall__num",
-   "what": "left edge +1px off the line at 1312 (9 blocks on it)"
-  },
-  {
-   "key": "align.edges::p.wall__text|left|1312",
-   "rule": "align.edges",
-   "where": "p.wall__text",
-   "what": "left edge +1px off the line at 1312 (9 blocks on it)"
-  },
-  {
-   "key": "fallback.fonts::a.btnСобрать набор",
-   "rule": "fallback.fonts",
-   "where": "a.btn",
-   "what": "«Собрать набор» 1 → 1 lines, 171 → 192px wide with the fallback font"
-  },
-  {
-   "key": "fallback.fonts::a.btnВ каталог",
-   "rule": "fallback.fonts",
-   "where": "a.btn",
-   "what": "«В каталог» 1 → 1 lines, 132 → 146px wide with the fallback font"
-  },
-  {
-   "key": "fallback.fonts::a.btnУсловия доставки",
-   "rule": "fallback.fonts",
-   "where": "a.btn",
-   "what": "«Условия доставки» 1 → 1 lines, 204 → 232px wide with the fallback font"
-  },
-  {
-   "key": "fallback.fonts::a.btnБизнесу",
-   "rule": "fallback.fonts",
-   "where": "a.btn",
-   "what": "«Бизнесу» 1 → 1 lines, 113 → 129px wide with the fallback font"
-  },
-  {
-   "key": "fallback.fonts::p.wall__capКсюшаОбжарка и контроль ",
-   "rule": "fallback.fonts",
-   "where": "p.wall__cap",
-   "what": "«КсюшаОбжарка и контроль » 2 → 3 lines, 239 → 239px wide with the fallback font"
+   "key": "code.tokens-wired::Code|defined, never used: --c-taste-other#1",
+   "rule": "code.tokens-wired",
+   "where": "Code",
+   "what": "defined, never used: --c-taste-other"
   }
  ],
  "decisions": [
