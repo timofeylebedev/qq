@@ -1,108 +1,349 @@
 // Home facts blocks morphing into/out of a shared <dialog> with line-by-line text reveal.
-import { focusFrom } from "./ui.js";
+import { $, $$, cssMs, focusFrom } from "./dom.js";
 import { box as pageBox } from "./scroller.js";
 
-const cssMs = (p) => { const v = getComputedStyle(document.documentElement).getPropertyValue(p).trim(); return parseFloat(v) * (v.endsWith("ms") ? 1 : 1000); };
-const T = () => { const cs = getComputedStyle(document.documentElement); return { move: cssMs("--t-move"), out: cssMs("--t-out"), step: Number.isFinite(cssMs("--t-step")) ? cssMs("--t-step") : 120, ease: cs.getPropertyValue("--ease-move").trim(), easeOut: cs.getPropertyValue("--ease-out").trim() }; };
-const rect = (el) => el.getBoundingClientRect();
-const unwrap = (root) => { for (const w of root.querySelectorAll(".fmodal__word")) w.replaceWith(w.textContent); root.normalize(); };
-
-function byLines(root, t, delay) {
-  unwrap(root); const words = [];
-  const walk = (el) => {
-    for (const n of [...el.childNodes]) {
-      if (n.nodeType === 1) { walk(n); continue; }
-      if (n.nodeType !== 3 || !n.data.trim()) continue;
-      const frag = document.createDocumentFragment();
-      for (const part of n.data.split(/([ \t\n]+)/)) {
-        if (!part) continue;
-        if (/^[ \t\n]+$/.test(part)) frag.append(part);
-        else { const w = document.createElement("span"); w.className = "fmodal__word"; w.textContent = part; frag.append(w); words.push(w); }
-      }
-      n.replaceWith(frag);
-    }
+function readTiming() {
+  const cs = getComputedStyle(document.documentElement);
+  return {
+    move: cssMs("--t-move", 450),
+    out: cssMs("--t-out", 300),
+    step: cssMs("--t-step", 120),
+    ease: cs.getPropertyValue("--ease-move").trim() || "ease",
+    easeOut: cs.getPropertyValue("--ease-out").trim() || "ease-out"
   };
-  walk(root); if (!t.out) return [];
-  const tops = [...new Set(words.map((w) => Math.round(w.offsetTop)))].sort((a, b) => a - b);
-  return words.map((w) => w.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: t.out * 1.4, easing: t.easeOut, delay: delay + tops.indexOf(Math.round(w.offsetTop)) * t.step * 0.6, fill: "backwards" }));
 }
 
-export function initFacts() {
-  const dialog = document.querySelector("[data-facts-modal]"); if (!dialog?.showModal) return;
-  const blocks = [...document.querySelectorAll("[data-fact]")], panels = [...dialog.querySelectorAll("[data-fact-panel]")];
-  const shell = dialog.querySelector(".fmodal__box"), close = dialog.querySelector("[data-fact-close]"), cross = close.querySelector('[data-morph="plus"]');
-  const nav = dialog.querySelector(".fmodal__nav"), steps = [...nav.querySelectorAll("[data-fact-go]")], shorts = JSON.parse(nav.dataset.shorts);
-  const part = (r, name) => r.querySelector(`[data-morph="${name}"]`);
-  let at = -1, busy = false, wantShut = false, fades = [], ghosts = [];
+const rectOf = (el) => el.getBoundingClientRect();
 
-  const show = (i) => {
-    panels.forEach((p, j) => { p.toggleAttribute("data-off", j !== i); p.inert = j !== i; });
-    at = i; dialog.setAttribute("aria-labelledby", `fact-${i}-title`);
-    [(i + panels.length - 1) % panels.length, (i + 1) % panels.length].forEach((k, s) => { steps[s].dataset.factGo = k; steps[s].querySelector("[data-step-label]").textContent = shorts[k]; });
-  };
-  const parts = (i) => ["icon", "title", "plus"].map((n) => part(blocks[i], n));
-  const hold = (i, on) => { for (const el of parts(i)) el.style.visibility = on ? "hidden" : ""; };
-  const unfade = () => { const f = fades; fades = []; f.forEach((a) => a.cancel()); };
-  const fade = (i, on, t) => {
-    if (!on) hold(i, false);
-    for (const el of parts(i)) { const a = el.animate([{ opacity: on ? 1 : 0 }, { opacity: on ? 0 : 1 }], { duration: on ? t.out * 0.5 : t.out, easing: on ? t.ease : t.easeOut }); fades.push(a); if (on) a.finished.then(() => { if (fades.includes(a)) el.style.visibility = "hidden"; }, () => {}); }
-  };
-  const settle = (anims) => { anims.forEach((a) => a.cancel()); ghosts.forEach((g) => g.remove()); ghosts = []; delete dialog.dataset.morphing; };
-  const tidy = () => { unfade(); for (let i = 0; i < blocks.length; i++) hold(i, false); delete document.documentElement.dataset.modal; };
+function unwrapWords(root) {
+  for (const span of $$(".fmodal__word", root)) {
+    span.replaceWith(span.textContent);
+  }
+  root.normalize();
+}
 
-  function morph(i, reverse) {
-    const t = T(), b = blocks[i], p = panels[i], B = rect(b), M = rect(shell), dx = B.left - M.left, dy = B.top - M.top, cw = M.width - B.width, ch = M.height - B.height;
-    const opts = { duration: t.move, easing: reverse ? t.ease : t.easeOut, fill: "both", direction: reverse ? "reverse" : "normal" }, anims = [];
-    dialog.dataset.morphing = "";
-    const delta = (el, to, mid = false) => { const a = rect(el), c = rect(to); return `translate(${a.left - c.left + (mid ? (a.width - c.width) / 2 : 0) - dx}px, ${a.top - c.top + (mid ? (a.height - c.height) / 2 : 0) - dy}px)`; };
-    const icon = part(p, "icon"), title = part(p, "title"), text = p.querySelector(".fmodal__text"), fromIcon = delta(part(b, "icon"), icon), fromTitle = delta(part(b, "title"), title), fromCross = delta(part(b, "plus"), cross, true);
-    const bt = rect(part(b, "title")), mt = rect(title);
-    if (Math.round(bt.height) !== Math.round(mt.height)) {
-      const pr = rect(p), ghost = part(b, "title").cloneNode(true);
-      ghost.removeAttribute("data-morph"); ghost.setAttribute("aria-hidden", "true"); ghost.className = "fmodal__title fmodal__ghost";
-      Object.assign(ghost.style, { visibility: "visible", position: "absolute", margin: "0", left: `${mt.left - pr.left}px`, top: `${mt.top - pr.top}px`, width: `${bt.width}px`, maxWidth: "none", pointerEvents: "none" });
-      p.append(ghost); ghosts.push(ghost);
-      anims.push(ghost.animate([{ transform: fromTitle, opacity: 1 }, { opacity: 0, offset: 0.5 }, { transform: "none", opacity: 0 }], opts), title.animate([{ opacity: 0 }, { opacity: 0, offset: 0.2 }, { opacity: 1, offset: 0.6 }, { opacity: 1 }], opts));
+function revealByLines(root, timing, delayMs) {
+  unwrapWords(root);
+  const words = [];
+
+  const splitTextNodes = (el) => {
+    for (const node of [...el.childNodes]) {
+      if (node.nodeType === 1) {
+        splitTextNodes(node);
+        continue;
+      }
+      if (node.nodeType !== 3 || !node.data.trim()) continue;
+      const frag = document.createDocumentFragment();
+      for (const token of node.data.split(/([ \t\n]+)/)) {
+        if (!token) continue;
+        if (/^[ \t\n]+$/.test(token)) {
+          frag.append(token);
+        } else {
+          const span = document.createElement("span");
+          span.className = "fmodal__word";
+          span.textContent = token;
+          frag.append(span);
+          words.push(span);
+        }
+      }
+      node.replaceWith(frag);
     }
-    const tint = getComputedStyle(b).backgroundColor;
-    if (tint && !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(tint)) anims.push(shell.querySelector(".fmodal__ground").animate([{ boxShadow: `inset 0 0 0 100vmax ${tint}` }, { boxShadow: "inset 0 0 0 100vmax transparent" }], opts));
+  };
+
+  splitTextNodes(root);
+  if (!timing.out || !words.length) return [];
+
+  // Batch layout reads before creating WAAPI animations.
+  const wordTops = words.map((w) => Math.round(w.offsetTop));
+  const uniqueLines = [...new Set(wordTops)].sort((a, b) => a - b);
+  const lineIndex = new Map(uniqueLines.map((top, idx) => [top, idx]));
+
+  return words.map((word, idx) =>
+    word.animate(
+      [
+        { opacity: 0, transform: "translateY(12px)" },
+        { opacity: 1, transform: "none" }
+      ],
+      {
+        duration: timing.out * 1.4,
+        easing: timing.easeOut,
+        delay: delayMs + lineIndex.get(wordTops[idx]) * timing.step * 0.6,
+        fill: "backwards"
+      }
+    )
+  );
+}
+
+const waitFinished = (anims) => Promise.allSettled(anims.map((a) => a.finished));
+
+export function initFacts() {
+  const dialog = $("[data-facts-modal]");
+  if (!dialog?.showModal) return;
+
+  const blocks = $$("[data-fact]");
+  const panels = $$("[data-fact-panel]", dialog);
+  const shell = $(".fmodal__box", dialog);
+  const closeBtn = $("[data-fact-close]", dialog);
+  const cross = $('[data-morph="plus"]', closeBtn);
+  const nav = $(".fmodal__nav", dialog);
+  const stepBtns = $$("[data-fact-go]", nav);
+  const shorts = JSON.parse(nav.dataset.shorts || "[]");
+  const morphPart = (root, name) => $(`[data-morph="${name}"]`, root);
+
+  let activeIdx = -1;
+  let busy = false;
+  let pendingClose = false;
+  let activeFades = [];
+  let ghosts = [];
+
+  const selectPanel = (idx) => {
+    panels.forEach((panel, j) => {
+      panel.toggleAttribute("data-off", j !== idx);
+      panel.inert = j !== idx;
+    });
+    activeIdx = idx;
+    dialog.setAttribute("aria-labelledby", `fact-${idx}-title`);
+    const neighbours = [(idx + panels.length - 1) % panels.length, (idx + 1) % panels.length];
+    neighbours.forEach((targetIdx, slot) => {
+      stepBtns[slot].dataset.factGo = String(targetIdx);
+      $("[data-step-label]", stepBtns[slot]).textContent = shorts[targetIdx] || "";
+    });
+  };
+
+  const blockParts = (idx) => ["icon", "title", "plus"].map((name) => morphPart(blocks[idx], name));
+  const setPartsHidden = (idx, hidden) => {
+    for (const el of blockParts(idx)) el.style.visibility = hidden ? "hidden" : "";
+  };
+  const cancelFades = () => {
+    const prev = activeFades;
+    activeFades = [];
+    for (const anim of prev) anim.cancel();
+  };
+  const fadeBlock = (idx, hide, timing) => {
+    if (!hide) setPartsHidden(idx, false);
+    for (const el of blockParts(idx)) {
+      const anim = el.animate([{ opacity: hide ? 1 : 0 }, { opacity: hide ? 0 : 1 }], {
+        duration: hide ? timing.out * 0.5 : timing.out,
+        easing: hide ? timing.ease : timing.easeOut
+      });
+      activeFades.push(anim);
+      anim.finished.then(
+        () => {
+          const pos = activeFades.indexOf(anim);
+          if (pos >= 0) {
+            if (hide) el.style.visibility = "hidden";
+            activeFades.splice(pos, 1);
+          }
+        },
+        () => {}
+      );
+    }
+  };
+
+  const settleMorph = (anims) => {
+    for (const anim of anims) anim.cancel();
+    for (const ghost of ghosts) ghost.remove();
+    ghosts = [];
+    delete dialog.dataset.morphing;
+  };
+
+  const cleanupModal = () => {
+    cancelFades();
+    for (let i = 0; i < blocks.length; i++) setPartsHidden(i, false);
+    delete document.documentElement.dataset.modal;
+  };
+
+  async function runMorph(idx, reverse) {
+    const timing = readTiming();
+    const block = blocks[idx];
+    const panel = panels[idx];
+    const blockRect = rectOf(block);
+    const modalRect = rectOf(shell);
+    const dx = blockRect.left - modalRect.left;
+    const dy = blockRect.top - modalRect.top;
+    const clipRight = Math.max(0, modalRect.width - blockRect.width);
+    const clipBottom = Math.max(0, modalRect.height - blockRect.height);
+
+    const opts = {
+      duration: timing.move,
+      easing: reverse ? timing.ease : timing.easeOut,
+      fill: "both",
+      direction: reverse ? "reverse" : "normal"
+    };
+    const anims = [];
+    dialog.dataset.morphing = "";
+
+    const deltaTransform = (fromEl, toEl, center = false) => {
+      const a = rectOf(fromEl);
+      const b = rectOf(toEl);
+      const tx = a.left - b.left + (center ? (a.width - b.width) / 2 : 0) - dx;
+      const ty = a.top - b.top + (center ? (a.height - b.height) / 2 : 0) - dy;
+      return `translate(${tx}px, ${ty}px)`;
+    };
+
+    const panelIcon = morphPart(panel, "icon");
+    const panelTitle = morphPart(panel, "title");
+    const panelText = $(".fmodal__text", panel);
+    const fromIcon = deltaTransform(morphPart(block, "icon"), panelIcon);
+    const fromTitle = deltaTransform(morphPart(block, "title"), panelTitle);
+    const fromCross = deltaTransform(morphPart(block, "plus"), cross, true);
+
+    const blockTitleRect = rectOf(morphPart(block, "title"));
+    const panelTitleRect = rectOf(panelTitle);
+    if (Math.round(blockTitleRect.height) !== Math.round(panelTitleRect.height)) {
+      const panelRect = rectOf(panel);
+      const ghost = morphPart(block, "title").cloneNode(true);
+      ghost.removeAttribute("data-morph");
+      ghost.setAttribute("aria-hidden", "true");
+      ghost.className = "fmodal__title fmodal__ghost";
+      Object.assign(ghost.style, {
+        visibility: "visible",
+        position: "absolute",
+        margin: "0",
+        left: `${panelTitleRect.left - panelRect.left}px`,
+        top: `${panelTitleRect.top - panelRect.top}px`,
+        width: `${blockTitleRect.width}px`,
+        maxWidth: "none",
+        pointerEvents: "none"
+      });
+      panel.append(ghost);
+      ghosts.push(ghost);
+      anims.push(
+        ghost.animate([{ transform: fromTitle, opacity: 1 }, { opacity: 0, offset: 0.5 }, { transform: "none", opacity: 0 }], opts),
+        panelTitle.animate([{ opacity: 0 }, { opacity: 0, offset: 0.2 }, { opacity: 1, offset: 0.6 }, { opacity: 1 }], opts)
+      );
+    }
+
+    const tint = getComputedStyle(block).backgroundColor;
+    if (tint && !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(tint)) {
+      anims.push(
+        $(".fmodal__ground", shell).animate(
+          [{ boxShadow: `inset 0 0 0 100vmax ${tint}` }, { boxShadow: "inset 0 0 0 100vmax transparent" }],
+          opts
+        )
+      );
+    }
+
     anims.push(
-      cross.parentElement.animate([{ color: getComputedStyle(part(b, "plus")).color }, { color: getComputedStyle(cross.parentElement).color }], opts),
-      shell.animate([{ transform: `translate(${dx}px, ${dy}px)`, clipPath: `inset(0px ${Math.max(0, cw)}px ${Math.max(0, ch)}px 0px)` }, { transform: "none", clipPath: "inset(0px 0px 0px 0px)" }], opts),
-      icon.animate([{ transform: fromIcon }, { transform: "none" }], opts), title.animate([{ transform: fromTitle }, { transform: "none" }], opts),
-      nav.animate([{ transform: `translateY(${nav.offsetHeight - Math.max(0, ch)}px)` }, { transform: "none" }], opts),
-      cross.animate([{ transform: fromCross + " rotate(0deg)" }, { transform: "rotate(45deg)" }], opts),
-      dialog.querySelector(".fmodal__dim").animate([{ opacity: 0 }, { opacity: 1 }], opts),
-      ...(reverse ? [text.animate([{ opacity: 0 }, { opacity: 1, offset: 0.6 }, { opacity: 1 }], opts)] : byLines(text, t, t.move * 0.45))
+      cross.parentElement.animate(
+        [{ color: getComputedStyle(morphPart(block, "plus")).color }, { color: getComputedStyle(cross.parentElement).color }],
+        opts
+      ),
+      shell.animate(
+        [
+          { transform: `translate(${dx}px, ${dy}px)`, clipPath: `inset(0px ${clipRight}px ${clipBottom}px 0px)` },
+          { transform: "none", clipPath: "inset(0px 0px 0px 0px)" }
+        ],
+        opts
+      ),
+      panelIcon.animate([{ transform: fromIcon }, { transform: "none" }], opts),
+      panelTitle.animate([{ transform: fromTitle }, { transform: "none" }], opts),
+      nav.animate([{ transform: `translateY(${nav.offsetHeight - clipBottom}px)` }, { transform: "none" }], opts),
+      cross.animate([{ transform: `${fromCross} rotate(0deg)` }, { transform: "rotate(45deg)" }], opts),
+      $(".fmodal__dim", dialog).animate([{ opacity: 0 }, { opacity: 1 }], opts),
+      ...(reverse
+        ? [panelText.animate([{ opacity: 0 }, { opacity: 1, offset: 0.6 }, { opacity: 1 }], opts)]
+        : revealByLines(panelText, timing, timing.move * 0.45))
     );
-    return Promise.all(anims.map((a) => a.finished)).then(() => anims);
+
+    await waitFinished(anims);
+    return anims;
   }
 
-  async function open(i) {
-    if (busy || dialog.open) return; busy = true; wantShut = false; show(i);
-    const sb = pageBox ? pageBox.offsetWidth - pageBox.clientWidth : innerWidth - document.documentElement.clientWidth;
-    document.documentElement.style.setProperty("--sbw", `${Math.max(0, sb)}px`); document.documentElement.dataset.modal = ""; dialog.showModal(); hold(i, true);
-    settle(await morph(i, false)); unwrap(panels[i].querySelector(".fmodal__text")); busy = false; if (wantShut) shut();
-  }
-  async function shut() {
-    if (!dialog.open) return; if (busy) { wantShut = true; return; } busy = true; wantShut = false;
-    const anims = await morph(at, true); tidy(); dialog.close(); settle(anims); busy = false;
-  }
-  async function step(j) {
-    if (busy || j === at) return; busy = true;
-    const t = T(), i = at, dir = (j - i + panels.length) % panels.length === 1 ? 1 : -1;
-    unfade(); fade(i, false, t); fade(j, true, t);
-    const out = panels[i].querySelector(".fmodal__body").animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-24 * dir}px)` }], { duration: t.out * 0.5, easing: t.ease, fill: "both" });
-    await out.finished; show(j); out.cancel();
-    const text = panels[j].querySelector(".fmodal__text"), into = panels[j].querySelector(".fmodal__body").animate([{ opacity: 0, transform: `translateX(${24 * dir}px)` }, { opacity: 1, transform: "none" }], { duration: t.out, easing: t.easeOut });
-    const lines = byLines(text, t, t.out * 0.4); await Promise.all([into, ...lines].map((a) => a.finished));
-    lines.forEach((a) => a.cancel()); unwrap(text); busy = false; if (wantShut) shut();
+  async function openModal(idx) {
+    if (busy || dialog.open) return;
+    busy = true;
+    pendingClose = false;
+    selectPanel(idx);
+    const scrollbarW = pageBox
+      ? pageBox.offsetWidth - pageBox.clientWidth
+      : innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.setProperty("--sbw", `${Math.max(0, scrollbarW)}px`);
+    document.documentElement.dataset.modal = "";
+    dialog.showModal();
+    setPartsHidden(idx, true);
+
+    try {
+      const anims = await runMorph(idx, false);
+      settleMorph(anims);
+    } finally {
+      unwrapWords($(".fmodal__text", panels[idx]));
+      busy = false;
+    }
+    if (pendingClose) closeModal();
   }
 
-  dialog.addEventListener("close", () => { tidy(); delete dialog.dataset.morphing; focusFrom(blocks[at]); busy = wantShut = false; });
-  blocks.forEach((b, i) => b.addEventListener("click", () => open(i)));
-  close.addEventListener("click", shut);
-  dialog.addEventListener("cancel", (e) => { e.preventDefault(); shut(); });
-  dialog.querySelector(".fmodal__dim").addEventListener("click", shut);
-  dialog.addEventListener("click", (e) => { const g = e.target.closest("[data-fact-go]"); if (g) step(+g.dataset.factGo); });
+  async function closeModal() {
+    if (!dialog.open) return;
+    if (busy) {
+      pendingClose = true;
+      return;
+    }
+    busy = true;
+    pendingClose = false;
+    let anims = [];
+    try {
+      anims = await runMorph(activeIdx, true);
+    } finally {
+      cleanupModal();
+      if (dialog.open) dialog.close();
+      settleMorph(anims);
+      busy = false;
+    }
+  }
+
+  async function stepTo(targetIdx) {
+    if (busy || targetIdx === activeIdx) return;
+    busy = true;
+    const timing = readTiming();
+    const fromIdx = activeIdx;
+    const dir = (targetIdx - fromIdx + panels.length) % panels.length === 1 ? 1 : -1;
+    const nextText = $(".fmodal__text", panels[targetIdx]);
+
+    try {
+      cancelFades();
+      fadeBlock(fromIdx, false, timing);
+      fadeBlock(targetIdx, true, timing);
+
+      const leaveAnim = $(".fmodal__body", panels[fromIdx]).animate(
+        [{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-24 * dir}px)` }],
+        { duration: timing.out * 0.5, easing: timing.ease, fill: "both" }
+      );
+      await waitFinished([leaveAnim]);
+      selectPanel(targetIdx);
+      leaveAnim.cancel();
+
+      const enterAnim = $(".fmodal__body", panels[targetIdx]).animate(
+        [{ opacity: 0, transform: `translateX(${24 * dir}px)` }, { opacity: 1, transform: "none" }],
+        { duration: timing.out, easing: timing.easeOut }
+      );
+      const lineAnims = revealByLines(nextText, timing, timing.out * 0.4);
+      await waitFinished([enterAnim, ...lineAnims]);
+      for (const a of lineAnims) a.cancel();
+    } finally {
+      unwrapWords(nextText);
+      busy = false;
+    }
+    if (pendingClose) closeModal();
+  }
+
+  dialog.addEventListener("close", () => {
+    cleanupModal();
+    delete dialog.dataset.morphing;
+    if (blocks[activeIdx]) focusFrom(blocks[activeIdx]);
+    busy = false;
+    pendingClose = false;
+  });
+
+  blocks.forEach((block, idx) => block.addEventListener("click", () => openModal(idx)));
+  closeBtn.addEventListener("click", closeModal);
+  dialog.addEventListener("cancel", (e) => {
+    e.preventDefault();
+    closeModal();
+  });
+  $(".fmodal__dim", dialog).addEventListener("click", closeModal);
+  dialog.addEventListener("click", (e) => {
+    const goBtn = e.target.closest("[data-fact-go]");
+    if (goBtn) stepTo(Number(goBtn.dataset.factGo));
+  });
 }

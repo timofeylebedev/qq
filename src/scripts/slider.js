@@ -1,76 +1,185 @@
-// Horizontal snap sliders, new-arrival text clamping, and card entrance animations (reel & catalog grid).
-import { ioRoot } from "./scroller.js";
+// Horizontal snap sliders, new-arrival text clamping, and reel entrance animations.
+import { $, $$, reducedMotion } from "./dom.js";
 
-const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const scrollBehavior = () => (reducedMotion() ? "instant" : "smooth");
 
 export function initSliders() {
-  for (const track of document.querySelectorAll("[data-slider]")) {
-    const name = track.dataset.slider, items = () => [...track.children], prev = document.querySelector(`[data-prev="${name}"]`), next = document.querySelector(`[data-next="${name}"]`), dots = [...(track.closest("section")?.querySelectorAll("[data-go]") || [])];
-    const step = () => { const [a, b] = items(); return b ? b.offsetLeft - a.offsetLeft : track.clientWidth; }, behavior = calm() ? "instant" : "smooth";
-    prev?.addEventListener("click", () => prev.getAttribute("aria-disabled") === "true" || track.scrollBy({ left: -step(), behavior }));
-    next?.addEventListener("click", () => next.getAttribute("aria-disabled") === "true" || track.scrollBy({ left: step(), behavior }));
-    dots.forEach((d) => d.addEventListener("click", () => track.scrollTo({ left: items()[+d.dataset.go].offsetLeft - items()[0].offsetLeft, behavior })));
-    const sync = () => {
-      prev?.setAttribute("aria-disabled", String(track.scrollLeft <= 2));
-      next?.setAttribute("aria-disabled", String(track.scrollLeft >= track.scrollWidth - track.clientWidth - 2));
-      const i = Math.round(track.scrollLeft / step()); dots.forEach((d, j) => d.setAttribute("aria-current", String(i === j)));
+  for (const track of $$("[data-slider]")) {
+    const name = track.dataset.slider;
+    const items = () => [...track.children];
+    const prevBtn = $(`[data-prev="${CSS.escape(name)}"]`);
+    const nextBtn = $(`[data-next="${CSS.escape(name)}"]`);
+    const dots = $$(`[data-go]`, track.closest("section") || document);
+
+    const stepWidth = () => {
+      const [first, second] = items();
+      const gap = second ? second.offsetLeft - first.offsetLeft : track.clientWidth;
+      return gap > 0 ? gap : track.clientWidth;
     };
-    let raf = 0; track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
-    new ResizeObserver(sync).observe(track); sync();
-    if (track.classList.contains("reel")) riseReel(track);
+
+    prevBtn?.addEventListener("click", () => {
+      if (prevBtn.getAttribute("aria-disabled") !== "true") {
+        track.scrollBy({ left: -stepWidth(), behavior: scrollBehavior() });
+      }
+    });
+    nextBtn?.addEventListener("click", () => {
+      if (nextBtn.getAttribute("aria-disabled") !== "true") {
+        track.scrollBy({ left: stepWidth(), behavior: scrollBehavior() });
+      }
+    });
+    for (const dot of dots) {
+      dot.addEventListener("click", () => {
+        const list = items();
+        const target = list[Number(dot.dataset.go)];
+        if (!target || !list[0]) return;
+        track.scrollTo({ left: target.offsetLeft - list[0].offsetLeft, behavior: scrollBehavior() });
+      });
+    }
+
+    const syncControls = () => {
+      prevBtn?.setAttribute("aria-disabled", String(track.scrollLeft <= 2));
+      nextBtn?.setAttribute("aria-disabled", String(track.scrollLeft >= track.scrollWidth - track.clientWidth - 2));
+      const step = stepWidth();
+      const idx = step > 0 ? Math.round(track.scrollLeft / step) : 0;
+      dots.forEach((dot, j) => dot.setAttribute("aria-current", String(idx === j)));
+    };
+
+    let rafId = 0;
+    track.addEventListener(
+      "scroll",
+      () => {
+        cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(syncControls);
+      },
+      { passive: true }
+    );
+    new ResizeObserver(syncControls).observe(track);
+    syncControls();
+
+    if (track.classList.contains("reel")) initReelEntrance(track);
   }
-  for (const box of document.querySelectorAll(".featured__text")) {
-    const about = box.querySelector(".featured__about"), nm = box.querySelector(".featured__name"), facts = box.querySelector(".featured__facts");
+
+  for (const box of $$(".featured__text")) {
+    const about = $(".featured__about", box);
+    const title = $(".featured__name", box);
+    const facts = $(".featured__facts", box);
+    if (!about || !title || !facts) continue;
+
     new ResizeObserver(() => {
-      if (getComputedStyle(box).aspectRatio === "auto") return about.style.removeProperty("--lines");
-      const cs = getComputedStyle(box), room = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - facts.offsetHeight - (parseFloat(cs.rowGap) || 0) - nm.offsetHeight - (parseFloat(getComputedStyle(nm.parentElement).rowGap) || 0);
-      about.style.setProperty("--lines", String(Math.max(1, Math.min(8, Math.floor(room / parseFloat(getComputedStyle(about).lineHeight))))));
+      if (getComputedStyle(box).aspectRatio === "auto") {
+        about.style.removeProperty("--lines");
+        return;
+      }
+      const cs = getComputedStyle(box);
+      const aboutCs = getComputedStyle(about);
+      const lineHeight = parseFloat(aboutCs.lineHeight) || parseFloat(aboutCs.fontSize) * 1.4;
+      if (!lineHeight) return;
+      const available =
+        box.clientHeight -
+        parseFloat(cs.paddingTop) -
+        parseFloat(cs.paddingBottom) -
+        facts.offsetHeight -
+        (parseFloat(cs.rowGap) || 0) -
+        title.offsetHeight -
+        (parseFloat(getComputedStyle(title.parentElement).rowGap) || 0);
+      const lines = Math.max(1, Math.min(8, Math.floor(available / lineHeight)));
+      about.style.setProperty("--lines", String(lines));
     }).observe(box);
   }
 }
 
-function riseReel(track) {
-  if (calm() || !("IntersectionObserver" in window)) return;
-  const cards = [...track.children], nav = performance.getEntriesByType?.("navigation")[0]?.type, box = track.getBoundingClientRect();
-  const back = (nav === "reload" || nav === "back_forward" || document.documentElement.dataset.vt === "in") && box.bottom > 0 && box.top < innerHeight;
-  const per = () => parseFloat(getComputedStyle(track).getPropertyValue("--per")) || 1, seen = new WeakMap();
-  let shown = back, side = null; track.dataset.rise = "";
-  cards.forEach((c, i) => { if (!back || i >= Math.round(per())) c.dataset.wait = ""; });
-  const up = (c, d = 0) => { if ("wait" in c.dataset) { c.style.transitionDelay = `${d}ms`; delete c.dataset.wait; } };
-  const down = (c) => { if (!("wait" in c.dataset)) { c.style.transitionDelay = "0ms"; c.dataset.wait = "out"; } };
-  const watch = () => {
-    side?.disconnect();
-    side = new IntersectionObserver((list) => {
-      if (!shown) return; const few = per() < 2;
-      for (const e of list) { const c = e.target, now = e.isIntersecting ? e.intersectionRatio : 0, was = seen.get(c) ?? now; seen.set(c, now); few ? (now > 0 ? up : down)(c) : now >= 0.98 ? up(c) : now < was ? down(c) : now >= 0.5 && up(c); }
-    }, { root: track, threshold: [0, 0.5, 0.98, 1] });
-    if (shown) for (const c of cards) side.observe(c);
-  };
-  new ResizeObserver(watch).observe(document.documentElement);
-  const page = new IntersectionObserver((list) => {
-    if (!list.some((e) => e.isIntersecting)) return; page.disconnect(); shown = true;
-    const b = track.getBoundingClientRect();
-    cards.filter((c) => { const r = c.getBoundingClientRect(), inn = Math.min(r.right, b.right) - Math.max(r.left, b.left); return inn >= r.width / 2 || (inn > 0 && per() < 2); }).forEach((c, i) => up(c, i * 90));
-    watch();
-  }, { threshold: 0.2 });
-  back ? watch() : page.observe(track);
-}
+function initReelEntrance(track) {
+  if (reducedMotion() || !("IntersectionObserver" in window)) return;
 
-export function riseGrid(grid) {
-  const cards = [...grid.children];
-  if (calm() || !document.documentElement.hasAttribute("data-enter") || !("IntersectionObserver" in window)) { for (const c of cards) delete c.dataset.wait; return { deal() {} }; }
-  grid.dataset.dealing = "";
-  let queue = [], timer = 0, last = 0;
-  const flush = () => {
-    timer = 0; const now = performance.now(), start = Math.max(0, last - now);
-    queue.sort((a, b) => { const p = a.getBoundingClientRect(), q = b.getBoundingClientRect(); return p.top - q.top || p.left - q.left; })
-      .forEach((c, i) => { const d = start + i * 90; c.style.transitionDelay = `${d}ms`; delete c.dataset.wait; last = now + d + 90; });
-    queue = [];
+  const cards = [...track.children];
+  const navType = performance.getEntriesByType?.("navigation")[0]?.type;
+  const trackRect = track.getBoundingClientRect();
+  const skipInitial =
+    (navType === "reload" || navType === "back_forward" || document.documentElement.dataset.vt === "in") &&
+    trackRect.bottom > 0 &&
+    trackRect.top < innerHeight;
+
+  const visiblePerRow = () => parseFloat(getComputedStyle(track).getPropertyValue("--per")) || 1;
+  const ratios = new WeakMap();
+  let revealed = skipInitial;
+  let sideObserver = null;
+  let lastWidth = track.clientWidth;
+
+  track.dataset.rise = "";
+  cards.forEach((card, idx) => {
+    if (!skipInitial || idx >= Math.round(visiblePerRow())) card.dataset.wait = "";
+  });
+
+  const revealCard = (card, delayMs = 0) => {
+    if ("wait" in card.dataset) {
+      card.style.transitionDelay = `${delayMs}ms`;
+      delete card.dataset.wait;
+    }
   };
-  const io = new IntersectionObserver((list) => {
-    for (const e of list) if (e.isIntersecting && "wait" in e.target.dataset) { queue.push(e.target); io.unobserve(e.target); }
-    if (queue.length && !timer) timer = requestAnimationFrame(flush);
-  }, { root: ioRoot, rootMargin: "0px 0px -8% 0px" });
-  for (const c of cards) if ("wait" in c.dataset) io.observe(c);
-  return { deal() { for (const c of cards) if (!c.hasAttribute("data-out")) { c.style.transitionDelay = "0ms"; c.dataset.wait = ""; io.unobserve(c); io.observe(c); } last = 0; } };
+  const hideCard = (card) => {
+    if (!("wait" in card.dataset)) {
+      card.style.transitionDelay = "0ms";
+      card.dataset.wait = "out";
+    }
+  };
+
+  const watchSideways = () => {
+    sideObserver?.disconnect();
+    sideObserver = new IntersectionObserver(
+      (entries) => {
+        if (!revealed) return;
+        const singleCard = visiblePerRow() < 2;
+        for (const entry of entries) {
+          const card = entry.target;
+          const now = entry.isIntersecting ? entry.intersectionRatio : 0;
+          const prev = ratios.get(card) ?? now;
+          ratios.set(card, now);
+          if (singleCard) {
+            if (now > 0) revealCard(card);
+            else hideCard(card);
+          } else if (now >= 0.98) {
+            revealCard(card);
+          } else if (now < prev) {
+            hideCard(card);
+          } else if (now >= 0.5) {
+            revealCard(card);
+          }
+        }
+      },
+      { root: track, threshold: [0, 0.5, 0.98, 1] }
+    );
+    if (revealed) {
+      for (const card of cards) sideObserver.observe(card);
+    }
+  };
+
+  new ResizeObserver(() => {
+    if (track.clientWidth === lastWidth) return;
+    lastWidth = track.clientWidth;
+    watchSideways();
+  }).observe(track);
+
+  if (skipInitial) {
+    watchSideways();
+    return;
+  }
+
+  const pageObserver = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      pageObserver.disconnect();
+      revealed = true;
+      const bounds = track.getBoundingClientRect();
+      cards
+        .filter((card) => {
+          const r = card.getBoundingClientRect();
+          const overlap = Math.min(r.right, bounds.right) - Math.max(r.left, bounds.left);
+          return overlap >= r.width / 2 || (overlap > 0 && visiblePerRow() < 2);
+        })
+        .forEach((card, idx) => revealCard(card, idx * 90));
+      watchSideways();
+    },
+    { threshold: 0.2 }
+  );
+  pageObserver.observe(track);
 }
