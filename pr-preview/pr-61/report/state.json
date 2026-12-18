@@ -1,30 +1,30 @@
 {
  "schema": 1,
  "site": "QQ Coffee",
- "generated": "2026-12-17T22:17:45.946Z",
- "commit": "e48c4aae77fb9fde1c0bf7477680bcc37f408d30",
- "ref": "main",
- "pr": null,
+ "generated": "2026-12-18T06:36:29.202Z",
+ "commit": "cc65bc4f8dc7f1b4e1b51cafcf5f4e965445875f",
+ "ref": "refactor/code-quality-100x",
+ "pr": "61",
  "errors": [],
  "engines": {
   "chromium": {
    "version": "159.0.8154.6",
-   "when": "2026-12-17T22:02:55.089Z",
+   "when": "2026-12-18T06:21:31.911Z",
    "quick": false,
-   "seconds": 562,
+   "seconds": 566,
    "errors": []
   },
   "webkit": {
    "version": "27.2",
-   "when": "2026-12-17T22:12:17.795Z",
+   "when": "2026-12-18T06:30:56.942Z",
    "quick": true,
-   "seconds": 327,
+   "seconds": 332,
    "errors": []
   }
  },
  "base": {
-  "commit": "4de28a5796bca5ef7a2fd5e7f849216117d6f810",
-  "generated": "2026-12-16T13:44:09.605Z"
+  "commit": "e48c4aae77fb9fde1c0bf7477680bcc37f408d30",
+  "generated": "2026-12-17T22:17:45.946Z"
  },
  "kinds": {
   "hard": "any item is a failure",
@@ -43,8 +43,8 @@
   "fail": 4,
   "info": 6,
   "findings": 215,
-  "new": 0,
-  "fixed": 5,
+  "new": 1,
+  "fixed": 1,
   "accepted": 91,
   "questions": 19
  },
@@ -473,6 +473,22 @@
   },
   {
    "type": "rule",
+   "id": "fallback.fonts",
+   "severity": "warn",
+   "area": "Fallbacks",
+   "title": "The fallback font keeps the layout",
+   "kind": "tolerance",
+   "why": "15 places",
+   "fresh": 1,
+   "sample": [
+    "p.featured__about: «Кения Найваша PB — регио» 16 → 17 lines, 303 → 303px wide with the fallback font (390x844 1440x900)",
+    "p.featured__about: «Куа Мон в переводе с вье» 14 → 16 lines, 303 → 303px wide with the fallback font (390x844)",
+    "p.featured__about: «Алехандра Муньос пришла » 18 → 20 lines, 303 → 303px wide with the fallback font (390x844 1440x900)"
+   ],
+   "rank": 165
+  },
+  {
+   "type": "rule",
    "id": "align.edges",
    "severity": "warn",
    "area": "Alignment",
@@ -518,22 +534,6 @@
     "svg.taste__plot: 72×98"
    ],
    "rank": 117
-  },
-  {
-   "type": "rule",
-   "id": "fallback.fonts",
-   "severity": "warn",
-   "area": "Fallbacks",
-   "title": "The fallback font keeps the layout",
-   "kind": "tolerance",
-   "why": "15 places",
-   "fresh": 0,
-   "sample": [
-    "p.featured__about: «Кения Найваша PB — регио» 16 → 17 lines, 303 → 303px wide with the fallback font (390x844 1440x900)",
-    "p.featured__about: «Куа Мон в переводе с вье» 14 → 16 lines, 303 → 303px wide with the fallback font (390x844)",
-    "p.featured__about: «Алехандра Муньос пришла » 18 → 20 lines, 303 → 303px wide with the fallback font (390x844 1440x900)"
-   ],
-   "rank": 115
   },
   {
    "type": "rule",
@@ -2919,7 +2919,7 @@
    },
    "accepted": 0,
    "was": {
-    "status": "fail"
+    "status": "pass"
    }
   },
   {
@@ -3121,9 +3121,9 @@
      "at": "390x844"
     },
     {
-     "key": "p.card__textЭксклюзив №1 в нашем асс",
+     "key": "p.card__textЭксклюзив № 1 в нашем ас",
      "where": "p.card__text",
-     "what": "«Эксклюзив №1 в нашем асс» 2 → 3 lines, 354 → 354px wide with the fallback font",
+     "what": "«Эксклюзив № 1 в нашем ас» 2 → 3 lines, 354 → 354px wide with the fallback font",
      "value": 0,
      "at": "390x844"
     },
@@ -3977,30 +3977,30 @@
    "kind": "trend",
    "title": "A first visit does not get heavier",
    "how": "The bytes of a first visit scrolled top to bottom at 1440×900 (×2), as sent (Brotli for text), against the last deploy of main: more than 10% more warns (scripts alone: 5%).",
-   "value": 961,
+   "value": 960,
    "unit": "KB",
    "was": {
-    "status": "warn",
-    "value": 963
+    "status": "pass",
+    "value": 961
    },
    "status": "pass",
    "items": [
     {
      "key": "html",
      "where": "html",
-     "what": "1 files, 21 KB sent (was 21 KB)",
-     "value": 21
+     "what": "1 files, 18 KB sent (was 21 KB)",
+     "value": 18
     },
     {
      "key": "js",
      "where": "js",
-     "what": "9 files, 53 KB sent (was 54 KB)",
-     "value": 53
+     "what": "16 files, 55 KB sent (was 53 KB)",
+     "value": 55
     },
     {
      "key": "css",
      "where": "css",
-     "what": "1 files, 20 KB sent (was 21 KB)",
+     "what": "1 files, 20 KB sent (was 20 KB)",
      "value": 20
     },
     {
@@ -4133,8 +4133,8 @@
    "items": [],
    "accepted": 0,
    "was": {
-    "status": "fail",
-    "value": 4
+    "status": "pass",
+    "value": 0
    }
   },
   {
@@ -6186,13 +6186,13 @@
    "new": false
   },
   {
-   "key": "fallback.fonts::p.card__textЭксклюзив №1 в нашем асс",
+   "key": "fallback.fonts::p.card__textЭксклюзив № 1 в нашем ас",
    "rule": "fallback.fonts",
    "status": "warn",
    "where": "p.card__text",
-   "what": "«Эксклюзив №1 в нашем асс» 2 → 3 lines, 354 → 354px wide with the fallback font",
+   "what": "«Эксклюзив № 1 в нашем ас» 2 → 3 lines, 354 → 354px wide with the fallback font",
    "at": "390x844",
-   "new": false
+   "new": true
   },
   {
    "key": "fallback.fonts::p.card__textАвторская смесь (классич",
@@ -6442,7 +6442,7 @@
    "rule": "weight.total",
    "status": "pass",
    "where": "html",
-   "what": "1 files, 21 KB sent (was 21 KB)",
+   "what": "1 files, 18 KB sent (was 21 KB)",
    "at": "",
    "new": false
   },
@@ -6451,7 +6451,7 @@
    "rule": "weight.total",
    "status": "pass",
    "where": "js",
-   "what": "9 files, 53 KB sent (was 54 KB)",
+   "what": "16 files, 55 KB sent (was 53 KB)",
    "at": "",
    "new": false
   },
@@ -6460,7 +6460,7 @@
    "rule": "weight.total",
    "status": "pass",
    "where": "css",
-   "what": "1 files, 20 KB sent (was 21 KB)",
+   "what": "1 files, 20 KB sent (was 20 KB)",
    "at": "",
    "new": false
   },
@@ -6485,34 +6485,10 @@
  ],
  "fixed": [
   {
-   "key": "logic.catalog-filter::fail",
-   "rule": "logic.catalog-filter",
-   "where": "Catalog",
-   "what": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'split')"
-  },
-  {
-   "key": "code.tokens-wired::Code|defined, never used: --c-cloud-70#1",
-   "rule": "code.tokens-wired",
-   "where": "Code",
-   "what": "defined, never used: --c-cloud-70"
-  },
-  {
-   "key": "code.tokens-wired::Code|defined, never used: --c-graphite#1",
-   "rule": "code.tokens-wired",
-   "where": "Code",
-   "what": "defined, never used: --c-graphite"
-  },
-  {
-   "key": "code.tokens-wired::Code|defined, never used: --trace-light#1",
-   "rule": "code.tokens-wired",
-   "where": "Code",
-   "what": "defined, never used: --trace-light"
-  },
-  {
-   "key": "code.tokens-wired::Code|defined, never used: --c-taste-other#1",
-   "rule": "code.tokens-wired",
-   "where": "Code",
-   "what": "defined, never used: --c-taste-other"
+   "key": "fallback.fonts::p.card__textЭксклюзив №1 в нашем асс",
+   "rule": "fallback.fonts",
+   "where": "p.card__text",
+   "what": "«Эксклюзив №1 в нашем асс» 2 → 3 lines, 354 → 354px wide with the fallback font"
   }
  ],
  "decisions": [
@@ -7496,7 +7472,7 @@
    "changed": []
   }
  ],
- "from": "the last deploy of main",
- "whose": "measured on main at e48c4aa, before this change (refactor/code-quality-100x at cc65bc4)",
- "own": false
+ "from": "this build",
+ "whose": "measured on this commit (cc65bc4)",
+ "own": true
 }
