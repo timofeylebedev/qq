@@ -1,72 +1,178 @@
 // Derived account model from data/account.json: orders, purchases, stats, countries, descriptors, beans, feedback state.
-import { read, plural } from "./util.mjs";
+import { plural, productMap, read } from "./util.mjs";
 import { askState, stateOf } from "../scripts/feedback.js";
 
-const MONTHS = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
-const MSHORT = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
-const BSHORT = ["Янв", "Фев", "Мар", "Апр", "Май", "Июнь", "Июль", "Авг", "Сен", "Окт", "Ноя", "Дек"];
-export const dateShort = (iso) => { const d = new Date(iso); return `${d.getDate()} ${MSHORT[d.getMonth()]}`; };
-export const dateTime = (iso) => `${dateShort(iso)}, ${iso.slice(11, 16)}`;
-export const monthOf = (iso) => MONTHS[new Date(iso).getMonth()];
+const MONTHS_NOM = [
+  "Январь", "Февраль", "Март", "Апрель", "Май", "Июнь",
+  "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"
+];
+const MONTHS_SHORT = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+const BEANS_MONTHS = ["Янв", "Фев", "Мар", "Апр", "Май", "Июн", "Июль", "Авг", "Сен", "Окт", "Ноя", "Дек"];
 
-const STATUS = { roasting: () => ["Ожидает обжарки", "now"], shipping: () => ["Передан в доставку", "now"], delivered: (o) => [`Доставлен ${dateShort(o.delivered)}`, "done"] };
-const F = read("src/data/feedback.json");
+/** Parse an ISO date prefix (YYYY-MM-DD) strictly in UTC so local and CI builds never drift across timezones. */
+const parseDateUTC = (iso) => new Date(String(iso).slice(0, 10) + "T00:00:00Z");
+
+export const dateShort = (iso) => {
+  const date = parseDateUTC(iso);
+  return `${date.getUTCDate()} ${MONTHS_SHORT[date.getUTCMonth()]}`;
+};
+
+export const dateTime = (iso) => `${dateShort(iso)}, ${String(iso).slice(11, 16)}`;
+export const monthOf = (iso) => MONTHS_NOM[parseDateUTC(iso).getUTCMonth()];
+
+const ORDER_STATUS = {
+  roasting: () => ["Ожидает обжарки", "now"],
+  shipping: () => ["Передан в доставку", "now"],
+  delivered: (order) => [`Доставлен ${dateShort(order.delivered)}`, "done"]
+};
+
+const FEEDBACK_DATA = read("src/data/feedback.json");
 
 export function account(products) {
-  const a = read("data/account.json"), bySlug = new Map(products.map((p) => [p.slug, p]));
-  const orders = a.orders.map((o) => {
-    const items = o.items.map((it) => {
-      const p = bySlug.get(it.slug);
-      if (!p) throw new Error(`account.json: no coffee ${it.slug}`);
-      const w = p.weights.find((x) => x.label === it.weight) || p.weights[0], roast = p.roasts.find((r) => r.use === it.roast) || p.roasts[0];
-      return { ...it, p, price: w.price, sum: w.price * it.qty, roastText: roast?.level ? `${roast.level} обжарка` : roast?.use || "" };
+  const raw = read("data/account.json");
+  const bySlug = productMap(products);
+
+  const orders = raw.orders.map((order) => {
+    const items = order.items.map((item) => {
+      const product = bySlug.get(item.slug);
+      if (!product) throw new Error(`account.json: unknown coffee "${item.slug}"`);
+      const weight = product.weights.find((w) => w.label === item.weight) || product.weights[0];
+      const roast = product.roasts.find((r) => r.use === item.roast) || product.roasts[0];
+      return {
+        ...item,
+        p: product,
+        price: weight.price,
+        sum: weight.price * item.qty,
+        roastText: roast?.level ? `${roast.level} обжарка` : roast?.use || ""
+      };
     });
-    const goods = items.reduce((s, x) => s + x.sum, 0), count = items.reduce((s, x) => s + x.qty, 0), spent = o.beansSpent || 0;
-    const [statusText, statusKind] = STATUS[o.status](o);
-    return { ...o, items, goods, count, total: goods + o.delivery.price - spent, spent, earned: Math.round(goods * a.beans.earn), statusText, statusKind, names: [...new Set(items.map((x) => x.p.name))] };
+
+    const goods = items.reduce((sum, x) => sum + x.sum, 0);
+    const count = items.reduce((sum, x) => sum + x.qty, 0);
+    const spent = order.beansSpent || 0;
+    const [statusText, statusKind] = ORDER_STATUS[order.status](order);
+
+    return {
+      ...order,
+      items,
+      goods,
+      count,
+      total: goods + order.delivery.price - spent,
+      spent,
+      earned: Math.round(goods * raw.beans.earn),
+      statusText,
+      statusKind,
+      names: [...new Set(items.map((x) => x.p.name))]
+    };
   });
 
-  const seen = new Map();
-  for (const o of orders) for (const it of o.items) {
-    const s = seen.get(it.slug);
-    if (s) s.count += it.qty; else seen.set(it.slug, { ...it, count: it.qty, order: o.id });
+  const purchasesBySlug = new Map();
+  for (const order of orders) {
+    for (const item of order.items) {
+      const prev = purchasesBySlug.get(item.slug);
+      if (prev) prev.count += item.qty;
+      else purchasesBySlug.set(item.slug, { ...item, count: item.qty, order: order.id });
+    }
   }
-  const purchases = [...seen.values()], coffees = purchases.map((x) => x.p);
-  const lots = new Set(coffees.flatMap((p) => (p.composition.length ? p.composition.map((c) => c.lot) : [p.name])));
-  const processes = new Set(coffees.flatMap((p) => p.processes)), q = Math.max(0, ...coffees.map((p) => p.q || 0));
-  const stats = [[lots.size, plural(lots.size, "Лот", "Лота", "Лотов")], [processes.size, plural(processes.size, "Обработка", "Обработки", "Обработок")], [String(q).replace(".", ","), "Q максимум"]];
+  const purchases = [...purchasesBySlug.values()];
+  const coffees = purchases.map((x) => x.p);
 
-  const countries = new Map();
-  for (const x of purchases) for (const c of x.p.countries) countries.set(c, (countries.get(c) || 0) + x.count);
-  const allDesc = new Set(products.flatMap((p) => p.descriptors)), triedDesc = new Set(coffees.flatMap((p) => p.descriptors));
+  const lots = new Set(coffees.flatMap((p) => (p.composition.length ? p.composition.map((c) => c.lot) : [p.name])));
+  const processes = new Set(coffees.flatMap((p) => p.processes));
+  const maxQ = Math.max(0, ...coffees.map((p) => p.q || 0));
+  const stats = [
+    [lots.size, plural(lots.size, "Лот", "Лота", "Лотов")],
+    [processes.size, plural(processes.size, "Обработка", "Обработки", "Обработок")],
+    [String(maxQ).replace(".", ","), "Q максимум"]
+  ];
+
+  const countryCounts = new Map();
+  for (const item of purchases) {
+    for (const country of item.p.countries) {
+      countryCounts.set(country, (countryCounts.get(country) || 0) + item.count);
+    }
+  }
+
+  const allDescriptors = new Set(products.flatMap((p) => p.descriptors));
+  const triedDescriptors = new Set(coffees.flatMap((p) => p.descriptors));
 
   const earned = orders.filter((o) => o.status === "delivered").map((o) => ({ o, amount: o.earned }));
   const spentList = orders.filter((o) => o.spent).map((o) => ({ o, amount: -o.spent }));
-  const balance = a.beans.opening + earned.reduce((s, x) => s + x.amount, 0) + spentList.reduce((s, x) => s + x.amount, 0);
-  const byMonth = new Map(a.beans.before);
-  for (const x of earned) { const m = BSHORT[new Date(x.o.date).getMonth()]; byMonth.set(m, (byMonth.get(m) || 0) + x.amount); }
-  const sorted = [...a.beans.levels].sort((x, y) => x[1] - y[1]);
-  let i = 0; while (i + 1 < sorted.length && balance >= sorted[i + 1][1]) i++;
-  const cur = sorted[i], nxt = sorted[i + 1];
+  const balance =
+    raw.beans.opening +
+    earned.reduce((sum, x) => sum + x.amount, 0) +
+    spentList.reduce((sum, x) => sum + x.amount, 0);
+
+  const byMonth = new Map(raw.beans.before);
+  for (const entry of earned) {
+    const label = BEANS_MONTHS[parseDateUTC(entry.o.date).getUTCMonth()];
+    byMonth.set(label, (byMonth.get(label) || 0) + entry.amount);
+  }
+
+  const levels = [...raw.beans.levels].sort((a, b) => a[1] - b[1]);
+  let levelIdx = 0;
+  while (levelIdx + 1 < levels.length && balance >= levels[levelIdx + 1][1]) levelIdx++;
+  const currentLevel = levels[levelIdx];
+  const nextLevel = levels[levelIdx + 1];
 
   return {
-    ...a, orders, purchases, coffees, stats,
-    countries: [...countries].sort((x, y) => y[1] - x[1]),
-    descriptors: { all: allDesc.size, tried: triedDesc.size },
-    beans: { ...a.beans, balance, monthly: a.beans.months.map((m) => [m, byMonth.get(m) || 0]), level: cur[0], next: nxt ? { name: nxt[0], left: nxt[1] - balance, share: (balance - cur[1]) / (nxt[1] - cur[1]) } : null, earned, spent: spentList },
-    fb: feedback(a, orders, purchases)
+    ...raw,
+    orders,
+    purchases,
+    coffees,
+    stats,
+    countries: [...countryCounts].sort((a, b) => b[1] - a[1]),
+    descriptors: { all: allDescriptors.size, tried: triedDescriptors.size },
+    beans: {
+      ...raw.beans,
+      balance,
+      monthly: raw.beans.months.map((m) => [m, byMonth.get(m) || 0]),
+      level: currentLevel[0],
+      next: nextLevel
+        ? {
+            name: nextLevel[0],
+            left: nextLevel[1] - balance,
+            share: (balance - currentLevel[1]) / (nextLevel[1] - currentLevel[1])
+          }
+        : null,
+      earned,
+      spent: spentList
+    },
+    fb: buildAccountFeedback(raw, orders, purchases)
   };
 }
 
-export function feedback(a, orders, purchases) {
-  const today = a.today || new Date().toISOString().slice(0, 10);
-  const answers = (a.feedback?.answers || []).map((x) => {
-    const it = orders.find((y) => y.id === x.order)?.items.find((i) => i.slug === x.slug);
-    if (!it) throw new Error(`account.json feedback: order ${x.order} has no ${x.slug}`);
-    return { ...x, roast: it.roast };
+export function buildAccountFeedback(raw, orders, purchases) {
+  const today = raw.today || new Date().toISOString().slice(0, 10);
+  const answers = (raw.feedback?.answers || []).map((ans) => {
+    const item = orders.find((o) => o.id === ans.order)?.items.find((i) => i.slug === ans.slug);
+    if (!item) throw new Error(`account.json feedback: order ${ans.order} has no ${ans.slug}`);
+    return { ...ans, roast: item.roast };
   });
-  const first = [...orders].sort((x, y) => x.date.localeCompare(y.date))[0], bought = purchases.map((x) => x.slug);
-  const lite = { today, first: first ? first.items.map((x) => x.slug) : [], bought, orders: orders.map((o) => ({ id: o.id, status: o.status, date: o.date, delivered: o.delivered || null, items: o.items.map((it) => ({ slug: it.slug, name: it.p.name, roast: it.roast, grind: it.grind })) })) };
-  const S = stateOf(lite, answers, F);
-  return { F, today, answers, lite, S, st: S.st, bought, asks: orders.map((o) => ({ id: o.id, ...askState(o, today, F) })) };
+
+  const firstOrder = [...orders].sort((a, b) => a.date.localeCompare(b.date))[0];
+  const bought = purchases.map((x) => x.slug);
+  const lite = {
+    today,
+    first: firstOrder ? firstOrder.items.map((x) => x.slug) : [],
+    bought,
+    orders: orders.map((o) => ({
+      id: o.id,
+      status: o.status,
+      date: o.date,
+      delivered: o.delivered || null,
+      items: o.items.map((item) => ({ slug: item.slug, name: item.p.name, roast: item.roast, grind: item.grind }))
+    }))
+  };
+  const S = stateOf(lite, answers, FEEDBACK_DATA);
+  return {
+    F: FEEDBACK_DATA,
+    today,
+    answers,
+    lite,
+    S,
+    st: S.st,
+    bought,
+    asks: orders.map((o) => ({ id: o.id, ...askState(o, today, FEEDBACK_DATA) }))
+  };
 }
