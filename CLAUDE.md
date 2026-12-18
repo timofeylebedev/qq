@@ -44,7 +44,7 @@ project's notes for the claude.ai project "QQ" are in its doc `claude/website-sy
 - **Never commit to `main`.** A branch, a pull request, Tim reviews and merges. One topic per PR; say what changed,
   what was measured and what Tim should look at.
 - Commit as `timofeylebedev <49580438+timofeylebedev@users.noreply.github.com>`.
-- Before a PR: `npm run rules && npm run build && npm run check && npm run audit`. CI runs them too (`npm run rules`
+- Before a PR: `npm run verify && npm run audit` (`verify` runs `npm run rules && npm test && npm run build && npm run check`). CI runs them too (`npm run rules`
   and `check` in the site job of deploy.yml, the audit in audit.yml: Chromium fails on problems, Firefox and WebKit
   only warn).
 - Measure, don't guess: numbers in PRs come from a browser (Playwright), not from reading the CSS.
@@ -103,7 +103,7 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
   moves anything (no transform in a `:hover` rule: «Hovers never move»; the one exception, the photo of a card coming a
   little closer, is decision `hover-zoom`, its selectors in its `hover` field). Titles of the h2 role are trimmed
   (`text-box: trim-both cap alphabetic`). A pointer's focus changes nothing; scripts
-  that move the focus use `focusFrom()` of `scripts/focus.js` (the ring only after a key).
+  that move the focus use `focusFrom()` of `scripts/dom.js` (the ring only after a key).
 - **Every fade is eased and whole**: a gradient is a `var(--fade-*)` of `design/colors.json` fades (one per place:
   hero, top, caption, panel, card; one curve, 0.5, 0, 0.5, 1, in 16 stops, tuned in `design/fade-tuner/`) laid over the whole block, with no
   solid band under it; or a solid band for a line. Never a hand-written transparent → colour.
@@ -131,7 +131,7 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
   every method on one line. «Для вас» is `forYou()` of choose.js (the quiz's picks and the region, moved by the feedback
   after delivery). «Приготовление» is a brewing method: it names a roast and a grind QQ sells (`data/choose.json`;
   build/choose.mjs fails otherwise) and sets them on the card's «в корзину» and its link (`?roast=…&grind=…`, read by
-  scripts/buy.js on the coffee's page). A choice shows only its matches; with no match «Точно таких нет» over
+  scripts/shop.js on the coffee's page). A choice shows only its matches; with no match «Точно таких нет» over
   «Похожие» (the nearest, no text) (Tim, 26 Nov). `rank()` of `src/scripts/choose.js` decides;
   never score in filters.js or a template. Every result of every option is listed in the generated
   `docs/choose-output.md`: read it after changing a rule. The taste map (`tasteMap()` in src/templates/map.mjs +
@@ -149,7 +149,7 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
   cross-document view transition to its coffee's page (on that page the name and the line under it, `.pstage__title`).
   `data-out` hides the favourites' cards that are not chosen and the catalog's that a choice leaves out; the reel's and the catalog's waiting
   cards are `data-wait` (on a reload or a step back the cards in view do not rise again; the catalog's rise one after
-  another: `riseGrid` in `scripts/slider.js`, `html[data-enter]`).
+  another: `riseGrid` in `scripts/rise.js`, `html[data-enter]`).
 - **New arrivals turn like pages** (`scripts/curl.js`, «Изгиб» of Tim's artifact): the slides lie in one cell
   (`data-off` + inert but the current one), the sheet is WebGL with faces painted from the slides as laid out; a
   spread from L, one page below. `qqCurl.hold(to, p)` on the track stops a turn for review.
@@ -157,10 +157,10 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
   `src/coffee/` or the other page folders (generated, not committed). Links inside the site go through `href(ctx, to)`;
   an anchor of the same page that is not the home page is written as is (`#contacts`), not through `href`.
 - **Shared blocks** of the new pages are in `src/templates/blocks.mjs` (page head, tabs, tiles, form cells, the dark
-  panel, dialogs, contacts, the menu cell of the filters and the buy bar: `menu`, `scripts/menus.js`): reuse them before writing new markup. The bag and the favourites are written by their
-  scripts (`main.js`).
+  panel, dialogs, contacts, the menu cell of the filters and the buy bar: `menu`, `scripts/ui.js`): reuse them before writing new markup. The bag and the favourites are written by their
+  scripts (`scripts/cart.js`, `scripts/favourites.js`, loaded lazily by `main.js`).
 - **The countdown's digits** are QQ Digits drawn as SVG (`build/digits.mjs` from `design/digits.json`, Tim's settings
-  from the artifact «QQ Digits»); `scripts/digits.js` lights the segments. Change the drawing in the JSON, not the SVG.
+  from the artifact «QQ Digits»); `scripts/roast.js` lights the segments. Change the drawing in the JSON, not the SVG.
 - **The hero's entrance** is GSAP (`scripts/hero.js`, loaded only on the home and business pages): `html[data-intro]`, set by the
   inline script in `<head>`, hides its parts from the first frame. Its numbers are `design/intro.json` (tuned in the
   artifact «QQ Intro Tuner», `design/intro-tuner/`); `window.qqHero` is the timeline, `qqIntro.play(settings)` plays it.
@@ -189,7 +189,7 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
   `shop.unavailable`: the page stays, a pill under the name says it will be back, the buy bar (`buybar--out`) offers
   the nearest coffee in stock, the block begins with it («Ближе всего»), and cards show a disabled «Скоро вернётся». Tim chose the form on the bench `design/next-bench/` (decision
   `similar-coffees`).
-- **«Впечатления»** (a coffee's page, its own section after the story: `src/templates/people.mjs`, `scripts/people.js`;
+- **«Впечатления»** (a coffee's page, its own section after the story: `src/templates/people.mjs`, `scripts/ui.js`, `scripts/tastesaved.js`;
   decision `people-block`): how the coffee turned out in people's cups (not «отзывы»: Tim), **without stars, scores,
   averages or percents**, and no ambassadors. Two tabs on the left, «Впечатления» and «Вопросы» (`paneltabs`), and on
   the right of their row the one button of the tab shown, «Поделиться впечатлениями» or «Задать вопрос» (both `.btn`,
@@ -241,12 +241,12 @@ kit's lessons (`code.learn.*`: they report, and fail a PR only once the site job
   coffee × every answer: read it after changing a rule; the build fails on a sold-out, decaf or wrong-roast offer, a move
   the wrong way on QQ's coded scales, a card that goes back against the answer or jumps on a row not asked about, or a
   visitor moved against the answer). The arithmetic is `src/scripts/feedback.js` (`replay` through taste.js `update()`,
-  `nextOf`, `tasteName`, Node and browser); what the account says is `src/scripts/feedbackview.js`, the same in the
+  `nextOf`, `tasteName`, Node and browser); what the account says is in `src/scripts/feedback.js` too, the same in the
   template and the browser (`scripts/feedbackpage.js`); never score in a template or a page script. The profile's «Ваш
   вкус» (the visitor on the taste map: grey dots, lavender for the coffees bought, a hover shows the coffee's
   card above it — the pointer may go onto it, a click opens it —, the axes named without arrows, the path of answers
   dotted grey, the visitor now a «+»; no words) and «Следующий кофе» («Вы отметили «Хочу плотнее».», in place of the old «Подобрали для вас»)
-  read it; its question «Как вам Эфиопия Бекеле?» can be hidden with × (`qq-fb-closed`, until another order asks); so do purchases (no thumbs), the orders list, a coffee's page (`[data-mine]`) and
+  read it; its question «Как вам Эфиопия Бекеле?» can be hidden with × (`qq-fb-closed`, until another order asks); so do purchases (no thumbs), the orders list, and
   «Впечатления» (closeness from the moved region, `qq-feedback`); a coffee's page no longer says what the visitor said (Tim, 26 Nov). The placeholder visitor's answers and his own today
   are `data/account.json` `feedback`, `today`. A letter's buttons open the order with the first answer tapped:
   `account/orders/<id>/?fb=<slug>&bright=less#fb-<id>-<slug>`. What a backend needs: `docs/feedback-backend.md`. The
