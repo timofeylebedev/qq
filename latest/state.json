@@ -1,30 +1,30 @@
 {
  "schema": 1,
  "site": "QQ Coffee",
- "generated": "2026-12-17T22:17:45.946Z",
- "commit": "e48c4aae77fb9fde1c0bf7477680bcc37f408d30",
+ "generated": "2026-12-18T07:24:16.530Z",
+ "commit": "2c38182d31112dcf2031a467e3f493003a23d351",
  "ref": "main",
  "pr": null,
  "errors": [],
  "engines": {
   "chromium": {
    "version": "159.0.8154.6",
-   "when": "2026-12-17T22:02:55.089Z",
+   "when": "2026-12-18T07:09:14.060Z",
    "quick": false,
-   "seconds": 562,
+   "seconds": 567,
    "errors": []
   },
   "webkit": {
    "version": "27.2",
-   "when": "2026-12-17T22:12:17.795Z",
+   "when": "2026-12-18T07:18:39.463Z",
    "quick": true,
-   "seconds": 327,
+   "seconds": 336,
    "errors": []
   }
  },
  "base": {
-  "commit": "4de28a5796bca5ef7a2fd5e7f849216117d6f810",
-  "generated": "2026-12-16T13:44:09.605Z"
+  "commit": "e48c4aae77fb9fde1c0bf7477680bcc37f408d30",
+  "generated": "2026-12-17T22:17:45.946Z"
  },
  "kinds": {
   "hard": "any item is a failure",
@@ -42,9 +42,9 @@
   "warn": 9,
   "fail": 4,
   "info": 6,
-  "findings": 215,
-  "new": 0,
-  "fixed": 5,
+  "findings": 222,
+  "new": 8,
+  "fixed": 1,
   "accepted": 91,
   "questions": 19
  },
@@ -473,6 +473,22 @@
   },
   {
    "type": "rule",
+   "id": "fallback.fonts",
+   "severity": "warn",
+   "area": "Fallbacks",
+   "title": "The fallback font keeps the layout",
+   "kind": "tolerance",
+   "why": "15 places",
+   "fresh": 1,
+   "sample": [
+    "p.featured__about: «Кения Найваша PB — регио» 16 → 17 lines, 303 → 303px wide with the fallback font (390x844 1440x900)",
+    "p.featured__about: «Куа Мон в переводе с вье» 14 → 16 lines, 303 → 303px wide with the fallback font (390x844)",
+    "p.featured__about: «Алехандра Муньос пришла » 18 → 20 lines, 303 → 303px wide with the fallback font (390x844 1440x900)"
+   ],
+   "rank": 165
+  },
+  {
+   "type": "rule",
    "id": "align.edges",
    "severity": "warn",
    "area": "Alignment",
@@ -518,22 +534,6 @@
     "svg.taste__plot: 72×98"
    ],
    "rank": 117
-  },
-  {
-   "type": "rule",
-   "id": "fallback.fonts",
-   "severity": "warn",
-   "area": "Fallbacks",
-   "title": "The fallback font keeps the layout",
-   "kind": "tolerance",
-   "why": "15 places",
-   "fresh": 0,
-   "sample": [
-    "p.featured__about: «Кения Найваша PB — регио» 16 → 17 lines, 303 → 303px wide with the fallback font (390x844 1440x900)",
-    "p.featured__about: «Куа Мон в переводе с вье» 14 → 16 lines, 303 → 303px wide with the fallback font (390x844)",
-    "p.featured__about: «Алехандра Муньос пришла » 18 → 20 lines, 303 → 303px wide with the fallback font (390x844 1440x900)"
-   ],
-   "rank": 115
   },
   {
    "type": "rule",
@@ -619,14 +619,23 @@
    "kind": "share",
    "title": "Text is set in the roles of the scale",
    "how": "Every text holder at every measured size: its size against each role of the scale at that screen (±0.6px). Objects sized as a whole or fitted to their box (checks.typeObjects) are left out.",
-   "value": 99.8,
+   "value": 99.6,
    "unit": "% of text holders",
-   "on": 4070,
+   "on": 4062,
    "total": 4079,
    "pass": 97,
    "warn": 90,
    "status": "pass",
    "items": [
+    {
+     "key": "span.hero__date|19.69",
+     "where": "span.hero__date",
+     "what": "19.69px PT Mono 700",
+     "value": 19.69,
+     "n": 1,
+     "at": "320x568",
+     "note": "nearest role type/card-title = 18px"
+    },
     {
      "key": "h2.sr|21",
      "where": "h2.sr",
@@ -635,6 +644,15 @@
      "n": 1,
      "at": "320x568",
      "note": "nearest role type/title = 22px"
+    },
+    {
+     "key": "span.hero__date|24.46",
+     "where": "span.hero__date",
+     "what": "24.46px PT Mono 700",
+     "value": 24.46,
+     "n": 1,
+     "at": "390x844",
+     "note": "nearest role type/statement = 25.5px"
     },
     {
      "key": "h2.sr|21.19",
@@ -646,6 +664,15 @@
      "note": "nearest role type/title = 22.63px"
     },
     {
+     "key": "span.hero__date|30.63",
+     "where": "span.hero__date",
+     "what": "30.63px PT Mono 700",
+     "value": 30.63,
+     "n": 1,
+     "at": "844x390",
+     "note": "nearest role type/h3 = 28.64px"
+    },
+    {
      "key": "h2.sr|21.16",
      "where": "h2.sr",
      "what": "21.16px PT Mono 700",
@@ -653,6 +680,15 @@
      "n": 1,
      "at": "844x390",
      "note": "nearest role type/title = 22.54px"
+    },
+    {
+     "key": "span.hero__date|30.52",
+     "where": "span.hero__date",
+     "what": "30.52px PT Mono 700",
+     "value": 30.52,
+     "n": 1,
+     "at": "768x1024",
+     "note": "nearest role type/h3 = 32.8px"
     },
     {
      "key": "h2.sr|22.2",
@@ -671,6 +707,15 @@
      "n": 1,
      "at": "768x1024",
      "note": "nearest role type/h3 = 32.8px"
+    },
+    {
+     "key": "span.hero__date|38",
+     "where": "span.hero__date",
+     "what": "38px PT Mono 700",
+     "value": 38,
+     "n": 1,
+     "at": "1024x768",
+     "note": "nearest role type/statement = 39.09px"
     },
     {
      "key": "h2.sr|22.89",
@@ -707,12 +752,30 @@
      "n": 1,
      "at": "1366x650",
      "note": "nearest role type/title = 27.18px"
+    },
+    {
+     "key": "span.hero__date|42.31",
+     "where": "span.hero__date",
+     "what": "42.31px PT Mono 700",
+     "value": 42.31,
+     "n": 1,
+     "at": "1440x900",
+     "note": "nearest role type/h3 = 39.57px"
+    },
+    {
+     "key": "span.hero__date|42.77",
+     "where": "span.hero__date",
+     "what": "42.77px PT Mono 700",
+     "value": 42.77,
+     "n": 2,
+     "at": "1920x1080 2560x1440",
+     "note": "nearest role type/h3 = 40px"
     }
    ],
    "webkit": {
     "status": "pass",
-    "value": 99.8,
-    "on": 4070,
+    "value": 99.6,
+    "on": 4062,
     "total": 4079
    },
    "accepted": 0,
@@ -2919,7 +2982,7 @@
    },
    "accepted": 0,
    "was": {
-    "status": "fail"
+    "status": "pass"
    }
   },
   {
@@ -3121,9 +3184,9 @@
      "at": "390x844"
     },
     {
-     "key": "p.card__textЭксклюзив №1 в нашем асс",
+     "key": "p.card__textЭксклюзив № 1 в нашем ас",
      "where": "p.card__text",
-     "what": "«Эксклюзив №1 в нашем асс» 2 → 3 lines, 354 → 354px wide with the fallback font",
+     "what": "«Эксклюзив № 1 в нашем ас» 2 → 3 lines, 354 → 354px wide with the fallback font",
      "value": 0,
      "at": "390x844"
     },
@@ -3977,30 +4040,30 @@
    "kind": "trend",
    "title": "A first visit does not get heavier",
    "how": "The bytes of a first visit scrolled top to bottom at 1440×900 (×2), as sent (Brotli for text), against the last deploy of main: more than 10% more warns (scripts alone: 5%).",
-   "value": 961,
+   "value": 960,
    "unit": "KB",
    "was": {
-    "status": "warn",
-    "value": 963
+    "status": "pass",
+    "value": 961
    },
    "status": "pass",
    "items": [
     {
      "key": "html",
      "where": "html",
-     "what": "1 files, 21 KB sent (was 21 KB)",
-     "value": 21
+     "what": "1 files, 18 KB sent (was 21 KB)",
+     "value": 18
     },
     {
      "key": "js",
      "where": "js",
-     "what": "9 files, 53 KB sent (was 54 KB)",
-     "value": 53
+     "what": "16 files, 55 KB sent (was 53 KB)",
+     "value": 55
     },
     {
      "key": "css",
      "where": "css",
-     "what": "1 files, 20 KB sent (was 21 KB)",
+     "what": "1 files, 20 KB sent (was 20 KB)",
      "value": 20
     },
     {
@@ -4133,8 +4196,8 @@
    "items": [],
    "accepted": 0,
    "was": {
-    "status": "fail",
-    "value": 4
+    "status": "pass",
+    "value": 0
    }
   },
   {
@@ -4548,6 +4611,15 @@
  ],
  "findings": [
   {
+   "key": "type.roles::span.hero__date|19.69",
+   "rule": "type.roles",
+   "status": "pass",
+   "where": "span.hero__date",
+   "what": "19.69px PT Mono 700",
+   "at": "320x568",
+   "new": true
+  },
+  {
    "key": "type.roles::h2.sr|21",
    "rule": "type.roles",
    "status": "pass",
@@ -4555,6 +4627,15 @@
    "what": "21px PT Mono 700",
    "at": "320x568",
    "new": false
+  },
+  {
+   "key": "type.roles::span.hero__date|24.46",
+   "rule": "type.roles",
+   "status": "pass",
+   "where": "span.hero__date",
+   "what": "24.46px PT Mono 700",
+   "at": "390x844",
+   "new": true
   },
   {
    "key": "type.roles::h2.sr|21.19",
@@ -4566,6 +4647,15 @@
    "new": false
   },
   {
+   "key": "type.roles::span.hero__date|30.63",
+   "rule": "type.roles",
+   "status": "pass",
+   "where": "span.hero__date",
+   "what": "30.63px PT Mono 700",
+   "at": "844x390",
+   "new": true
+  },
+  {
    "key": "type.roles::h2.sr|21.16",
    "rule": "type.roles",
    "status": "pass",
@@ -4573,6 +4663,15 @@
    "what": "21.16px PT Mono 700",
    "at": "844x390",
    "new": false
+  },
+  {
+   "key": "type.roles::span.hero__date|30.52",
+   "rule": "type.roles",
+   "status": "pass",
+   "where": "span.hero__date",
+   "what": "30.52px PT Mono 700",
+   "at": "768x1024",
+   "new": true
   },
   {
    "key": "type.roles::h2.sr|22.2",
@@ -4591,6 +4690,15 @@
    "what": "29.6px PT Mono 700",
    "at": "768x1024",
    "new": false
+  },
+  {
+   "key": "type.roles::span.hero__date|38",
+   "rule": "type.roles",
+   "status": "pass",
+   "where": "span.hero__date",
+   "what": "38px PT Mono 700",
+   "at": "1024x768",
+   "new": true
   },
   {
    "key": "type.roles::h2.sr|22.89",
@@ -4627,6 +4735,24 @@
    "what": "30.07px PT Mono 700",
    "at": "1366x650",
    "new": false
+  },
+  {
+   "key": "type.roles::span.hero__date|42.31",
+   "rule": "type.roles",
+   "status": "pass",
+   "where": "span.hero__date",
+   "what": "42.31px PT Mono 700",
+   "at": "1440x900",
+   "new": true
+  },
+  {
+   "key": "type.roles::span.hero__date|42.77",
+   "rule": "type.roles",
+   "status": "pass",
+   "where": "span.hero__date",
+   "what": "42.77px PT Mono 700",
+   "at": "1920x1080 2560x1440",
+   "new": true
   },
   {
    "key": "type.widows::p.wall__num|лет",
@@ -6186,13 +6312,13 @@
    "new": false
   },
   {
-   "key": "fallback.fonts::p.card__textЭксклюзив №1 в нашем асс",
+   "key": "fallback.fonts::p.card__textЭксклюзив № 1 в нашем ас",
    "rule": "fallback.fonts",
    "status": "warn",
    "where": "p.card__text",
-   "what": "«Эксклюзив №1 в нашем асс» 2 → 3 lines, 354 → 354px wide with the fallback font",
+   "what": "«Эксклюзив № 1 в нашем ас» 2 → 3 lines, 354 → 354px wide with the fallback font",
    "at": "390x844",
-   "new": false
+   "new": true
   },
   {
    "key": "fallback.fonts::p.card__textАвторская смесь (классич",
@@ -6442,7 +6568,7 @@
    "rule": "weight.total",
    "status": "pass",
    "where": "html",
-   "what": "1 files, 21 KB sent (was 21 KB)",
+   "what": "1 files, 18 KB sent (was 21 KB)",
    "at": "",
    "new": false
   },
@@ -6451,7 +6577,7 @@
    "rule": "weight.total",
    "status": "pass",
    "where": "js",
-   "what": "9 files, 53 KB sent (was 54 KB)",
+   "what": "16 files, 55 KB sent (was 53 KB)",
    "at": "",
    "new": false
   },
@@ -6460,7 +6586,7 @@
    "rule": "weight.total",
    "status": "pass",
    "where": "css",
-   "what": "1 files, 20 KB sent (was 21 KB)",
+   "what": "1 files, 20 KB sent (was 20 KB)",
    "at": "",
    "new": false
   },
@@ -6485,34 +6611,10 @@
  ],
  "fixed": [
   {
-   "key": "logic.catalog-filter::fail",
-   "rule": "logic.catalog-filter",
-   "where": "Catalog",
-   "what": "page.evaluate: TypeError: Cannot read properties of undefined (reading 'split')"
-  },
-  {
-   "key": "code.tokens-wired::Code|defined, never used: --c-cloud-70#1",
-   "rule": "code.tokens-wired",
-   "where": "Code",
-   "what": "defined, never used: --c-cloud-70"
-  },
-  {
-   "key": "code.tokens-wired::Code|defined, never used: --c-graphite#1",
-   "rule": "code.tokens-wired",
-   "where": "Code",
-   "what": "defined, never used: --c-graphite"
-  },
-  {
-   "key": "code.tokens-wired::Code|defined, never used: --trace-light#1",
-   "rule": "code.tokens-wired",
-   "where": "Code",
-   "what": "defined, never used: --trace-light"
-  },
-  {
-   "key": "code.tokens-wired::Code|defined, never used: --c-taste-other#1",
-   "rule": "code.tokens-wired",
-   "where": "Code",
-   "what": "defined, never used: --c-taste-other"
+   "key": "fallback.fonts::p.card__textЭксклюзив №1 в нашем асс",
+   "rule": "fallback.fonts",
+   "where": "p.card__text",
+   "what": "«Эксклюзив №1 в нашем асс» 2 → 3 lines, 354 → 354px wide with the fallback font"
   }
  ],
  "decisions": [
