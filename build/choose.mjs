@@ -1,91 +1,208 @@
 // Build src/data/choose.json: methods, chips, taste groups, map coordinates, and pairwise distances.
-import { readFileSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { isMain, readJson, writeJsonIfChanged } from "./lib.mjs";
 import { methodFit, meets, layout, clearance } from "../src/scripts/choose.js";
 import { familyMatrix, distance } from "../src/scripts/taste.js";
-import { parseCsv } from "./data.mjs";
 
-const root = resolve(import.meta.dirname, "..");
-const read = (f) => JSON.parse(readFileSync(resolve(root, f), "utf8"));
-const CFG = read("data/choose.json"), { products } = read("src/data/products.json"), model = read("src/data/taste.json");
-const OUT = new Set(read("data/site.json").shop.unavailable), T = new Map(model.coffees.map((c) => [c.slug, c]));
-const FLAV = read("data/flavours.json"), S = familyMatrix(FLAV.families, FLAV.similarity);
-const OMNI = new Set(parseCsv(readFileSync(resolve(root, "data/products.csv"), "utf8"))
-  .filter((r) => r["На сайте"] === "Да" && /Омни/.test(r["Обжарка в прайсе"] || "")).map((r) => r["Название"].replace(/\s*\[.*$/, "").trim()));
-const fail = (msg) => { console.error(`build/choose.mjs: ${msg}`); process.exit(1); };
-if (/"q"\s*:|Оценка Q/.test(JSON.stringify(CFG.chips))) fail("chip reads «Оценка Q»");
+const OUT_PATH = "src/data/choose.json";
+const MAP_BOX = { x0: 0.5, x1: 5.1, y0: 1.4, y1: 5.6 };
+const MAP_SHAPE = { aspect: 1.1, r: 0.042 };
+const BODY_BANDS = [
+  ["dense", (density) => density >= 4],
+  ["mid", (density) => density > 2 && density < 4],
+  ["light", (density) => density <= 2]
+];
 
-const coffees = products.map((p) => {
-  const t = T.get(p.slug); if (!t) fail(`${p.slug} not in taste model`);
-  return {
-    slug: p.slug, name: p.name, line: p.line, type: p.type, decaf: !!t.decaf, out: OUT.has(p.slug), omni: OMNI.has(p.name),
-    countries: p.countries, processes: p.processes, roasts: p.roasts.map((r) => r.use), grind: p.grind,
-    use: p.use.filter((u) => u !== "Вторая кофемолка"), coded: p.taste,
-    position: { bright: t.position.bright, body: t.position.body, unusual: t.position.unusual }, flavour: t.flavour
-  };
-});
+const fail = (msg) => {
+  throw new Error(`build/choose.mjs: ${msg}`);
+};
 
-const ROASTS = new Set(coffees.flatMap((c) => c.roasts)), GRINDS = new Set(coffees.flatMap((c) => c.grind));
-for (const m of CFG.methods) {
-  if (m.roast !== "any" && !ROASTS.has(m.roast)) fail(`method ${m.id}: unknown roast ${m.roast}`);
-  if (m.roast === "any" && !ROASTS.has(m.prefer)) fail(`method ${m.id}: unknown prefer ${m.prefer}`);
-  if (!GRINDS.has(m.grind)) fail(`method ${m.id}: unknown grind ${m.grind}`);
-}
+/** Build catalog chooser metadata, taste-map coordinates, and distance matrix. */
+export function build({
+  config = readJson("data/choose.json"),
+  products = readJson("src/data/products.json").products,
+  taste = readJson("src/data/taste.json"),
+  site = readJson("data/site.json"),
+  flavours = readJson("data/flavours.json")
+} = {}) {
+  if (/"q"\s*:|Оценка Q/.test(JSON.stringify(config.chips))) fail("chip reads «Оценка Q»");
 
-for (const c of coffees) {
-  c.methods = Object.fromEntries(CFG.methods.map((m) => [m.id, methodFit(c, m)]));
-  c.chips = CFG.chips.filter((k) => meets(c, k.when)).map((k) => k.id);
-  c.axes = Object.fromEntries(CFG.axes.list.map((a) => [a.id, meets(c, a.low.when) ? "low" : meets(c, a.high.when) ? "high" : ""]));
-  const lv = CFG.acidity.filter((l) => (l.min == null || c.coded.acidity >= l.min) && (l.max == null || c.coded.acidity <= l.max)).map((l) => l.id);
-  if (lv.length !== 1) fail(`${c.slug}: acidity in ${lv.length} levels`);
-  c.acid = lv[0];
-  c.tastes = CFG.flavours.groups.filter((g) => g.families.reduce((s, f) => s + (c.flavour[f] || 0), 0) >= CFG.flavours.share - 1e-9).map((g) => g.id);
-}
+  const unavailable = new Set(site.shop.unavailable);
+  const tasteBySlug = new Map(taste.coffees.map((c) => [c.slug, c]));
+  const productBySlug = new Map(products.map((p) => [p.slug, p]));
+  const similarity = familyMatrix(flavours.families, flavours.similarity);
 
-const BOX = { x0: 0.5, x1: 5.1, y0: 1.4, y1: 5.6 }, SHAPE = { aspect: 1.1, r: 0.042 };
-const BODY = [["dense", (d) => d >= 4], ["mid", (d) => d > 2 && d < 4], ["light", (d) => d <= 2]], ACID = CFG.acidity.map((a) => a.id);
-const L = layout(coffees.map((c) => ({ id: c.slug, x: c.position.bright, y: c.position.body })), { ...BOX, ...SHAPE });
-const gap = clearance(L, SHAPE);
-if (gap < 0.98) fail(`taste map dots overlap (gap ${gap.toFixed(2)})`);
-for (const p of L) { const c = coffees.find((x) => x.slug === p.id); c.map = { u: p.u, v: p.v }; c.region = `${c.acid}-${BODY.find(([, t]) => t(c.coded.density))[0]}`; }
+  const coffees = products.map((product) => {
+    const modelEntry = tasteBySlug.get(product.slug);
+    if (!modelEntry) fail(`${product.slug} not in taste model`);
+    return {
+      slug: product.slug,
+      name: product.name,
+      line: product.line,
+      type: product.type,
+      decaf: !!modelEntry.decaf,
+      out: unavailable.has(product.slug),
+      omni: !!product.omni,
+      countries: product.countries,
+      processes: product.processes,
+      roasts: product.roasts.map((r) => r.use),
+      grind: product.grind,
+      use: product.use.filter((u) => u !== "Вторая кофемолка"),
+      coded: product.taste,
+      position: {
+        bright: modelEntry.position.bright,
+        body: modelEntry.position.body,
+        unusual: modelEntry.position.unusual
+      },
+      flavour: modelEntry.flavour
+    };
+  });
 
-const cuts = (pos, band, order) => {
-  const span = order.map((id) => { const xs = coffees.filter((c) => band(c) === id).map(pos); return xs.length ? [Math.min(...xs), Math.max(...xs)] : null; });
-  const out = [0];
-  for (let i = 0; i < order.length - 1; i++) {
-    const a = span[i], b = span[i + 1];
-    if (a && b && a[1] >= b[0]) fail(`taste map bands ${order[i]} and ${order[i + 1]} overlap`);
-    out.push(+(a && b ? (a[1] + b[0]) / 2 : (i + 1) / order.length).toFixed(4));
+  const knownRoasts = new Set(coffees.flatMap((c) => c.roasts));
+  const knownGrinds = new Set(coffees.flatMap((c) => c.grind));
+  for (const method of config.methods) {
+    if (method.roast !== "any" && !knownRoasts.has(method.roast)) {
+      fail(`method ${method.id}: unknown roast ${method.roast}`);
+    }
+    if (method.roast === "any" && !knownRoasts.has(method.prefer)) {
+      fail(`method ${method.id}: unknown prefer ${method.prefer}`);
+    }
+    if (!knownGrinds.has(method.grind)) {
+      fail(`method ${method.id}: unknown grind ${method.grind}`);
+    }
   }
-  return [...out, 1];
-};
-const map = {
-  axes: { x: { from: "acidity", ru: ["Мягче", "Ярче"], min: BOX.x0, max: BOX.x1 }, y: { from: "density", ru: ["Легче", "Плотнее"], min: BOX.y0, max: BOX.y1 } },
-  ...SHAPE, gap: +gap.toFixed(2),
-  cols: cuts((c) => c.map.u, (c) => c.acid, ACID), colIds: ACID,
-  rows: cuts((c) => c.map.v, (c) => c.region.split("-")[1], BODY.map(([id]) => id)), rowIds: BODY.map(([id]) => id)
-};
-for (const c of coffees) {
-  const [a, b] = c.region.split("-"), i = map.colIds.indexOf(a), j = map.rowIds.indexOf(b);
-  if (c.map.u < map.cols[i] || c.map.u > map.cols[i + 1] || c.map.v < map.rows[j] || c.map.v > map.rows[j + 1]) fail(`${c.slug} outside region ${c.region}`);
+
+  for (const coffee of coffees) {
+    coffee.methods = Object.fromEntries(config.methods.map((m) => [m.id, methodFit(coffee, m)]));
+    coffee.chips = config.chips.filter((chip) => meets(coffee, chip.when)).map((chip) => chip.id);
+    coffee.axes = Object.fromEntries(
+      config.axes.list.map((axis) => [
+        axis.id,
+        meets(coffee, axis.low.when) ? "low" : meets(coffee, axis.high.when) ? "high" : ""
+      ])
+    );
+    const matchingLevels = config.acidity
+      .filter(
+        (level) =>
+          (level.min == null || coffee.coded.acidity >= level.min) &&
+          (level.max == null || coffee.coded.acidity <= level.max)
+      )
+      .map((level) => level.id);
+    if (matchingLevels.length !== 1) fail(`${coffee.slug}: acidity in ${matchingLevels.length} levels`);
+    coffee.acid = matchingLevels[0];
+    coffee.tastes = config.flavours.groups
+      .filter(
+        (group) =>
+          group.families.reduce((sum, fam) => sum + (coffee.flavour[fam] || 0), 0) >=
+          config.flavours.share - 1e-9
+      )
+      .map((group) => group.id);
+  }
+
+  const placed = layout(
+    coffees.map((c) => ({ id: c.slug, x: c.position.bright, y: c.position.body })),
+    { ...MAP_BOX, ...MAP_SHAPE }
+  );
+  const gap = clearance(placed, MAP_SHAPE);
+  if (gap < 0.98) fail(`taste map dots overlap (gap ${gap.toFixed(2)})`);
+
+  const coffeeBySlug = new Map(coffees.map((c) => [c.slug, c]));
+  for (const pt of placed) {
+    const coffee = coffeeBySlug.get(pt.id);
+    coffee.map = { u: pt.u, v: pt.v };
+    const bodyBand = BODY_BANDS.find(([, test]) => test(coffee.coded.density))[0];
+    coffee.region = `${coffee.acid}-${bodyBand}`;
+  }
+
+  function computeBandCuts(coordOf, bandOf, order) {
+    const spans = order.map((id) => {
+      const coords = coffees.filter((c) => bandOf(c) === id).map(coordOf);
+      return coords.length ? [Math.min(...coords), Math.max(...coords)] : null;
+    });
+    const cuts = [0];
+    for (let i = 0; i < order.length - 1; i++) {
+      const prev = spans[i];
+      const next = spans[i + 1];
+      if (prev && next && prev[1] >= next[0]) fail(`taste map bands ${order[i]} and ${order[i + 1]} overlap`);
+      cuts.push(+(prev && next ? (prev[1] + next[0]) / 2 : (i + 1) / order.length).toFixed(4));
+    }
+    return [...cuts, 1];
+  }
+
+  const acidIds = config.acidity.map((a) => a.id);
+  const bodyIds = BODY_BANDS.map(([id]) => id);
+  const map = {
+    axes: {
+      x: { from: "acidity", ru: ["Мягче", "Ярче"], min: MAP_BOX.x0, max: MAP_BOX.x1 },
+      y: { from: "density", ru: ["Легче", "Плотнее"], min: MAP_BOX.y0, max: MAP_BOX.y1 }
+    },
+    ...MAP_SHAPE,
+    gap: +gap.toFixed(2),
+    cols: computeBandCuts((c) => c.map.u, (c) => c.acid, acidIds),
+    colIds: acidIds,
+    rows: computeBandCuts((c) => c.map.v, (c) => c.region.split("-")[1], bodyIds),
+    rowIds: bodyIds
+  };
+
+  for (const coffee of coffees) {
+    const [acidId, bodyId] = coffee.region.split("-");
+    const colIdx = map.colIds.indexOf(acidId);
+    const rowIdx = map.rowIds.indexOf(bodyId);
+    if (
+      coffee.map.u < map.cols[colIdx] ||
+      coffee.map.u > map.cols[colIdx + 1] ||
+      coffee.map.v < map.rows[rowIdx] ||
+      coffee.map.v > map.rows[rowIdx + 1]
+    ) {
+      fail(`${coffee.slug} outside region ${coffee.region}`);
+    }
+  }
+
+  const positionOf = (slug) => {
+    const entry = tasteBySlug.get(slug);
+    return { ...entry.position, flavour: entry.flavour, process: entry.process };
+  };
+  const dist = coffees.map((a) => coffees.map((b) => +distance(positionOf(a.slug), positionOf(b.slug), similarity).toFixed(2)));
+  coffees.forEach((coffee, idx) => {
+    coffee.i = idx;
+    delete coffee.flavour;
+  });
+
+  const inStock = coffees.filter((c) => !c.out);
+  for (const method of config.methods) {
+    if (inStock.filter((c) => c.methods[method.id].ok).length < 3) fail(`method ${method.id} < 3 coffees`);
+  }
+  for (const chip of config.chips) {
+    if (!inStock.some((c) => c.chips.includes(chip.id))) fail(`chip ${chip.id} finds nothing`);
+  }
+  for (const axis of config.axes.list) {
+    for (const side of ["low", "high"]) {
+      if (inStock.filter((c) => c.axes[axis.id] === side).length < 3) fail(`${axis[side].ru} < 3 coffees`);
+    }
+  }
+  for (const group of config.flavours.groups) {
+    if (inStock.filter((c) => c.tastes.includes(group.id)).length < 2) fail(`taste group ${group.id} < 2 coffees`);
+  }
+  for (const coffee of coffees) {
+    if (!coffee.tastes.length && productBySlug.get(coffee.slug).descriptors.length) {
+      fail(`${coffee.slug} in no taste group`);
+    }
+  }
+
+  return {
+    generated: "build/choose.mjs",
+    methods: config.methods.map(({ survey, ...rest }) => rest),
+    chips: config.chips.map(({ id, ru, why }) => ({ id, ru, why })),
+    axes: config.axes.list,
+    acidity: config.acidity.map(({ id, ru, hint }) => ({ id, ru, hint })),
+    tastes: config.flavours.groups.map(({ id, ru }) => ({ id, ru })),
+    map,
+    coffees,
+    dist
+  };
 }
 
-const pos = (slug) => { const t = T.get(slug); return { ...t.position, flavour: t.flavour, process: t.process }; };
-const dist = coffees.map((a) => coffees.map((b) => +distance(pos(a.slug), pos(b.slug), S).toFixed(2)));
-coffees.forEach((c, i) => { c.i = i; delete c.flavour; });
-
-const live = coffees.filter((c) => !c.out);
-for (const m of CFG.methods) if (live.filter((c) => c.methods[m.id].ok).length < 3) fail(`method ${m.id} < 3 coffees`);
-for (const k of CFG.chips) if (!live.some((c) => c.chips.includes(k.id))) fail(`chip ${k.id} finds nothing`);
-for (const a of CFG.axes.list) for (const s of ["low", "high"]) if (live.filter((c) => c.axes[a.id] === s).length < 3) fail(`${a[s].ru} < 3 coffees`);
-for (const g of CFG.flavours.groups) if (live.filter((c) => c.tastes.includes(g.id)).length < 2) fail(`taste group ${g.id} < 2 coffees`);
-for (const c of coffees) if (!c.tastes.length && products.find((p) => p.slug === c.slug).descriptors.length) fail(`${c.slug} in no taste group`);
-
-const out = {
-  generated: "build/choose.mjs", methods: CFG.methods.map(({ survey, ...m }) => m),
-  chips: CFG.chips.map(({ id, ru, why }) => ({ id, ru, why })), axes: CFG.axes.list,
-  acidity: CFG.acidity.map(({ id, ru, hint }) => ({ id, ru, hint })),
-  tastes: CFG.flavours.groups.map(({ id, ru }) => ({ id, ru })), map, coffees, dist
-};
-writeFileSync(resolve(root, "src/data/choose.json"), JSON.stringify(out, null, 1) + "\n");
-console.log(`src/data/choose.json: ${coffees.length} coffees, ${CFG.methods.length} methods, ${CFG.chips.length} chips`);
+if (isMain(import.meta.url)) {
+  const data = build();
+  writeJsonIfChanged(OUT_PATH, data);
+  console.log(`src/data/choose.json: ${data.coffees.length} coffees, ${data.methods.length} methods, ${data.chips.length} chips`);
+}

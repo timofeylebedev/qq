@@ -1,11 +1,30 @@
 /* Safari boxed-scroll and bottom-bar guard overrides on top of site-kit. */
 @import "site-kit/runtime/safari.css";
-:root { --box-bg: var(--c-paper); --box-pad-top: calc(var(--nav-h) + 16px); --bar-guard-z: 90; }
-html.boxed:has(> body > [data-page]) {
-  & .nav { position: sticky; top: 0; margin-bottom: calc(-1 * var(--nav-h)); }
-  & [data-page]::after { content: ""; display: block; height: var(--tabbar-h); }
-  &[data-modal] [data-page] { overflow: hidden; padding-right: var(--sbw, 0px); }
-  &[data-modal] :is(.nav, .tabbar) { border-right-width: 0; }
+:root {
+  --box-bg: var(--c-paper);
+  --box-pad-top: calc(var(--nav-h) + 16px);
+  --bar-guard-z: 90;
 }
-@media (--motion) { html.boxed [data-page] { scroll-behavior: smooth; } }
-@media (--calm) { html.boxed [data-page] { scroll-behavior: auto !important; } }
+html.boxed:has(> body > [data-page]) {
+  & .nav {
+    position: sticky;
+    top: 0;
+    margin-bottom: calc(-1 * var(--nav-h));
+  }
+  & [data-page]::after {
+    content: "";
+    display: block;
+    height: var(--tabbar-h);
+  }
+  &[data-modal] [data-page], &:has(.dialog[open]) [data-page] {
+    overflow: hidden;
+    padding-right: var(--sbw, 0px);
+  }
+  &[data-modal] :is(.nav, .tabbar), &:has(.dialog[open]) :is(.nav, .tabbar) { border-right-width: 0; }
+}
+@media (--motion) {
+  html.boxed [data-page] { scroll-behavior: smooth; }
+}
+@media (--calm) {
+  html.boxed [data-page] { scroll-behavior: auto !important; }
+}

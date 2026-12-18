@@ -1,54 +1,75 @@
-// Saved quiz ("qq-taste") and feedback ("qq-feedback") storage + cross-page readers.
-import { load, save } from "./shop.js";
-
-export const TASTE = "qq-taste", FEEDBACK = "qq-feedback";
-const num = (x) => Number.isFinite(x);
-
-export const loadTaste = () => {
-  const t = load(TASTE, {});
-  return t?.v === 1 && t.answers && typeof t.answers === "object" && Array.isArray(t.picks) && t.picks.every((p) => p?.slug && p.name)
-    && t.region?.center && ["bright", "body", "unusual"].every((k) => num(t.region.center[k]) && num(t.region.spread?.[k])) ? t : null;
-};
-export const saveTaste = (t) => {
-  const rec = { v: 1, at: new Date().toISOString(), ...t }; save(TASTE, rec);
-  try { return localStorage.getItem(TASTE) === JSON.stringify(rec); } catch { return false; }
-};
-export const loadFeedback = () => {
-  const f = load(FEEDBACK, {});
-  return f?.v === 1 && Array.isArray(f.answers) ? { ...f, answers: f.answers.filter((a) => a && typeof a.order === "string" && typeof a.slug === "string") } : null;
-};
+// Cross-page hydration from saved quiz ("qq-taste") and feedback ("qq-feedback") storage.
+import { $, $$, siteRoot } from "./dom.js";
+import { loadFeedback, loadTaste } from "./storage.js";
+import { AXES } from "./taste.js";
 
 export function initSaved() {
-  const t = loadTaste(), f = loadFeedback();
-  const region = f?.region?.center && ["bright", "body", "unusual"].every((k) => num(f.region.center[k])) ? f.region : t?.region;
-  if (region) {
-    const ppl = document.querySelector("[data-people][data-close]");
-    if (ppl) {
-      const { w, close } = JSON.parse(ppl.dataset.close), c = region.center;
-      for (const li of ppl.querySelectorAll("[data-pos]")) {
-        const [bright, body, unusual] = li.dataset.pos.split(",").map(Number), pos = { bright, body, unusual };
-        const g = Math.sqrt(Object.keys(w).reduce((s, k) => s + (w[k] * (pos[k] - c[k])) ** 2, 0)), line = li.querySelector(".buyer__close");
-        if (!line) continue;
-        line.querySelector("i")?.style.setProperty("--fill", Math.max(0.08, Math.min(1, 1 - g / 2.5)).toFixed(2));
-        line.lastChild.textContent = close.find(([max]) => g < max)[1];
+  const taste = loadTaste();
+  const feedback = loadFeedback();
+  const activeRegion =
+    feedback?.region?.center && AXES.every((axis) => Number.isFinite(feedback.region.center[axis]))
+      ? feedback.region
+      : taste?.region;
+
+  if (activeRegion) {
+    const peopleEl = $("[data-people][data-close]");
+    if (peopleEl) {
+      const { w, close } = JSON.parse(peopleEl.dataset.close);
+      const center = activeRegion.center;
+      const fallbackLabel = close.at(-1)?.[1] || "";
+
+      for (const item of $$("[data-pos]", peopleEl)) {
+        const [bright, body, unusual] = item.dataset.pos.split(",").map(Number);
+        if (![bright, body, unusual].every(Number.isFinite)) continue;
+        const pos = { bright, body, unusual };
+        const gap = Math.sqrt(Object.keys(w).reduce((sum, axis) => sum + (w[axis] * (pos[axis] - center[axis])) ** 2, 0));
+        const closeLine = $(".buyer__close", item);
+        if (!closeLine) continue;
+        const fill = Math.max(0.08, Math.min(1, 1 - gap / 2.5)).toFixed(2);
+        $("i", closeLine)?.style.setProperty("--fill", fill);
+        const match = close.find(([max]) => gap < max);
+        const label = match ? match[1] : fallbackLabel;
+        if (closeLine.lastChild) closeLine.lastChild.textContent = label;
       }
     }
   }
-  const mineEl = f && document.querySelector("[data-mine]");
-  if (mineEl && f.mine?.[mineEl.dataset.mine]) { mineEl.textContent = f.mine[mineEl.dataset.mine]; mineEl.hidden = false; }
-  if (!t) return;
-  const fit = document.querySelector("[data-fit]"), bar = document.querySelector("[data-buybar]"), q = new URLSearchParams(location.search);
-  const mf = fit && t.answers.method && t.answers.method !== "none" ? JSON.parse(fit.dataset.fit).methods[t.answers.method] : null;
-  if (mf?.ok && bar && !q.has("roast") && !q.has("grind")) for (const [k, v] of [["roast", mf.roast], ["grind", mf.grind]]) {
-    const r = [...bar.querySelectorAll(`input[name="${k}"]`)].find((x) => x.value === v);
-    if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
+
+  if (!taste) return;
+
+  const fitEl = $("[data-fit]");
+  const buybar = $("[data-buybar]");
+  const query = new URLSearchParams(location.search);
+  const methodId = taste.answers.method;
+  const methodFit =
+    fitEl && methodId && methodId !== "none" ? JSON.parse(fitEl.dataset.fit).methods?.[methodId] : null;
+
+  if (methodFit?.ok && buybar && !query.has("roast") && !query.has("grind")) {
+    for (const [name, value] of [
+      ["roast", methodFit.roast],
+      ["grind", methodFit.grind]
+    ]) {
+      const radio = $$(`input[name="${name}"]`, buybar).find((r) => r.value === value);
+      if (radio && !radio.checked) {
+        radio.checked = true;
+        radio.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }
   }
-  const part = document.querySelector("[data-taste-part]");
-  if (part) {
-    const grid = part.querySelector("[data-taste-list]"), items = new Map([...grid.querySelectorAll("[data-taste-item]")].map((el) => [el.dataset.tasteItem, el]));
+
+  const tastePart = $("[data-taste-part]");
+  if (tastePart) {
+    const grid = $("[data-taste-list]", tastePart);
+    const items = new Map($$("[data-taste-item]", grid).map((el) => [el.dataset.tasteItem, el]));
     for (const el of items.values()) el.hidden = true;
-    for (const p of t.picks) { const el = items.get(p.slug); if (el) { el.querySelector("[data-taste-tag]").textContent = p.label; el.hidden = false; grid.append(el); } }
-    part.querySelector("[data-taste-again]").setAttribute("href", `${document.documentElement.dataset.root || ""}catalog/?quiz`);
-    part.hidden = false;
+    for (const pick of taste.picks) {
+      const el = items.get(pick.slug);
+      if (!el) continue;
+      const tag = $("[data-taste-tag]", el);
+      if (tag) tag.textContent = pick.label;
+      el.hidden = false;
+      grid.append(el);
+    }
+    $("[data-taste-again]", tastePart)?.setAttribute("href", `${siteRoot()}catalog/?quiz`);
+    tastePart.hidden = false;
   }
 }

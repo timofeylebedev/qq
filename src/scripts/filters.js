@@ -1,130 +1,387 @@
 // Catalog filters, sorting, URL state, live option counts, and "Для вас" saved taste integration.
-import { riseGrid } from "./slider.js";
+import { $, $$, focusFrom } from "./dom.js";
+import { riseGrid } from "./rise.js";
 import { rank, nearOf, roastMiss, forYou } from "./choose.js";
-import { loadTaste, loadFeedback } from "./tastesaved.js";
-import { focusFrom } from "./ui.js";
+import { loadTaste, loadFeedback } from "./storage.js";
+import { cap } from "./util.js";
 
-const ROAST = { Эспрессо: "под эспрессо", Фильтр: "под фильтр" };
-const GRIND = { "В зернах": "в зёрнах", Эспрессо: "помол для эспрессо", Фильтр: "помол для фильтра", Турка: "помол для турки" };
-const MULTI = ["taste", "country", "process", "type", "line", "chip"];
-const SOON = { kaskara: "появится каскара", dripy: "появятся дрипы", sety: "появятся сеты", merch: "появится мерч" };
+const ROAST_LABEL = { Эспрессо: "под эспрессо", Фильтр: "под фильтр" };
+const GRIND_LABEL = {
+  "В зернах": "в зёрнах",
+  Эспрессо: "помол для эспрессо",
+  Фильтр: "помол для фильтра",
+  Турка: "помол для турки"
+};
+const MULTI_FIELDS = ["taste", "country", "process", "type", "line", "chip"];
+const SOON_TABS = {
+  kaskara: "появится каскара",
+  dripy: "появятся дрипы",
+  sety: "появятся сеты",
+  merch: "появится мерч"
+};
+
+/** Reorder grid children only when the target sequence actually differs from current DOM order. */
+function syncGridOrder(grid, desiredNodes) {
+  const current = grid.children;
+  let same = current.length === desiredNodes.length;
+  if (same) {
+    for (let i = 0; i < desiredNodes.length; i++) {
+      if (current[i] !== desiredNodes[i]) {
+        same = false;
+        break;
+      }
+    }
+  }
+  if (!same) grid.append(...desiredNodes);
+}
 
 export function initFilters() {
-  const form = document.querySelector("[data-filters]"), grid = document.querySelector("[data-grid]");
-  const D = JSON.parse(document.getElementById("choose-data").textContent);
-  const heads = Object.fromEntries([...grid.querySelectorAll("[data-head]")].map((h) => [h.dataset.head, h]));
-  const soon = document.querySelector("[data-soon]"), soonWhat = document.querySelector("[data-soon-what]");
-  const reset = form.querySelector("[data-reset]"), status = form.querySelector("[data-status]");
-  const AXES = D.axes.map((a) => a.id), DEFAULT = { sort: "popular", method: "", ...Object.fromEntries(AXES.map((k) => [k, ""])) };
-  const coffees = [...grid.querySelectorAll("[data-card]")].map((el) => {
-    const c = D.coffees.find((x) => x.slug === el.dataset.slug), link = el.querySelector(".card__link");
-    return { ...c, el, price: +el.dataset.price, created: el.dataset.created, href: link.getAttribute("href"), link, tag: el.querySelector("[data-tag]"), set: Object.fromEntries([...el.querySelectorAll("[data-set]")].map((i) => [i.dataset.set, i])) };
-  });
-  const order = new Map(coffees.map((c, i) => [c, i])), dist = (a, b) => D.dist[a.i][b.i];
-  const fb = loadFeedback(), youEl = form.querySelector("[data-you]"), youBox = youEl.querySelector("input");
-  let you = null;
-  const setYou = (taste) => {
-    const moved = fb?.region?.center && fb.region.spread ? fb.region : null;
-    you = taste ? forYou(D.coffees, moved || taste.region, { picks: taste.picks.map((p) => p.slug), method: taste.answers.method }) : null;
-    youEl.hidden = !taste; youBox.disabled = !taste; if (!taste) youBox.checked = false;
-  };
-  setYou(loadTaste());
+  const form = $("[data-filters]");
+  const grid = $("[data-grid]");
+  const dataScript = document.getElementById("choose-data");
+  if (!form || !grid || !dataScript) return;
 
-  const state = () => {
-    const f = new FormData(form), s = { sort: f.get("sort") || "popular", method: f.get("method") || "", min: f.get("min") ? +f.get("min") : null, max: f.get("max") ? +f.get("max") : null };
-    for (const k of AXES) s[k] = f.get(k) || "";
-    for (const k of MULTI) s[k] = f.getAll(k);
+  const data = JSON.parse(dataScript.textContent);
+  const heads = Object.fromEntries($$("[data-head]", grid).map((h) => [h.dataset.head, h]));
+  const soonBanner = $("[data-soon]");
+  const soonWhat = $("[data-soon-what]");
+  const resetBtn = $("[data-reset]", form);
+  const statusEl = $("[data-status]");
+
+  const axisIds = data.axes.map((a) => a.id);
+  const defaults = { sort: "popular", method: "", ...Object.fromEntries(axisIds.map((id) => [id, ""])) };
+
+  const coffeeBySlug = new Map(data.coffees.map((c) => [c.slug, c]));
+  const coffees = $$("[data-card]", grid)
+    .map((el) => {
+      const model = coffeeBySlug.get(el.dataset.slug);
+      const link = $(".card__link", el);
+      if (!model || !link) return null;
+      return {
+        ...model,
+        el,
+        price: Number(el.dataset.price),
+        created: el.dataset.created || "",
+        href: link.getAttribute("href"),
+        link,
+        tag: $("[data-tag]", el),
+        setInputs: Object.fromEntries($$("[data-set]", el).map((inp) => [inp.dataset.set, inp]))
+      };
+    })
+    .filter(Boolean);
+
+  const defaultOrder = new Map(coffees.map((c, idx) => [c, idx]));
+  const dist = (a, b) => data.dist[a.i][b.i];
+
+  const feedback = loadFeedback();
+  const youWrap = $("[data-you]", form);
+  const youCheckbox = youWrap ? $("input", youWrap) : null;
+  let forYouSet = null;
+
+  const updateForYou = (taste) => {
+    const moved = feedback?.region?.center && feedback.region.spread ? feedback.region : null;
+    forYouSet = taste
+      ? forYou(data.coffees, moved || taste.region, {
+          picks: taste.picks.map((p) => p.slug),
+          method: taste.answers.method
+        })
+      : null;
+    if (youWrap) youWrap.hidden = !taste;
+    if (youCheckbox) {
+      youCheckbox.disabled = !taste;
+      if (!taste) youCheckbox.checked = false;
+    }
+  };
+  updateForYou(loadTaste());
+
+  const readFormState = () => {
+    const fd = new FormData(form);
+    const s = {
+      sort: fd.get("sort") || "popular",
+      method: fd.get("method") || "",
+      min: fd.get("min") ? Number(fd.get("min")) : null,
+      max: fd.get("max") ? Number(fd.get("max")) : null
+    };
+    for (const axisId of axisIds) s[axisId] = fd.get(axisId) || "";
+    for (const key of MULTI_FIELDS) s[key] = fd.getAll(key);
     return s;
   };
-  const read = () => {
-    const q = new URLSearchParams(location.search);
-    for (const el of form.elements) if (el.name) el.type === "checkbox" ? (el.checked = q.getAll(el.name).includes(el.value)) : el.type === "radio" ? (el.checked = (q.get(el.name) ?? DEFAULT[el.name] ?? "") === el.value) : el.type !== "submit" && el.type !== "reset" && (el.value = q.get(el.name) || "");
-  };
-  const own = new Set([...form.elements].map((el) => el.name).filter(Boolean));
-  const write = (push) => {
-    const q = new URLSearchParams(location.search); for (const k of own) q.delete(k);
-    for (const [k, v] of new FormData(form)) if (v !== "" && DEFAULT[k] !== v) q.append(k, v);
-    const s = q.toString(), url = location.pathname + (s ? "?" + s : "") + location.hash;
-    if (url !== location.pathname + location.search + location.hash) history[push ? "pushState" : "replaceState"](null, "", url);
+
+  const hydrateFromUrl = () => {
+    const query = new URLSearchParams(location.search);
+    for (const field of form.elements) {
+      if (!field.name) continue;
+      if (field.type === "checkbox") {
+        field.checked = query.getAll(field.name).includes(field.value);
+      } else if (field.type === "radio") {
+        field.checked = (query.get(field.name) ?? defaults[field.name] ?? "") === field.value;
+      } else if (field.type !== "submit" && field.type !== "reset") {
+        field.value = query.get(field.name) || "";
+      }
+    }
   };
 
-  const none = () => "";
-  const conditions = (s) => {
-    const k = [];
-    if (s.method) k.push({ id: "method", method: true, test: (c) => c.methods[s.method].ok, miss: roastMiss });
-    for (const a of D.axes) if (s[a.id]) { const side = a[s[a.id] === "low" ? "low" : "high"]; k.push({ id: a.id, test: (c) => c.axes[a.id] === s[a.id], miss: none, near: (c) => nearOf(c, side) }); }
-    if (s.taste.length) k.push({ id: "taste", test: (c) => s.taste.some((t) => c.tastes.includes(t)), miss: none });
-    for (const id of s.chip) {
-      if (id === "you") { if (you) k.push({ id: "chip-you", test: (c) => you.has(c.slug), miss: none }); continue; }
-      const ch = D.chips.find((x) => x.id === id); if (ch) k.push({ id: "chip-" + id, test: (c) => c.chips.includes(id), miss: none, near: (c) => nearOf(c, ch) });
+  const ownParamNames = new Set([...form.elements].map((el) => el.name).filter(Boolean));
+  const writeUrl = (push) => {
+    const query = new URLSearchParams(location.search);
+    for (const key of ownParamNames) query.delete(key);
+    for (const [key, value] of new FormData(form)) {
+      if (value !== "" && defaults[key] !== value) query.append(key, value);
     }
-    for (const key of ["type", "line"]) if (s[key].length) k.push({ id: key, test: (c) => s[key].includes(c[key]), miss: none });
-    if (s.country.length) k.push({ id: "country", test: (c) => s.country.some((x) => c.countries.includes(x)), miss: none });
-    if (s.process.length) k.push({ id: "process", test: (c) => s.process.some((x) => c.processes.includes(x)), miss: none });
-    if (s.min != null || s.max != null) { const lo = s.min ?? 0, hi = s.max ?? Infinity; k.push({ id: "price", test: (c) => c.price >= lo && c.price <= hi, miss: none, near: (c) => (c.price < lo ? lo - c.price : c.price - hi) / 100 }); }
-    return k;
+    const qs = query.toString();
+    const nextUrl = location.pathname + (qs ? `?${qs}` : "") + location.hash;
+    if (nextUrl !== location.pathname + location.search + location.hash) {
+      history[push ? "pushState" : "replaceState"](null, "", nextUrl);
+    }
   };
-  const exactCount = (s) => { const k = conditions(s); return coffees.filter((c) => !c.out && k.every((x) => x.test(c))).length; };
-  const SORT = {
-    popular: (a, b) => order.get(a) - order.get(b), new: (a, b) => b.created.localeCompare(a.created) || order.get(a) - order.get(b),
-    soft: (a, b) => a.coded.acidity - b.coded.acidity || b.coded.density - a.coded.density || order.get(a) - order.get(b),
-    bright: (a, b) => b.coded.acidity - a.coded.acidity || a.coded.density - b.coded.density || order.get(a) - order.get(b),
-    expensive: (a, b) => b.price - a.price || order.get(a) - order.get(b), cheap: (a, b) => a.price - b.price || order.get(a) - order.get(b)
+
+  const emptyMiss = () => "";
+  const buildConditions = (state) => {
+    const list = [];
+    if (state.method) {
+      list.push({ id: "method", method: true, test: (c) => !!c.methods[state.method]?.ok, miss: roastMiss });
+    }
+    for (const axis of data.axes) {
+      if (!state[axis.id]) continue;
+      const side = axis[state[axis.id] === "low" ? "low" : "high"];
+      list.push({
+        id: axis.id,
+        test: (c) => c.axes[axis.id] === state[axis.id],
+        miss: emptyMiss,
+        near: (c) => nearOf(c, side)
+      });
+    }
+    if (state.taste.length) {
+      list.push({ id: "taste", test: (c) => state.taste.some((t) => c.tastes.includes(t)), miss: emptyMiss });
+    }
+    for (const chipId of state.chip) {
+      if (chipId === "you") {
+        if (forYouSet) list.push({ id: "chip-you", test: (c) => forYouSet.has(c.slug), miss: emptyMiss });
+        continue;
+      }
+      const chip = data.chips.find((x) => x.id === chipId);
+      if (chip) {
+        list.push({
+          id: `chip-${chipId}`,
+          test: (c) => c.chips.includes(chipId),
+          miss: emptyMiss,
+          near: (c) => nearOf(c, chip)
+        });
+      }
+    }
+    for (const key of ["type", "line"]) {
+      if (state[key].length) list.push({ id: key, test: (c) => state[key].includes(c[key]), miss: emptyMiss });
+    }
+    if (state.country.length) {
+      list.push({ id: "country", test: (c) => state.country.some((x) => c.countries.includes(x)), miss: emptyMiss });
+    }
+    if (state.process.length) {
+      list.push({ id: "process", test: (c) => state.process.some((x) => c.processes.includes(x)), miss: emptyMiss });
+    }
+    if (state.min != null || state.max != null) {
+      const lo = state.min ?? 0;
+      const hi = state.max ?? Infinity;
+      list.push({
+        id: "price",
+        test: (c) => c.price >= lo && c.price <= hi,
+        miss: emptyMiss,
+        near: (c) => (c.price < lo ? lo - c.price : c.price - hi) / 100
+      });
+    }
+    return list;
+  };
+
+  const countExact = (state) => {
+    const conds = buildConditions(state);
+    return coffees.filter((c) => !c.out && conds.every((cond) => cond.test(c))).length;
+  };
+
+  const SORTERS = {
+    popular: (a, b) => defaultOrder.get(a) - defaultOrder.get(b),
+    new: (a, b) => b.created.localeCompare(a.created) || defaultOrder.get(a) - defaultOrder.get(b),
+    soft: (a, b) => a.coded.acidity - b.coded.acidity || b.coded.density - a.coded.density || defaultOrder.get(a) - defaultOrder.get(b),
+    bright: (a, b) => b.coded.acidity - a.coded.acidity || a.coded.density - b.coded.density || defaultOrder.get(a) - defaultOrder.get(b),
+    expensive: (a, b) => b.price - a.price || defaultOrder.get(a) - defaultOrder.get(b),
+    cheap: (a, b) => a.price - b.price || defaultOrder.get(a) - defaultOrder.get(b)
   };
 
   function apply(push) {
-    const s = state(), K = conditions(s), R = rank([...coffees].sort(SORT[s.sort] || SORT.popular), K, { dist });
-    const any = K.length > 0, m = s.method && D.methods.find((x) => x.id === s.method), near = R.near.map((x) => x.c);
-    const shown = !any ? [...R.exact, ...R.rest] : R.empty ? near : R.exact;
-    for (const x of any && R.empty ? [heads.exact, heads.near, ...near] : shown) grid.append(x.el || x);
-    for (const c of coffees) shown.includes(c) ? c.el.removeAttribute("data-out") : (grid.append(c.el), c.el.setAttribute("data-out", ""));
-    heads.exact.hidden = !any || !R.empty; heads.exact.textContent = "Точно таких нет"; heads.near.hidden = !any || !R.empty || !near.length;
-    let big = !any && s.sort === "popular" ? 4 : 0;
+    const state = readFormState();
+    const conditions = buildConditions(state);
+    const ranked = rank([...coffees].sort(SORTERS[state.sort] || SORTERS.popular), conditions, { dist });
+    const hasFilter = conditions.length > 0;
+    const method = state.method && data.methods.find((m) => m.id === state.method);
+    const nearCoffees = ranked.near.map((entry) => entry.c);
+    const shown = !hasFilter ? [...ranked.exact, ...ranked.rest] : ranked.empty ? nearCoffees : ranked.exact;
+    const shownSet = new Set(shown);
+    const exactSet = new Set(ranked.exact);
+
+    const hidden = coffees.filter((c) => !shownSet.has(c));
+    const orderedNodes = [
+      ...(hasFilter && ranked.empty ? [heads.exact, heads.near, ...nearCoffees.map((c) => c.el)] : [...shown.map((c) => c.el), heads.exact, heads.near]),
+      ...hidden.map((c) => c.el)
+    ].filter(Boolean);
+    syncGridOrder(grid, orderedNodes);
+
+    for (const c of coffees) {
+      c.el.toggleAttribute("data-out", !shownSet.has(c));
+    }
+
+    if (heads.exact) {
+      heads.exact.hidden = !hasFilter || !ranked.empty;
+      heads.exact.textContent = "Точно таких нет";
+    }
+    if (heads.near) {
+      heads.near.hidden = !hasFilter || !ranked.empty || !nearCoffees.length;
+    }
+
+    let largeSlots = !hasFilter && state.sort === "popular" ? 4 : 0;
     for (const c of shown) {
-      c.el.classList.toggle("card--half", big > 0); c.el.classList.toggle("card--third", big <= 0); big--;
-      const fit = m && c.methods[m.id], fits = !!(fit && fit.ok), line = fits && R.exact.includes(c) ? `${fit.omni ? "Омни-обжарка" : `Обжарка ${ROAST[fit.roast]}`} · ${GRIND[fit.grind]}` : "";
-      c.tag.textContent = line; c.tag.hidden = !line; c.set.roast.value = fits ? fit.roast : ""; c.set.grind.value = fits ? fit.grind : "";
-      c.link.setAttribute("href", fits ? `${c.href}?${new URLSearchParams({ roast: fit.roast, grind: fit.grind })}` : c.href);
+      c.el.classList.toggle("card--half", largeSlots > 0);
+      c.el.classList.toggle("card--third", largeSlots <= 0);
+      largeSlots--;
+
+      const fitInfo = method && c.methods[method.id];
+      const fits = !!(fitInfo && fitInfo.ok);
+      const line =
+        fits && exactSet.has(c)
+          ? `${fitInfo.omni ? "Омни-обжарка" : `Обжарка ${ROAST_LABEL[fitInfo.roast]}`} · ${GRIND_LABEL[fitInfo.grind]}`
+          : "";
+      if (c.tag) {
+        c.tag.textContent = line;
+        c.tag.hidden = !line;
+      }
+      if (c.setInputs.roast) c.setInputs.roast.value = fits ? fitInfo.roast : "";
+      if (c.setInputs.grind) c.setInputs.grind.value = fits ? fitInfo.grind : "";
+      c.link.setAttribute(
+        "href",
+        fits ? `${c.href}?${new URLSearchParams({ roast: fitInfo.roast, grind: fitInfo.grind })}` : c.href
+      );
     }
-    const countOf = (name, value) => exactCount(name === "chip" ? { ...s, chip: [...new Set([...s.chip, value])] } : name === "method" || AXES.includes(name) ? { ...s, [name]: value } : { ...s, [name]: [value] });
-    for (const i of form.querySelectorAll("input[name]")) {
-      const label = i.closest("label"), nEl = label?.querySelector("[data-n]");
-      if (!nEl && !label?.classList.contains("check")) continue;
-      const v = countOf(i.name, i.value); if (nEl) nEl.textContent = v; label.toggleAttribute("data-none", v === 0);
+
+    const previewCount = (name, value) =>
+      countExact(
+        name === "chip"
+          ? { ...state, chip: [...new Set([...state.chip, value])] }
+          : name === "method" || axisIds.includes(name)
+            ? { ...state, [name]: value }
+            : { ...state, [name]: [value] }
+      );
+
+    for (const input of $$("input[name]", form)) {
+      const label = input.closest("label");
+      const countBadge = label && $("[data-n]", label);
+      if (!countBadge && !label?.classList.contains("check")) continue;
+      const n = previewCount(input.name, input.value);
+      if (countBadge) countBadge.textContent = String(n);
+      label.toggleAttribute("data-none", n === 0);
     }
-    for (const d of form.querySelectorAll("[data-filter]")) {
-      const v = d.querySelector("[data-filter-value]"), f = d.dataset.filter, picked = [...d.querySelectorAll("input:checked")].filter((i) => i.value).map((i) => i.closest("label").querySelector("span").textContent), nums = [...d.querySelectorAll('input[type="number"]')].map((i) => i.value);
-      let text = v.dataset.all, on = false;
-      if (f === "price") { if (nums[0] || nums[1]) { text = `${nums[0] || "…"} — ${nums[1] || "…"}`; on = true; } }
-      else if (f === "sort" || f === "method") { text = picked[0] || text; on = f === "sort" ? s.sort !== "popular" : !!s.method; }
-      else if (picked.length) { text = picked.map((t, j) => (j && f !== "country" && f !== "features" ? t.toLowerCase() : t[0].toUpperCase() + t.slice(1))).join(", "); on = true; }
-      v.textContent = text; d.toggleAttribute("data-active", on);
+
+    for (const cell of $$("[data-filter]", form)) {
+      const valueEl = $("[data-filter-value]", cell);
+      const filterId = cell.dataset.filter;
+      const picked = $$("input:checked", cell)
+        .filter((inp) => inp.value)
+        .map((inp) => inp.closest("label")?.querySelector("span")?.textContent || "")
+        .filter(Boolean);
+      const nums = $$('input[type="number"]', cell).map((inp) => inp.value);
+
+      let text = valueEl.dataset.all;
+      let active = false;
+      if (filterId === "price") {
+        if (nums[0] || nums[1]) {
+          text = `${nums[0] || "…"} — ${nums[1] || "…"}`;
+          active = true;
+        }
+      } else if (filterId === "sort" || filterId === "method") {
+        text = picked[0] || text;
+        active = filterId === "sort" ? state.sort !== "popular" : !!state.method;
+      } else if (picked.length) {
+        text = picked
+          .map((label, idx) => (idx && filterId !== "country" && filterId !== "features" ? label.toLowerCase() : cap(label)))
+          .join(", ");
+        active = true;
+      }
+      valueEl.textContent = text;
+      cell.toggleAttribute("data-active", active);
     }
-    reset.hidden = !any && s.sort === "popular";
-    if (push === true) status.textContent = !any ? `Все ${R.exact.length} кофе` : R.empty ? `Точно таких нет. Похожих: ${near.length}` : `Подходят ${R.exact.length}`;
-    write(push === true);
+
+    if (resetBtn) resetBtn.hidden = !hasFilter && state.sort === "popular";
+    if (push === true && statusEl) {
+      statusEl.textContent = !hasFilter
+        ? `Все ${ranked.exact.length} кофе`
+        : ranked.empty
+          ? `Точно таких нет. Похожих: ${nearCoffees.length}`
+          : `Подходят ${ranked.exact.length}`;
+    }
+    writeUrl(push === true);
   }
 
-  const tab = () => {
-    const id = location.hash.slice(1) || "all", what = SOON[id];
-    for (const t of document.querySelectorAll(".tab")) t.toggleAttribute("aria-current", false);
-    document.querySelector(`.tab[data-tab="${what || id === "kofe" ? id : "all"}"]`)?.setAttribute("aria-current", "page");
-    grid.hidden = form.hidden = !!what; soon.hidden = !what; if (what) soonWhat.textContent = what;
+  const syncTab = () => {
+    const hashId = location.hash.slice(1) || "all";
+    const soonText = SOON_TABS[hashId];
+    for (const tab of $$(".tab")) tab.removeAttribute("aria-current");
+    const activeId = soonText || hashId === "kofe" ? hashId : "all";
+    $(`.tab[data-tab="${CSS.escape(activeId)}"]`)?.setAttribute("aria-current", "page");
+    grid.hidden = form.hidden = !!soonText;
+    if (soonBanner) soonBanner.hidden = !soonText;
+    if (soonText && soonWhat) soonWhat.textContent = soonText;
   };
-  const rise = riseGrid(grid), changed = (push) => { apply(push); rise.deal(); };
-  let typing = 0;
-  form.addEventListener("change", (e) => { if (e.target.type !== "number") changed(true); });
-  form.addEventListener("input", (e) => { if (e.target.type === "number") { apply(!typing); clearTimeout(typing); typing = setTimeout(() => (typing = 0), 800); } });
-  form.addEventListener("submit", (e) => e.preventDefault());
-  form.addEventListener("reset", () => setTimeout(() => { changed(true); focusFrom(form.querySelector(".filter summary")); }));
-  addEventListener("hashchange", tab); addEventListener("popstate", () => { read(); apply(); });
-  addEventListener("qq:taste", (e) => {
-    const t = e.detail?.taste; if (!t) return; setYou(t);
-    if (!e.detail.show) return apply();
-    for (const el of form.elements) el.type === "checkbox" ? (el.checked = false) : el.type === "radio" ? (el.checked = (DEFAULT[el.name] ?? "") === el.value) : el.type === "number" && (el.value = "");
-    youBox.checked = true;
-    const m = t.answers.method && t.answers.method !== "none" && form.querySelector(`input[name="method"][value="${t.answers.method}"]`);
-    if (m) m.checked = true; changed(true);
+
+  const gridAnimator = riseGrid(grid);
+  const onFilterChange = (push) => {
+    apply(push);
+    gridAnimator.deal();
+  };
+
+  let priceTypingTimer = 0;
+  form.addEventListener("change", (e) => {
+    if (e.target.type !== "number") onFilterChange(true);
   });
-  read(); apply(); tab();
+  form.addEventListener("input", (e) => {
+    if (e.target.type !== "number") return;
+    apply(!priceTypingTimer);
+    clearTimeout(priceTypingTimer);
+    priceTypingTimer = setTimeout(() => {
+      priceTypingTimer = 0;
+    }, 800);
+  });
+  form.addEventListener("submit", (e) => e.preventDefault());
+  form.addEventListener("reset", () => {
+    setTimeout(() => {
+      onFilterChange(true);
+      focusFrom($(".filter summary", form));
+    });
+  });
+
+  addEventListener("hashchange", syncTab);
+  addEventListener("popstate", () => {
+    hydrateFromUrl();
+    apply(false);
+  });
+
+  addEventListener("qq:taste", (e) => {
+    const taste = e.detail?.taste;
+    if (!taste) return;
+    updateForYou(taste);
+    if (!e.detail.show) {
+      apply(false);
+      return;
+    }
+    for (const field of form.elements) {
+      if (field.type === "checkbox") field.checked = false;
+      else if (field.type === "radio") field.checked = (defaults[field.name] ?? "") === field.value;
+      else if (field.type === "number") field.value = "";
+    }
+    if (youCheckbox) youCheckbox.checked = true;
+    const methodId = taste.answers.method;
+    const methodRadio =
+      methodId && methodId !== "none" && $(`input[name="method"][value="${CSS.escape(methodId)}"]`, form);
+    if (methodRadio) methodRadio.checked = true;
+    onFilterChange(true);
+  });
+
+  hydrateFromUrl();
+  apply(false);
+  syncTab();
 }

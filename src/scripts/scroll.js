@@ -1,59 +1,148 @@
 // Scroll restoration across reloads/back-forward and scroll anchoring on viewport width resize.
 import { whenLoaded } from "site-kit/runtime/loaded.js";
 import { y, to, onScroll, watchSize, box } from "./scroller.js";
+import { cssPx } from "./dom.js";
+import { STORAGE_KEYS, loadSession, saveSession } from "./storage.js";
 
 export function initScroll() {
   if ("scrollRestoration" in history) {
     history.scrollRestoration = "manual";
-    const key = () => "qq-scroll:" + location.pathname + location.search;
-    let saved = null, t = 0;
-    try { saved = JSON.parse(sessionStorage.getItem(key())); } catch {}
-    const save = () => { try { sessionStorage.setItem(key(), JSON.stringify({ y: y() })); } catch {} };
-    onScroll(() => { clearTimeout(t); t = setTimeout(save, 150); });
-    addEventListener("pagehide", save);
-    const nav = performance.getEntriesByType?.("navigation")[0]?.type;
-    if (saved && (nav === "reload" || nav === "back_forward") && !location.hash) {
-      let mine = false; const go = () => to(saved.y); go();
-      const ro = "ResizeObserver" in window ? new ResizeObserver(() => { if (!mine && Math.abs(y() - saved.y) > 1) go(); }) : null;
-      const stop = () => { mine = true; ro?.disconnect(); };
-      for (const e of ["wheel", "touchstart", "keydown", "pointerdown"]) addEventListener(e, stop, { once: true, passive: true });
+    const key = () => STORAGE_KEYS.scrollPrefix + location.pathname + location.search;
+    const saved = loadSession(key(), {});
+    let saveTimer = 0;
+
+    const persistScroll = () => saveSession(key(), { y: y() });
+    onScroll(() => {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(persistScroll, 150);
+    });
+    addEventListener("pagehide", persistScroll);
+
+    const navType = performance.getEntriesByType?.("navigation")[0]?.type;
+    if (saved && typeof saved.y === "number" && (navType === "reload" || navType === "back_forward") && !location.hash) {
+      let userMoved = false;
+      const restore = () => to(saved.y);
+      restore();
+
+      const ro =
+        "ResizeObserver" in window
+          ? new ResizeObserver(() => {
+              if (!userMoved && Math.abs(y() - saved.y) > 1) restore();
+            })
+          : null;
+      const ac = new AbortController();
+      const stopRestoring = () => {
+        if (userMoved) return;
+        userMoved = true;
+        ro?.disconnect();
+        ac.abort();
+      };
+
+      for (const evt of ["wheel", "touchstart", "keydown", "pointerdown"]) {
+        addEventListener(evt, stopRestoring, { once: true, passive: true, signal: ac.signal });
+      }
       if (ro) watchSize(ro);
-      document.fonts?.ready.then(() => { if (!mine) go(); });
-      whenLoaded(() => { if (!mine) go(); setTimeout(stop, 1500); });
+      document.fonts?.ready.then(() => {
+        if (!userMoved) restore();
+      });
+      whenLoaded(() => {
+        if (!userMoved) restore();
+        setTimeout(stopRestoring, 1500);
+      });
     }
   }
 
-  // Keep visible block anchored on horizontal viewport resize
-  const line = () => (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 48) + 1;
-  const top = box || document.body;
-  const block = (el) => { while (el && el !== top && el !== document.body && (getComputedStyle(el).display.startsWith("inline") || !el.offsetHeight)) el = el.parentElement; return el; };
-  let anchor = null, resizing = 0, scrolling = 0, rest = 0, width = innerWidth;
-  const pick = () => {
-    if (resizing || "modal" in document.documentElement.dataset) return;
-    const y0 = line();
-    if (y() < 1) { anchor = { top: true }; return; }
-    for (let py = y0; py < innerHeight * 0.6; py += 24) for (const x of [innerWidth / 2, innerWidth / 4, innerWidth * 0.75]) {
-      let el = block(document.elementFromPoint(x, py));
-      if (!el || el === top || el === document.body || el.closest(".nav, .tabbar, dialog")) continue;
-      while (el.parentElement && el.parentElement !== top && el.parentElement !== document.body && el.parentElement.getBoundingClientRect().top >= y0 - 1) el = el.parentElement;
-      const r = el.getBoundingClientRect();
-      if (r.top >= y0 - 1) { anchor = { el, dy: r.top - y0 }; return; }
+  // Keep the visible block anchored across horizontal viewport resizes.
+  const anchorLine = () => cssPx("--nav-h", 48) + 1;
+  const pageRoot = box || document.body;
+
+  function nearestBlock(el) {
+    let cur = el;
+    while (cur && cur !== pageRoot && cur !== document.body && (getComputedStyle(cur).display.startsWith("inline") || !cur.offsetHeight)) {
+      cur = cur.parentElement;
     }
-    const el = block(document.elementFromPoint(innerWidth / 2, y0));
-    if (el && el !== top && el !== document.body) { const r = el.getBoundingClientRect(); anchor = { el, f: (y0 - r.top) / r.height }; }
-  };
-  const put = () => {
-    if (!anchor || scrolling) return;
-    if (anchor.top) { if (y()) to(0); return; }
+    return cur;
+  }
+
+  let anchor = null;
+  let resizingTimer = 0;
+  let scrollingTimer = 0;
+  let restTimer = 0;
+  let prevWidth = innerWidth;
+
+  function captureAnchor() {
+    if (resizingTimer || "modal" in document.documentElement.dataset) return;
+    const y0 = anchorLine();
+    if (y() < 1) {
+      anchor = { top: true };
+      return;
+    }
+
+    for (let py = y0; py < innerHeight * 0.6; py += 24) {
+      for (const px of [innerWidth / 2, innerWidth / 4, innerWidth * 0.75]) {
+        let el = nearestBlock(document.elementFromPoint(px, py));
+        if (!el || el === pageRoot || el === document.body || el.closest(".nav, .tabbar, dialog")) continue;
+        while (
+          el.parentElement &&
+          el.parentElement !== pageRoot &&
+          el.parentElement !== document.body &&
+          el.parentElement.getBoundingClientRect().top >= y0 - 1
+        ) {
+          el = el.parentElement;
+        }
+        const rect = el.getBoundingClientRect();
+        if (rect.top >= y0 - 1) {
+          anchor = { el, dy: rect.top - y0 };
+          return;
+        }
+      }
+    }
+
+    const fallbackEl = nearestBlock(document.elementFromPoint(innerWidth / 2, y0));
+    if (fallbackEl && fallbackEl !== pageRoot && fallbackEl !== document.body) {
+      const rect = fallbackEl.getBoundingClientRect();
+      if (rect.height > 0) anchor = { el: fallbackEl, frac: (y0 - rect.top) / rect.height };
+    }
+  }
+
+  function applyAnchor() {
+    if (!anchor || scrollingTimer) return;
+    if (anchor.top) {
+      if (y()) to(0);
+      return;
+    }
     if (!anchor.el.isConnected) return;
-    const r = anchor.el.getBoundingClientRect(), y0 = line(), d = "dy" in anchor ? r.top - y0 - anchor.dy : r.top + anchor.f * r.height - y0;
-    if (Math.abs(d) >= 1) to(y() + d);
-  };
-  onScroll(() => { if (resizing) return; clearTimeout(scrolling); clearTimeout(rest); scrolling = setTimeout(() => { scrolling = 0; }, 150); rest = setTimeout(pick, 160); });
-  addEventListener("resize", () => {
-    if (innerWidth === width) return; width = innerWidth;
-    put(); requestAnimationFrame(() => { put(); requestAnimationFrame(put); });
-    clearTimeout(resizing); resizing = setTimeout(() => { resizing = 0; pick(); }, 400);
+    const rect = anchor.el.getBoundingClientRect();
+    const y0 = anchorLine();
+    const delta = "dy" in anchor ? rect.top - y0 - anchor.dy : rect.top + anchor.frac * rect.height - y0;
+    if (Math.abs(delta) >= 1) to(y() + delta);
+  }
+
+  onScroll(() => {
+    if (resizingTimer) return;
+    clearTimeout(scrollingTimer);
+    clearTimeout(restTimer);
+    scrollingTimer = setTimeout(() => {
+      scrollingTimer = 0;
+    }, 150);
+    restTimer = setTimeout(captureAnchor, 160);
   });
-  whenLoaded(pick); pick();
+
+  addEventListener("resize", () => {
+    if (innerWidth === prevWidth) return;
+    prevWidth = innerWidth;
+    applyAnchor();
+    requestAnimationFrame(() => {
+      applyAnchor();
+      requestAnimationFrame(applyAnchor);
+    });
+    clearTimeout(resizingTimer);
+    resizingTimer = setTimeout(() => {
+      resizingTimer = 0;
+      captureAnchor();
+    }, 400);
+  });
+
+  whenLoaded(captureAnchor);
+  captureAnchor();
 }

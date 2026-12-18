@@ -1,236 +1,710 @@
 // Build src/data/taste.json: coffee taste positions, directions, "what to take next", and drink anchors.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { resolve, dirname } from "node:path";
+import { isMain, PROCESS_PATTERNS, processCodes, readJson, readText, stripNotes, writeJsonIfChanged } from "./lib.mjs";
 import { parseCsv, build as buildProducts } from "./data.mjs";
 import { WEIGHTS, AXES, familyMatrix, distance } from "../src/scripts/taste.js";
 import { cap, and } from "../src/scripts/util.js";
 
-const root = resolve(import.meta.dirname, ".."), read = (f) => readFileSync(resolve(root, f), "utf8");
-const FLAV = JSON.parse(read("data/flavours.json")), FAM = new Map(FLAV.families.map((f) => [f.id, f]));
-const S = familyMatrix(FLAV.families, FLAV.similarity), OUT = new Set(JSON.parse(read("data/site.json")).shop.unavailable);
+const OUT_PATH = "src/data/taste.json";
 
-export const RULES = { step: 0.45, overshoot: 0.4, far: 1.6, neighbours: 5, milkBonus: 0.25, lift: 0.2, unusualLift: { experimental: 0.3, wetHull: 0.2, excelsa: 0.2, robusta: -0.1, families: 0.1 }, swap: 0.3, unusualFrom: 2, softerBody: 1, softerWild: 0.5, roastGap: 0.35 };
+export const RULES = {
+  step: 0.45,
+  overshoot: 0.4,
+  far: 1.6,
+  neighbours: 5,
+  milkBonus: 0.25,
+  lift: 0.2,
+  unusualLift: { experimental: 0.3, wetHull: 0.2, excelsa: 0.2, robusta: -0.1, families: 0.1 },
+  swap: 0.3,
+  unusualFrom: 2,
+  softerBody: 1,
+  softerWild: 0.5,
+  roastGap: 0.35
+};
+
 export const DIRECTIONS = [
-  { id: "brighter", axis: "bright", sign: 1, ru: "Ярче" }, { id: "softer", axis: "bright", sign: -1, ru: "Мягче" },
-  { id: "denser", axis: "body", sign: 1, ru: "Плотнее" }, { id: "lighter", axis: "body", sign: -1, ru: "Легче" },
-  { id: "unusual", axis: "unusual", sign: 1, ru: "Необычнее" }, { id: "classic", axis: "unusual", sign: -1, ru: "Классичнее" }
+  { id: "brighter", axis: "bright", sign: 1, ru: "Ярче" },
+  { id: "softer", axis: "bright", sign: -1, ru: "Мягче" },
+  { id: "denser", axis: "body", sign: 1, ru: "Плотнее" },
+  { id: "lighter", axis: "body", sign: -1, ru: "Легче" },
+  { id: "unusual", axis: "unusual", sign: 1, ru: "Необычнее" },
+  { id: "classic", axis: "unusual", sign: -1, ru: "Классичнее" }
 ];
-const AXIS = { bright: ["acidity", "кислотность"], body: ["density", "плотность"], unusual: ["ferment", "фермент"], sweet: ["sweetness", "сладость"] };
-const PROC = [["semi-anaerobic", /полуанаэроб/i], ["anaerobic", /(^|[^у])анаэроб/i], ["culturing", /культуринг|ко-?фермент|culturing/i], ["natural", /натурал/i], ["washed", /мыт/i], ["honey", /хани|honey|pulped/i], ["wet-hull", /вэт-халл|wet-?hull|гилинг/i], ["decaf", /декаф/i], ["ice", /\bice\b/i]];
-const EXP = new Set(["semi-anaerobic", "anaerobic", "culturing"]);
-const PROC_RU = { natural: "натуральная", washed: "мытая", honey: "хани", "semi-anaerobic": "полуанаэробная", anaerobic: "анаэробная", culturing: "культуринг", "wet-hull": "вэт-халл", decaf: "декаф", ice: "ice" };
 
-const strip = (s) => (s || "").replace(/\s*\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
-const procCodes = (s) => PROC.filter(([, re]) => re.test(strip(s))).map(([c]) => c);
-const normName = (s) => strip(s).toLowerCase().replace(/ё/g, "е").replace(/[-–—.,()«»"'/]+/g, " ").replace(/\s+/g, " ").trim();
-const lotsOf = (s) => strip(s).split(";").map((x) => x.trim()).filter(Boolean).map((x) => { const i = x.lastIndexOf("—"), sh = i < 0 ? "" : x.slice(i + 1); return { lot: normName(i < 0 ? x : x.slice(0, i)), share: parseInt(sh, 10) || 100, decaf: /декаф|decaf/i.test(sh) }; });
-const lev = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); return d[a.length][b.length]; };
-const sameGreen = (x, y) => { const A = lotsOf(x).sort((p, q) => p.lot.localeCompare(q.lot)), B = lotsOf(y).sort((p, q) => p.lot.localeCompare(q.lot)); return A.length > 0 && A.length === B.length && A.every((a, i) => a.share === B[i].share && lev(a.lot, B[i].lot) <= 2); };
-const namePrefix = (a, b) => { const x = normName(a), y = normName(b); return x !== y && (x.startsWith(y + " ") || y.startsWith(x + " ")); };
-const num = (x) => String(+(+x).toFixed(1)).replace(".", ",");
-const processOf = (cs) => cs.includes("wet-hull") ? { wethull: 1 } : cs.includes("honey") || cs.includes("culturing") ? { washed: 0.5, natural: 0.5 } : cs.includes("natural") ? { natural: 1 } : cs.includes("washed") ? { washed: 1 } : null;
-const lean = (prof, key) => Object.entries(prof).reduce((s, [f, w]) => s + w * FAM.get(f)[key], 0);
-const unmapped = new Set();
+const AXIS_INFO = {
+  bright: ["acidity", "кислотность"],
+  body: ["density", "плотность"],
+  unusual: ["ferment", "фермент"],
+  sweet: ["sweetness", "сладость"]
+};
 
-function flavourOf(descriptors) {
-  const prof = {};
-  for (const d of descriptors) {
-    const m = FLAV.descriptors[d];
-    if (!m) { unmapped.add(d); continue; }
-    for (const [f, w] of Object.entries(typeof m === "string" ? { [m]: 1 } : m)) {
-      if (!FAM.has(f)) throw new Error(`flavours.json: «${d}» → unknown family ${f}`);
-      prof[f] = (prof[f] || 0) + w;
+const EXPERIMENTAL_CODES = new Set(["semi-anaerobic", "anaerobic", "culturing"]);
+const PROCESS_RU = Object.fromEntries(PROCESS_PATTERNS.map((p) => [p.code, p.ru]));
+const DIRECTION_BY_ID = new Map(DIRECTIONS.map((dir) => [dir.id, dir]));
+
+const normalizeName = (text) =>
+  stripNotes(text)
+    .toLowerCase()
+    .replace(/ё/g, "е")
+    .replace(/[-–—.,()«»"'/]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+function parseLots(greenText) {
+  return stripNotes(greenText)
+    .split(";")
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => {
+      const dash = part.lastIndexOf("—");
+      const sharePart = dash < 0 ? "" : part.slice(dash + 1);
+      return {
+        lot: normalizeName(dash < 0 ? part : part.slice(0, dash)),
+        share: parseInt(sharePart, 10) || 100,
+        decaf: /декаф|decaf/i.test(sharePart)
+      };
+    });
+}
+
+function levenshtein(a, b) {
+  const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      dp[i][j] = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] + (a[i - 1] !== b[j - 1] ? 1 : 0)
+      );
     }
   }
-  const sum = Object.values(prof).reduce((s, x) => s + x, 0);
-  for (const f in prof) prof[f] = +(prof[f] / sum).toFixed(3);
-  return prof;
+  return dp[a.length][b.length];
 }
 
-function position(p, row, lotProcess) {
-  for (const k of ["acidity", "density", "sweetness", "ferment"]) if (p.taste[k] == null) throw new Error(`taste: ${p.name} has no ${k}`);
-  const flavour = flavourOf(p.descriptors), codes = procCodes(row["Обработка"]), text = `${p.short} ${p.about.join(" ")}`;
-  const robusta = p.composition.some((c) => /робуст/i.test(c.lot)), excelsa = /эксцельс|excelsa/i.test(text), L = RULES.unusualLift;
-  const lifts = {
-    bright: +(RULES.lift * lean(flavour, "bright")).toFixed(3),
-    unusual: +((codes.some((c) => EXP.has(c)) ? L.experimental : 0) + (codes.includes("wet-hull") ? L.wetHull : 0) + (excelsa ? L.excelsa : 0) + (robusta ? L.robusta : 0) + L.families * lean(flavour, "unusual")).toFixed(3)
-  };
-  let process = processOf(codes);
-  if (p.type === "Смесь") {
-    const out = {}; let known = 0;
-    for (const c of p.composition) { const q = lotProcess.get(c.lot.toLowerCase()); if (!q) continue; for (const [k, w] of Object.entries(q)) out[k] = (out[k] || 0) + w * c.share; known += c.share; }
-    process = known ? Object.fromEntries(Object.entries(out).map(([k, v]) => [k, +(v / known).toFixed(3)])) : null;
-  }
-  const decaf = codes.includes("decaf") || /декаф|decaf|лоукаф|lowcaf/i.test(p.name) || p.composition.reduce((s, c) => s + (c.decaf ? c.share || 0 : 0), 0) >= 50;
-  return { bright: +(p.taste.acidity + lifts.bright).toFixed(3), body: p.taste.density, unusual: +(p.taste.ferment + lifts.unusual).toFixed(3), sweet: p.taste.sweetness, flavour, lifts, codes, process, robusta, excelsa, decaf };
+function sameGreenCoffee(left, right) {
+  const lotsA = parseLots(left).sort((p, q) => p.lot.localeCompare(q.lot));
+  const lotsB = parseLots(right).sort((p, q) => p.lot.localeCompare(q.lot));
+  return (
+    lotsA.length > 0 &&
+    lotsA.length === lotsB.length &&
+    lotsA.every((lotA, idx) => lotA.share === lotsB[idx].share && levenshtein(lotA.lot, lotsB[idx].lot) <= 2)
+  );
 }
 
-export function model() {
-  const rows = parseCsv(read("data/products.csv")), { products } = buildProducts(), lotProcess = new Map();
-  for (const r of rows) {
-    const comp = strip(r["Состав зеленого кофе"]).split(";").map((x) => x.trim()).filter(Boolean), q = processOf(procCodes(r["Обработка"]));
-    if (comp.length === 1 && q && !lotProcess.has(comp[0].split("—")[0].trim().toLowerCase())) lotProcess.set(comp[0].split("—")[0].trim().toLowerCase(), q);
+function isNamePrefix(a, b) {
+  const normA = normalizeName(a);
+  const normB = normalizeName(b);
+  return normA !== normB && (normA.startsWith(normB + " ") || normB.startsWith(normA + " "));
+}
+
+const formatNum = (value) => String(+(+value).toFixed(1)).replace(".", ",");
+
+function processProfile(codes) {
+  if (codes.includes("wet-hull")) return { wethull: 1 };
+  if (codes.includes("honey") || codes.includes("culturing")) return { washed: 0.5, natural: 0.5 };
+  if (codes.includes("natural")) return { natural: 1 };
+  if (codes.includes("washed")) return { washed: 1 };
+  return null;
+}
+
+const stemWord = (word) => word.toLowerCase().replace(/ё/g, "е").slice(0, 5);
+const isContentWord = (word) =>
+  word.length >= 3 && !/^(сушен|сладк|темны|желты|черны|зелен|молоч|красн|ягодн|косто|с$|и$)/i.test(word);
+
+function descriptorStems(coffee) {
+  return new Set(coffee.descriptors.flatMap((d) => d.split(/\s+/)).filter(isContentWord).map(stemWord));
+}
+
+function formatRoastLabel(roast) {
+  if (roast === "Фильтр") return "под фильтр";
+  if (roast === "Омни") return "омни";
+  return "под эспрессо";
+}
+
+/** Build the complete coffee taste model and verify all model invariants. */
+export function model({
+  rows = parseCsv(readText("data/products.csv")),
+  products = buildProducts({ rows }).products,
+  flavours = readJson("data/flavours.json"),
+  site = readJson("data/site.json")
+} = {}) {
+  const familyById = new Map(flavours.families.map((fam) => [fam.id, fam]));
+  const similarity = familyMatrix(flavours.families, flavours.similarity);
+  const unavailable = new Set(site.shop.unavailable);
+  const unmapped = new Set();
+
+  const lean = (profile, key) =>
+    Object.entries(profile).reduce((sum, [famId, weight]) => sum + weight * familyById.get(famId)[key], 0);
+
+  function flavourProfile(descriptors) {
+    const profile = {};
+    for (const descriptor of descriptors) {
+      const mapping = flavours.descriptors[descriptor];
+      if (!mapping) {
+        unmapped.add(descriptor);
+        continue;
+      }
+      const weights = typeof mapping === "string" ? { [mapping]: 1 } : mapping;
+      for (const [famId, weight] of Object.entries(weights)) {
+        if (!familyById.has(famId)) {
+          throw new Error(`flavours.json: «${descriptor}» → unknown family ${famId}`);
+        }
+        profile[famId] = (profile[famId] || 0) + weight;
+      }
+    }
+    const total = Object.values(profile).reduce((sum, x) => sum + x, 0);
+    if (total > 0) {
+      for (const famId of Object.keys(profile)) {
+        profile[famId] = +(profile[famId] / total).toFixed(3);
+      }
+    }
+    return profile;
   }
-  const coffees = products.map((p) => {
-    const row = rows.find((r) => r["ID"] === p.id), green = row["Состав зеленого кофе"];
+
+  function computePosition(product, row, lotProcess) {
+    for (const key of ["acidity", "density", "sweetness", "ferment"]) {
+      if (product.taste[key] == null) throw new Error(`taste: ${product.name} has no ${key}`);
+    }
+    const flavour = flavourProfile(product.descriptors);
+    const codes = processCodes(row["Обработка"]);
+    const fullText = `${product.short} ${product.about.join(" ")}`;
+    const robusta = product.composition.some((c) => /робуст/i.test(c.lot));
+    const excelsa = /эксцельс|excelsa/i.test(fullText);
+    const liftCfg = RULES.unusualLift;
+
+    const lifts = {
+      bright: +(RULES.lift * lean(flavour, "bright")).toFixed(3),
+      unusual: +(
+        (codes.some((c) => EXPERIMENTAL_CODES.has(c)) ? liftCfg.experimental : 0) +
+        (codes.includes("wet-hull") ? liftCfg.wetHull : 0) +
+        (excelsa ? liftCfg.excelsa : 0) +
+        (robusta ? liftCfg.robusta : 0) +
+        liftCfg.families * lean(flavour, "unusual")
+      ).toFixed(3)
+    };
+
+    let process = processProfile(codes);
+    if (product.type === "Смесь") {
+      const blended = {};
+      let knownShare = 0;
+      for (const component of product.composition) {
+        const compProcess = lotProcess.get(component.lot.toLowerCase());
+        const share = component.share || 0;
+        if (!compProcess || !share) continue;
+        for (const [key, weight] of Object.entries(compProcess)) {
+          blended[key] = (blended[key] || 0) + weight * share;
+        }
+        knownShare += share;
+      }
+      process = knownShare
+        ? Object.fromEntries(Object.entries(blended).map(([key, val]) => [key, +(val / knownShare).toFixed(3)]))
+        : null;
+    }
+
+    const decafShare = product.composition.reduce((sum, c) => sum + (c.decaf ? c.share || 0 : 0), 0);
+    const decaf = codes.includes("decaf") || /декаф|decaf|лоукаф|lowcaf/i.test(product.name) || decafShare >= 50;
+
     return {
-      id: p.id, slug: p.slug, name: p.name, short: p.short, line: p.line, type: p.type, green,
-      group: lotsOf(green).map((x) => `${x.lot}:${x.share}`).sort().join("+"), countries: p.countries,
-      roasts: [...new Set(p.roasts.map((r) => r.use))], use: p.use, descriptors: p.descriptors, composition: p.composition,
-      coded: { ...p.taste }, ...position(p, row, lotProcess)
+      bright: +(product.taste.acidity + lifts.bright).toFixed(3),
+      body: product.taste.density,
+      unusual: +(product.taste.ferment + lifts.unusual).toFixed(3),
+      sweet: product.taste.sweetness,
+      flavour,
+      lifts,
+      codes,
+      process,
+      robusta,
+      excelsa,
+      decaf
+    };
+  }
+
+  const rowById = new Map();
+  const lotProcess = new Map();
+  for (const row of rows) {
+    if (row["На сайте"] === "Да" && !rowById.has(row["ID"])) rowById.set(row["ID"], row);
+    const components = stripNotes(row["Состав зеленого кофе"])
+      .split(";")
+      .map((x) => x.trim())
+      .filter(Boolean);
+    const proc = processProfile(processCodes(row["Обработка"]));
+    if (components.length === 1 && proc) {
+      const lotKey = components[0].split("—")[0].trim().toLowerCase();
+      if (!lotProcess.has(lotKey)) lotProcess.set(lotKey, proc);
+    }
+  }
+  for (const row of rows) {
+    if (!rowById.has(row["ID"])) rowById.set(row["ID"], row);
+  }
+
+  const coffees = products.map((product) => {
+    const row = rowById.get(product.id);
+    if (!row) throw new Error(`taste: product "${product.name}" (ID ${product.id}) missing from CSV rows`);
+    const green = row["Состав зеленого кофе"];
+    return {
+      id: product.id,
+      slug: product.slug,
+      name: product.name,
+      short: product.short,
+      line: product.line,
+      type: product.type,
+      green,
+      group: parseLots(green)
+        .map((lot) => `${lot.lot}:${lot.share}`)
+        .sort()
+        .join("+"),
+      countries: product.countries,
+      roasts: [...new Set(product.roasts.map((r) => r.use))],
+      use: product.use,
+      descriptors: product.descriptors,
+      composition: product.composition,
+      coded: { ...product.taste },
+      ...computePosition(product, row, lotProcess)
     };
   });
-  for (const a of coffees) for (const b of coffees) if (a.group !== b.group && (sameGreen(a.green, b.green) || namePrefix(a.name, b.name))) {
-    const old = b.group; for (const c of coffees) if (c.group === old) c.group = a.group;
+
+  // Merge groups for coffees sharing identical green lots or prefix-related names (relabels).
+  for (const a of coffees) {
+    for (const b of coffees) {
+      if (a.group !== b.group && (sameGreenCoffee(a.green, b.green) || isNamePrefix(a.name, b.name))) {
+        const oldGroup = b.group;
+        for (const c of coffees) {
+          if (c.group === oldGroup) c.group = a.group;
+        }
+      }
+    }
   }
-  const by = new Map(coffees.map((c) => [c.slug, c])), D = (a, b, opt) => distance(a, b, S, opt);
-  const alt = (a, b) => a.slug !== b.slug && a.group !== b.group && (a.decaf || !b.decaf);
+
+  const bySlug = new Map(coffees.map((c) => [c.slug, c]));
+  const dist = (a, b, opt) => distance(a, b, similarity, opt);
+  const isAlternative = (a, b) => a.slug !== b.slug && a.group !== b.group && (a.decaf || !b.decaf);
   const sharesRoast = (a, b) => a.roasts.some((r) => b.roasts.includes(r));
-  const dirBy = (id) => DIRECTIONS.find((d) => d.id === id);
 
-  for (const c of coffees) {
-    const others = coffees.filter((o) => alt(c, o));
-    c.neighbours = others.map((o) => ({ o, d: D(c, o) })).sort((x, y) => x.d - y.d).slice(0, RULES.neighbours).map(({ o, d }) => ({ slug: o.slug, d: +d.toFixed(3), far: d > RULES.far }));
-    c.directions = {};
+  for (const coffee of coffees) {
+    const others = coffees.filter((other) => isAlternative(coffee, other));
+    coffee.neighbours = others
+      .map((other) => ({ other, d: dist(coffee, other) }))
+      .sort((x, y) => x.d - y.d)
+      .slice(0, RULES.neighbours)
+      .map(({ other, d }) => ({ slug: other.slug, d: +d.toFixed(3), far: d > RULES.far }));
+
+    coffee.directions = {};
     for (const dir of DIRECTIONS) {
-      const cands = others.map((o) => {
-        const step = dir.sign * (o[dir.axis] - c[dir.axis]); if (step < RULES.step) return null;
-        const rest = D(c, o, { skip: dir.axis });
-        return { o, rest, score: rest + RULES.overshoot * Math.max(0, step - 1) - (dir.id === "denser" && o.use.includes("Молочные напитки") ? RULES.milkBonus : 0) };
-      }).filter(Boolean).sort((x, y) => x.score - y.score);
-      c.directions[dir.id] = cands.length ? { slug: cands[0].o.slug, ranked: cands.slice(0, 4).map((x) => ({ slug: x.o.slug, score: +x.score.toFixed(3), far: x.rest > RULES.far })) } : { edge: true };
+      const candidates = others
+        .map((other) => {
+          const step = dir.sign * (other[dir.axis] - coffee[dir.axis]);
+          if (step < RULES.step) return null;
+          const rest = dist(coffee, other, { skip: dir.axis });
+          const milkAdj = dir.id === "denser" && other.use.includes("Молочные напитки") ? RULES.milkBonus : 0;
+          return {
+            other,
+            rest,
+            score: rest + RULES.overshoot * Math.max(0, step - 1) - milkAdj
+          };
+        })
+        .filter(Boolean)
+        .sort((x, y) => x.score - y.score);
+
+      coffee.directions[dir.id] = candidates.length
+        ? {
+            slug: candidates[0].other.slug,
+            ranked: candidates.slice(0, 4).map((item) => ({
+              slug: item.other.slug,
+              score: +item.score.toFixed(3),
+              far: item.rest > RULES.far
+            }))
+          }
+        : { edge: true };
     }
   }
 
-  const stem = (w) => w.toLowerCase().replace(/ё/g, "е").slice(0, 5);
-  const ok = (w) => w.length >= 3 && !/^(сушен|сладк|темны|желты|черны|зелен|молоч|красн|ягодн|косто|с$|и$)/i.test(w);
-  const words = (c) => new Set(c.descriptors.flatMap((d) => d.split(/\s+/)).filter(ok).map(stem));
-  const otherDiff = (a, b, skip) => ["bright", "body", "unusual", "sweet"].filter((k) => k !== skip).map((k) => ({ k, d: b.coded[AXIS[k][0]] - a.coded[AXIS[k][0]] })).filter(({ k, d }) => (k === "sweet" ? Math.abs(d) >= 2 : Math.abs(d) >= 0.5)).sort((x, y) => Math.abs(y.d) * WEIGHTS[y.k] - Math.abs(x.d) * WEIGHTS[x.k]).find((x) => x.k !== "sweet");
-  function moveLine(a, b, id, far = false) {
-    const vs = (k) => `${AXIS[k][1]} ${num(b.coded[AXIS[k][0]])} вместо ${num(a.coded[AXIS[k][0]])}`, bits = [];
-    if (id === "similar") {
-      const same = ["bright", "body"].filter((k) => a.coded[AXIS[k][0]] === b.coded[AXIS[k][0]]);
-      if (same.length) bits.push(same.length === 2 ? "та же кислотность и плотность" : `та же ${AXIS[same[0]][1]}`);
-      const diff = otherDiff(a, b, null); if (diff) bits.push(vs(diff.k));
+  const stemsBySlug = new Map(coffees.map((c) => [c.slug, descriptorStems(c)]));
+
+  function secondaryDiff(from, to, skipAxis) {
+    return ["bright", "body", "unusual", "sweet"]
+      .filter((key) => key !== skipAxis)
+      .map((key) => ({ key, diff: to.coded[AXIS_INFO[key][0]] - from.coded[AXIS_INFO[key][0]] }))
+      .filter(({ key, diff }) => (key === "sweet" ? Math.abs(diff) >= 2 : Math.abs(diff) >= 0.5))
+      .sort((x, y) => Math.abs(y.diff) * WEIGHTS[y.key] - Math.abs(x.diff) * WEIGHTS[x.key])
+      .find((entry) => entry.key !== "sweet");
+  }
+
+  function moveLine(from, to, moveId, far = false) {
+    const compareAxis = (key) =>
+      `${AXIS_INFO[key][1]} ${formatNum(to.coded[AXIS_INFO[key][0]])} вместо ${formatNum(from.coded[AXIS_INFO[key][0]])}`;
+    const parts = [];
+
+    if (moveId === "similar") {
+      const sameAxes = ["bright", "body"].filter((k) => from.coded[AXIS_INFO[k][0]] === to.coded[AXIS_INFO[k][0]]);
+      if (sameAxes.length) {
+        parts.push(sameAxes.length === 2 ? "та же кислотность и плотность" : `та же ${AXIS_INFO[sameAxes[0]][1]}`);
+      }
+      const diff = secondaryDiff(from, to, null);
+      if (diff) parts.push(compareAxis(diff.key));
     } else {
-      const dir = dirBy(id);
-      if (Math.abs(b.coded[AXIS[dir.axis][0]] - a.coded[AXIS[dir.axis][0]]) >= 0.5) bits.push(vs(dir.axis));
-      else {
-        const more = dir.sign > 0 ? b : a, p = more.codes.filter((x) => EXP.has(x) || x === "wet-hull").map((x) => PROC_RU[x]);
-        bits.push(dir.sign > 0 ? (p.length ? `обработка ${and(p)}` : more.excelsa ? "другой вид кофе, эксцельса" : "вкус менее привычный") : (p.length ? `без обработки «${and(p)}»` : more.excelsa ? "арабика, не эксцельса" : "вкус привычнее"));
-      }
-      const other = otherDiff(a, b, dir.axis); if (other) bits.push(vs(other.k));
-    }
-    const A = new Map(a.composition.map((x) => [normName(x.lot), x])), B = new Map(b.composition.map((x) => [normName(x.lot), x]));
-    const l = [...B.keys()].filter((k) => A.has(k)).sort((p, q) => (B.get(q).share || 0) - (B.get(p).share || 0))[0];
-    if (l) { const x = A.get(l).share || 100, y = B.get(l).share || 100; bits.push(x < 100 && y < 100 ? `в обоих ${B.get(l).lot}` : x < 100 ? `он есть в этой смеси (${x}%)` : `в нём ${y}% этого кофе`); }
-    const has = (c, d) => d.split(/\s+/).some((w) => ok(w) && words(c).has(stem(w)));
-    const pair = (d) => b.descriptors.find((e) => e.split(/\s+/).some((w) => ok(w) && new Set(d.split(/\s+/).filter(ok).map(stem)).has(stem(w))));
-    const mine = a.descriptors.filter((d) => has(b, d)).map((d) => { const e = pair(d); return e && e.length < d.length ? e : d; });
-    const theirs = b.descriptors.filter((d) => !has(a, d)), low = (xs) => xs.map((d) => d.toLowerCase());
-    bits.push(mine.length ? `тоже ${low(mine).slice(0, 2).join(", ")}${theirs.length ? `; также добавляются ${low(theirs).slice(0, 2).join(", ")}` : ""}` : low(b.descriptors).slice(0, 3).join(", "));
-    if (!sharesRoast(a, b)) bits.push(`обжарка только ${b.roasts.map((r) => (r === "Фильтр" ? "под фильтр" : "под эспрессо")).join(" и ")}`);
-    if (a.decaf && !b.decaf) bits.push("с кофеином");
-    if (far) bits.push("в остальном заметно другой");
-    return cap(bits.join(" · "));
-  }
-  function moveCands(c, id) {
-    const others = coffees.filter((o) => alt(c, o) && !OUT.has(o.slug)), roast = (o) => (sharesRoast(c, o) ? 0 : RULES.roastGap);
-    if (id === "similar") return others.map((o) => { const d = D(c, o); return { o, rest: d, score: d + roast(o), far: d > RULES.far }; }).sort((x, y) => x.score - y.score);
-    const dir = dirBy(id);
-    return others.map((o) => {
-      const step = dir.sign * (o[dir.axis] - c[dir.axis]);
-      if ((id === "classic" && !(o.coded.ferment === 0 && !o.codes.some((x) => EXP.has(x)))) || step < RULES.step) return null;
-      if (id === "softer" && (o.coded.density - c.coded.density > RULES.softerBody || o.unusual - c.unusual > RULES.softerWild)) return { o, wild: true };
-      const rest = D(c, o, { skip: dir.axis });
-      return { o, rest, far: rest > RULES.far, score: rest + RULES.overshoot * Math.max(0, step - 1) + roast(o) };
-    }).filter(Boolean).sort((x, y) => (x.wild ? 1 : 0) - (y.wild ? 1 : 0) || x.score - y.score);
-  }
-  for (const c of coffees) {
-    const unusualSide = c.coded.ferment >= RULES.unusualFrom ? "classic" : "unusual", otherUnusual = unusualSide === "unusual" ? "classic" : "unusual";
-    const used = new Map(), moves = [], near = moveCands(c, "similar"), sim = near.find((x) => !x.far);
-    const push = (slug, obj) => { used.set(slug, moves.length); moves.push({ slug, ...obj }); };
-    sim ? push(sim.o.slug, { id: "similar", label: "Похожий", line: moveLine(c, sim.o, "similar") }) : moves.push({ id: "similar", label: "Похожий", edge: true });
-    const taken = new Set([unusualSide]);
-    for (const id0 of ["softer", "brighter", unusualSide]) {
-      let id = id0, cands = moveCands(c, id).filter((x) => !x.wild);
-      if (!cands.length) {
-        for (const f of ["lighter", "denser", otherUnusual, "similar2"]) {
-          if (taken.has(f)) continue;
-          const fd = dirBy(f);
-          if (fd && moves.some((m) => m.slug && fd.sign * (by.get(m.slug)[fd.axis] - c[fd.axis]) >= RULES.step)) continue;
-          const okC = (f === "similar2" ? near.slice(1) : moveCands(c, f)).filter((x) => !x.wild && !x.far && !used.has(x.o.slug));
-          if (okC.length) { id = f; cands = okC; break; }
-        }
-        if (id === id0) { moves.push({ id, label: dirBy(id).ru, edge: true }); continue; }
-        taken.add(id);
-      }
-      const label = id === "similar2" ? "Тоже похожий" : dirBy(id).ru;
-      let pick = cands[0];
-      if (used.has(pick.o.slug)) {
-        const altP = cands.find((r) => !used.has(r.o.slug));
-        if (altP && !altP.far && altP.score <= pick.score + RULES.swap) pick = altP;
-        else {
-          const m = moves[used.get(pick.o.slug)], key = moveLine(c, pick.o, id).split(" · ")[0];
-          if (!m.line.toLowerCase().includes(key.toLowerCase())) { const [first, ...rest] = m.line.split(" · "); m.line = [first, key.toLowerCase(), ...rest].join(" · "); }
-          m.also = [...(m.also || []), { id, label }]; moves.push({ id, label, sharedWith: m.id }); continue;
+      const dir = DIRECTION_BY_ID.get(moveId);
+      if (Math.abs(to.coded[AXIS_INFO[dir.axis][0]] - from.coded[AXIS_INFO[dir.axis][0]]) >= 0.5) {
+        parts.push(compareAxis(dir.axis));
+      } else {
+        const more = dir.sign > 0 ? to : from;
+        const procLabels = more.codes
+          .filter((code) => EXPERIMENTAL_CODES.has(code) || code === "wet-hull")
+          .map((code) => PROCESS_RU[code]);
+        if (dir.sign > 0) {
+          parts.push(
+            procLabels.length
+              ? `обработка ${and(procLabels)}`
+              : more.excelsa
+                ? "другой вид кофе, эксцельса"
+                : "вкус менее привычный"
+          );
+        } else {
+          parts.push(
+            procLabels.length
+              ? `без обработки «${and(procLabels)}»`
+              : more.excelsa
+                ? "арабика, не эксцельса"
+                : "вкус привычнее"
+          );
         }
       }
-      push(pick.o.slug, { id, label, far: pick.far, line: moveLine(c, pick.o, id === "similar2" ? "similar" : id, pick.far) });
+      const other = secondaryDiff(from, to, dir.axis);
+      if (other) parts.push(compareAxis(other.key));
     }
-    const cards = () => moves.filter((m) => m.slug).length;
-    for (const f of ["lighter", "denser", otherUnusual]) {
-      if (cards() >= 6 || taken.has(f) || moves.some((m) => m.id === f)) continue;
-      const pick = moveCands(c, f).find((x) => !x.wild && !x.far && !used.has(x.o.slug));
-      if (pick) push(pick.o.slug, { id: f, label: dirBy(f).ru, line: moveLine(c, pick.o, f), extra: true });
+
+    const fromLots = new Map(from.composition.map((x) => [normalizeName(x.lot), x]));
+    const toLots = new Map(to.composition.map((x) => [normalizeName(x.lot), x]));
+    const sharedLotKey = [...toLots.keys()]
+      .filter((k) => fromLots.has(k))
+      .sort((a, b) => (toLots.get(b).share || 0) - (toLots.get(a).share || 0))[0];
+    if (sharedLotKey) {
+      const fromShare = fromLots.get(sharedLotKey).share || 100;
+      const toShare = toLots.get(sharedLotKey).share || 100;
+      if (fromShare < 100 && toShare < 100) parts.push(`в обоих ${toLots.get(sharedLotKey).lot}`);
+      else if (fromShare < 100) parts.push(`он есть в этой смеси (${fromShare}%)`);
+      else parts.push(`в нём ${toShare}% этого кофе`);
     }
-    for (const farOk of [false, true]) for (const x of near) {
-      if (cards() >= 6 || ((x.wild || x.far) && !farOk) || used.has(x.o.slug)) continue;
-      const far = !!(x.far || x.wild);
-      push(x.o.slug, { id: "similar2", label: far ? "Ещё по вкусу" : "Тоже похожий", far, line: moveLine(c, x.o, "similar", far), extra: true });
+
+    const hasStemMatch = (target, descriptor) =>
+      descriptor.split(/\s+/).some((w) => isContentWord(w) && stemsBySlug.get(target.slug).has(stemWord(w)));
+    const matchingDescriptor = (descriptor) => {
+      const descStems = new Set(descriptor.split(/\s+/).filter(isContentWord).map(stemWord));
+      return to.descriptors.find((cand) => cand.split(/\s+/).some((w) => isContentWord(w) && descStems.has(stemWord(w))));
+    };
+
+    const shared = from.descriptors
+      .filter((d) => hasStemMatch(to, d))
+      .map((d) => {
+        const match = matchingDescriptor(d);
+        return match && match.length < d.length ? match : d;
+      });
+    const added = to.descriptors.filter((d) => !hasStemMatch(from, d));
+    const lowerAll = (list) => list.map((d) => d.toLowerCase());
+
+    parts.push(
+      shared.length
+        ? `тоже ${lowerAll(shared).slice(0, 2).join(", ")}${added.length ? `; также добавляются ${lowerAll(added).slice(0, 2).join(", ")}` : ""}`
+        : lowerAll(to.descriptors).slice(0, 3).join(", ")
+    );
+
+    if (!sharesRoast(from, to)) {
+      parts.push(`обжарка только ${to.roasts.map(formatRoastLabel).join(" и ")}`);
     }
-    const first = near.reduce((a, x) => (x.rest < a.rest ? x : a), near[0]);
-    const nearest = { slug: first.o.slug, far: first.far, line: moveLine(c, first.o, "similar", first.far) };
-    const joins = (m) => m.slug === nearest.slug || m.sharedWith === "similar" || (m.sharedWith && moves.find((x) => x.id === m.sharedWith)?.slug === nearest.slug);
-    c.next = { moves, nearest, soldOut: { lead: nearest, moves: moves.filter((m) => m.id !== "similar").map((m) => (joins(m) ? { id: m.id, label: m.label, joinsLead: true } : m)) } };
+    if (from.decaf && !to.decaf) parts.push("с кофеином");
+    if (far) parts.push("в остальном заметно другой");
+
+    return cap(parts.join(" · "));
   }
 
-  const region = (cs) => {
-    const m = Object.fromEntries(AXES.map((k) => [k, +(cs.reduce((s, c) => s + c[k], 0) / cs.length).toFixed(2)]));
-    return { center: m, spread: Object.fromEntries(AXES.map((k) => [k, +Math.max(0.75, Math.sqrt(cs.reduce((s, c) => s + (c[k] - m[k]) ** 2, 0) / cs.length)).toFixed(2)])), coffees: cs.map((c) => c.slug) };
-  };
+  function moveCandidates(coffee, moveId) {
+    const others = coffees.filter((other) => isAlternative(coffee, other) && !unavailable.has(other.slug));
+    const roastPenalty = (other) => (sharesRoast(coffee, other) ? 0 : RULES.roastGap);
+
+    if (moveId === "similar") {
+      return others
+        .map((other) => {
+          const d = dist(coffee, other);
+          return { other, rest: d, score: d + roastPenalty(other), far: d > RULES.far };
+        })
+        .sort((x, y) => x.score - y.score);
+    }
+
+    const dir = DIRECTION_BY_ID.get(moveId);
+    return others
+      .map((other) => {
+        const step = dir.sign * (other[dir.axis] - coffee[dir.axis]);
+        const failsClassic =
+          moveId === "classic" && !(other.coded.ferment === 0 && !other.codes.some((code) => EXPERIMENTAL_CODES.has(code)));
+        if (failsClassic || step < RULES.step) return null;
+
+        if (
+          moveId === "softer" &&
+          (other.coded.density - coffee.coded.density > RULES.softerBody ||
+            other.unusual - coffee.unusual > RULES.softerWild)
+        ) {
+          return { other, wild: true };
+        }
+
+        const rest = dist(coffee, other, { skip: dir.axis });
+        return {
+          other,
+          rest,
+          far: rest > RULES.far,
+          score: rest + RULES.overshoot * Math.max(0, step - 1) + roastPenalty(other)
+        };
+      })
+      .filter(Boolean)
+      .sort((x, y) => (x.wild ? 1 : 0) - (y.wild ? 1 : 0) || x.score - y.score);
+  }
+
+  for (const coffee of coffees) {
+    const unusualSide = coffee.coded.ferment >= RULES.unusualFrom ? "classic" : "unusual";
+    const otherUnusual = unusualSide === "unusual" ? "classic" : "unusual";
+    const usedSlugs = new Map();
+    const moves = [];
+    const near = moveCandidates(coffee, "similar");
+    const similar = near.find((cand) => !cand.far);
+
+    const addMove = (slug, entry) => {
+      usedSlugs.set(slug, moves.length);
+      moves.push({ slug, ...entry });
+    };
+
+    if (similar) {
+      addMove(similar.other.slug, { id: "similar", label: "Похожий", line: moveLine(coffee, similar.other, "similar") });
+    } else {
+      moves.push({ id: "similar", label: "Похожий", edge: true });
+    }
+
+    const takenFallbacks = new Set([unusualSide]);
+    for (const primaryId of ["softer", "brighter", unusualSide]) {
+      let moveId = primaryId;
+      let candidates = moveCandidates(coffee, moveId).filter((x) => !x.wild);
+
+      if (!candidates.length) {
+        for (const fallbackId of ["lighter", "denser", otherUnusual, "similar2"]) {
+          if (takenFallbacks.has(fallbackId)) continue;
+          const fbDir = DIRECTION_BY_ID.get(fallbackId);
+          if (fbDir && moves.some((m) => m.slug && fbDir.sign * (bySlug.get(m.slug)[fbDir.axis] - coffee[fbDir.axis]) >= RULES.step)) {
+            continue;
+          }
+          const pool = fallbackId === "similar2" ? near.slice(1) : moveCandidates(coffee, fallbackId);
+          const valid = pool.filter((x) => !x.wild && !x.far && !usedSlugs.has(x.other.slug));
+          if (valid.length) {
+            moveId = fallbackId;
+            candidates = valid;
+            break;
+          }
+        }
+        if (moveId === primaryId) {
+          moves.push({ id: moveId, label: DIRECTION_BY_ID.get(moveId).ru, edge: true });
+          continue;
+        }
+        takenFallbacks.add(moveId);
+      }
+
+      const label = moveId === "similar2" ? "Тоже похожий" : DIRECTION_BY_ID.get(moveId).ru;
+      let pick = candidates[0];
+
+      if (usedSlugs.has(pick.other.slug)) {
+        const alternate = candidates.find((cand) => !usedSlugs.has(cand.other.slug));
+        if (alternate && !alternate.far && alternate.score <= pick.score + RULES.swap) {
+          pick = alternate;
+        } else {
+          const existing = moves[usedSlugs.get(pick.other.slug)];
+          const reasonHead = moveLine(coffee, pick.other, moveId).split(" · ")[0];
+          if (!existing.line.toLowerCase().includes(reasonHead.toLowerCase())) {
+            const [firstPart, ...restParts] = existing.line.split(" · ");
+            existing.line = [firstPart, reasonHead.toLowerCase(), ...restParts].join(" · ");
+          }
+          existing.also = [...(existing.also || []), { id: moveId, label }];
+          moves.push({ id: moveId, label, sharedWith: existing.id });
+          continue;
+        }
+      }
+
+      addMove(pick.other.slug, {
+        id: moveId,
+        label,
+        far: pick.far,
+        line: moveLine(coffee, pick.other, moveId === "similar2" ? "similar" : moveId, pick.far)
+      });
+    }
+
+    const cardCount = () => moves.filter((m) => m.slug).length;
+    for (const extraId of ["lighter", "denser", otherUnusual]) {
+      if (cardCount() >= 6 || takenFallbacks.has(extraId) || moves.some((m) => m.id === extraId)) continue;
+      const pick = moveCandidates(coffee, extraId).find((x) => !x.wild && !x.far && !usedSlugs.has(x.other.slug));
+      if (pick) {
+        addMove(pick.other.slug, {
+          id: extraId,
+          label: DIRECTION_BY_ID.get(extraId).ru,
+          line: moveLine(coffee, pick.other, extraId),
+          extra: true
+        });
+      }
+    }
+
+    for (const allowFar of [false, true]) {
+      for (const cand of near) {
+        if (cardCount() >= 6 || ((cand.wild || cand.far) && !allowFar) || usedSlugs.has(cand.other.slug)) continue;
+        const far = !!(cand.far || cand.wild);
+        addMove(cand.other.slug, {
+          id: "similar2",
+          label: far ? "Ещё по вкусу" : "Тоже похожий",
+          far,
+          line: moveLine(coffee, cand.other, "similar", far),
+          extra: true
+        });
+      }
+    }
+
+    if (!near.length) throw new Error(`taste model: no available alternative for ${coffee.name}`);
+    const closest = near.reduce((best, cand) => (cand.rest < best.rest ? cand : best), near[0]);
+    const nearest = {
+      slug: closest.other.slug,
+      far: closest.far,
+      line: moveLine(coffee, closest.other, "similar", closest.far)
+    };
+    const joinsLead = (m) =>
+      m.slug === nearest.slug ||
+      m.sharedWith === "similar" ||
+      (m.sharedWith && moves.find((x) => x.id === m.sharedWith)?.slug === nearest.slug);
+
+    coffee.next = {
+      moves,
+      nearest,
+      soldOut: {
+        lead: nearest,
+        moves: moves
+          .filter((m) => m.id !== "similar")
+          .map((m) => (joinsLead(m) ? { id: m.id, label: m.label, joinsLead: true } : m))
+      }
+    };
+  }
+
+  function regionOf(group) {
+    if (!group.length) throw new Error("taste model: drink anchor has zero matching coffees");
+    const center = Object.fromEntries(
+      AXES.map((axis) => [axis, +(group.reduce((sum, c) => sum + c[axis], 0) / group.length).toFixed(2)])
+    );
+    const spread = Object.fromEntries(
+      AXES.map((axis) => {
+        const variance = group.reduce((sum, c) => sum + (c[axis] - center[axis]) ** 2, 0) / group.length;
+        return [axis, +Math.max(0.75, Math.sqrt(variance)).toFixed(2)];
+      })
+    );
+    return { center, spread, coffees: group.map((c) => c.slug) };
+  }
+
   const anchors = {
     drinks: [
-      { name: "капучино, латте", ...region(coffees.filter((c) => c.use.includes("Молочные напитки"))) },
-      { name: "эспрессо", ...region(coffees.filter((c) => c.use.includes("Основной эспрессо"))) },
-      { name: "фильтр, воронка", ...region(coffees.filter((c) => c.use.some((u) => /Фильтр|Ручное/.test(u)))) },
-      { name: "пачка из супермаркета", center: { bright: 1, body: 4.5, unusual: -0.1 }, spread: { bright: 0.75, body: 0.75, unusual: 0.75 }, flavour: { cocoa: 0.5, nutty: 0.4, spice: 0.1 }, coffees: coffees.filter((c) => c.robusta).map((c) => c.slug) }
+      { name: "капучино, латте", ...regionOf(coffees.filter((c) => c.use.includes("Молочные напитки"))) },
+      { name: "эспрессо", ...regionOf(coffees.filter((c) => c.use.includes("Основной эспрессо"))) },
+      { name: "фильтр, воронка", ...regionOf(coffees.filter((c) => c.use.some((u) => /Фильтр|Ручное/.test(u)))) },
+      {
+        name: "пачка из супермаркета",
+        center: { bright: 1, body: 4.5, unusual: -0.1 },
+        spread: { bright: 0.75, body: 0.75, unusual: 0.75 },
+        flavour: { cocoa: 0.5, nutty: 0.4, spice: 0.1 },
+        coffees: coffees.filter((c) => c.robusta).map((c) => c.slug)
+      }
     ]
   };
 
   // Validate model invariants
-  const fail = (m) => { throw new Error("taste model: " + m); };
+  const fail = (msg) => {
+    throw new Error("taste model: " + msg);
+  };
   for (const a of coffees) {
-    if ((/декаф|decaf/i.test(a.name + a.codes.join(" ")) || lotsOf(a.green).reduce((s, x) => s + (x.decaf ? x.share : 0), 0) >= 50) && !a.decaf) fail(`${a.name} not decaf`);
-    if (["bright", "body", "unusual", "sweet"].some((k) => !Number.isFinite(a[k])) || Math.abs(a.lifts.bright) > RULES.lift + 1e-9) fail(`${a.name}: invalid axes`);
-    for (const b of coffees) if ((a !== b && a.group !== b.group && (namePrefix(a.name, b.name) || sameGreen(a.green, b.green))) || Math.abs(D(a, b) - D(b, a)) > 1e-9) fail(`${a.name}/${b.name}: group or symmetry`);
-    if (a.neighbours.some((x) => { const b = by.get(x.slug); return !b || b.group === a.group || (b.decaf && !a.decaf); })) fail(`${a.name}: bad neighbour`);
-    for (const dir of DIRECTIONS) { const x = a.directions[dir.id], b = !x.edge && by.get(x.slug); if (b && (b.group === a.group || (b.decaf && !a.decaf) || dir.sign * (b[dir.axis] - a[dir.axis]) < RULES.step)) fail(`${a.name} → ${dir.id}`); }
-    const slugs = a.next.moves.filter((m) => m.slug).map((m) => m.slug);
-    if (new Set(slugs).size !== slugs.length || [...slugs, a.next.nearest.slug].some((s) => { const b = by.get(s); return OUT.has(s) || b.group === a.group || (b.decaf && !a.decaf); })) fail(`${a.name}: invalid next`);
-    for (const m of a.next.moves) if (m.slug) { const dir = dirBy(m.id); if (dir && dir.sign * (by.get(m.slug)[dir.axis] - a[dir.axis]) < RULES.step) fail(`${a.name} → block ${m.id}`); }
+    const hasDecafHint =
+      /декаф|decaf/i.test(a.name + a.codes.join(" ")) ||
+      parseLots(a.green).reduce((sum, lot) => sum + (lot.decaf ? lot.share : 0), 0) >= 50;
+    if (hasDecafHint && !a.decaf) fail(`${a.name} not decaf`);
+    if (["bright", "body", "unusual", "sweet"].some((k) => !Number.isFinite(a[k])) || Math.abs(a.lifts.bright) > RULES.lift + 1e-9) {
+      fail(`${a.name}: invalid axes`);
+    }
+    for (const b of coffees) {
+      if (
+        (a !== b && a.group !== b.group && (isNamePrefix(a.name, b.name) || sameGreenCoffee(a.green, b.green))) ||
+        Math.abs(dist(a, b) - dist(b, a)) > 1e-9
+      ) {
+        fail(`${a.name}/${b.name}: group or symmetry`);
+      }
+    }
+    if (a.neighbours.some((n) => {
+      const b = bySlug.get(n.slug);
+      return !b || b.group === a.group || (b.decaf && !a.decaf);
+    })) {
+      fail(`${a.name}: bad neighbour`);
+    }
+    for (const dir of DIRECTIONS) {
+      const target = a.directions[dir.id];
+      const b = !target.edge && bySlug.get(target.slug);
+      if (b && (b.group === a.group || (b.decaf && !a.decaf) || dir.sign * (b[dir.axis] - a[dir.axis]) < RULES.step)) {
+        fail(`${a.name} → ${dir.id}`);
+      }
+    }
+    const moveSlugs = a.next.moves.filter((m) => m.slug).map((m) => m.slug);
+    if (
+      new Set(moveSlugs).size !== moveSlugs.length ||
+      [...moveSlugs, a.next.nearest.slug].some((slug) => {
+        const b = bySlug.get(slug);
+        return unavailable.has(slug) || b.group === a.group || (b.decaf && !a.decaf);
+      })
+    ) {
+      fail(`${a.name}: invalid next`);
+    }
+    for (const m of a.next.moves) {
+      if (!m.slug) continue;
+      const dir = DIRECTION_BY_ID.get(m.id);
+      if (dir && dir.sign * (bySlug.get(m.slug)[dir.axis] - a[dir.axis]) < RULES.step) {
+        fail(`${a.name} → block ${m.id}`);
+      }
+    }
   }
+
   return {
     generated: "build/taste.mjs",
-    coffees: coffees.map(({ id, slug, name, short, line, type, group, countries, roasts, use, descriptors, coded, bright, body, unusual, sweet, flavour, codes, process, robusta, excelsa, decaf, neighbours, directions, next }) =>
-      ({ id, slug, name, short, line, type, group, countries, roasts, use, descriptors, coded, position: { bright, body, unusual, sweet }, flavour, process, processing: codes, robusta, excelsa, decaf, neighbours, directions, next })),
-    anchors, unmapped: [...unmapped]
+    coffees: coffees.map(
+      ({
+        id, slug, name, short, line, type, group, countries, roasts, use, descriptors, coded,
+        bright, body, unusual, sweet, flavour, codes, process, robusta, excelsa, decaf,
+        neighbours, directions, next
+      }) => ({
+        id,
+        slug,
+        name,
+        short,
+        line,
+        type,
+        group,
+        countries,
+        roasts,
+        use,
+        descriptors,
+        coded,
+        position: { bright, body, unusual, sweet },
+        flavour,
+        process,
+        processing: codes,
+        robusta,
+        excelsa,
+        decaf,
+        neighbours,
+        directions,
+        next
+      })
+    ),
+    anchors,
+    unmapped: [...unmapped]
   };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const m = model(), file = resolve(root, "src/data/taste.json");
-  mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, JSON.stringify(m, null, 1) + "\n");
-  console.log(`src/data/taste.json: ${m.coffees.length} coffees` + (m.unmapped.length ? `, NO FAMILY: ${m.unmapped.join(", ")}` : ""));
+if (isMain(import.meta.url)) {
+  const result = model();
+  writeJsonIfChanged(OUT_PATH, result);
+  if (result.unmapped.length) {
+    console.warn(`build/taste.mjs: unmapped descriptors: ${result.unmapped.join(", ")}`);
+  }
+  console.log(`src/data/taste.json: ${result.coffees.length} coffees`);
 }

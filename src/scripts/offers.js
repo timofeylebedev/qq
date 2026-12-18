@@ -1,71 +1,188 @@
 // Special offers stories carousel: timed progress segments, tap/hold/swipe, keyboard & reduced-motion pause.
+import { $, $$, focusFrom, onReducedMotion, reducedMotion } from "./dom.js";
 import { ioRoot } from "./scroller.js";
-import { focusFrom } from "./ui.js";
 
-const PERIOD = 6500, HOLD = 260;
+const PERIOD_MS = 6500;
+const HOLD_MS = 260;
 
 export function initOffers() {
-  for (const box of document.querySelectorAll("[data-offers]")) {
-    const slides = [...box.querySelectorAll("[data-offer]")], segs = [...box.querySelectorAll("[data-offer-go]")], n = slides.length;
-    if (n < 2) continue;
-    const fills = segs.map((s) => s.firstElementChild), hold = box.querySelector("[data-offers-hold]");
-    const st = { stopped: matchMedia("(prefers-reduced-motion: reduce)").matches, focus: false, press: false, away: true, hidden: document.hidden };
-    let cur = 0, t = 0, last = 0, raf = 0, press = null, lastType = "mouse";
-    const running = () => !(st.stopped || st.focus || st.press || st.away || st.hidden);
-    const paint = () => fills.forEach((f, k) => { f.style.transform = `scaleX(${k < cur ? 1 : k > cur ? 0 : st.stopped ? 1 : Math.min(1, t / PERIOD)})`; });
-    const show = (i, focus = false) => {
-      i = (i + n) % n;
-      if (i !== cur) {
-        slides.forEach((s, k) => { s.toggleAttribute("data-off", k !== i); s.inert = k !== i; });
-        segs.forEach((s, k) => s.toggleAttribute("aria-current", k === i));
-        cur = i;
+  for (const box of $$("[data-offers]")) {
+    const slides = $$("[data-offer]", box);
+    const segs = $$("[data-offer-go]", box);
+    const count = slides.length;
+    if (count < 2) continue;
+
+    const fills = segs.map((seg) => seg.firstElementChild);
+    const holdBtn = $("[data-offers-hold]", box);
+    const segsRow = $(".deals__segs", box);
+
+    const state = {
+      stopped: reducedMotion(),
+      focus: false,
+      press: false,
+      away: true,
+      hidden: document.hidden
+    };
+
+    let current = 0;
+    let elapsed = 0;
+    let lastFrame = 0;
+    let rafId = 0;
+    let activePress = null;
+    let lastPointerType = "mouse";
+
+    const isRunning = () => !(state.stopped || state.focus || state.press || state.away || state.hidden);
+
+    const paintSegments = () => {
+      fills.forEach((fillEl, idx) => {
+        if (!fillEl) return;
+        const progress =
+          idx < current ? 1 : idx > current ? 0 : state.stopped ? 1 : Math.min(1, elapsed / PERIOD_MS);
+        fillEl.style.transform = `scaleX(${progress})`;
+      });
+    };
+
+    const showSlide = (nextIdx, moveFocus = false) => {
+      const idx = (nextIdx + count) % count;
+      if (idx !== current) {
+        slides.forEach((slide, k) => {
+          slide.toggleAttribute("data-off", k !== idx);
+          slide.inert = k !== idx;
+        });
+        segs.forEach((seg, k) => {
+          if (k === idx) seg.setAttribute("aria-current", "true");
+          else seg.removeAttribute("aria-current");
+        });
+        current = idx;
       }
-      t = 0; paint(); if (focus) focusFrom(segs[i]);
+      elapsed = 0;
+      paintSegments();
+      if (moveFocus) focusFrom(segs[idx]);
     };
-    const frame = (now) => {
-      raf = 0; if (!running()) { last = 0; paint(); return; }
-      t += last ? Math.min(now - last, 100) : 0; last = now;
-      t >= PERIOD ? show(cur + 1) : paint();
-      raf = requestAnimationFrame(frame);
+
+    const onFrame = (now) => {
+      rafId = 0;
+      if (!isRunning()) {
+        lastFrame = 0;
+        paintSegments();
+        return;
+      }
+      elapsed += lastFrame ? Math.min(now - lastFrame, 100) : 0;
+      lastFrame = now;
+      if (elapsed >= PERIOD_MS) showSlide(current + 1);
+      else paintSegments();
+      rafId = requestAnimationFrame(onFrame);
     };
+
     const wake = () => {
-      box.setAttribute("aria-live", running() || !st.stopped ? "off" : "polite");
-      running() && !raf ? ((last = 0), (raf = requestAnimationFrame(frame))) : paint();
+      box.setAttribute("aria-live", isRunning() || !state.stopped ? "off" : "polite");
+      if (isRunning() && !rafId) {
+        lastFrame = 0;
+        rafId = requestAnimationFrame(onFrame);
+      } else {
+        paintSegments();
+      }
     };
-    const stop = (v) => {
-      st.stopped = v; hold.setAttribute("aria-pressed", v);
-      hold.setAttribute("aria-label", v ? "Листать предложения автоматически" : "Остановить смену предложений");
+
+    const setStopped = (stopped) => {
+      state.stopped = stopped;
+      if (holdBtn) {
+        holdBtn.setAttribute("aria-pressed", String(stopped));
+        holdBtn.setAttribute(
+          "aria-label",
+          stopped ? "Листать предложения автоматически" : "Остановить смену предложений"
+        );
+      }
       wake();
     };
 
-    hold.addEventListener("click", () => stop(!st.stopped));
-    segs.forEach((s, i) => s.addEventListener("click", () => show(i)));
-    box.querySelector(".deals__segs").addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); show(cur + d, true); } });
-    for (const b of box.querySelectorAll("[data-offer-step]")) b.addEventListener("click", () => show(cur + +b.dataset.offerStep));
-    box.addEventListener("focusin", (e) => { st.focus = e.target.matches(":focus-visible"); wake(); });
-    box.addEventListener("focusout", (e) => { if (!box.contains(e.relatedTarget)) { st.focus = false; wake(); } });
-    new IntersectionObserver(([e]) => { st.away = !e.isIntersecting; wake(); }, { root: ioRoot, threshold: 0.5 }).observe(box);
-    document.addEventListener("visibilitychange", () => { st.hidden = document.hidden; wake(); });
+    holdBtn?.addEventListener("click", () => setStopped(!state.stopped));
+    segs.forEach((seg, idx) => seg.addEventListener("click", () => showSlide(idx)));
+    segsRow?.addEventListener("keydown", (e) => {
+      const dir = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!dir) return;
+      e.preventDefault();
+      showSlide(current + dir, true);
+    });
+    for (const stepBtn of $$("[data-offer-step]", box)) {
+      stepBtn.addEventListener("click", () => showSlide(current + Number(stepBtn.dataset.offerStep)));
+    }
+
+    box.addEventListener("focusin", (e) => {
+      state.focus = e.target.matches(":focus-visible");
+      wake();
+    });
+    box.addEventListener("focusout", (e) => {
+      if (!box.contains(e.relatedTarget)) {
+        state.focus = false;
+        wake();
+      }
+    });
+
+    new IntersectionObserver(
+      ([entry]) => {
+        state.away = !entry.isIntersecting;
+        wake();
+      },
+      { root: ioRoot, threshold: 0.5 }
+    ).observe(box);
+
+    document.addEventListener("visibilitychange", () => {
+      state.hidden = document.hidden;
+      wake();
+    });
+    onReducedMotion((calm) => setStopped(calm));
 
     box.addEventListener("pointerdown", (e) => {
-      lastType = e.pointerType; if (e.button || e.target.closest("a, button")) return;
-      press = { x: e.clientX, y: e.clientY, timer: setTimeout(() => { if (press) { press.held = true; st.press = true; wake(); } }, HOLD) };
+      lastPointerType = e.pointerType;
+      if (activePress || e.button || e.target.closest("a, button")) return;
+      if (activePress) clearTimeout(activePress.timer);
+      activePress = {
+        id: e.pointerId,
+        x: e.clientX,
+        y: e.clientY,
+        held: false,
+        timer: setTimeout(() => {
+          if (activePress) {
+            activePress.held = true;
+            state.press = true;
+            wake();
+          }
+        }, HOLD_MS)
+      };
     });
-    const release = (e, tap) => {
-      if (!press) return;
-      const p = press; press = null; clearTimeout(p.timer);
-      if (p.held) { st.press = false; wake(); return; }
-      if (!tap) return;
-      const dx = e.clientX - p.x, dy = e.clientY - p.y;
+
+    const releasePress = (e, isTap) => {
+      if (!activePress) return;
+      if (e && e.pointerId != null && e.pointerId !== activePress.id) return;
+      const press = activePress;
+      activePress = null;
+      clearTimeout(press.timer);
+      if (press.held) {
+        state.press = false;
+        wake();
+        return;
+      }
+      if (!isTap || !e) return;
+      const dx = e.clientX - press.x;
+      const dy = e.clientY - press.y;
       if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) return;
-      if (Math.abs(dx) > 40) return show(cur + (dx < 0 ? 1 : -1));
-      const r = box.getBoundingClientRect();
-      show(cur + (e.clientX - r.left < r.width / 3 ? -1 : 1));
+      if (Math.abs(dx) > 40) {
+        showSlide(current + (dx < 0 ? 1 : -1));
+        return;
+      }
+      const rect = box.getBoundingClientRect();
+      showSlide(current + (e.clientX - rect.left < rect.width / 3 ? -1 : 1));
     };
-    addEventListener("pointerup", (e) => release(e, box.contains(e.target)));
-    addEventListener("pointercancel", (e) => release(e, false));
-    addEventListener("blur", () => release(null, false));
-    box.addEventListener("contextmenu", (e) => { if (lastType !== "mouse") e.preventDefault(); });
-    box.setAttribute("data-ready", ""); stop(st.stopped);
+
+    addEventListener("pointerup", (e) => releasePress(e, box.contains(e.target)));
+    addEventListener("pointercancel", (e) => releasePress(e, false));
+    addEventListener("blur", () => releasePress(null, false));
+    box.addEventListener("contextmenu", (e) => {
+      if (lastPointerType !== "mouse") e.preventDefault();
+    });
+
+    box.setAttribute("data-ready", "");
+    setStopped(state.stopped);
   }
 }
