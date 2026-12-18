@@ -1,0 +1,1 @@
+import{n as e,o as t,s as n}from"./dom-aW4zAjrf.js";function r(){for(let r of e(`[data-hero-video]`)){let e=!1,i=()=>{e&&!n()&&!navigator.connection?.saveData?r.play().catch(()=>{}):r.pause()};new IntersectionObserver(([t])=>{e=t.isIntersecting,i()}).observe(r),t(i)}}export{r as initHeroVideo};
