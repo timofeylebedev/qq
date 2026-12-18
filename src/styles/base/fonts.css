@@ -1,5 +1,25 @@
 /* Self-hosted subset fonts built by build/fonts.py. */
-@font-face { font-family: "Apercu"; src: url("../../assets/fonts/apercu-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Apercu"; src: url("../../assets/fonts/apercu-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Apercu"; src: url("../../assets/fonts/apercu-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "PT Mono"; src: url("../../assets/fonts/pt-mono-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face {
+  font-family: "Apercu";
+  src: url("../../assets/fonts/apercu-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Apercu";
+  src: url("../../assets/fonts/apercu-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Apercu";
+  src: url("../../assets/fonts/apercu-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PT Mono";
+  src: url("../../assets/fonts/pt-mono-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}

@@ -5,27 +5,71 @@
   --ease-leave: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-glass: linear;
   --ease-steady: linear;
-  --t-in: 0.2s; --t-out: 0.45s; --t-move: 0.6s; --t-step: 0.12s;
-  --t-rise: 0.9s; --t-intro: 1.4s; --t-wait: 3s; --t-quotes: 24s;
+  --t-in: 0.2s;
+  --t-out: 0.45s;
+  --t-move: 0.6s;
+  --t-step: 0.12s;
+  --t-rise: 0.9s;
+  --t-wait: 3s;
+  --t-quotes: 24s;
 }
 @media (--calm) {
-  :root { --t-in: 0s; --t-out: 0s; --t-move: 0s; --t-step: 0s; --t-rise: 0s; --t-intro: 0s; --t-seg-on: 0s; --t-seg-off: 0s; }
+  :root {
+    --t-in: 0s;
+    --t-out: 0s;
+    --t-move: 0s;
+    --t-step: 0s;
+    --t-rise: 0s;
+    --t-seg-on: 0s;
+    --t-seg-off: 0s;
+  }
   html { scroll-behavior: auto !important; }
 }
 
-@media (--motion) { @view-transition { navigation: auto; } }
-::view-transition-group(*) { animation-duration: var(--t-move); animation-timing-function: var(--ease-out); }
+@media (--motion) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-group(*) {
+  animation-duration: var(--t-move);
+  animation-timing-function: var(--ease-out);
+}
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--t-out); }
-::view-transition-old(coffee-name), ::view-transition-new(coffee-name) { height: 100%; width: auto; object-fit: none; object-position: left top; mix-blend-mode: normal; }
-::view-transition-old(coffee-name), html[data-vt]::view-transition-old(root) { animation: vt-name-out var(--t-move) var(--ease-out) both; }
-::view-transition-new(coffee-name), html[data-vt]::view-transition-new(root) { animation: vt-name-in var(--t-move) var(--ease-out) both; }
-html[data-vt]::view-transition-old(root), html[data-vt]::view-transition-new(root) { mix-blend-mode: normal; }
-@keyframes vt-name-out { 35%, to { opacity: 0; } }
-@keyframes vt-name-in { from, 35% { opacity: 0; } }
-::view-transition-old(coffee-pack), ::view-transition-new(coffee-pack) { height: 100%; width: auto; margin-inline: auto; mix-blend-mode: normal; }
-::view-transition-new(coffee-pack) { animation: none; opacity: 1; }
+::view-transition-old(coffee-name), ::view-transition-new(coffee-name) {
+  height: 100%;
+  width: auto;
+  object-fit: none;
+  object-position: left top;
+  mix-blend-mode: normal;
+}
+::view-transition-old(coffee-name), html[data-vt]::view-transition-old(root) {
+  animation: vt-name-out var(--t-move) var(--ease-out) both;
+}
+::view-transition-new(coffee-name), html[data-vt]::view-transition-new(root) {
+  animation: vt-name-in var(--t-move) var(--ease-out) both;
+}
+html[data-vt]::view-transition-old(root), html[data-vt]::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+@keyframes vt-name-out {
+  35%, to { opacity: 0; }
+}
+@keyframes vt-name-in {
+  from, 35% { opacity: 0; }
+}
+::view-transition-old(coffee-pack), ::view-transition-new(coffee-pack) {
+  height: 100%;
+  width: auto;
+  margin-inline: auto;
+  mix-blend-mode: normal;
+}
+::view-transition-new(coffee-pack) {
+  animation: none;
+  opacity: 1;
+}
 ::view-transition-old(coffee-pack) { animation: vt-pack-out var(--t-move) var(--ease-out) both; }
-@keyframes vt-pack-out { 25%, to { opacity: 0; } }
+@keyframes vt-pack-out {
+  25%, to { opacity: 0; }
+}
 html[data-vt] .nav { view-transition-name: qq-nav; }
 html[data-vt] .tabbar { view-transition-name: qq-tabbar; }
 html[data-vt] canvas { visibility: hidden; }
