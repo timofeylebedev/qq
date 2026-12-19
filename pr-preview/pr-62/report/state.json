@@ -1,30 +1,30 @@
 {
  "schema": 1,
  "site": "QQ Coffee",
- "generated": "2026-12-18T07:24:16.530Z",
- "commit": "2c38182d31112dcf2031a467e3f493003a23d351",
- "ref": "main",
- "pr": null,
+ "generated": "2026-12-19T13:50:15.611Z",
+ "commit": "4f92b96950b5ac91ecf2bd0fe3274c81117cbf49",
+ "ref": "studio/remove-embedded-studio",
+ "pr": "62",
  "errors": [],
  "engines": {
   "chromium": {
    "version": "159.0.8154.6",
-   "when": "2026-12-18T07:09:14.060Z",
+   "when": "2026-12-19T13:35:02.512Z",
    "quick": false,
-   "seconds": 567,
+   "seconds": 571,
    "errors": []
   },
   "webkit": {
    "version": "27.2",
-   "when": "2026-12-18T07:18:39.463Z",
+   "when": "2026-12-19T13:44:33.823Z",
    "quick": true,
-   "seconds": 336,
+   "seconds": 341,
    "errors": []
   }
  },
  "base": {
-  "commit": "e48c4aae77fb9fde1c0bf7477680bcc37f408d30",
-  "generated": "2026-12-17T22:17:45.946Z"
+  "commit": "2c38182d31112dcf2031a467e3f493003a23d351",
+  "generated": "2026-12-18T07:24:16.530Z"
  },
  "kinds": {
   "hard": "any item is a failure",
@@ -43,8 +43,8 @@
   "fail": 4,
   "info": 6,
   "findings": 222,
-  "new": 8,
-  "fixed": 1,
+  "new": 0,
+  "fixed": 0,
   "accepted": 91,
   "questions": 19
  },
@@ -128,7 +128,7 @@
    "since": "2026-12-10",
    "from": "Tim's comments on the home page, 10 Dec",
    "why": "changed since your answer (src/templates/components.mjs, src/styles/components/card.css)",
-   "rank": 238
+   "rank": 240
   },
   {
    "type": "question",
@@ -166,7 +166,7 @@
    "since": "2026-11-23",
    "from": "PR #17 (site-kit), PR #18 (the guard)",
    "why": "open since 2026-11-23 (PR #17 (site-kit), PR #18 (the guard))",
-   "rank": 225
+   "rank": 227
   },
   {
    "type": "question",
@@ -185,7 +185,7 @@
    "since": "2026-11-23",
    "from": "PR #17 (site-kit: the checks found no 404.html)",
    "why": "open since 2026-11-23 (PR #17 (site-kit: the checks found no 404.html))",
-   "rank": 225
+   "rank": 227
   },
   {
    "type": "question",
@@ -204,7 +204,7 @@
    "since": "2026-11-23",
    "from": "PR #18",
    "why": "open since 2026-11-23 (PR #18)",
-   "rank": 225
+   "rank": 227
   },
   {
    "type": "question",
@@ -223,7 +223,7 @@
    "since": "2026-11-23",
    "from": "PR #17 (the kit's audit in Firefox and WebKit at 280 × 653)",
    "why": "open since 2026-11-23 (PR #17 (the kit's audit in Firefox and WebKit at 280 × 653))",
-   "rank": 225
+   "rank": 227
   },
   {
    "type": "question",
@@ -243,7 +243,7 @@
    "since": "2026-11-24",
    "from": "session 3 of choosing coffee (data/choose.json asks; docs/choose-check/survey.md)",
    "why": "open since 2026-11-24 (session 3 of choosing coffee (data/choose.json asks; docs/choose-check/survey.md))",
-   "rank": 224
+   "rank": 226
   },
   {
    "type": "question",
@@ -262,7 +262,7 @@
    "since": "2026-11-24",
    "from": "session 5 of choosing coffee (PR #23)",
    "why": "open since 2026-11-24 (session 5 of choosing coffee (PR #23))",
-   "rank": 224
+   "rank": 226
   },
   {
    "type": "question",
@@ -281,7 +281,7 @@
    "since": "2026-11-24",
    "from": "session 5 of choosing coffee (docs/people-backend.md, decision 10)",
    "why": "open since 2026-11-24 (session 5 of choosing coffee (docs/people-backend.md, decision 10))",
-   "rank": 224
+   "rank": 226
   },
   {
    "type": "question",
@@ -300,7 +300,7 @@
    "since": "2026-11-26",
    "from": "session 4 of choosing coffee (docs/quiz.md; bench design/quiz-bench/)",
    "why": "open since 2026-11-26 (session 4 of choosing coffee (docs/quiz.md; bench design/quiz-bench/))",
-   "rank": 222
+   "rank": 224
   },
   {
    "type": "question",
@@ -321,7 +321,7 @@
    "since": "2026-11-26",
    "from": "session 4 of choosing coffee (docs/quiz-research.md)",
    "why": "open since 2026-11-26 (session 4 of choosing coffee (docs/quiz-research.md))",
-   "rank": 222
+   "rank": 224
   },
   {
    "type": "question",
@@ -341,7 +341,7 @@
    "since": "2026-11-26",
    "from": "session 4 of choosing coffee (marketing row 4)",
    "why": "open since 2026-11-26 (session 4 of choosing coffee (marketing row 4))",
-   "rank": 222
+   "rank": 224
   },
   {
    "type": "question",
@@ -360,7 +360,7 @@
    "since": "2026-11-26",
    "from": "session 4 of choosing coffee (session 0: «не знаю» → a tasting set)",
    "why": "open since 2026-11-26 (session 4 of choosing coffee (session 0: «не знаю» → a tasting set))",
-   "rank": 222
+   "rank": 224
   },
   {
    "type": "question",
@@ -378,7 +378,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 222
+   "rank": 224
   },
   {
    "type": "question",
@@ -397,7 +397,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 222
+   "rank": 224
   },
   {
    "type": "question",
@@ -415,7 +415,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 222
+   "rank": 224
   },
   {
    "type": "question",
@@ -433,7 +433,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 222
+   "rank": 224
   },
   {
    "type": "question",
@@ -451,7 +451,7 @@
    "since": "2026-11-26",
    "from": "session 6 of choosing coffee (docs/feedback.md)",
    "why": "open since 2026-11-26 (session 6 of choosing coffee (docs/feedback.md))",
-   "rank": 222
+   "rank": 224
   },
   {
    "type": "question",
@@ -469,23 +469,7 @@
    "since": "2026-12-15",
    "from": "The offers as stories, 15 Dec",
    "why": "open since 2026-12-15 (The offers as stories, 15 Dec)",
-   "rank": 203
-  },
-  {
-   "type": "rule",
-   "id": "fallback.fonts",
-   "severity": "warn",
-   "area": "Fallbacks",
-   "title": "The fallback font keeps the layout",
-   "kind": "tolerance",
-   "why": "15 places",
-   "fresh": 1,
-   "sample": [
-    "p.featured__about: «Кения Найваша PB — регио» 16 → 17 lines, 303 → 303px wide with the fallback font (390x844 1440x900)",
-    "p.featured__about: «Куа Мон в переводе с вье» 14 → 16 lines, 303 → 303px wide with the fallback font (390x844)",
-    "p.featured__about: «Алехандра Муньос пришла » 18 → 20 lines, 303 → 303px wide with the fallback font (390x844 1440x900)"
-   ],
-   "rank": 165
+   "rank": 205
   },
   {
    "type": "rule",
@@ -534,6 +518,22 @@
     "svg.taste__plot: 72×98"
    ],
    "rank": 117
+  },
+  {
+   "type": "rule",
+   "id": "fallback.fonts",
+   "severity": "warn",
+   "area": "Fallbacks",
+   "title": "The fallback font keeps the layout",
+   "kind": "tolerance",
+   "why": "15 places",
+   "fresh": 0,
+   "sample": [
+    "p.featured__about: «Кения Найваша PB — регио» 16 → 17 lines, 303 → 303px wide with the fallback font (390x844 1440x900)",
+    "p.featured__about: «Куа Мон в переводе с вье» 14 → 16 lines, 303 → 303px wide with the fallback font (390x844)",
+    "p.featured__about: «Алехандра Муньос пришла » 18 → 20 lines, 303 → 303px wide with the fallback font (390x844 1440x900)"
+   ],
+   "rank": 115
   },
   {
    "type": "rule",
@@ -781,7 +781,7 @@
    "accepted": 0,
    "was": {
     "status": "pass",
-    "value": 99.8
+    "value": 99.6
    }
   },
   {
@@ -4044,20 +4044,20 @@
    "unit": "KB",
    "was": {
     "status": "pass",
-    "value": 961
+    "value": 960
    },
    "status": "pass",
    "items": [
     {
      "key": "html",
      "where": "html",
-     "what": "1 files, 18 KB sent (was 21 KB)",
+     "what": "1 files, 18 KB sent (was 18 KB)",
      "value": 18
     },
     {
      "key": "js",
      "where": "js",
-     "what": "16 files, 55 KB sent (was 53 KB)",
+     "what": "16 files, 55 KB sent (was 55 KB)",
      "value": 55
     },
     {
@@ -4617,7 +4617,7 @@
    "where": "span.hero__date",
    "what": "19.69px PT Mono 700",
    "at": "320x568",
-   "new": true
+   "new": false
   },
   {
    "key": "type.roles::h2.sr|21",
@@ -4635,7 +4635,7 @@
    "where": "span.hero__date",
    "what": "24.46px PT Mono 700",
    "at": "390x844",
-   "new": true
+   "new": false
   },
   {
    "key": "type.roles::h2.sr|21.19",
@@ -4653,7 +4653,7 @@
    "where": "span.hero__date",
    "what": "30.63px PT Mono 700",
    "at": "844x390",
-   "new": true
+   "new": false
   },
   {
    "key": "type.roles::h2.sr|21.16",
@@ -4671,7 +4671,7 @@
    "where": "span.hero__date",
    "what": "30.52px PT Mono 700",
    "at": "768x1024",
-   "new": true
+   "new": false
   },
   {
    "key": "type.roles::h2.sr|22.2",
@@ -4698,7 +4698,7 @@
    "where": "span.hero__date",
    "what": "38px PT Mono 700",
    "at": "1024x768",
-   "new": true
+   "new": false
   },
   {
    "key": "type.roles::h2.sr|22.89",
@@ -4743,7 +4743,7 @@
    "where": "span.hero__date",
    "what": "42.31px PT Mono 700",
    "at": "1440x900",
-   "new": true
+   "new": false
   },
   {
    "key": "type.roles::span.hero__date|42.77",
@@ -4752,7 +4752,7 @@
    "where": "span.hero__date",
    "what": "42.77px PT Mono 700",
    "at": "1920x1080 2560x1440",
-   "new": true
+   "new": false
   },
   {
    "key": "type.widows::p.wall__num|лет",
@@ -6318,7 +6318,7 @@
    "where": "p.card__text",
    "what": "«Эксклюзив № 1 в нашем ас» 2 → 3 lines, 354 → 354px wide with the fallback font",
    "at": "390x844",
-   "new": true
+   "new": false
   },
   {
    "key": "fallback.fonts::p.card__textАвторская смесь (классич",
@@ -6568,7 +6568,7 @@
    "rule": "weight.total",
    "status": "pass",
    "where": "html",
-   "what": "1 files, 18 KB sent (was 21 KB)",
+   "what": "1 files, 18 KB sent (was 18 KB)",
    "at": "",
    "new": false
   },
@@ -6577,7 +6577,7 @@
    "rule": "weight.total",
    "status": "pass",
    "where": "js",
-   "what": "16 files, 55 KB sent (was 53 KB)",
+   "what": "16 files, 55 KB sent (was 55 KB)",
    "at": "",
    "new": false
   },
@@ -6609,14 +6609,7 @@
    "new": false
   }
  ],
- "fixed": [
-  {
-   "key": "fallback.fonts::p.card__textЭксклюзив №1 в нашем асс",
-   "rule": "fallback.fonts",
-   "where": "p.card__text",
-   "what": "«Эксклюзив №1 в нашем асс» 2 → 3 lines, 354 → 354px wide with the fallback font"
-  }
- ],
+ "fixed": [],
  "decisions": [
   {
    "id": "font-headings",
@@ -7598,7 +7591,7 @@
    "changed": []
   }
  ],
- "from": "the last deploy of main",
- "whose": "measured on main at 2c38182, before this change (studio/remove-embedded-studio at 4f92b96)",
- "own": false
+ "from": "this build",
+ "whose": "measured on this commit (4f92b96)",
+ "own": true
 }
