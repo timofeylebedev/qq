@@ -5,8 +5,6 @@
   "scripts": {
     "predev": "node build/prepare.mjs",
     "dev": "vite",
-    "prestudio": "npm run predev",
-    "studio": "vite --open /__studio/",
     "prebuild": "node build/prepare.mjs",
     "build": "vite build",
     "preview": "vite preview",

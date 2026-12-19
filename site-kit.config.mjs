@@ -1,4 +1,4 @@
-// site-kit adapter for QQ Coffee: pages, tokens, studio, checks, scenarios, rules, audit, and report config.
+// site-kit adapter for QQ Coffee: pages, tokens, checks, scenarios, rules, audit, and report config.
 import { execFileSync } from "node:child_process";
 
 const PAGES = [
@@ -33,10 +33,6 @@ export default {
     ]
   },
   css: { tokens: ["src/styles/base/tokens.gen.css"], media: "src/styles/base/media.css" },
-  studio: {
-    tokens: ["node", "build/tokens.mjs"], templates: ["src/templates"], boards: "design/boards", requests: "design/requests", prototype: "design/prototype", comments: "design/comments", components: ["src/styles/components", "src/templates/components.mjs"],
-    sources: { "src/data/products.json": "data/products.csv (build/data.mjs)", "src/data/choose.json": "data/choose.json (build/choose.mjs)", "src/data/quiz.json": "data/quiz.json (build/quiz.mjs)", "src/data/feedback.json": "data/feedback.json (build/feedback.mjs)", "src/data/people.json": "data/people.json (build/people.mjs)", "src/data/taste.json": "data/products.csv (build/taste.mjs)" }
-  },
   checks: {
     designPaths: ["design/**", "src/**", "public/**", "build/**", "data/**", "vite.config.js", "package.json", "package-lock.json", "site-kit.config.mjs"],
     pages: PAGES,

@@ -55,19 +55,7 @@ project's notes for the claude.ai project "QQ" are in its doc `claude/website-sy
 - Anything decided on purpose (an exception, a stand-in) goes into `design/decisions.json`. When it covers what a check
   finds, bind it: `"checks": [{ "rule": "<id>", "match": "<regex>", "band": [least, greatest] }]` (site-kit's
   checks/README.md): the check then accepts it and brings it back when its value moves.
-- **The studio** (site-kit's live design tool, `npm run studio` → http://localhost:5173/__studio/; development only,
-  `studio()` in vite.config.js, settings under `studio` in the adapter; how it works: site-kit's `studio/README.md`).
-  Everything Tim does there is a **prototype** first: ops in `design/prototype/prototype.json` and Claude's drafts,
-  options and new pages in `design/prototype/drafts/`, shown by the dev server on every page and never in the build;
-  the token edits (the Tokens page, the scale's chart, the inspector) are checked by `build/tokens.mjs` on a copy and
-  written to `design/scale.json` / `design/colors.json` only by «Make it real». Comments are `design/comments/*.json`;
-  boards `design/boards/*.json`; a request (from «Send to Claude» or «Make it real») is a folder in `design/requests/`
-  (`request.md` first, pictures in `shots/`). In development only, the pages are written with the studio's source map
-  (`data-sk…` attributes: `writePages(dev)` in vite.config.js); a build with them fails. Work that comes from the
-  studio: site-kit's `studio/guide/README.md` (comments for Claude, drafts and options, making it real). Make code
-  changes in a branch and a PR, check them with the request's `npx site-kit studio shoot … --selector '…'` (before and
-  after) or `npx site-kit studio real check <id>`, say in the PR what moved that was not asked for, and close the
-  comment (`studio done <id>`) or set the request's `status`.
+- **The studio** is now a standalone Mac app (`Studio.app`, repo `timofeylebedev/studio`). It opens QQ from outside with no studio code or studio files in this repository: it injects the dev source map via `NODE_OPTIONS`, proxies the Vite dev server, keeps prototypes, drafts, comments and canvas pages in `~/Library/Application Support/Studio/projects/`, and writes only real code changes into this repo on a branch/PR when Make it real runs.
 - A question for Tim that a check cannot answer (a look on his iPhone, a choice) goes into `design/questions.json` (with
   the files it is about): the review page shows it with answer buttons.
 

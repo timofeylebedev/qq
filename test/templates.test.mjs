@@ -1,7 +1,6 @@
-// Unit & integration tests for HTML templates, escaping, perf markers, and site-kit studio srcmap contract.
+// Unit & integration tests for HTML templates, escaping, and perf markers.
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 
 import { href } from "../src/templates/util.mjs";
 import { card } from "../src/templates/components.mjs";
@@ -69,21 +68,5 @@ describe("rendered page contracts & bug regressions", () => {
     assert.ok(profileHtml.includes("data-fb-account"), "Profile page should include feedback payload");
     assert.ok(profileHtml.includes("mymap__tip--scene"), "Profile taste map tips should use packshots");
     assert.ok(profileHtml.includes("shot-"), "Profile taste map tips should reference shot-<slug> packshots");
-  });
-
-  it("keeps site-kit studio srcmap instrumentation working in dev child process", () => {
-    const sample = execFileSync(
-      process.execPath,
-      [
-        "--import",
-        "site-kit/studio/srcmap/register.mjs",
-        "-e",
-        'import("./src/templates/home.mjs").then((m) => import("./src/templates/util.mjs").then((u) => { const html = m.render({ site: u.read("data/site.json"), products: u.read("src/data/products.json").products, company: u.read("data/company.json"), page: "home", rel: "" }); process.stdout.write(JSON.stringify({ hasSk: html.includes("data-sk="), hasItem: html.includes("data-sk-item=") })); }))'
-      ],
-      { cwd: ROOT, encoding: "utf8" }
-    );
-    const parsed = JSON.parse(sample.trim().split("\n").pop());
-    assert.equal(parsed.hasSk, true, "Studio dev srcmap should attach data-sk");
-    assert.equal(parsed.hasItem, true, "Studio dev srcmap should attach data-sk-item on mapped JSON items");
   });
 });
