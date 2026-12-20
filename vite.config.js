@@ -1,10 +1,9 @@
-// Vite config: builds HTML from templates (build/pages.mjs), processes CSS/HTML/CSP, and attaches site-kit studio in dev.
+// Vite config: builds HTML from templates (build/pages.mjs) and processes CSS/HTML/CSP.
 import { defineConfig } from "vite";
 import { existsSync } from "node:fs";
 import { resolve, sep } from "node:path";
 import { execFileSync } from "node:child_process";
 import { typeset } from "site-kit/typeset/vite";
-import { studio } from "site-kit/studio/vite";
 import { PAGE_DIRS } from "./build/lib.mjs";
 import { icons, inlineScripts, minifyPages, csp, precompress } from "./build/plugins.js";
 
@@ -15,13 +14,9 @@ const PAGES_MARKER = "__QQ_PAGES__:";
 
 const isInside = (file, dir) => file === dir || file.startsWith(dir + sep);
 
-/**
- * Generate HTML pages in a fresh Node process.
- * In dev, loads site-kit's studio srcmap register hook strictly in the child process so dist/ stays clean.
- */
-function writePages(dev = false) {
+/** Generate HTML pages in a fresh Node process so changed templates are reloaded cleanly. */
+function writePages() {
   const args = [
-    ...(dev ? ["--import", "site-kit/studio/srcmap/register.mjs"] : []),
     "-e",
     `import("./build/pages.mjs").then((m) => process.stdout.write(${JSON.stringify(PAGES_MARKER)} + JSON.stringify(m.pages())))`
   ];
@@ -94,7 +89,7 @@ function pagesPlugin() {
             execFileSync(process.execPath, ["build/prepare.mjs", "--tokens", "--quiet"], { cwd: ROOT, stdio: "inherit" });
           }
           if (needsPages) {
-            writePages(true);
+            writePages();
             server.ws.send({ type: "full-reload" });
           } else if (needsIconReload) {
             server.ws.send({ type: "full-reload" });
@@ -134,8 +129,8 @@ function pagesPlugin() {
   };
 }
 
-export default defineConfig(({ command, isPreview }) => {
-  const pageList = isPreview ? [] : writePages(command === "serve");
+export default defineConfig(({ isPreview }) => {
+  const pageList = isPreview ? [] : writePages();
   return {
     root: SRC,
     base: "./",
@@ -147,8 +142,7 @@ export default defineConfig(({ command, isPreview }) => {
       typeset(),
       minifyPages(),
       csp(),
-      precompress(DIST),
-      studio()
+      precompress(DIST)
     ],
     css: {
       transformer: "lightningcss",
